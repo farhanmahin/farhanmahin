@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>ফারহান মাহিন — অটোমেটিক ফটোকার্ড জেনারেটর</title>
+
+    <!-- Google Fonts: Hind Siliguri (UI) & Noto Serif Bengali (Card & Editorial Typography) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        serifBn: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#022c22',
+                        emeraldMid: '#064e3b',
+                        emeraldSoft: '#065f46',
+                        amberGold: '#facc15',
+                        amberRich: '#eab308',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* সাদা ব্যাকগ্রাউন্ড; শুধু হেডার-ফুটার ডার্ক গ্রিন, বাটন সোনালি হলুদ */
+        html, body { max-width: 100%; overflow-x: hidden; }
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            min-height: 100dvh;
+        }
+        .emerald-header-grad { background: linear-gradient(90deg, #011712 0%, #022c22 50%, #064e3b 100%); }
+        .emerald-footer-grad { background: linear-gradient(180deg, #022c22 0%, #01140f 100%); }
+        .emerald-surface { background: linear-gradient(180deg, #f0fdf4 0%, #ecfdf5 100%); }
+
+        input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+        input[type="range"]::-webkit-slider-runnable-track { height: 7px; border-radius: 999px; background: rgba(6, 78, 59, 0.22); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+            background: #facc15; margin-top: -6.5px; border: 2px solid #064e3b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.14); background: #fde047; }
+        input[type="range"]::-moz-range-track { height: 7px; border-radius: 999px; background: rgba(6, 78, 59, 0.22); }
+        input[type="range"]::-moz-range-thumb {
+            width: 20px; height: 20px; border: 2px solid #064e3b; border-radius: 50%;
+            background: #facc15; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-[100dvh] w-full m-0 p-0 overflow-x-hidden antialiased selection:bg-yellow-400 selection:text-emerald-950 flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- ১. টপ হেডার বার (যেকোনো ভিউ থেকে ক্লিক করলে হোম ভিউতে নিয়ে যাবে)      -->
+    <!-- ===================================================================== -->
+    <header class="w-full emerald-header-grad border-b border-emerald-700/60 px-4 sm:px-8 py-4 sticky top-0 z-30">
+        <div class="w-full flex items-center justify-between gap-4">
+            <button
+                id="headerHomeBtn"
+                type="button"
+                title="হোমপেজে ফিরে যান"
+                class="inline-flex items-center gap-3 text-left group cursor-pointer focus:outline-none"
+            >
+                <span class="w-10 h-10 rounded-xl bg-yellow-400 text-emerald-950 flex items-center justify-center shrink-0 group-hover:bg-yellow-300 transition">
+                    <!-- জ্যামিতিক ব্র্যান্ড আইকন -->
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+                        <rect x="13" y="3" width="8" height="8" rx="1.5"></rect>
+                        <rect x="3" y="13" width="18" height="8" rx="1.5"></rect>
+                    </svg>
+                </span>
+                <span class="text-xl sm:text-2xl font-bold tracking-tight text-white group-hover:text-yellow-300 transition">
+                    ফারহান মাহিন
+                </span>
+            </button>
+
+            <nav aria-label="প্রধান জেনারেটর সুইচার" class="hidden md:flex items-center gap-2">
+                <button
+                    type="button"
+                    data-nav="news"
+                    class="top-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-emerald-700/70 bg-emerald-950/70 text-emerald-100 hover:border-yellow-400 hover:text-yellow-300 transition cursor-pointer"
+                >
+                    নিউজ ফটোকার্ড
+                </button>
+                <button
+                    type="button"
+                    data-nav="monochrome"
+                    class="top-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-emerald-700/70 bg-emerald-950/70 text-emerald-100 hover:border-yellow-400 hover:text-yellow-300 transition cursor-pointer"
+                >
+                    সাদাকালো ফটোকার্ড
+                </button>
+                <button
+                    type="button"
+                    data-nav="split"
+                    class="top-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-emerald-700/70 bg-emerald-950/70 text-emerald-100 hover:border-yellow-400 hover:text-yellow-300 transition cursor-pointer"
+                >
+                    স্প্লিট ফটোকার্ড
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- মূল কনটেন্ট এরিয়া (এক কলামের ফুল-স্ক্রিন ফ্লো, কোনো উইন্ডো বক্স নেই)   -->
+    <!-- ===================================================================== -->
+    <main class="w-full flex-1 flex flex-col">
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- ২. হোম ভিউ (HOME VIEW)                                            -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="homeView" class="w-full flex-1 flex flex-col items-center justify-center px-4 sm:px-8 py-8">
+            <div class="w-full max-w-sm sm:max-w-md mx-auto flex flex-col items-center text-center space-y-6">
+                <div class="space-y-2">
+                    <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-amber-700">ফারহান মাহিন অটোমেটিক ফটোকার্ড জেনারেটর</p>
+                    <h1 class="text-xl sm:text-3xl font-bold text-emerald-900 leading-snug">আপনার ফটো জেনারেটের ধরণটা নির্বাচন করুন</h1>
+                    <p class="text-sm sm:text-base text-slate-600">পছন্দের ফটোকার্ড লেআউট বেছে নিয়ে ছবি ও শিরোনাম যুক্ত করুন।</p>
+                </div>
+                <div class="w-full flex flex-col space-y-2.5">
+                    <button type="button" data-open-generator="news" class="w-full px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-emerald-950 font-bold text-sm sm:text-base transition flex items-center justify-between gap-3 cursor-pointer border border-yellow-300 shadow-sm">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-900 text-yellow-300 flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path><path d="M18 14h-8"></path><path d="M15 18h-5"></path><path d="M10 6h8v4h-8V6Z"></path></svg>
+                            </span>
+                            <span>নিউজ ফটোকার্ড</span>
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                    <button type="button" data-open-generator="monochrome" class="w-full px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-emerald-950 font-bold text-sm sm:text-base transition flex items-center justify-between gap-3 cursor-pointer border border-yellow-300 shadow-sm">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-900 text-yellow-300 flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 0 0 18V3z"></path></svg>
+                            </span>
+                            <span>সাদাকালো ফটোকার্ড</span>
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                    <button type="button" data-open-generator="split" class="w-full px-4 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-emerald-950 font-bold text-sm sm:text-base transition flex items-center justify-between gap-3 cursor-pointer border border-yellow-300 shadow-sm">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-emerald-900 text-yellow-300 flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+                            </span>
+                            <span>স্প্লিট ফটোকার্ড</span>
+                        </span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------------- -->
+        <section id="newsGeneratorView" class="hidden w-full flex-1 flex flex-col divide-y divide-emerald-200">
+            <!-- সেকশন হেডার -->
+            <div class="w-full px-4 sm:px-8 py-5 emerald-surface">
+                <div class="w-full max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-emerald-900">নিউজ ফটোকার্ড</h2>
+                        <p class="text-xs sm:text-sm text-slate-600">উপরে ৩/৫ অংশে ছবি, মাঝে বিষয় ব্যাজ ও নিচে ২/৫ অংশে ৩ লাইনের শিরোনাম</p>
+                    </div>
+                    <button
+                        type="button"
+                        data-go-home
+                        class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-800 border border-emerald-900 text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 19-7-7 7-7"></path>
+                            <path d="M19 12H5"></path>
+                        </svg>
+                        <span>হোম</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ১.৩ লাইনের শিরোনাম ও কালার পিকার -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">১</span>
+                            <span>শিরোনাম (৩টি লাইন ও রঙ)</span>
+                        </h3>
+                        <div class="flex items-center gap-2.5 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                            <label for="newsFontSizeSlider" class="text-xs sm:text-sm font-semibold text-emerald-800">ফন্ট সাইজ:</label>
+                            <input id="newsFontSizeSlider" type="range" min="90" max="145" value="116" class="w-24 sm:w-28">
+                        </div>
+                    </div>
+
+                    <!-- লাইন ১ -->
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label for="newsLine1Input" class="text-xs sm:text-sm font-bold text-emerald-800">প্রথম লাইন</label>
+                            <div class="flex items-center gap-2.5" data-news-line="0">
+                                <button type="button" data-color="red" title="লাল (#B91C1C)" class="news-swatch w-5 h-5 rounded-full bg-[#B91C1C] border border-white/70 transition cursor-pointer"></button>
+                                <button type="button" data-color="black" title="কালো (#111827)" class="news-swatch w-5 h-5 rounded-full bg-[#111827] border border-white/70 ring-2 ring-yellow-400 scale-110 transition cursor-pointer"></button>
+                                <button type="button" data-color="blue" title="নীল (#1E40AF)" class="news-swatch w-5 h-5 rounded-full bg-[#1E40AF] border border-white/70 transition cursor-pointer"></button>
+                                <button type="button" data-color="slate" title="সফট গ্রে (#475569)" class="news-swatch w-5 h-5 rounded-full bg-[#475569] border border-white/70 transition cursor-pointer"></button>
+                            </div>
+                        </div>
+                        <input id="newsLine1Input" type="text" value="জীবনের প্রতিটি অধ্যায়ে" placeholder="প্রথম লাইন লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 font-serifBn text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+
+                    <!-- লাইন ২ -->
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label for="newsLine2Input" class="text-xs sm:text-sm font-bold text-emerald-800">দ্বিতীয় লাইন</label>
+                            <div class="flex items-center gap-2.5" data-news-line="1">
+                                <button type="button" data-color="red" title="লাল (#B91C1C)" class="news-swatch w-5 h-5 rounded-full bg-[#B91C1C] border border-white/70 ring-2 ring-yellow-400 scale-110 transition cursor-pointer"></button>
+                                <button type="button" data-color="black" title="কালো (#111827)" class="news-swatch w-5 h-5 rounded-full bg-[#111827] border border-white/70 transition cursor-pointer"></button>
+                                <button type="button" data-color="blue" title="নীল (#1E40AF)" class="news-swatch w-5 h-5 rounded-full bg-[#1E40AF] border border-white/70 transition cursor-pointer"></button>
+                                <button type="button" data-color="slate" title="সফট গ্রে (#475569)" class="news-swatch w-5 h-5 rounded-full bg-[#475569] border border-white/70 transition cursor-pointer"></button>
+                            </div>
+                        </div>
+                        <input id="newsLine2Input" type="text" value="নতুন করে শুরু করার সাহসটাই" placeholder="দ্বিতীয় লাইন লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 font-serifBn text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+
+                    <!-- লাইন ৩ -->
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <label for="newsLine3Input" class="text-xs sm:text-sm font-bold text-emerald-800">তৃতীয় লাইন</label>
+                            <div class="flex items-center gap-2.5" data-news-line="2">
+                                <button type="button" data-color="red" title="লাল (#B91C1C)" class="news-swatch w-5 h-5 rounded-full bg-[#B91C1C] border border-white/70 transition cursor-pointer"></button>
+                                <button type="button" data-color="black" title="কালো (#111827)" class="news-swatch w-5 h-5 rounded-full bg-[#111827] border border-white/70 transition cursor-pointer"></button>
+                                <button type="button" data-color="blue" title="নীল (#1E40AF)" class="news-swatch w-5 h-5 rounded-full bg-[#1E40AF] border border-white/70 ring-2 ring-yellow-400 scale-110 transition cursor-pointer"></button>
+                                <button type="button" data-color="slate" title="সফট গ্রে (#475569)" class="news-swatch w-5 h-5 rounded-full bg-[#475569] border border-white/70 transition cursor-pointer"></button>
+                            </div>
+                        </div>
+                        <input id="newsLine3Input" type="text" value="সবচেয়ে বড় শক্তি।" placeholder="তৃতীয় লাইন লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 font-serifBn text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ২. বিষয় নির্বাচন (প্রিসেট ও কাস্টম ইনপুট) -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                        <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">২</span>
+                        <span>বিষয় নির্বাচন করুন</span>
+                    </h3>
+
+                    <div id="newsTopicPresets" class="flex flex-wrap gap-2">
+                        <button type="button" data-topic="মতামত" class="news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-yellow-400 text-emerald-950 border border-yellow-300 transition cursor-pointer">মতামত</button>
+                        <button type="button" data-topic="বিশ্ব রাজনীতি" class="news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-emerald-800 border border-emerald-300 hover:border-yellow-500 hover:bg-emerald-50 transition cursor-pointer">বিশ্ব রাজনীতি</button>
+                        <button type="button" data-topic="রাজনীতি" class="news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-emerald-800 border border-emerald-300 hover:border-yellow-500 hover:bg-emerald-50 transition cursor-pointer">রাজনীতি</button>
+                        <button type="button" data-topic="বিশ্লেষণ" class="news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-emerald-800 border border-emerald-300 hover:border-yellow-500 hover:bg-emerald-50 transition cursor-pointer">বিশ্লেষণ</button>
+                        <button type="button" data-topic="সমসাময়িক" class="news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-emerald-800 border border-emerald-300 hover:border-yellow-500 hover:bg-emerald-50 transition cursor-pointer">সমসাময়িক</button>
+                        <button type="button" data-topic="সাহিত্য ও দর্শন" class="news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-emerald-800 border border-emerald-300 hover:border-yellow-500 hover:bg-emerald-50 transition cursor-pointer">সাহিত্য ও দর্শন</button>
+                    </div>
+
+                    <input id="newsTopicInput" type="text" value="মতামত" placeholder="অথবা এখানে নিজের মতো বিষয় লিখুন..." class="w-full px-4 py-2.5 rounded-xl bg-white text-slate-900 font-serifBn text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                </div>
+            </div>
+
+            <!-- ৩. ছবি আপলোড ও অ্যাডজাস্টমেন্ট -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">৩</span>
+                            <span>ছবি আপলোড ও অ্যাডজাস্টমেন্ট</span>
+                        </h3>
+                        <button id="newsResetImgBtn" type="button" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-600 underline underline-offset-4 cursor-pointer">
+                            রিসেট করুন
+                        </button>
+                    </div>
+
+                    <label for="newsImageUpload" class="flex items-center justify-center w-full p-4 border-2 border-dashed border-emerald-400 rounded-xl bg-emerald-50 hover:bg-emerald-100 hover:border-yellow-400 transition cursor-pointer group">
+                        <div class="flex items-center gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-yellow-400 text-emerald-950 group-hover:scale-105 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-sm sm:text-base font-bold text-emerald-900">ছবি আপলোড করুন</p>
+                                <p id="newsFileName" class="text-xs text-slate-500 truncate max-w-[230px] sm:max-w-md">JPG, PNG বা WebP ফাইল নির্বাচন করুন</p>
+                            </div>
+                        </div>
+                        <input id="newsImageUpload" type="file" accept="image/*" class="hidden">
+                    </label>
+
+                    <div class="space-y-3.5">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="newsPosYSlider" class="text-sm font-semibold text-emerald-800">উপর - নিচ অবস্থান</label>
+                                <span id="newsPosYVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">০%</span>
+                            </div>
+                            <input id="newsPosYSlider" type="range" min="-100" max="100" value="0" step="1" class="w-full">
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="newsZoomSlider" class="text-sm font-semibold text-emerald-800">জুম ইন / জুম আউট</label>
+                                <span id="newsZoomVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">১০০%</span>
+                            </div>
+                            <input id="newsZoomSlider" type="range" min="50" max="250" value="100" step="1" class="w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৪. লাইভ প্রিভিউ ও ডাউনলোড বাটন -->
+            <div class="w-full px-4 sm:px-8 py-8 emerald-surface">
+                <div class="w-full max-w-[540px] mx-auto flex flex-col items-center space-y-5">
+                    <div class="w-full aspect-square bg-white border border-emerald-300 overflow-hidden">
+                        <canvas id="newsCanvas" width="2160" height="2160" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <div class="w-full space-y-2">
+                        <button
+                            id="newsDownloadBtn"
+                            type="button"
+                            class="w-full py-4 px-6 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-emerald-950 font-bold text-lg transition flex items-center justify-center gap-2.5 cursor-pointer border border-yellow-300"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>ডাউনলোড করুন</span>
+                        </button>
+                        <p id="newsStatusMsg" class="text-center text-xs sm:text-sm text-slate-600"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- ৪. জেনারেটর ২: সাদাকালো ফটোকার্ড                                   -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="monochromeGeneratorView" class="hidden w-full flex-1 flex flex-col divide-y divide-emerald-200">
+            <!-- সেকশন হেডার -->
+            <div class="w-full px-4 sm:px-8 py-5 emerald-surface">
+                <div class="w-full max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-emerald-900">সাদাকালো ফটোকার্ড</h2>
+                        <p class="text-xs sm:text-sm text-slate-600">মনোক্রম ছবি ও নিচে মাঝখানে বড় সাদা রঙে ৩ লাইনের শিরোনাম</p>
+                    </div>
+                    <button
+                        type="button"
+                        data-go-home
+                        class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-800 border border-emerald-900 text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 19-7-7 7-7"></path>
+                            <path d="M19 12H5"></path>
+                        </svg>
+                        <span>হোম</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ১. উপরে ৩ লাইনের শিরোনাম ও "মুছুন" বাটন -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">১</span>
+                            <span>মূল শিরোনাম (৩ লাইন)</span>
+                        </h3>
+                        <button
+                            id="monoClearBtn"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-yellow-400 hover:bg-yellow-300 text-emerald-950 transition cursor-pointer"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h18"></path>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                            </svg>
+                            <span>মুছুন</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <input id="monoLine1Input" type="text" value="নীরবতার ভেতরেই লুকিয়ে থাকে" placeholder="প্রথম লাইন লিখুন..." class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-serifBn text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <input id="monoLine2Input" type="text" value="সবচেয়ে গভীর অনুভূতি আর" placeholder="দ্বিতীয় লাইন লিখুন..." class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-serifBn text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                        <input id="monoLine3Input" type="text" value="অব্যক্ত সব গল্প।" placeholder="তৃতীয় লাইন লিখুন..." class="w-full px-4 py-3 rounded-xl bg-white text-slate-900 font-serifBn text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-yellow-400">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ২. মাঝে ছবি আপলোড, জুম ও উপর-নিচ স্লাইডার -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">২</span>
+                            <span>ছবি আপলোড ও অবস্থান নিয়ন্ত্রণ</span>
+                        </h3>
+                        <button id="monoResetImgBtn" type="button" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-600 underline underline-offset-4 cursor-pointer">
+                            রিসেট করুন
+                        </button>
+                    </div>
+
+                    <label for="monoImageUpload" class="flex items-center justify-center w-full p-4 border-2 border-dashed border-emerald-400 rounded-xl bg-emerald-50 hover:bg-emerald-100 hover:border-yellow-400 transition cursor-pointer group">
+                        <div class="flex items-center gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-yellow-400 text-emerald-950 group-hover:scale-105 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-sm sm:text-base font-bold text-emerald-900">ছবি আপলোড করুন</p>
+                                <p id="monoFileName" class="text-xs text-slate-500 truncate max-w-[230px] sm:max-w-md">JPG, PNG বা WebP ফাইল নির্বাচন করুন</p>
+                            </div>
+                        </div>
+                        <input id="monoImageUpload" type="file" accept="image/*" class="hidden">
+                    </label>
+
+                    <div class="space-y-3.5">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="monoZoomSlider" class="text-sm font-semibold text-emerald-800">ছবির জুম (Zoom)</label>
+                                <span id="monoZoomVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">১.০x</span>
+                            </div>
+                            <input id="monoZoomSlider" type="range" min="1.0" max="3.0" value="1.0" step="0.05" class="w-full">
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="monoPosYSlider" class="text-sm font-semibold text-emerald-800">উপর-নিচ অবস্থান</label>
+                                <span id="monoPosYVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">০%</span>
+                            </div>
+                            <input id="monoPosYSlider" type="range" min="-100" max="100" value="0" step="1" class="w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৩. নিচে ১:১ স্কয়ার প্রিভিউ ও ডাউনলোড বাটন -->
+            <div class="w-full px-4 sm:px-8 py-8 emerald-surface">
+                <div class="w-full max-w-[540px] mx-auto flex flex-col items-center space-y-5">
+                    <div class="w-full aspect-square bg-black border border-emerald-300 overflow-hidden">
+                        <canvas id="monoCanvas" width="2160" height="2160" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <div class="w-full space-y-2">
+                        <button
+                            id="monoDownloadBtn"
+                            type="button"
+                            class="w-full py-4 px-6 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-emerald-950 font-bold text-lg transition flex items-center justify-center gap-2.5 cursor-pointer border border-yellow-300"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>ডাউনলোড করুন</span>
+                        </button>
+                        <p id="monoStatusMsg" class="text-center text-xs sm:text-sm text-slate-600"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ----------------------------------------------------------------- -->
+        <!-- ৫. জেনারেটর ৩: স্প্লিট ফটোকার্ড                                     -->
+        <!-- ----------------------------------------------------------------- -->
+        <section id="splitGeneratorView" class="hidden w-full flex-1 flex flex-col divide-y divide-emerald-200">
+            <!-- সেকশন হেডার -->
+            <div class="w-full px-4 sm:px-8 py-5 emerald-surface">
+                <div class="w-full max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-emerald-900">স্প্লিট ফটোকার্ড</h2>
+                        <p class="text-xs sm:text-sm text-slate-600">বামে ৫০% ছবি ও ডানে ৫০% সাদা অংশে ডান-অ্যালাইনড লেখা</p>
+                    </div>
+                    <button
+                        type="button"
+                        data-go-home
+                        class="px-4 py-2 rounded-xl bg-emerald-900 hover:bg-emerald-800 text-emerald-800 border border-emerald-900 text-sm font-semibold transition cursor-pointer inline-flex items-center gap-2"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m12 19-7-7 7-7"></path>
+                            <path d="M19 12H5"></path>
+                        </svg>
+                        <span>হোম</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ১. উপরে লং টেক্সট, উপর-নিচ স্লাইডার, দুটি সাব-টেক্সট ও "মুছুন" বাটন -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <div class="flex items-center justify-between gap-3">
+                        <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">১</span>
+                            <span>ডান পাশের লেখা (টেক্সট ও অবস্থান)</span>
+                        </h3>
+                        <button
+                            id="splitClearBtn"
+                            type="button"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-yellow-400 hover:bg-yellow-300 text-emerald-950 transition cursor-pointer"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3 6h18"></path>
+                                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path>
+                                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path>
+                            </svg>
+                            <span>মুছুন</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="splitLongTextInput" class="block text-xs sm:text-sm font-semibold text-emerald-800">
+                            মূল দীর্ঘ লেখা (ডানে সাদা অংশের ভেতরে র‍্যাপ হবে)
+                        </label>
+                        <textarea
+                            id="splitLongTextInput"
+                            rows="4"
+                            placeholder="আপনার মূল লেখা এখানে লিখুন..."
+                            class="w-full px-4 py-3 rounded-xl bg-white text-[#1F2937] font-serifBn text-base sm:text-lg leading-relaxed focus:outline-none focus:ring-2 focus:ring-yellow-400 resize-y"
+                        >সময়ের স্রোতে অনেক কিছু বদলে যায়, কিন্তু মানুষের আদর্শ ও নীতিবোধ চিরকাল অম্লান থাকে। সত্যের পথে অবিচল থাকাই প্রকৃত সাহসিকতার পরিচয়।</textarea>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label for="splitTextPosYSlider" class="text-sm font-semibold text-emerald-800">মূল টেক্সটের অবস্থান (উপর-নিচ)</label>
+                            <span id="splitTextPosYVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">০%</span>
+                        </div>
+                        <input id="splitTextPosYSlider" type="range" min="-100" max="100" value="0" step="1" class="w-full">
+                    </div>
+
+                    <div class="space-y-3 pt-1">
+                        <div class="space-y-1">
+                            <label for="splitSub1Input" class="block text-xs sm:text-sm font-semibold text-emerald-800">
+                                নিচের প্রথম লেখা (লাল রঙ)
+                            </label>
+                            <input
+                                id="splitSub1Input"
+                                type="text"
+                                value="বিশেষ বিশ্লেষণ ও মতামত"
+                                placeholder="প্রথম সাব-টেক্সট লিখুন..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-white text-[#B91C1C] font-serifBn font-bold text-base focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                            >
+                        </div>
+
+                        <div class="space-y-1">
+                            <label for="splitSub2Input" class="block text-xs sm:text-sm font-semibold text-emerald-800">
+                                নিচের দ্বিতীয় লেখা (ডার্ক গ্রে রঙ)
+                            </label>
+                            <input
+                                id="splitSub2Input"
+                                type="text"
+                                value="সমসাময়িক বিশ্ব ও রাজনীতি"
+                                placeholder="দ্বিতীয় সাব-টেক্সট লিখুন..."
+                                class="w-full px-4 py-2.5 rounded-xl bg-white text-[#374151] font-serifBn font-semibold text-base focus:outline-none focus:ring-2 focus:ring-yellow-400"
+                            >
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ২. মাঝে বাম ৫০% ছবির আপলোড, জুম, উপর-নিচ ও বাম-ডান স্লাইডার -->
+            <div class="w-full px-4 sm:px-8 py-6">
+                <div class="w-full max-w-3xl mx-auto space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base sm:text-lg font-bold text-emerald-900 flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-yellow-400 text-emerald-950 text-sm font-bold flex items-center justify-center">২</span>
+                            <span>বাম পাশের ছবি আপলোড ও অ্যাডজাস্টমেন্ট</span>
+                        </h3>
+                        <button id="splitResetImgBtn" type="button" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-600 underline underline-offset-4 cursor-pointer">
+                            রিসেট করুন
+                        </button>
+                    </div>
+
+                    <label for="splitImageUpload" class="flex items-center justify-center w-full p-4 border-2 border-dashed border-emerald-400 rounded-xl bg-emerald-50 hover:bg-emerald-100 hover:border-yellow-400 transition cursor-pointer group">
+                        <div class="flex items-center gap-3.5">
+                            <div class="p-2.5 rounded-xl bg-yellow-400 text-emerald-950 group-hover:scale-105 transition">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-sm sm:text-base font-bold text-emerald-900">ছবি আপলোড করুন</p>
+                                <p id="splitFileName" class="text-xs text-slate-500 truncate max-w-[230px] sm:max-w-md">JPG, PNG বা WebP ফাইল নির্বাচন করুন</p>
+                            </div>
+                        </div>
+                        <input id="splitImageUpload" type="file" accept="image/*" class="hidden">
+                    </label>
+
+                    <div class="space-y-3.5">
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="splitZoomSlider" class="text-sm font-semibold text-emerald-800">জুম ইন / জুম আউট</label>
+                                <span id="splitZoomVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">১.০x</span>
+                            </div>
+                            <input id="splitZoomSlider" type="range" min="1.0" max="3.0" value="1.0" step="0.05" class="w-full">
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="splitPosYSlider" class="text-sm font-semibold text-emerald-800">উপর / নিচ</label>
+                                <span id="splitPosYVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">০%</span>
+                            </div>
+                            <input id="splitPosYSlider" type="range" min="-100" max="100" value="0" step="1" class="w-full">
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="splitPosXSlider" class="text-sm font-semibold text-emerald-800">বাম / ডান</label>
+                                <span id="splitPosXVal" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-yellow-400 text-emerald-950">০%</span>
+                            </div>
+                            <input id="splitPosXSlider" type="range" min="-100" max="100" value="0" step="1" class="w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ৩. নিচে ১:১ স্কয়ার প্রিভিউ ও ডাউনলোড বাটন -->
+            <div class="w-full px-4 sm:px-8 py-8 emerald-surface">
+                <div class="w-full max-w-[540px] mx-auto flex flex-col items-center space-y-5">
+                    <div class="w-full aspect-square bg-white border border-emerald-300 overflow-hidden">
+                        <canvas id="splitCanvas" width="2160" height="2160" class="w-full h-full block"></canvas>
+                    </div>
+
+                    <div class="w-full space-y-2">
+                        <button
+                            id="splitDownloadBtn"
+                            type="button"
+                            class="w-full py-4 px-6 rounded-xl bg-yellow-400 hover:bg-yellow-300 active:bg-yellow-500 text-emerald-950 font-bold text-lg transition flex items-center justify-center gap-2.5 cursor-pointer border border-yellow-300"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            <span>ডাউনলোড করুন</span>
+                        </button>
+                        <p id="splitStatusMsg" class="text-center text-xs sm:text-sm text-slate-600"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ৬. ফুটার (সর্বদা দৃশ্যমান)                                           -->
+    <!-- ===================================================================== -->
+    <footer class="w-full emerald-footer-grad border-t border-emerald-900 px-4 sm:px-8 py-6 mt-auto">
+        <div class="w-full max-w-3xl mx-auto flex flex-col items-center text-center gap-3">
+            <div class="space-y-1">
+                <button id="footerBrandBtn" type="button" title="হোমপেজে ফিরে যান" class="text-lg sm:text-xl font-bold text-white hover:text-yellow-300 transition cursor-pointer">ফারহান মাহিন</button>
+                <p class="text-xs sm:text-sm text-emerald-200/80">ফারহান মাহিন অটোমেটিক ফটোকার্ড জেনারেটর</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+                <button type="button" data-open-generator="news" class="text-xs sm:text-sm font-semibold text-yellow-300 hover:text-yellow-200 hover:underline underline-offset-4 transition cursor-pointer">নিউজ ফটোকার্ড জেনারেট করুন</button>
+                <button type="button" data-open-generator="monochrome" class="text-xs sm:text-sm font-semibold text-yellow-300 hover:text-yellow-200 hover:underline underline-offset-4 transition cursor-pointer">সাদাকালো ফটোকার্ড জেনারেট করুন</button>
+                <button type="button" data-open-generator="split" class="text-xs sm:text-sm font-semibold text-yellow-300 hover:text-yellow-200 hover:underline underline-offset-4 transition cursor-pointer">স্প্লিট ফটোকার্ড জেনারেট করুন</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // =====================================================================
+        // গ্লোবাল কনফিগারেশন ও ইউটিলিটি
+        // =====================================================================
+        const CANVAS_SIZE = 2160; // 4K স্কয়ার রেজোলিউশন (2160x2160px)
+        const AUTHOR_NAME = 'ফারহান মাহিন';
+
+        const BANGLA_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        const BANGLA_MONTHS = [
+            'জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন',
+            'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'
+        ];
+
+        function toBanglaDigits(input) {
+            return String(input).replace(/\d/g, (d) => BANGLA_DIGITS[Number(d)] ?? d);
+        }
+
+        function getFormattedBanglaDate() {
+            const now = new Date();
+            const day = toBanglaDigits(now.getDate());
+            const month = BANGLA_MONTHS[now.getMonth()];
+            const year = toBanglaDigits(now.getFullYear());
+            return `${day} ${month}, ${year}`;
+        }
+
+        const formattedBanglaDate = getFormattedBanglaDate();
+
+        // =====================================================================
+        // ভিউ রাউটিং ও নেভিগেশন (Home, News, Monochrome, Split)
+        // =====================================================================
+        const views = {
+            home: document.getElementById('homeView'),
+            news: document.getElementById('newsGeneratorView'),
+            monochrome: document.getElementById('monochromeGeneratorView'),
+            split: document.getElementById('splitGeneratorView')
+        };
+
+        const topNavBtns = document.querySelectorAll('.top-nav-btn');
+
+        function navigateTo(viewName) {
+            Object.entries(views).forEach(([key, el]) => {
+                if (!el) return;
+                if (key === viewName) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            topNavBtns.forEach((btn) => {
+                if (btn.dataset.nav === viewName) {
+                    btn.className = 'top-nav-btn px-3.5 py-2 rounded-lg text-sm font-bold bg-yellow-400 text-emerald-950 border border-yellow-300 transition cursor-pointer';
+                } else {
+                    btn.className = 'top-nav-btn px-3.5 py-2 rounded-lg text-sm font-semibold border border-emerald-700/70 bg-emerald-950/70 text-emerald-100 hover:border-yellow-400 hover:text-yellow-300 transition cursor-pointer';
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (viewName === 'news') renderNewsCard();
+            if (viewName === 'monochrome') renderMonochromeCard();
+            if (viewName === 'split') renderSplitCard();
+        }
+
+        document.getElementById('headerHomeBtn').addEventListener('click', () => navigateTo('home'));
+        document.getElementById('footerBrandBtn').addEventListener('click', () => navigateTo('home'));
+
+        document.querySelectorAll('[data-go-home]').forEach((btn) => {
+            btn.addEventListener('click', () => navigateTo('home'));
+        });
+
+        document.querySelectorAll('[data-open-generator]').forEach((btn) => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.openGenerator));
+        });
+
+        topNavBtns.forEach((btn) => {
+            btn.addEventListener('click', () => navigateTo(btn.dataset.nav));
+        });
+
+        function trigger4KBlobDownload(sourceCanvas, filename, statusEl, originalBtnHtml, downloadBtnEl) {
+            try {
+                sourceCanvas.toBlob((blob) => {
+                    if (!blob) {
+                        statusEl.textContent = 'দুঃখিত, ফটো তৈরিতে সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+                        downloadBtnEl.disabled = false;
+                        downloadBtnEl.innerHTML = originalBtnHtml;
+                        return;
+                    }
+
+                    const sizeMB = (blob.size / (1024 * 1024)).toFixed(2);
+                    const url = URL.createObjectURL(blob);
+                    const link = document.createElement('a');
+                    link.download = filename;
+                    link.href = url;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+
+                    setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+                    statusEl.textContent = `ডাউনলোড সম্পন্ন (${toBanglaDigits(sizeMB)} MB)`;
+                    downloadBtnEl.disabled = false;
+                    downloadBtnEl.innerHTML = originalBtnHtml;
+                }, 'image/jpeg', 0.98);
+            } catch (err) {
+                console.error(err);
+                statusEl.textContent = 'ডাউনলোডে ত্রুটি হয়েছে। আবার চেষ্টা করুন।';
+                downloadBtnEl.disabled = false;
+                downloadBtnEl.innerHTML = originalBtnHtml;
+            }
+        }
+
+        // =====================================================================
+        // জেনারেটর ১: নিউজ ফটোকার্ড লজিক ও রেন্ডারিং
+        // =====================================================================
+        const NEWS_COLORS = {
+            red: '#B91C1C',
+            black: '#111827',
+            blue: '#1E40AF',
+            slate: '#475569'
+        };
+
+        const newsState = {
+            image: null,
+            posY: 0,
+            zoom: 100,
+            fontSize: 116,
+            topic: 'মতামত',
+            lines: [
+                { text: 'জীবনের প্রতিটি অধ্যায়ে', color: 'black' },
+                { text: 'নতুন করে শুরু করার সাহসটাই', color: 'red' },
+                { text: 'সবচেয়ে বড় শক্তি।', color: 'blue' }
+            ]
+        };
+
+        const newsCanvas = document.getElementById('newsCanvas');
+        const newsCtx = newsCanvas.getContext('2d');
+        const newsLineInputs = [
+            document.getElementById('newsLine1Input'),
+            document.getElementById('newsLine2Input'),
+            document.getElementById('newsLine3Input')
+        ];
+        const newsFontSizeSlider = document.getElementById('newsFontSizeSlider');
+        const newsTopicInput = document.getElementById('newsTopicInput');
+        const newsTopicBtns = document.querySelectorAll('.news-topic-btn');
+        const newsImageUpload = document.getElementById('newsImageUpload');
+        const newsFileName = document.getElementById('newsFileName');
+        const newsPosYSlider = document.getElementById('newsPosYSlider');
+        const newsPosYVal = document.getElementById('newsPosYVal');
+        const newsZoomSlider = document.getElementById('newsZoomSlider');
+        const newsZoomVal = document.getElementById('newsZoomVal');
+        const newsResetImgBtn = document.getElementById('newsResetImgBtn');
+        const newsDownloadBtn = document.getElementById('newsDownloadBtn');
+        const newsStatusMsg = document.getElementById('newsStatusMsg');
+
+        function createNewsDefaultImg() {
+            const c = document.createElement('canvas');
+            c.width = 2160;
+            c.height = 1440;
+            const g = c.getContext('2d');
+            const sky = g.createLinearGradient(0, 0, 0, 1440);
+            sky.addColorStop(0, '#064e3b');
+            sky.addColorStop(0.55, '#0f766e');
+            sky.addColorStop(1, '#ccfbf1');
+            g.fillStyle = sky;
+            g.fillRect(0, 0, 2160, 1440);
+
+            g.fillStyle = '#042f2e';
+            g.beginPath();
+            g.moveTo(0, 1080);
+            g.quadraticCurveTo(620, 740, 1240, 990);
+            g.quadraticCurveTo(1720, 790, 2160, 980);
+            g.lineTo(2160, 1440);
+            g.lineTo(0, 1440);
+            g.closePath();
+            g.fill();
+            return c;
+        }
+
+        const newsDefaultImg = createNewsDefaultImg();
+
+        function drawPillRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+        }
+
+        function renderNewsCard() {
+            const photoHeight = CANVAS_SIZE * 0.60; // 1296px (উপরের ৩/৫ অংশ)
+
+            newsCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+            newsCtx.fillStyle = '#FFFFFF';
+            newsCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            // শার্প এজসহ ছবি (কোনো কুয়াশা গ্রেডিয়েন্ট নেই)
+            const img = newsState.image || newsDefaultImg;
+            if (img) {
+                newsCtx.save();
+                newsCtx.beginPath();
+                newsCtx.rect(0, 0, CANVAS_SIZE, photoHeight);
+                newsCtx.clip();
+
+                const baseScale = Math.max(CANVAS_SIZE / img.width, photoHeight / img.height);
+                const finalScale = baseScale * (newsState.zoom / 100);
+                const drawW = img.width * finalScale;
+                const drawH = img.height * finalScale;
+                const drawX = (CANVAS_SIZE - drawW) / 2;
+                const centerY = (photoHeight - drawH) / 2;
+                const maxPan = Math.max(Math.abs(drawH - photoHeight) / 2 + 320, 400);
+                const drawY = centerY + (newsState.posY / 100) * maxPan;
+
+                newsCtx.imageSmoothingEnabled = true;
+                newsCtx.imageSmoothingQuality = 'high';
+                newsCtx.drawImage(img, drawX, drawY, drawW, drawH);
+                newsCtx.restore();
+            }
+
+            // বর্ডার লাইন ও মাঝে বিষয় পিল ব্যাজ
+            newsCtx.strokeStyle = '#E2E8F0';
+            newsCtx.lineWidth = 3;
+            newsCtx.beginPath();
+            newsCtx.moveTo(0, photoHeight);
+            newsCtx.lineTo(CANVAS_SIZE, photoHeight);
+            newsCtx.stroke();
+
+            const topicText = newsState.topic.trim();
+            if (topicText) {
+                newsCtx.save();
+                newsCtx.font = '700 46px "Noto Serif Bengali", serif';
+                const metrics = newsCtx.measureText(topicText);
+                const badgeH = 92;
+                const badgeW = Math.min(metrics.width + 128, CANVAS_SIZE - 240);
+                const badgeX = (CANVAS_SIZE - badgeW) / 2;
+                const badgeY = photoHeight - badgeH / 2;
+
+                drawPillRect(newsCtx, badgeX, badgeY, badgeW, badgeH, badgeH / 2);
+                newsCtx.fillStyle = '#064E3B';
+                newsCtx.fill();
+                newsCtx.lineWidth = 6;
+                newsCtx.strokeStyle = '#FFFFFF';
+                newsCtx.stroke();
+
+                newsCtx.fillStyle = '#FFFFFF';
+                newsCtx.textAlign = 'center';
+                newsCtx.textBaseline = 'middle';
+                newsCtx.fillText(topicText, CANVAS_SIZE / 2, photoHeight + 3, badgeW - 60);
+                newsCtx.restore();
+            }
+
+            // নিচের ২/৫ অংশে ৩ লাইনের শিরোনাম
+            const activeLines = newsState.lines.filter((l) => l.text.trim() !== '');
+            const textCenterY = (photoHeight + 65 + (CANVAS_SIZE - 195)) / 2;
+            const fontSize = newsState.fontSize;
+            const lineHeight = fontSize * 1.44;
+            let curY = textCenterY - ((activeLines.length * lineHeight) / 2) + (lineHeight * 0.70);
+
+            newsCtx.textAlign = 'center';
+            newsCtx.textBaseline = 'alphabetic';
+            activeLines.forEach((lineObj) => {
+                newsCtx.font = `800 ${fontSize}px "Noto Serif Bengali", serif`;
+                newsCtx.fillStyle = NEWS_COLORS[lineObj.color] || NEWS_COLORS.black;
+                newsCtx.fillText(lineObj.text.trim(), CANVAS_SIZE / 2, curY, CANVAS_SIZE - 180);
+                curY += lineHeight;
+            });
+
+            // ফুটার: বামে 'ফারহান মাহিন', ডানে আজকের বাংলা তারিখ
+            const footerY = CANVAS_SIZE - 85;
+            const padX = 120;
+            newsCtx.strokeStyle = '#CBD5E1';
+            newsCtx.lineWidth = 3;
+            newsCtx.beginPath();
+            newsCtx.moveTo(padX, footerY - 88);
+            newsCtx.lineTo(CANVAS_SIZE - padX, footerY - 88);
+            newsCtx.stroke();
+
+            newsCtx.font = '600 56px "Noto Serif Bengali", serif';
+            newsCtx.fillStyle = '#475569';
+            newsCtx.textAlign = 'left';
+            newsCtx.fillText(AUTHOR_NAME, padX, footerY);
+
+            newsCtx.textAlign = 'right';
+            newsCtx.fillText(formattedBanglaDate, CANVAS_SIZE - padX, footerY);
+        }
+
+        newsLineInputs.forEach((input, idx) => {
+            input.addEventListener('input', (e) => {
+                newsState.lines[idx].text = e.target.value;
+                renderNewsCard();
+            });
+        });
+
+        document.querySelectorAll('.news-swatch').forEach((swatch) => {
+            swatch.addEventListener('click', () => {
+                const lineIdx = Number(swatch.parentElement.dataset.newsLine);
+                const colorKey = swatch.dataset.color;
+                newsState.lines[lineIdx].color = colorKey;
+
+                swatch.parentElement.querySelectorAll('.news-swatch').forEach((btn) => {
+                    if (btn.dataset.color === colorKey) {
+                        btn.classList.add('ring-2', 'ring-yellow-400', 'scale-110');
+                    } else {
+                        btn.classList.remove('ring-2', 'ring-yellow-400', 'scale-110');
+                    }
+                });
+                renderNewsCard();
+            });
+        });
+
+        newsFontSizeSlider.addEventListener('input', (e) => {
+            newsState.fontSize = Number(e.target.value);
+            renderNewsCard();
+        });
+
+        function syncNewsTopicButtons(val) {
+            newsTopicBtns.forEach((btn) => {
+                if (btn.dataset.topic === val.trim()) {
+                    btn.className = 'news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-yellow-400 text-emerald-950 border border-yellow-300 transition cursor-pointer';
+                } else {
+                    btn.className = 'news-topic-btn px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-emerald-800 border border-emerald-300 hover:border-yellow-500 hover:bg-emerald-50 transition cursor-pointer';
+                }
+            });
+        }
+
+        newsTopicBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                newsState.topic = btn.dataset.topic;
+                newsTopicInput.value = btn.dataset.topic;
+                syncNewsTopicButtons(btn.dataset.topic);
+                renderNewsCard();
+            });
+        });
+
+        newsTopicInput.addEventListener('input', (e) => {
+            newsState.topic = e.target.value;
+            syncNewsTopicButtons(newsState.topic);
+            renderNewsCard();
+        });
+
+        newsImageUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            newsFileName.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    newsState.image = img;
+                    newsState.posY = 0;
+                    newsState.zoom = 100;
+                    newsPosYSlider.value = 0;
+                    newsZoomSlider.value = 100;
+                    newsPosYVal.textContent = '০%';
+                    newsZoomVal.textContent = '১০০%';
+                    renderNewsCard();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        newsPosYSlider.addEventListener('input', (e) => {
+            newsState.posY = Number(e.target.value);
+            const sign = newsState.posY > 0 ? '+' : '';
+            newsPosYVal.textContent = `${sign}${toBanglaDigits(newsState.posY)}%`;
+            renderNewsCard();
+        });
+
+        newsZoomSlider.addEventListener('input', (e) => {
+            newsState.zoom = Number(e.target.value);
+            newsZoomVal.textContent = `${toBanglaDigits(newsState.zoom)}%`;
+            renderNewsCard();
+        });
+
+        newsResetImgBtn.addEventListener('click', () => {
+            newsState.posY = 0;
+            newsState.zoom = 100;
+            newsPosYSlider.value = 0;
+            newsZoomSlider.value = 100;
+            newsPosYVal.textContent = '০%';
+            newsZoomVal.textContent = '১০০%';
+            renderNewsCard();
+        });
+
+        newsDownloadBtn.addEventListener('click', async () => {
+            const origHtml = newsDownloadBtn.innerHTML;
+            newsDownloadBtn.disabled = true;
+            newsDownloadBtn.innerHTML = '<span>অপেক্ষা করুন...</span>';
+            await document.fonts.ready;
+            renderNewsCard();
+            trigger4KBlobDownload(newsCanvas, 'news-photocard-4k.jpg', newsStatusMsg, origHtml, newsDownloadBtn);
+        });
+
+        // =====================================================================
+        // জেনারেটর ২: সাদাকালো ফটোকার্ড লজিক ও রেন্ডারিং
+        // =====================================================================
+        const monoState = {
+            image: null,
+            zoom: 1.0,
+            posY: 0,
+            lines: [
+                'নীরবতার ভেতরেই লুকিয়ে থাকে',
+                'সবচেয়ে গভীর অনুভূতি আর',
+                'অব্যক্ত সব গল্প।'
+            ]
+        };
+
+        const monoCanvas = document.getElementById('monoCanvas');
+        const monoCtx = monoCanvas.getContext('2d');
+        const monoLineInputs = [
+            document.getElementById('monoLine1Input'),
+            document.getElementById('monoLine2Input'),
+            document.getElementById('monoLine3Input')
+        ];
+        const monoClearBtn = document.getElementById('monoClearBtn');
+        const monoImageUpload = document.getElementById('monoImageUpload');
+        const monoFileName = document.getElementById('monoFileName');
+        const monoZoomSlider = document.getElementById('monoZoomSlider');
+        const monoZoomVal = document.getElementById('monoZoomVal');
+        const monoPosYSlider = document.getElementById('monoPosYSlider');
+        const monoPosYVal = document.getElementById('monoPosYVal');
+        const monoResetImgBtn = document.getElementById('monoResetImgBtn');
+        const monoDownloadBtn = document.getElementById('monoDownloadBtn');
+        const monoStatusMsg = document.getElementById('monoStatusMsg');
+
+        function createMonoDefaultImg() {
+            const c = document.createElement('canvas');
+            c.width = CANVAS_SIZE;
+            c.height = CANVAS_SIZE;
+            const g = c.getContext('2d');
+
+            const grad = g.createLinearGradient(0, 0, 0, CANVAS_SIZE);
+            grad.addColorStop(0, '#1e293b');
+            grad.addColorStop(0.45, '#64748b');
+            grad.addColorStop(0.75, '#cbd5e1');
+            grad.addColorStop(1, '#0f172a');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            g.fillStyle = '#090d16';
+            g.beginPath();
+            g.moveTo(0, 1460);
+            g.quadraticCurveTo(720, 1080, 1450, 1380);
+            g.quadraticCurveTo(1850, 1220, 2160, 1420);
+            g.lineTo(2160, CANVAS_SIZE);
+            g.lineTo(0, CANVAS_SIZE);
+            g.closePath();
+            g.fill();
+            return c;
+        }
+
+        const monoDefaultImg = createMonoDefaultImg();
+
+        function applyGrayscaleFallback(ctx, w, h) {
+            const imgData = ctx.getImageData(0, 0, w, h);
+            const d = imgData.data;
+            for (let i = 0; i < d.length; i += 4) {
+                const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+                const val = Math.min(255, Math.max(0, (lum - 128) * 1.1 + 128));
+                d[i] = val;
+                d[i + 1] = val;
+                d[i + 2] = val;
+            }
+            ctx.putImageData(imgData, 0, 0);
+        }
+
+        function renderMonochromeCard() {
+            monoCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+            monoCtx.fillStyle = '#050505';
+            monoCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            const img = monoState.image || monoDefaultImg;
+            if (img) {
+                monoCtx.save();
+                const baseScale = Math.max(CANVAS_SIZE / img.width, CANVAS_SIZE / img.height);
+                const finalScale = baseScale * monoState.zoom;
+                const drawW = img.width * finalScale;
+                const drawH = img.height * finalScale;
+                const drawX = (CANVAS_SIZE - drawW) / 2;
+                const centerY = (CANVAS_SIZE - drawH) / 2;
+                const maxPan = Math.max(Math.abs(drawH - CANVAS_SIZE) / 2 + 420, 520);
+                const drawY = centerY + (monoState.posY / 100) * maxPan;
+
+                const hasFilter = typeof monoCtx.filter !== 'undefined';
+                if (hasFilter) {
+                    monoCtx.filter = 'grayscale(100%) contrast(110%)';
+                }
+                monoCtx.imageSmoothingEnabled = true;
+                monoCtx.imageSmoothingQuality = 'high';
+                monoCtx.drawImage(img, drawX, drawY, drawW, drawH);
+                monoCtx.restore();
+
+                if (!hasFilter) {
+                    applyGrayscaleFallback(monoCtx, CANVAS_SIZE, CANVAS_SIZE);
+                }
+            }
+
+            // নিচে ডার্ক গ্রেডিয়েন্ট
+            const darkGrad = monoCtx.createLinearGradient(0, CANVAS_SIZE * 0.28, 0, CANVAS_SIZE);
+            darkGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
+            darkGrad.addColorStop(0.38, 'rgba(0, 0, 0, 0.42)');
+            darkGrad.addColorStop(0.70, 'rgba(0, 0, 0, 0.84)');
+            darkGrad.addColorStop(1, 'rgba(0, 0, 0, 0.96)');
+            monoCtx.fillStyle = darkGrad;
+            monoCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            // মাঝখানে বড় সাদা ৩ লাইনের শিরোনাম
+            const sidePad = 130;
+            const footerY = CANVAS_SIZE - 96;
+            const dividerY = footerY - 96;
+            const fontSize = 134;
+            const lineHeight = fontSize * 1.42;
+            const activeLines = monoState.lines.filter((l) => l.trim() !== '');
+
+            let textY = dividerY - 82 - ((activeLines.length - 1) * lineHeight);
+            monoCtx.save();
+            monoCtx.textAlign = 'center';
+            monoCtx.textBaseline = 'alphabetic';
+            monoCtx.font = `700 ${fontSize}px "Noto Serif Bengali", serif`;
+            monoCtx.fillStyle = '#FFFFFF';
+            monoCtx.shadowColor = 'rgba(0, 0, 0, 0.78)';
+            monoCtx.shadowBlur = 22;
+            monoCtx.shadowOffsetY = 5;
+
+            activeLines.forEach((lineText) => {
+                monoCtx.fillText(lineText.trim(), CANVAS_SIZE / 2, textY, CANVAS_SIZE - sidePad * 2);
+                textY += lineHeight;
+            });
+            monoCtx.restore();
+
+            // ফুটার: বামে 'ফারহান মাহিন', ডানে আজকের বাংলা তারিখ (সাদা রঙে)
+            monoCtx.save();
+            monoCtx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            monoCtx.lineWidth = 3;
+            monoCtx.beginPath();
+            monoCtx.moveTo(sidePad, dividerY);
+            monoCtx.lineTo(CANVAS_SIZE - sidePad, dividerY);
+            monoCtx.stroke();
+
+            monoCtx.font = '600 58px "Noto Serif Bengali", serif';
+            monoCtx.fillStyle = '#FFFFFF';
+            monoCtx.textAlign = 'left';
+            monoCtx.fillText(AUTHOR_NAME, sidePad, footerY);
+
+            monoCtx.textAlign = 'right';
+            monoCtx.fillText(formattedBanglaDate, CANVAS_SIZE - sidePad, footerY);
+            monoCtx.restore();
+        }
+
+        monoLineInputs.forEach((input, idx) => {
+            input.addEventListener('input', (e) => {
+                monoState.lines[idx] = e.target.value;
+                renderMonochromeCard();
+            });
+        });
+
+        monoClearBtn.addEventListener('click', () => {
+            monoState.lines = ['', '', ''];
+            monoLineInputs.forEach((inp) => {
+                inp.value = '';
+            });
+            monoLineInputs[0].focus();
+            renderMonochromeCard();
+        });
+
+        monoImageUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            monoFileName.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    monoState.image = img;
+                    monoState.zoom = 1.0;
+                    monoState.posY = 0;
+                    monoZoomSlider.value = '1.0';
+                    monoPosYSlider.value = '0';
+                    monoZoomVal.textContent = '১.০x';
+                    monoPosYVal.textContent = '০%';
+                    renderMonochromeCard();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        monoZoomSlider.addEventListener('input', (e) => {
+            monoState.zoom = parseFloat(e.target.value);
+            monoZoomVal.textContent = `${toBanglaDigits(monoState.zoom.toFixed(1))}x`;
+            renderMonochromeCard();
+        });
+
+        monoPosYSlider.addEventListener('input', (e) => {
+            monoState.posY = Number(e.target.value);
+            const sign = monoState.posY > 0 ? '+' : '';
+            monoPosYVal.textContent = `${sign}${toBanglaDigits(monoState.posY)}%`;
+            renderMonochromeCard();
+        });
+
+        monoResetImgBtn.addEventListener('click', () => {
+            monoState.zoom = 1.0;
+            monoState.posY = 0;
+            monoZoomSlider.value = '1.0';
+            monoPosYSlider.value = '0';
+            monoZoomVal.textContent = '১.০x';
+            monoPosYVal.textContent = '০%';
+            renderMonochromeCard();
+        });
+
+        monoDownloadBtn.addEventListener('click', async () => {
+            const origHtml = monoDownloadBtn.innerHTML;
+            monoDownloadBtn.disabled = true;
+            monoDownloadBtn.innerHTML = '<span>অপেক্ষা করুন...</span>';
+            await document.fonts.ready;
+            renderMonochromeCard();
+            trigger4KBlobDownload(monoCanvas, 'monochrome-photocard-4k.jpg', monoStatusMsg, origHtml, monoDownloadBtn);
+        });
+
+        // =====================================================================
+        // জেনারেটর ৩: স্প্লিট ফটোকার্ড লজিক ও রেন্ডারিং
+        // =====================================================================
+        const HALF_W = CANVAS_SIZE / 2; // 1080px
+
+        const splitState = {
+            image: null,
+            zoom: 1.0,
+            posY: 0,
+            posX: 0,
+            textPosY: 0,
+            longText: 'সময়ের স্রোতে অনেক কিছু বদলে যায়, কিন্তু মানুষের আদর্শ ও নীতিবোধ চিরকাল অম্লান থাকে। সত্যের পথে অবিচল থাকাই প্রকৃত সাহসিকতার পরিচয়।',
+            subText1: 'বিশেষ বিশ্লেষণ ও মতামত',
+            subText2: 'সমসাময়িক বিশ্ব ও রাজনীতি'
+        };
+
+        const splitCanvas = document.getElementById('splitCanvas');
+        const splitCtx = splitCanvas.getContext('2d');
+        const splitLongTextInput = document.getElementById('splitLongTextInput');
+        const splitTextPosYSlider = document.getElementById('splitTextPosYSlider');
+        const splitTextPosYVal = document.getElementById('splitTextPosYVal');
+        const splitSub1Input = document.getElementById('splitSub1Input');
+        const splitSub2Input = document.getElementById('splitSub2Input');
+        const splitClearBtn = document.getElementById('splitClearBtn');
+        const splitImageUpload = document.getElementById('splitImageUpload');
+        const splitFileName = document.getElementById('splitFileName');
+        const splitZoomSlider = document.getElementById('splitZoomSlider');
+        const splitZoomVal = document.getElementById('splitZoomVal');
+        const splitPosYSlider = document.getElementById('splitPosYSlider');
+        const splitPosYVal = document.getElementById('splitPosYVal');
+        const splitPosXSlider = document.getElementById('splitPosXSlider');
+        const splitPosXVal = document.getElementById('splitPosXVal');
+        const splitResetImgBtn = document.getElementById('splitResetImgBtn');
+        const splitDownloadBtn = document.getElementById('splitDownloadBtn');
+        const splitStatusMsg = document.getElementById('splitStatusMsg');
+
+        function createSplitDefaultImg() {
+            const c = document.createElement('canvas');
+            c.width = 1400;
+            c.height = 2160;
+            const g = c.getContext('2d');
+            const grad = g.createLinearGradient(0, 0, 1400, 2160);
+            grad.addColorStop(0, '#022c22');
+            grad.addColorStop(0.5, '#064e3b');
+            grad.addColorStop(1, '#01140f');
+            g.fillStyle = grad;
+            g.fillRect(0, 0, 1400, 2160);
+
+            const glow = g.createRadialGradient(700, 740, 30, 700, 740, 650);
+            glow.addColorStop(0, 'rgba(250, 204, 21, 0.35)');
+            glow.addColorStop(1, 'rgba(2, 44, 34, 0)');
+            g.fillStyle = glow;
+            g.fillRect(0, 0, 1400, 2160);
+            return c;
+        }
+
+        const splitDefaultImg = createSplitDefaultImg();
+
+        function wrapRightPanelText(ctx, rawText, maxWidth) {
+            const paragraphs = rawText.split(/\r?\n/);
+            const result = [];
+
+            paragraphs.forEach((para) => {
+                const trimmed = para.trim();
+                if (!trimmed) {
+                    result.push('');
+                    return;
+                }
+                const words = trimmed.split(/\s+/);
+                let current = '';
+
+                words.forEach((word) => {
+                    const candidate = current ? `${current} ${word}` : word;
+                    if (ctx.measureText(candidate).width <= maxWidth) {
+                        current = candidate;
+                    } else {
+                        if (current) result.push(current);
+                        if (ctx.measureText(word).width > maxWidth) {
+                            let chunk = '';
+                            for (const ch of word) {
+                                if (ctx.measureText(chunk + ch).width <= maxWidth) {
+                                    chunk += ch;
+                                } else {
+                                    result.push(chunk);
+                                    chunk = ch;
+                                }
+                            }
+                            current = chunk;
+                        } else {
+                            current = word;
+                        }
+                    }
+                });
+
+                if (current) result.push(current);
+            });
+
+            return result;
+        }
+
+        function renderSplitCard() {
+            splitCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+            splitCtx.fillStyle = '#FFFFFF';
+            splitCtx.fillRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
+
+            // বাম ৫০% অংশে ছবি
+            const img = splitState.image || splitDefaultImg;
+            if (img) {
+                splitCtx.save();
+                splitCtx.beginPath();
+                splitCtx.rect(0, 0, HALF_W, CANVAS_SIZE);
+                splitCtx.clip();
+
+                splitCtx.fillStyle = '#022c22';
+                splitCtx.fillRect(0, 0, HALF_W, CANVAS_SIZE);
+
+                const baseScale = Math.max(HALF_W / img.width, CANVAS_SIZE / img.height);
+                const finalScale = baseScale * splitState.zoom;
+                const drawW = img.width * finalScale;
+                const drawH = img.height * finalScale;
+
+                const centerX = (HALF_W - drawW) / 2;
+                const maxPanX = Math.max(Math.abs(drawW - HALF_W) / 2 + 280, 340);
+                const drawX = centerX + (splitState.posX / 100) * maxPanX;
+
+                const centerY = (CANVAS_SIZE - drawH) / 2;
+                const maxPanY = Math.max(Math.abs(drawH - CANVAS_SIZE) / 2 + 280, 340);
+                const drawY = centerY + (splitState.posY / 100) * maxPanY;
+
+                splitCtx.imageSmoothingEnabled = true;
+                splitCtx.imageSmoothingQuality = 'high';
+                splitCtx.drawImage(img, drawX, drawY, drawW, drawH);
+
+                const vignette = splitCtx.createLinearGradient(0, CANVAS_SIZE - 420, 0, CANVAS_SIZE);
+                vignette.addColorStop(0, 'rgba(0, 0, 0, 0)');
+                vignette.addColorStop(0.6, 'rgba(0, 0, 0, 0.48)');
+                vignette.addColorStop(1, 'rgba(0, 0, 0, 0.85)');
+                splitCtx.fillStyle = vignette;
+                splitCtx.fillRect(0, CANVAS_SIZE - 420, HALF_W, 420);
+                splitCtx.restore();
+            }
+
+            // ডান ৫০% সাদা অংশে টেক্সট
+            const sidePad = 84;
+            const contentW = HALF_W - sidePad * 2;
+            const rightX = CANVAS_SIZE - sidePad;
+            const footerY = CANVAS_SIZE - 82;
+            const dividerY = footerY - 88;
+
+            const sub1 = splitState.subText1.trim();
+            const sub2 = splitState.subText2.trim();
+            const subFont = 64;
+            const subGap = 86;
+
+            let subTopY = dividerY - 64;
+            splitCtx.save();
+            splitCtx.textAlign = 'right';
+            splitCtx.textBaseline = 'alphabetic';
+
+            if (sub2) {
+                splitCtx.font = `600 ${subFont}px "Noto Serif Bengali", serif`;
+                splitCtx.fillStyle = '#374151'; // ডার্ক গ্রে
+                splitCtx.fillText(sub2, rightX, subTopY, contentW);
+                subTopY -= subGap;
+            }
+
+            if (sub1) {
+                splitCtx.font = `700 ${subFont}px "Noto Serif Bengali", serif`;
+                splitCtx.fillStyle = '#B91C1C'; // লাল
+                splitCtx.fillText(sub1, rightX, subTopY, contentW);
+                subTopY -= 68;
+            }
+
+            if (sub1 || sub2) {
+                splitCtx.fillStyle = '#B91C1C';
+                splitCtx.fillRect(rightX - 110, subTopY - 12, 110, 7);
+                subTopY -= 56;
+            }
+            splitCtx.restore();
+
+            // মূল লং টেক্সট (ডানে অ্যালাইন, গ্রে-ব্ল্যাক #1F2937, উপর-নিচ স্লাইডার নিয়ন্ত্রিত)
+            const rawLong = splitState.longText.trim();
+            if (rawLong) {
+                splitCtx.save();
+                const topLimit = 110;
+                const bottomLimit = Math.max(subTopY - 24, topLimit + 260);
+                const availH = bottomLimit - topLimit;
+
+                splitCtx.beginPath();
+                splitCtx.rect(HALF_W, topLimit - 20, HALF_W, availH + 40);
+                splitCtx.clip();
+
+                let fSize = 88;
+                let lHeight = fSize * 1.45;
+                let wrapped = [];
+
+                while (fSize >= 44) {
+                    splitCtx.font = `600 ${fSize}px "Noto Serif Bengali", serif`;
+                    wrapped = wrapRightPanelText(splitCtx, rawLong, contentW);
+                    lHeight = fSize * 1.45;
+                    if (wrapped.length * lHeight <= availH) break;
+                    fSize -= 4;
+                }
+
+                const blockH = wrapped.length * lHeight;
+                const freeSpace = Math.max(0, availH - blockH);
+                const normY = (splitState.textPosY + 100) / 200;
+                let curY = topLimit + fSize + normY * freeSpace;
+
+                splitCtx.font = `600 ${fSize}px "Noto Serif Bengali", serif`;
+                splitCtx.fillStyle = '#1F2937'; // গ্রে-ব্ল্যাক
+                splitCtx.textAlign = 'right';
+                splitCtx.textBaseline = 'alphabetic';
+
+                wrapped.forEach((line) => {
+                    if (line === '') {
+                        curY += lHeight * 0.65;
+                    } else {
+                        splitCtx.fillText(line, rightX, curY, contentW);
+                        curY += lHeight;
+                    }
+                });
+                splitCtx.restore();
+            }
+
+            // পুরো কার্ডজুড়ে ফুটার: বামে ছবির উপর সাদা 'ফারহান মাহিন', ডানে সাদা অংশে ডার্ক গ্রে তারিখ
+            splitCtx.save();
+            splitCtx.strokeStyle = '#E2E8F0';
+            splitCtx.lineWidth = 3;
+            splitCtx.beginPath();
+            splitCtx.moveTo(HALF_W + sidePad, dividerY);
+            splitCtx.lineTo(rightX, dividerY);
+            splitCtx.stroke();
+
+            splitCtx.font = '700 58px "Noto Serif Bengali", serif';
+            splitCtx.textBaseline = 'alphabetic';
+
+            splitCtx.textAlign = 'left';
+            splitCtx.fillStyle = '#FFFFFF';
+            splitCtx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+            splitCtx.shadowBlur = 18;
+            splitCtx.shadowOffsetY = 4;
+            splitCtx.fillText(AUTHOR_NAME, sidePad, footerY);
+
+            splitCtx.shadowColor = 'transparent';
+            splitCtx.shadowBlur = 0;
+            splitCtx.shadowOffsetY = 0;
+            splitCtx.textAlign = 'right';
+            splitCtx.fillStyle = '#374151';
+            splitCtx.fillText(formattedBanglaDate, rightX, footerY);
+            splitCtx.restore();
+        }
+
+        splitLongTextInput.addEventListener('input', (e) => {
+            splitState.longText = e.target.value;
+            renderSplitCard();
+        });
+
+        splitTextPosYSlider.addEventListener('input', (e) => {
+            splitState.textPosY = Number(e.target.value);
+            const sign = splitState.textPosY > 0 ? '+' : '';
+            splitTextPosYVal.textContent = `${sign}${toBanglaDigits(splitState.textPosY)}%`;
+            renderSplitCard();
+        });
+
+        splitSub1Input.addEventListener('input', (e) => {
+            splitState.subText1 = e.target.value;
+            renderSplitCard();
+        });
+
+        splitSub2Input.addEventListener('input', (e) => {
+            splitState.subText2 = e.target.value;
+            renderSplitCard();
+        });
+
+        splitClearBtn.addEventListener('click', () => {
+            splitState.longText = '';
+            splitState.subText1 = '';
+            splitState.subText2 = '';
+            splitLongTextInput.value = '';
+            splitSub1Input.value = '';
+            splitSub2Input.value = '';
+            splitLongTextInput.focus();
+            renderSplitCard();
+        });
+
+        splitImageUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            splitFileName.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    splitState.image = img;
+                    splitState.zoom = 1.0;
+                    splitState.posY = 0;
+                    splitState.posX = 0;
+                    splitZoomSlider.value = '1.0';
+                    splitPosYSlider.value = '0';
+                    splitPosXSlider.value = '0';
+                    splitZoomVal.textContent = '১.০x';
+                    splitPosYVal.textContent = '০%';
+                    splitPosXVal.textContent = '০%';
+                    renderSplitCard();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        splitZoomSlider.addEventListener('input', (e) => {
+            splitState.zoom = parseFloat(e.target.value);
+            splitZoomVal.textContent = `${toBanglaDigits(splitState.zoom.toFixed(1))}x`;
+            renderSplitCard();
+        });
+
+        splitPosYSlider.addEventListener('input', (e) => {
+            splitState.posY = Number(e.target.value);
+            const sign = splitState.posY > 0 ? '+' : '';
+            splitPosYVal.textContent = `${sign}${toBanglaDigits(splitState.posY)}%`;
+            renderSplitCard();
+        });
+
+        splitPosXSlider.addEventListener('input', (e) => {
+            splitState.posX = Number(e.target.value);
+            const sign = splitState.posX > 0 ? '+' : '';
+            splitPosXVal.textContent = `${sign}${toBanglaDigits(splitState.posX)}%`;
+            renderSplitCard();
+        });
+
+        splitResetImgBtn.addEventListener('click', () => {
+            splitState.zoom = 1.0;
+            splitState.posY = 0;
+            splitState.posX = 0;
+            splitZoomSlider.value = '1.0';
+            splitPosYSlider.value = '0';
+            splitPosXSlider.value = '0';
+            splitZoomVal.textContent = '১.০x';
+            splitPosYVal.textContent = '০%';
+            splitPosXVal.textContent = '০%';
+            renderSplitCard();
+        });
+
+        splitDownloadBtn.addEventListener('click', async () => {
+            const origHtml = splitDownloadBtn.innerHTML;
+            splitDownloadBtn.disabled = true;
+            splitDownloadBtn.innerHTML = '<span>অপেক্ষা করুন...</span>';
+            await document.fonts.ready;
+            renderSplitCard();
+            trigger4KBlobDownload(splitCanvas, 'split-photocard-4k.jpg', splitStatusMsg, origHtml, splitDownloadBtn);
+        });
+
+        // =====================================================================
+        // ইনিশিয়ালাইজেশন
+        // =====================================================================
+        document.fonts.ready.then(() => {
+            renderNewsCard();
+            renderMonochromeCard();
+            renderSplitCard();
+        });
+        renderNewsCard();
+        renderMonochromeCard();
+        renderSplitCard();
+    </script>
+</body>
+</html>
