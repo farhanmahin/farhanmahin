@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অম্ল, ক্ষারক ও লবণ | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Chemical Reaction Pill / Box */
+        .chem-rxn {
+            background-color: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(15, 76, 58, 0.2);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.9rem;
+            margin-top: 0.45rem;
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+            color: #1c1917;
+            line-height: 1.7;
+        }
+
+        /* Diagram container inside topics */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>অম্ল, ক্ষারক ও লবণ</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    অম্ল, ক্ষারক ও লবণ <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>অম্ল, ক্ষারক ও লবণ</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ক্রমানুসারে বিগত বিসিএস লিখিত প্রশ্নাবলি, অম্ল বা অ্যাসিডের মৌলিক ধারণা ও প্রকারভেদ, ক্ষারক ও ক্ষার এবং আধুনিক মতবাদসমূহ, নির্দেশক ও প্রশমন বিক্রিয়া, দৈনন্দিন জীবনে অম্ল-ক্ষারকের ব্যবহার ও অপব্যবহার রোধ, pH স্কেল ও অম্লবৃষ্টি, বাফার দ্রবণের ক্রিয়াকৌশল এবং লবণের শ্রেণিবিভাগ ও ব্যবহার প্রাসঙ্গিক চিত্রসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (8 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৮টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: অম্ল বা অ্যাসিড, প্রকারভেদ ও তীব্রতা</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: ক্ষারক, ক্ষার ও অম্ল-ক্ষারকের আধুনিক মতবাদ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: নির্দেশক, প্রশমন বিক্রিয়া ও যৌগসমূহ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: দৈনন্দিন জীবনে ব্যবহার, সতর্কতা ও সামাজিক প্রভাব</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: pH স্কেল, গুরুত্ব, মাটি ও অম্লবৃষ্টি</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সপ্তম অধ্যায়: বাফার দ্রবণ ও ক্রিয়াকৌশল</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(8)" data-tab="8" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৮</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">অষ্টম অধ্যায়: লবণ, প্রকারভেদ ও শিল্প-দৈনন্দিন ব্যবহার</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত বছরের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- ৫০তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৫০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পিএইচ (pH) নিয়ন্ত্রণের মাধ্যমে পানির বিশুদ্ধতা কীভাবে নিশ্চিত করা যায়?</p>
+                    </div>
+                </article>
+
+                <!-- ৪৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অম্ল, ক্ষার ও লবণের সংজ্ঞা লিখুন এবং একটি করে উদাহরণ দিন।</p>
+                        <p>খ. pH কী? আমাদের প্রত্যহ জীবনে এর গুরুত্ব লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অ্যাসিড ও ক্ষারের সংজ্ঞা দিন। অ্যাকুয়া রেজিয়া কী?</p>
+                        <p>খ. টাইট্রেশনের মাধ্যমে দ্রবণের pH নির্ণয় করা যায় কীভাবে?</p>
+                        <p>গ. নির্দেশকের বর্ণ পরিবর্তন হয় কেন?</p>
+                        <p>ঘ. সকল ক্ষারই ক্ষারক কিন্তু সকল ক্ষারক ক্ষার নয়—ব্যাখ্যা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৫তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. জৈব অ্যাসিড ও খনিজ (অজৈব) অ্যাসিডের মধ্যে পার্থক্য কী কী? উদাহরণসহ ব্যাখ্যা করুন।</p>
+                        <p>খ. রাজঅম্ল বা অ্যাকোয়া রেজিয়া কাকে বলে? এর ব্যবহার কী?</p>
+                        <p>গ. বাফার দ্রবণ কী? CH<sub>3</sub>COOH এবং CH<sub>3</sub>COONa-এর সমমোলার দ্রবণ কীভাবে বাফার হিসেবে কাজ করে?</p>
+                        <p>ঘ. অ্যাসকরবিক অ্যাসিডের কাজ কী?</p>
+                    </div>
+                </article>
+
+                <!-- ৪৩তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৩তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অ্যাসিড ও ক্ষারের সংজ্ঞা দিন। এগুলোর দুটি আধুনিক তত্ত্ব উল্লেখ করুন।</p>
+                        <p>খ. pH কী? দুটি করে জৈব ও অজৈব অ্যাসিডের নাম লিখুন এবং তাদের pH সম্পর্কে মন্তব্য করুন।</p>
+                        <p>গ. লবণ কত প্রকার? প্রত্যেক প্রকার লবণের নাম ও উদাহরণ দিন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪১তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪১তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অ্যাসিড ও ক্ষারের সংজ্ঞা লিখুন।</p>
+                        <p>খ. দুর্বল ও শক্তিশালী অ্যাসিডের তিনটি করে নাম লিখুন।</p>
+                        <p>গ. মাটির অম্লত্ব সৃষ্টির কারণসমূহ আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪০তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অ্যাসিড ও ক্ষারের সাধারণ বৈশিষ্ট্যসমূহ লিখুন। নির্দেশক কী?</p>
+                        <p>খ. মানুষের শরীরে অ্যাসিডিটির কারণ এবং এর নিরাময়ে সঠিক খাদ্য নির্বাচন পদ্ধতি আলোচনা করুন।</p>
+                        <p>গ. pH কী? কোনো বিশুদ্ধ পানিতে অ্যাসিড যোগ করার ফলে যদি [H<sup>+</sup>]-এর ঘনমাত্রা ১০ গুণ বেড়ে যায়, তাহলে pH কত হবে? সালফিউরিক অ্যাসিডযুক্ত শিল্পবর্জ্য জলাশয়ে ফেললে ওই জলাশয়ে জলজ প্রাণী বসবাসের অনুপযুক্ত হয়ে পড়ে কেন?</p>
+                    </div>
+                </article>
+
+                <!-- ৩৮তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৮তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. কীভাবে লবণাক্ত মাটিকে শস্য চাষাবাদের আওতায় আনা যায়?</p>
+                    </div>
+                </article>
+
+                <!-- ৩৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. pH বলতে কী বোঝায়? ইহার মানের ভিত্তিতে অ্যাসিড ও ক্ষারকে সংজ্ঞায়িত করুন।</p>
+                        <p>খ. অ্যাসিড ও ক্ষারের তিনটি সুনির্দিষ্ট ব্যবহার উল্লেখ করুন।</p>
+                        <p>গ. অম্ল বৃষ্টির কারণসমূহ বর্ণনা করুন। অম্ল বৃষ্টির ক্ষতিকারক প্রতিক্রিয়াগুলো ব্যাখ্যা দিন।</p>
+                        <p>ঘ. কৃষি জমিতে অ্যাসিড ও ক্ষারের ভূমিকা আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>উদ্দীপক:</strong> ডাক্তার পরীক্ষা করে দেখলেন অতিরিক্ত সফট ড্রিংকস পান করার ফলে আপনি পেটে ব্যথা অনুভব করছেন।</p>
+                        <p>ক. ইলেকট্রনীয় মতবাদ অনুসারে অ্যাসিড ও ক্ষারের সংজ্ঞা দিন।</p>
+                        <p>খ. দুটি নির্দেশকের নাম লিখুন এবং তা অ্যাসিড ও ক্ষারীয় মাধ্যমে কী বর্ণ প্রদর্শন করে তা উল্লেখ করুন।</p>
+                        <p>গ. দৈনন্দিন জীবনে অ্যাসিড ও ক্ষারের বিক্রিয়ার গুরুত্ব আলোচনা করুন।</p>
+                        <p>ঘ. উদ্দীপকে আপনার পেটে ব্যথার কারণ ব্যাখ্যা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৫তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অ্যাসিড ও বেস-এর সংজ্ঞা লিখুন।</p>
+                        <p>খ. দুর্বল ও শক্তিশালী অ্যাসিডের তিনটি করে নাম লিখুন।</p>
+                        <p>গ. উৎসসহ আমরা খাদ্যের সাথে গ্রহণ করি এরূপ পাঁচটি অ্যাসিডের নাম লিখুন।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: অম্ল বা অ্যাসিড, প্রকারভেদ ও তীব্রতা →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: অম্ল বা অ্যাসিড, প্রকারভেদ ও তীব্রতা ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: অম্ল বা অ্যাসিড, প্রকারভেদ ও তীব্রতা</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: অ্যাসিড ও সাধারণ বৈশিষ্ট্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অ্যাসিড (অম্ল) ও অ্যাসিডের সাধারণ বৈশিষ্ট্য (৪৭, ৪৬, ৪১ ও ৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>অ্যাসিড (Acid):</strong> যে সকল রাসায়নিক যৌগের অণুতে প্রতিস্থাপনীয় হাইড্রোজেন পরমাণু থাকে এবং যারা জলীয় দ্রবণে বিয়োজিত হয়ে হাইড্রোজেন আয়ন (H<sup>+</sup>) বা হাইড্রোনিয়াম আয়ন (H<sub>3</sub>O<sup>+</sup>) উৎপন্ন করে, তাদেরকে অ্যাসিড বা অম্ল বলে। যেমন— হাইড্রোক্লোরিক অ্যাসিড (HCl), সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>), নাইট্রিক অ্যাসিড (HNO<sub>3</sub>) এবং অ্যাসিটিক অ্যাসিড (CH<sub>3</sub>COOH)।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>অ্যাসিডের সাধারণ বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>টক স্বাদ:</strong> অ্যাসিড সাধারণত টক স্বাদযুক্ত হয় (যেমন— তেঁতুল বা লেবুর রস)।</li>
+                                <li><strong>লিটমাস পরীক্ষা:</strong> অ্যাসিডের জলীয় দ্রবণ নীল লিটমাস কাগজকে লাল বর্ণে পরিণত করে।</li>
+                                <li><strong>আয়ন দান:</strong> জলীয় দ্রবণে অ্যাসিড সম্পূর্ণ বা আংশিকভাবে বিয়োজিত হয়ে হাইড্রোজেন আয়ন (H<sup>+</sup>) দান করে।</li>
+                                <li><strong>ধাতুর সাথে বিক্রিয়া:</strong> সক্রিয় ধাতুর (যেমন— Zn, Mg, Fe) সাথে বিক্রিয়া করে অ্যাসিড লবণ ও হাইড্রোজেন গ্যাস (H<sub>2</sub>) উৎপন্ন করে।</li>
+                                <li><strong>ক্ষারকের সাথে প্রশমন:</strong> অ্যাসিড ক্ষার বা ক্ষারকের সাথে বিক্রিয়া করে নিজস্ব ধর্ম হারিয়ে লবণ ও পানি উৎপন্ন করে।</li>
+                                <li><strong>কার্বনেট ও বাইকার্বনেটের সাথে বিক্রিয়া:</strong> ধাতব কার্বনেট বা বাইকার্বনেট লবণের সাথে বিক্রিয়া করে বুদবুদসহ কার্বন ডাই-অক্সাইড (CO<sub>2</sub>) গ্যাস নির্গত করে।</li>
+                                <li><strong>তড়িৎ পরিবাহিতা:</strong> অ্যাসিডের জলীয় দ্রবণে মুক্ত আয়ন থাকায় এটি তড়িৎ পরিবহন করতে পারে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: অ্যাসিডের প্রকারভেদ ও লঘু অ্যাসিড -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">শক্তিশালী ও দুর্বল অ্যাসিড এবং লঘু অ্যাসিডের ধর্ম (৪১ ও ৩৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>অ্যাসিডের প্রকারভেদ:</strong> জলীয় দ্রবণে বিয়োজন মাত্রার ওপর ভিত্তি করে অ্যাসিড প্রধানত দুই প্রকার— যথা: <strong>শক্তিশালী বা তীব্র অ্যাসিড (Strong Acid)</strong> এবং <strong>দুর্বল বা মৃদু অ্যাসিড (Weak Acid)</strong>।
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">শক্তিশালী বা তীব্র অ্যাসিড</div>
+                                <p>যে সকল অ্যাসিড জলীয় দ্রবণে প্রায় সম্পূর্ণরূপে (প্রায় ১০০%) বিয়োজিত হয়ে প্রচুর পরিমাণে হাইড্রোজেন আয়ন (H<sup>+</sup>) উৎপন্ন করে, তাদেরকে শক্তিশালী অ্যাসিড বলে।</p>
+                                <div><strong>উদাহরণ:</strong></div>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>হাইড্রোক্লোরিক অ্যাসিড (HCl)</li>
+                                    <li>সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>)</li>
+                                    <li>নাইট্রিক অ্যাসিড (HNO<sub>3</sub>)</li>
+                                    <li>পারক্লোরিক অ্যাসিড (HClO<sub>4</sub>)</li>
+                                    <li>হাইড্রোব্রোমিক অ্যাসিড (HBr)</li>
+                                </ul>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">দুর্বল বা মৃদু অ্যাসিড</div>
+                                <p>যে সকল অ্যাসিড জলীয় দ্রবণে সম্পূর্ণরূপে বিয়োজিত না হয়ে আংশিকভাবে বিয়োজিত হয় এবং তুলনামূলকভাবে কম সংখ্যক হাইড্রোজেন আয়ন (H<sup>+</sup>) উৎপন্ন করে, তাদেরকে দুর্বল অ্যাসিড বলে।</p>
+                                <div><strong>উদাহরণ:</strong></div>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li>অ্যাসিটিক বা ইথানয়িক অ্যাসিড (CH<sub>3</sub>COOH)</li>
+                                    <li>কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>)</li>
+                                    <li>সাইট্রিক অ্যাসিড (C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>)</li>
+                                    <li>অক্সালিক অ্যাসিড (H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>)</li>
+                                    <li>ফরমিক বা মিথানয়িক অ্যাসিড (HCOOH)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>লঘু অ্যাসিড (Dilute Acid):</strong> যে অ্যাসিড দ্রবণে পানির পরিমাণ বেশি এবং অ্যাসিডের পরিমাণ কম থাকে, তাকে লঘু অ্যাসিড বলে। এর প্রধান ধর্মসমূহ:</p>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li>লঘু অ্যাসিড জলীয় দ্রবণে নীল লিটমাস পেপারকে লাল করে।</li>
+                                <li>এর জলীয় দ্রবণ টক স্বাদযুক্ত হয় এবং মিথাইল অরেঞ্জ নির্দেশককে গোলাপি বা লাল বর্ণে রূপান্তর করে; ফেনলফথ্যালিন নির্দেশকের দ্রবণকে বর্ণহীন রাখে।</li>
+                                <li>এটি সক্রিয় ধাতুর সাথে বিক্রিয়া করে হাইড্রোজেন গ্যাস উৎপন্ন করে:
+                                    <div class="chem-rxn">Zn (s) + H<sub>2</sub>SO<sub>4</sub> (লঘু) &rarr; ZnSO<sub>4</sub> (aq) + H<sub>2</sub> (g)&uarr;</div>
+                                </li>
+                                <li>লঘু অ্যাসিড ধাতব অক্সাইড ও হাইড্রোক্সাইডের (ক্ষারক) সাথে বিক্রিয়া করে লবণ ও পানি তৈরি করে:
+                                    <div class="chem-rxn">CuO (s) + 2HCl (aq) &rarr; CuCl<sub>2</sub> (aq) + H<sub>2</sub>O (l)</div>
+                                </li>
+                                <li>এটি ধাতব কার্বনেট ও বাইকার্বনেটের সাথে বিক্রিয়া করে লবণ, পানি ও কার্বন ডাই-অক্সাইড গ্যাস উৎপন্ন করে:
+                                    <div class="chem-rxn">CaCO<sub>3</sub> (s) + 2HCl (aq) &rarr; CaCl<sub>2</sub> (aq) + H<sub>2</sub>O (l) + CO<sub>2</sub> (g)&uarr;</div>
+                                </li>
+                                <li>লঘু অ্যাসিড তীব্র ক্ষয়কারক না হলেও ত্বক বা কাপড়ে লাগলে হালকা জ্বালাপোড়া সৃষ্টি করতে পারে এবং মুক্ত H<sup>+</sup> ও অ্যানায়ন থাকায় বিশুদ্ধ পানির তুলনায় এর তড়িৎ পরিবাহিতা অনেক বেশি।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: পানির ভূমিকা ও মিথেন কেন অ্যাসিড নয় -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অ্যাসিডের রাসায়নিক ধর্মে পানির ভূমিকা এবং মিথেন (CH<sub>4</sub>) অ্যাসিড নয় কেন?</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>অ্যাসিডের রাসায়নিক ধর্ম ও পানির ভূমিকা:</strong> অ্যাসিডের রাসায়নিক ধর্ম মূলত এর অণুতে থাকা প্রতিস্থাপনীয় হাইড্রোজেন আয়নের (H<sup>+</sup>) উপস্থিতির ওপর নির্ভরশীল, যা কেবল পানির উপস্থিতিতেই প্রকাশ পায়। শুষ্ক বা অনার্দ্র অবস্থায় কোনো অ্যাসিডই তার অম্লীয় ধর্ম প্রদর্শন করতে পারে না; যেমন— শুষ্ক HCl গ্যাস শুষ্ক নীল লিটমাস কাগজের রঙ পরিবর্তন করে না। যখন অ্যাসিডকে পানিতে যোগ করা হয়, তখন পোলার পানির অণু অ্যাসিডের অণুকে ভেঙে বিয়োজিত করে এবং প্রোটন (H<sup>+</sup>) মুক্ত করে। এই মুক্ত H<sup>+</sup> আয়ন একা থাকতে পারে না বলে পানির অণুর সাথে যুক্ত হয়ে হাইড্রোনিয়াম আয়ন (H<sub>3</sub>O<sup>+</sup>) গঠন করে:</p>
+                            <div class="chem-rxn">HCl (g) + H<sub>2</sub>O (l) &rarr; H<sub>3</sub>O<sup>+</sup> (aq) + Cl<sup>&minus;</sup> (aq)</div>
+                            <p>মূলত পানিতে উৎপন্ন এই হাইড্রোনিয়াম আয়নের উপস্থিতির কারণেই অ্যাসিড নীল লিটমাসকে লাল করে, ধাতুর সাথে বিক্রিয়া করে এবং ক্ষারককে প্রশমিত করে। পানির সাথে অ্যাসিড মেশানোর প্রক্রিয়াটি অত্যন্ত তাপোৎপাদী (Exothermic), তাই সর্বদা বেশি পরিমাণ পানির মধ্যে ধীরে ধীরে অ্যাসিড যোগ করে নাড়তে হয়।</p>
+                        </div>
+
+                        <!-- Diagram 2.1: Hydronium ion formation -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.১: পানিতে HCl-এর বিয়োজন ও হাইড্রোনিয়াম আয়ন (H<sub>3</sub>O<sup>+</sup>) গঠন প্রক্রিয়া</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="পানিতে হাইড্রোনিয়াম আয়ন গঠনের চিত্র">
+                                <!-- HCl Molecule -->
+                                <circle cx="95" cy="78" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="86" y="83" font-size="13" font-weight="bold" fill="#1c1917">H</text>
+                                <circle cx="148" cy="78" r="30" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="140" y="83" font-size="13" font-weight="bold" fill="#0f4c3a">Cl</text>
+                                <text x="95" y="128" font-size="11" font-weight="bold" fill="#44403c" font-family="Noto Serif Bengali, serif">HCl অণু</text>
+
+                                <!-- Plus Sign -->
+                                <text x="202" y="84" font-size="20" font-weight="bold" fill="#0f4c3a">+</text>
+
+                                <!-- Water Molecule -->
+                                <circle cx="285" cy="78" r="28" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="278" y="83" font-size="13" font-weight="bold" fill="#1e1b4b">O</text>
+                                <circle cx="253" cy="100" r="15" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="248" y="105" font-size="10" font-weight="bold" fill="#1c1917">H</text>
+                                <circle cx="317" cy="100" r="15" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="312" y="105" font-size="10" font-weight="bold" fill="#1c1917">H</text>
+                                <text x="255" y="132" font-size="11" font-weight="bold" fill="#44403c" font-family="Noto Serif Bengali, serif">পানির অণু (H₂O)</text>
+
+                                <!-- Arrow -->
+                                <line x1="358" y1="78" x2="432" y2="78" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="426,72 438,78 426,84" fill="#0f4c3a"/>
+                                <text x="366" y="66" font-size="10" font-weight="bold" fill="#b45309" font-family="Noto Serif Bengali, serif">প্রোটন দান</text>
+
+                                <!-- Hydronium Ion H3O+ -->
+                                <circle cx="515" cy="78" r="28" fill="#e0e7ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="508" y="83" font-size="13" font-weight="bold" fill="#1e1b4b">O</text>
+                                <circle cx="483" cy="100" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="478" y="104" font-size="10" font-weight="bold" fill="#1c1917">H</text>
+                                <circle cx="547" cy="100" r="14" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="542" y="104" font-size="10" font-weight="bold" fill="#1c1917">H</text>
+                                <circle cx="515" cy="40" r="14" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+                                <text x="510" y="44" font-size="10" font-weight="bold" fill="#991b1b">H</text>
+                                <text x="550" y="46" font-size="13" font-weight="bold" fill="#dc2626">+</text>
+                                <text x="462" y="132" font-size="11" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">হাইড্রোনিয়াম আয়ন (H₃O⁺)</text>
+
+                                <!-- Chloride Ion Cl- -->
+                                <text x="615" y="84" font-size="20" font-weight="bold" fill="#0f4c3a">+</text>
+                                <circle cx="685" cy="78" r="28" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="676" y="83" font-size="13" font-weight="bold" fill="#0f4c3a">Cl⁻</text>
+                                <text x="642" y="132" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ক্লোরাইড আয়ন</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>মিথেন (CH<sub>4</sub>) অ্যাসিড নয় কেন?</strong> মিথেন (CH<sub>4</sub>) অণুতে চারটি হাইড্রোজেন পরমাণু থাকা সত্ত্বেও এটি অ্যাসিড নয়, কারণ এটি জলীয় দ্রবণে বিয়োজিত হয়ে হাইড্রোজেন আয়ন (H<sup>+</sup>) দান করতে পারে না। অ্যাসিড হওয়ার প্রধান শর্ত হলো যৌগটিতে প্রতিস্থাপনীয় হাইড্রোজেন থাকতে হবে এবং পানিতে দ্রবীভূত হয়ে H<sup>+</sup> আয়ন উৎপন্ন করতে হবে। কিন্তু মিথেন অণুতে কার্বন ও হাইড্রোজেন পরমাণুসমূহ অত্যন্ত সুষম ও শক্তিশালী অপোলার সমযোজী বন্ধন (Non-polar covalent bond) দ্বারা আবদ্ধ থাকে। ফলে পানির পোলার অণু মিথেনের C&ndash;H বন্ধন ভেঙে হাইড্রোজেন পরমাণুকে H<sup>+</sup> আয়ন হিসেবে মুক্ত করতে পারে না। তাই CH<sub>4</sub> জলীয় দ্রবণে নীল লিটমাসকে লাল করে না এবং কোনো অম্লীয় ধর্ম দেখায় না।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: জৈব ও খনিজ অ্যাসিডের পার্থক্য এবং খাদ্যস্থ অ্যাসিড -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জৈব ও খনিজ অ্যাসিডের পার্থক্য এবং খাদ্যস্থ জৈব অ্যাসিডসমূহ (৪৫ ও ৩৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <!-- Comparative Grid: Organic vs Mineral Acid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">জৈব অ্যাসিড (Organic Acid)</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>উৎস:</strong> উদ্ভিদ ও প্রাণিজগৎ অর্থাৎ জীবদেহ থেকে পাওয়া যায়।</li>
+                                    <li><strong>গঠন উপাদান:</strong> এতে কার্বন (C) ও হাইড্রোজেন (H) পরমাণু অবশ্যই থাকে এবং কার্যকরী মূলক হিসেবে কার্বক্সিল মূলক (&minus;COOH) বিদ্যমান থাকে।</li>
+                                    <li><strong>বিয়োজন মাত্রা:</strong> জলীয় দ্রবণে আংশিকভাবে বিয়োজিত হয় এবং কম সংখ্যক H<sup>+</sup> আয়ন উৎপন্ন করে।</li>
+                                    <li><strong>তীব্রতা:</strong> এরা সাধারণত দুর্বল বা মৃদু প্রকৃতির অ্যাসিড।</li>
+                                    <li><strong>ক্ষয়কারিতা:</strong> এরা কম ক্ষয়কারক এবং পরিমিত মাত্রায় খাদ্য হিসেবে গ্রহণ করা যায়।</li>
+                                    <li><strong>তাপীয় স্থায়িত্ব:</strong> অধিক তাপে এরা সহজেই বিয়োজিত হয়ে কার্বন ডাই-অক্সাইড ও পানি উৎপন্ন করে।</li>
+                                    <li><strong>উদাহরণ:</strong> অ্যাসিটিক অ্যাসিড (CH<sub>3</sub>COOH), সাইট্রিক অ্যাসিড (C<sub>6</sub>H<sub>8</sub>O<sub>7</sub>), ল্যাকটিক অ্যাসিড (C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>)।</li>
+                                </ul>
+                            </div>
+
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">খনিজ অ্যাসিড (Mineral Acid)</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>উৎস:</strong> ভূ-ত্বকের বিভিন্ন খনিজ পদার্থ থেকে রাসায়নিক প্রক্রিয়ায় তৈরি হয়।</li>
+                                    <li><strong>গঠন উপাদান:</strong> এতে কার্বন পরমাণু থাকা বাধ্যতামূলক নয়; সাধারণত অধাতব অক্সাইড ও হাইড্রোজেনের সমন্বয়ে গঠিত হয়।</li>
+                                    <li><strong>বিয়োজন মাত্রা:</strong> জলীয় দ্রবণে প্রায় সম্পূর্ণরূপে বিয়োজিত হয় এবং প্রচুর পরিমাণে H<sup>+</sup> আয়ন উৎপন্ন করে।</li>
+                                    <li><strong>তীব্রতা:</strong> এরা সাধারণত অত্যন্ত শক্তিশালী বা তীব্র প্রকৃতির অ্যাসিড (ব্যতিক্রম: H<sub>2</sub>CO<sub>3</sub>)।</li>
+                                    <li><strong>ক্ষয়কারিতা:</strong> এরা তীব্র ক্ষয়কারক এবং ত্বক বা ধাতুর সংস্পর্শে এলে মারাত্মক ক্ষতি করে; খাওয়ার অনুপযোগী।</li>
+                                    <li><strong>তাপীয় স্থায়িত্ব:</strong> এরা তুলনামূলকভাবে অধিক তাপসহনশীল ও স্থায়ী।</li>
+                                    <li><strong>উদাহরণ:</strong> সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>), হাইড্রোক্লোরিক অ্যাসিড (HCl), নাইট্রিক অ্যাসিড (HNO<sub>3</sub>)।</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Screen-fitting Responsive Table: Food Acids -->
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">আমরা খাদ্যের সাথে গ্রহণ করি এরূপ অ্যাসিডের নাম, সংকেত ও উৎস:</div>
+                            <table class="w-full table-fixed border-collapse text-xs sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2.5 border border-stone-300 w-[30%]">অ্যাসিডের নাম</th>
+                                        <th class="p-2.5 border border-stone-300 w-[24%]">রাসায়নিক সংকেত</th>
+                                        <th class="p-2.5 border border-stone-300 w-[46%]">খাদ্য উৎস</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="p-2.5 border border-stone-200 font-semibold">সাইট্রিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">C<sub>6</sub>H<sub>8</sub>O<sub>7</sub></td>
+                                        <td class="p-2.5 border border-stone-200">লেবু, কমলালেবু, মাল্টা ও জাম্বুরা</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2.5 border border-stone-200 font-semibold">টারটারিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">C<sub>4</sub>H<sub>6</sub>O<sub>6</sub></td>
+                                        <td class="p-2.5 border border-stone-200">তেঁতুল ও কাঁচা আঙুর</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 border border-stone-200 font-semibold">অ্যাসকরবিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">C<sub>6</sub>H<sub>8</sub>O<sub>6</sub></td>
+                                        <td class="p-2.5 border border-stone-200">আমলকী, পেয়ারা, কাঁচা মরিচ ও টক ফল (ভিটামিন সি)</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2.5 border border-stone-200 font-semibold">অ্যাসিটিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">CH<sub>3</sub>COOH</td>
+                                        <td class="p-2.5 border border-stone-200">ভিনেগার বা সিরকা (আচার ও সালাদে ব্যবহৃত)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 border border-stone-200 font-semibold">ল্যাকটিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">C<sub>3</sub>H<sub>6</sub>O<sub>3</sub></td>
+                                        <td class="p-2.5 border border-stone-200">টক দই ও পনির</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2.5 border border-stone-200 font-semibold">ম্যালিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">C<sub>4</sub>H<sub>6</sub>O<sub>5</sub></td>
+                                        <td class="p-2.5 border border-stone-200">আপেল ও টমেটো</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 border border-stone-200 font-semibold">অক্সালিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">H<sub>2</sub>C<sub>2</sub>O<sub>4</sub></td>
+                                        <td class="p-2.5 border border-stone-200">টমেটো, পালং শাক ও কামরাঙা</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2.5 border border-stone-200 font-semibold">কার্বনিক অ্যাসিড</td>
+                                        <td class="p-2.5 border border-stone-200">H<sub>2</sub>CO<sub>3</sub></td>
+                                        <td class="p-2.5 border border-stone-200">কোমল পানীয় বা কার্বনেটেড বেভারেজ (সোডা ওয়াটার)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: হাইড্রাসিড ও অক্সি-অ্যাসিডের তীব্রতার ক্রম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">হাইড্রাসিড ও অক্সি-অ্যাসিডের তীব্রতার তুলনা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>১. হাইড্রাসিডের তীব্রতা (HI, HBr, HCl, HF — কোনটি অধিক শক্তিশালী?):</strong> যে সকল অ্যাসিডে অক্সিজেন অনুপস্থিত থাকে এবং কেবল হাইড্রোজেন ও অন্য একটি অধাতব মৌলের সমন্বয়ে গঠিত হয় (যেমন— HF, HCl, HBr, HI, H<sub>2</sub>S), তাদেরকে <strong>হাইড্রাসিড (Hydracid)</strong> বলে। এদের মধ্যে <strong>হাইড্রোজেন আয়োডাইড (HI)</strong> অধিক শক্তিশালী অ্যাসিড।</p>
+                            <div class="chem-rxn">তীব্রতার ক্রম: HI &gt; HBr &gt; HCl &gt; HF &nbsp;&nbsp;(এবং H<sub>2</sub>Te &gt; H<sub>2</sub>Se &gt; H<sub>2</sub>S &gt; H<sub>2</sub>O)</div>
+                            <p><strong>ব্যাখ্যা:</strong> অ্যাসিডের তীব্রতা নির্ভর করে জলীয় দ্রবণে যৌগটি কত সহজে H&ndash;X বন্ধন ভেঙে প্রোটন (H<sup>+</sup>) দান করতে পারে তার ওপর। হ্যালোজেন পরমাণুগুলোর মধ্যে আয়োডিনের (I) পারমাণবিক আকার সবচেয়ে বড় হওয়ায় H&ndash;I বন্ধন দৈর্ঘ্য সবচেয়ে বেশি এবং বন্ধন বিয়োজন শক্তি সবচেয়ে কম। ফলে জলীয় দ্রবণে H&ndash;I বন্ধন অত্যন্ত সহজে ভেঙে গিয়ে দ্রুততম সময়ে সর্বাধিক পরিমাণে H<sup>+</sup> আয়ন মুক্ত করে। অপরদিকে ফ্লোরিনের আকার ছোট হওয়ায় H&ndash;F বন্ধন অত্যন্ত দৃঢ়, তাই HF সবচেয়ে দুর্বল এবং HI সবচেয়ে শক্তিশালী অ্যাসিড।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <p><strong>২. HNO<sub>3</sub> ও H<sub>3</sub>PO<sub>4</sub> — এদের মধ্যে কোনটি অধিক শক্তিশালী?</strong> নাইট্রিক অ্যাসিড (HNO<sub>3</sub>) এবং ফসফরিক অ্যাসিড (H<sub>3</sub>PO<sub>4</sub>)-এর মধ্যে <strong>নাইট্রিক অ্যাসিড (HNO<sub>3</sub>)</strong> অধিক শক্তিশালী অ্যাসিড। অক্সি-অ্যাসিডসমূহের (Oxyacids) তীব্রতা কেন্দ্রীয় পরমাণুর জারণ সংখ্যা (Oxidation number) এবং তড়িৎ ঋণাত্মকতার ওপর নির্ভর করে। এখানে HNO<sub>3</sub>-এ কেন্দ্রীয় পরমাণু নাইট্রোজেনের (N) জারণ সংখ্যা +5 এবং H<sub>3</sub>PO<sub>4</sub>-এ ফসফরাসের (P) জারণ সংখ্যাও +5; কিন্তু ফসফরাসের তুলনায় নাইট্রোজেন পরমাণুর আকার ছোট এবং তড়িৎ ঋণাত্মকতা অনেক বেশি। ফলে HNO<sub>3</sub> অণুতে নাইট্রোজেন পরমাণু O&ndash;H বন্ধনের ইলেকট্রন মেঘ নিজের দিকে অধিক তীব্রভাবে আকর্ষণ করে এবং বন্ধনটি দুর্বল করে দেয়। এতে HNO<sub>3</sub> জলীয় দ্রবণে প্রায় সম্পূর্ণরূপে বিয়োজিত হয়ে সহজেই H<sup>+</sup> আয়ন দান করে, কিন্তু H<sub>3</sub>PO<sub>4</sub> আংশিক বিয়োজিত হওয়ায় অপেক্ষাকৃত দুর্বল অ্যাসিড।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <p><strong>৩. HClO<sub>4</sub>, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub> — সক্রিয়তা বা তীব্রতার ক্রম:</strong></p>
+                            <div class="chem-rxn">সক্রিয়তা বা তীব্রতার ক্রম: HClO<sub>4</sub> &gt; H<sub>2</sub>SO<sub>4</sub> &gt; HNO<sub>3</sub></div>
+                            <p><strong>ব্যাখ্যা:</strong> অক্সি-অ্যাসিডের তীব্রতা বা অম্লীয় সক্রিয়তা প্রধানত কেন্দ্রীয় পরমাণুর ধনাত্মক জারণ সংখ্যা এবং অণুতে উপস্থিত অক্সিজেন পরমাণুর সংখ্যার ওপর নির্ভর করে। কেন্দ্রীয় পরমাণুর জারণ সংখ্যা যত বেশি হয়, অক্সিজেন পরমাণু থেকে ইলেকট্রন টেনে নেওয়ার ক্ষমতা তত বাড়ে এবং O&ndash;H বন্ধন দুর্বল হয়ে সহজে H<sup>+</sup> আয়ন মুক্ত হয়:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>পারক্লোরিক অ্যাসিড (HClO<sub>4</sub>):</strong> কেন্দ্রীয় পরমাণু ক্লোরিনের (Cl) জারণ সংখ্যা <strong>+7</strong> (সর্বোচ্চ); তাই এর O&ndash;H বন্ধন সবচেয়ে দুর্বল এবং এটি সর্বাধিক তীব্র অ্যাসিড।</li>
+                                <li><strong>সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>):</strong> কেন্দ্রীয় পরমাণু সালফারের (S) জারণ সংখ্যা <strong>+6</strong>; তাই এর তীব্রতা দ্বিতীয় অবস্থানে।</li>
+                                <li><strong>নাইট্রিক অ্যাসিড (HNO<sub>3</sub>):</strong> কেন্দ্রীয় পরমাণু নাইট্রোজেনের (N) জারণ সংখ্যা <strong>+5</strong>; তাই এই তিনটি শক্তিশালী অ্যাসিডের তুলনামূলক ক্রমে HNO<sub>3</sub> তৃতীয় অবস্থানে থাকে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: ক্ষারক, ক্ষার ও অম্ল-ক্ষারকের আধুনিক মতবাদ →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: ক্ষারক, ক্ষার ও অম্ল-ক্ষারকের আধুনিক মতবাদ ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: ক্ষারক, ক্ষার ও অম্ল-ক্ষারকের আধুনিক মতবাদ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: ক্ষারক, ক্ষার ও "সকল ক্ষারই ক্ষারক কিন্তু সকল ক্ষারক ক্ষার নয়" -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ক্ষারক, ক্ষার ও “সকল ক্ষারই ক্ষারক কিন্তু সকল ক্ষারক ক্ষার নয়” (৪৬ ও ৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">ক্ষারক (Base)</div>
+                                <p>যে সকল রাসায়নিক যৌগ (সাধারণত ধাতব অক্সাইড বা হাইড্রোক্সাইড) অ্যাসিডের সাথে বিক্রিয়া করে লবণ ও পানি উৎপন্ন করে, তাদেরকে ক্ষারক বলে।</p>
+                                <p><strong>উদাহরণ:</strong> ক্যালসিয়াম অক্সাইড (CaO), কপার অক্সাইড (CuO), সোডিয়াম হাইড্রোক্সাইড (NaOH)।</p>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">ক্ষার (Alkali)</div>
+                                <p>যে সকল ক্ষারক পানিতে সম্পূর্ণরূপে দ্রবীভূত হয় এবং জলীয় দ্রবণে হাইড্রোক্সাইড আয়ন (OH<sup>&minus;</sup>) উৎপন্ন করে, তাদেরকে ক্ষার বলে।</p>
+                                <p><strong>উদাহরণ:</strong> সোডিয়াম হাইড্রোক্সাইড (NaOH), পটাশিয়াম হাইড্রোক্সাইড (KOH), ক্যালসিয়াম হাইড্রোক্সাইড (Ca(OH)<sub>2</sub>)।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>ক্ষারের প্রধান বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>ক্ষারের জলীয় দ্রবণ কটু বা তিক্ত স্বাদযুক্ত এবং সাবানের মতো পিচ্ছিল অনুভূত হয়।</li>
+                                <li>ক্ষারের জলীয় দ্রবণ লাল লিটমাস কাগজকে নীল বর্ণে পরিণত করে।</li>
+                                <li>ক্ষার পানিতে দ্রবীভূত হয়ে হাইড্রোক্সাইড আয়ন (OH<sup>&minus;</sup>) দান করে।</li>
+                                <li>ক্ষার অ্যাসিডের সাথে বিক্রিয়া করে লবণ ও পানি উৎপন্ন করে।</li>
+                                <li>ক্ষারীয় দ্রবণে বর্ণহীন ফেনলফথ্যালিন গোলাপি বর্ণ ধারণ করে এবং মিথাইল অরেঞ্জ হলুদ বর্ণ দেখায়।</li>
+                                <li>বিভিন্ন ধাতব লবণের জলীয় দ্রবণের সাথে বিক্রিয়া করে ক্ষার অদ্রবণীয় ধাতব হাইড্রোক্সাইডের অধঃক্ষেপ তৈরি করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">“সকল ক্ষারই ক্ষারক কিন্তু সকল ক্ষারক ক্ষার নয়” — ব্যাখ্যা:</div>
+                            <p><strong>সকল ক্ষারই ক্ষারক:</strong> প্রতিটি ক্ষারই পানিতে দ্রবীভূত হয়ে OH<sup>&minus;</sup> আয়ন দেয় এবং অ্যাসিডের সাথে বিক্রিয়া করে লবণ ও পানি তৈরি করে। যেহেতু ক্ষারক হওয়ার মূল শর্তই হলো অ্যাসিডের সাথে বিক্রিয়া করে লবণ ও পানি উৎপন্ন করা, তাই প্রতিটি ক্ষারই অবশ্যই একপ্রকার ক্ষারক। যেমন— সোডিয়াম হাইড্রোক্সাইড (NaOH) পানিতে দ্রবীভূত হয় বলে এটি একটি ক্ষার, আবার এটি HCl-এর সাথে বিক্রিয়া করে NaCl ও H<sub>2</sub>O উৎপন্ন করে বলে এটি ক্ষারকও বটে।</p>
+                            <p><strong>সকল ক্ষারক ক্ষার নয়:</strong> অনেক ক্ষারক পানিতে অদ্রবণীয় বা সামান্য দ্রবণীয় হলেও অ্যাসিডের সাথে বিক্রিয়া করে লবণ ও পানি তৈরি করতে পারে। যেহেতু পানিতে দ্রবীভূত না হলে কোনো ক্ষারককে ক্ষার বলা যায় না, তাই সব ক্ষারক ক্ষার নয়। যেমন— কপার(II) অক্সাইড (CuO) বা ফেরিক হাইড্রোক্সাইড (Fe(OH)<sub>3</sub>) অ্যাসিডের সাথে বিক্রিয়া করে লবণ ও পানি তৈরি করায় এগুলো ক্ষারক, কিন্তু পানিতে অদ্রবণীয় হওয়ায় এগুলো ক্ষার নয়।</p>
+                        </div>
+
+                        <!-- Diagram 3.1: Venn Diagram of Base and Alkali -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.১: ক্ষারক (Base) ও ক্ষারের (Alkali) সেট সম্পর্ক — সকল ক্ষারই ক্ষারক, কিন্তু সকল ক্ষারক ক্ষার নয়</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="ক্ষারক ও ক্ষারের সম্পর্ক চিত্র">
+                                <!-- Outer Circle: Base -->
+                                <ellipse cx="380" cy="88" rx="280" ry="74" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="155" y="65" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ক্ষারক (Base)</text>
+                                <text x="145" y="88" font-size="11" fill="#78350f" font-family="Noto Serif Bengali, serif">পানিতে অদ্রবণীয় ক্ষারক:</text>
+                                <text x="145" y="108" font-size="11" font-weight="bold" fill="#78350f">CuO, Fe(OH)₃, Al(OH)₃</text>
+
+                                <!-- Inner Circle: Alkali -->
+                                <ellipse cx="485" cy="88" rx="145" ry="52" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <text x="415" y="75" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ক্ষার (Alkali)</text>
+                                <text x="392" y="95" font-size="11" fill="#064e3b" font-family="Noto Serif Bengali, serif">পানিতে দ্রবণীয় ক্ষারক:</text>
+                                <text x="392" y="114" font-size="11" font-weight="bold" fill="#064e3b">NaOH, KOH, Ca(OH)₂</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: অম্ল ও ক্ষারের আধুনিক মতবাদসমূহ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বিভিন্ন মতবাদ অনুসারে অম্ল ও ক্ষারক (৪৩ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. আরহেনিয়াস আয়ন মতবাদ (Arrhenius Ionic Theory — ১৮৮৪)</div>
+                            <p>বিজ্ঞানী সোভান্তে আরহেনিয়াস জলীয় দ্রবণে আয়ন উৎপাদনের ভিত্তিতে অম্ল ও ক্ষারের সংজ্ঞা দেন:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>অম্ল (Acid):</strong> যে সকল যৌগ জলীয় দ্রবণে বিয়োজিত হয়ে হাইড্রোজেন আয়ন (H<sup>+</sup>) দান করে, তাদেরকে অম্ল বলে।
+                                    <div class="chem-rxn">HCl (aq) &longrightarrow; H<sup>+</sup> (aq) + Cl<sup>&minus;</sup> (aq)</div>
+                                </li>
+                                <li><strong>ক্ষার (Base):</strong> যে সকল যৌগ জলীয় দ্রবণে বিয়োজিত হয়ে হাইড্রোক্সাইড আয়ন (OH<sup>&minus;</sup>) দান করে, তাদেরকে ক্ষার বলে।
+                                    <div class="chem-rxn">NaOH (aq) &longrightarrow; Na<sup>+</sup> (aq) + OH<sup>&minus;</sup> (aq)</div>
+                                </li>
+                                <li><strong>সীমাবদ্ধতা:</strong> এই মতবাদ কেবল জলীয় দ্রবণের ক্ষেত্রে প্রযোজ্য; পানির অনুপস্থিতিতে বা OH<sup>&minus;</sup> মূলক নেই এমন ক্ষারকের (যেমন: NH<sub>3</sub>) ধর্ম এটি ব্যাখ্যা করতে পারে না।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. ব্রনস্টেড-লাউরি প্রোটন মতবাদ (Br&oslash;nsted&ndash;Lowry Proton Theory — ১৯২৩)</div>
+                            <p>বিজ্ঞানী জোহানেস ব্রনস্টেড এবং থমাস লাউরি স্বাধীনভাবে প্রোটন (H<sup>+</sup>) স্থানান্তরের ওপর ভিত্তি করে আরও বিস্তৃত মতবাদ দেন:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>অম্ল (Acid):</strong> যে সকল আয়ন বা অণু অন্য কোনো পদার্থকে প্রোটন (H<sup>+</sup>) দান করতে সক্ষম, তাদেরকে অম্ল বলে (প্রোটন দাতা)।</li>
+                                <li><strong>ক্ষারক (Base):</strong> যে সকল আয়ন বা অণু অন্য কোনো পদার্থ থেকে প্রোটন (H<sup>+</sup>) গ্রহণ করতে সক্ষম, তাদেরকে ক্ষারক বলে (প্রোটন গ্রহীতা)।</li>
+                            </ul>
+                            <div class="chem-rxn">HCl + NH<sub>3</sub> &#8652; NH<sub>4</sub><sup>+</sup> + Cl<sup>&minus;</sup> &nbsp;&nbsp;|&nbsp;&nbsp; HCl + H<sub>2</sub>O &#8652; H<sub>3</sub>O<sup>+</sup> + Cl<sup>&minus;</sup></div>
+                            <p>এখানে HCl প্রোটন (H<sup>+</sup>) দান করে বলে অম্ল, এবং অ্যামোনিয়া (NH<sub>3</sub>) ও পানি (H<sub>2</sub>O) সেই প্রোটন গ্রহণ করে বলে ক্ষারক হিসেবে কাজ করে।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. লুইসের ইলেকট্রনীয় মতবাদ (Lewis Electronic Theory — ১৯২৩)</div>
+                            <p>বিজ্ঞানী জি. এন. লুইস ইলেকট্রন জোড় আদান-প্রদানের মাধ্যমে অম্ল ও ক্ষারকের সর্বজনীন ও আধুনিকতম ইলেকট্রনীয় সংজ্ঞা প্রদান করেন:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>লুইস অম্ল (Lewis Acid):</strong> যে সকল অণু বা আয়ন রাসায়নিক বিক্রিয়ার সময় অন্য কোনো পরমাণু বা অণু থেকে একজোড়া মুক্ত ইলেকট্রন গ্রহণ করে সন্নিবেশ সমযোজী বন্ধন গঠন করতে পারে, তাদেরকে লুইস অম্ল বলে (ইলেকট্রন যুগল গ্রহীতা)।</li>
+                                <li><strong>লুইস ক্ষারক (Lewis Base):</strong> যে সকল অণু বা আয়ন রাসায়নিক বিক্রিয়ার সময় অন্য কোনো পরমাণু বা অণুকে একজোড়া মুক্ত ইলেকট্রন দান করে সন্নিবেশ সমযোজী বন্ধন গঠন করতে পারে, তাদেরকে লুইস ক্ষারক বলে (ইলেকট্রন যুগল দাতা)।</li>
+                            </ul>
+                            <div class="chem-rxn">:NH<sub>3</sub> (লুইস ক্ষারক) + BF<sub>3</sub> (লুইস অম্ল) &longrightarrow; [H<sub>3</sub>N &rarr; BF<sub>3</sub>]</div>
+                            <p>এখানে অ্যামোনিয়া (NH<sub>3</sub>) অণুর নাইট্রোজেন পরমাণুতে একজোড়া নিঃসঙ্গ ইলেকট্রন থাকায় তা বোরন ট্রাইফ্লোরাইড (BF<sub>3</sub>)-কে দান করে; তাই NH<sub>3</sub> হলো লুইস ক্ষারক এবং অষ্টক অপূর্ণ BF<sub>3</sub> ইলেকট্রন জোড় গ্রহণ করায় এটি লুইস অম্ল।</p>
+                        </div>
+
+                        <!-- 3-Column Comparison of the Three Theories -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                            <div class="def-box-bn rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold border-b border-amber-600/25 pb-1">আরহেনিয়াস মতবাদ</div>
+                                <p class="text-xs sm:text-sm"><strong>মূল ভিত্তি:</strong> পানি ও H<sup>+</sup>/OH<sup>&minus;</sup> আয়ন নির্ভর। অবশ্যই জলীয় দ্রবণ থাকতে হবে এবং যৌগটিকে সরাসরি পানিতে ভেঙে H<sup>+</sup> (অম্ল) অথবা OH<sup>&minus;</sup> (ক্ষার) তৈরি করতে হবে।</p>
+                            </div>
+                            <div class="def-box-en rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold border-b border-[#0f4c3a]/20 pb-1">ব্রনস্টেড-লাউরি মতবাদ</div>
+                                <p class="text-xs sm:text-sm"><strong>মূল ভিত্তি:</strong> পানির বাধ্যবাধকতা নেই, তবে প্রোটন (H<sup>+</sup>) বিনিময় জরুরি। গ্যাসীয় বা যেকোনো মাধ্যমে H<sup>+</sup> দাতা অম্ল এবং H<sup>+</sup> গ্রহীতা ক্ষারক (যেমন— NH<sub>3</sub>, CO<sub>3</sub><sup>2&minus;</sup>)।</p>
+                            </div>
+                            <div class="formula-box-indigo rounded-xl p-3.5 space-y-1">
+                                <div class="font-bold border-b border-indigo-700/20 pb-1">লুইস ইলেকট্রনীয় মতবাদ</div>
+                                <p class="text-xs sm:text-sm"><strong>মূল ভিত্তি:</strong> প্রোটন বা পানির প্রয়োজন নেই, শুধু নিঃসঙ্গ ইলেকট্রন জোড়ের আদান-প্রদান। H বা OH না থাকলেও (যেমন— BF<sub>3</sub>, AlCl<sub>3</sub>, Cu<sup>2+</sup>) ইলেকট্রন যুগল গ্রহীতা অম্ল ও দাতা ক্ষারক।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: উভধর্মী পদার্থ, অনুবন্ধী অম্ল-ক্ষারক ও বিশেষ প্রশ্ন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">উভধর্মী পদার্থ, অনুবন্ধী অম্ল-ক্ষারক এবং HNO<sub>3</sub> কি ক্ষারক?</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>উভধর্মী পদার্থ (Amphoteric Substance):</strong> যে সকল পদার্থ পরিবেশ বা বিক্রিয়কের প্রকৃতি অনুযায়ী কখনো অ্যাসিড (বা অম্ল) এবং কখনো ক্ষার (বা ক্ষারক) উভয় রূপেই আচরণ করতে সক্ষম, তাদেরকে উভধর্মী পদার্থ বলে। (ধাতব অক্সাইড ও হাইড্রোক্সাইডের ক্ষেত্রে ZnO, Al<sub>2</sub>O<sub>3</sub>, Al(OH)<sub>3</sub>-ও উভধর্মী পদার্থ।)</p>
+                            <p><strong>পানি একটি উভধর্মী পদার্থ:</strong> ব্রনস্টেড-লাউরি মতবাদ অনুযায়ী পানি (H<sub>2</sub>O) প্রোটন দান ও গ্রহণ উভয়ই করতে পারে:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>ক্ষারক হিসেবে আচরণ:</strong> অ্যাসিডের উপস্থিতিতে পানি প্রোটন (H<sup>+</sup>) গ্রহণ করে হাইড্রোনিয়াম আয়ন (H<sub>3</sub>O<sup>+</sup>) গঠন করে:
+                                    <div class="chem-rxn">HCl + H<sub>2</sub>O (ক্ষারক) &#8652; H<sub>3</sub>O<sup>+</sup> + Cl<sup>&minus;</sup></div>
+                                </li>
+                                <li><strong>অম্ল হিসেবে আচরণ:</strong> ক্ষারকের উপস্থিতিতে পানি প্রোটন (H<sup>+</sup>) দান করে হাইড্রোক্সাইড আয়ন (OH<sup>&minus;</sup>) গঠন করে:
+                                    <div class="chem-rxn">NH<sub>3</sub> + H<sub>2</sub>O (অম্ল) &#8652; NH<sub>4</sub><sup>+</sup> + OH<sup>&minus;</sup></div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <p><strong>অনুবন্ধী অম্ল ও অনুবন্ধী ক্ষারক (Conjugate Acid &amp; Base):</strong> ব্রনস্টেড-লাউরি প্রোটন মতবাদ অনুসারে, কোনো ক্ষারক একটি প্রোটন (H<sup>+</sup>) গ্রহণ করার পর যে আয়ন বা অণুতে পরিণত হয়, তাকে মূল ক্ষারকের <strong>অনুবন্ধী অম্ল</strong> বলে। অপরদিকে, কোনো অম্ল একটি প্রোটন (H<sup>+</sup>) দান করার পর যে অবশিষ্ট আয়ন বা অণুতে পরিণত হয়, তাকে মূল অম্লের <strong>অনুবন্ধী ক্ষারক</strong> বলে।</p>
+                            <div class="chem-rxn">CH<sub>3</sub>COOH (অম্ল) + H<sub>2</sub>O (ক্ষারক) &#8652; CH<sub>3</sub>COO<sup>&minus;</sup> (অনুবন্ধী ক্ষারক) + H<sub>3</sub>O<sup>+</sup> (অনুবন্ধী অম্ল)</div>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                            <p><strong>HNO<sub>3</sub> কি ক্ষারক?</strong> সাধারণভাবে নাইট্রিক অ্যাসিড (HNO<sub>3</sub>) একটি তীব্র অ্যাসিড, ক্ষারক নয়; কারণ জলীয় দ্রবণে এটি প্রোটন (H<sup>+</sup>) দান করে (HNO<sub>3</sub> &rarr; H<sup>+</sup> + NO<sub>3</sub><sup>&minus;</sup>)। তবে ব্রনস্টেড-লাউরি প্রোটন মতবাদ অনুযায়ী, HNO<sub>3</sub>-এর চেয়েও অধিক শক্তিশালী কোনো অ্যাসিডের (যেমন— গাঢ় সালফিউরিক অ্যাসিড, H<sub>2</sub>SO<sub>4</sub>) উপস্থিতিতে এটি ক্ষারক হিসেবে আচরণ করতে পারে। তখন HNO<sub>3</sub> প্রোটন গ্রহণ করে নাইট্রোনিয়াম আয়ন গঠনের ধাপে যায়:</p>
+                            <div class="chem-rxn">HNO<sub>3</sub> (ক্ষারক) + H<sub>2</sub>SO<sub>4</sub> (অম্ল) &#8652; H<sub>2</sub>NO<sub>3</sub><sup>+</sup> + HSO<sub>4</sub><sup>&minus;</sup></div>
+                            <p>তাই বিশেষ অবস্থায় প্রোটন গ্রহীতা হিসেবে এটি ক্ষারকের ভূমিকা পালন করলেও মূলত এটি একটি শক্তিশালী অম্ল।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: দ্বিতীয় অধ্যায়: অম্ল বা অ্যাসিড, প্রকারভেদ ও তীব্রতা</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: নির্দেশক, প্রশমন বিক্রিয়া ও যৌগসমূহ →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: নির্দেশক, প্রশমন বিক্রিয়া ও যৌগসমূহ ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: নির্দেশক, প্রশমন বিক্রিয়া ও গুরুত্বপূর্ণ যৌগসমূহ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: নির্দেশক ও বর্ণ পরিবর্তনের কারণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অম্ল-ক্ষারক নির্দেশক ও বর্ণ পরিবর্তনের কারণ (৪৬, ৪০ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>নির্দেশক (Indicator):</strong> যে সকল রাসায়নিক পদার্থ কোনো রাসায়নিক বিক্রিয়া বা দ্রবণের প্রকৃতি (যেমন— অম্লীয়, ক্ষারীয় বা প্রশম অবস্থা কিংবা বিক্রিয়ার সমাপ্তি বিন্দু) নিজস্ব বর্ণ পরিবর্তনের মাধ্যমে নির্দেশ করে, তাদেরকে নির্দেশক বলে।</p>
+                            <p><strong>অম্ল-ক্ষারক নির্দেশক:</strong> যে সকল দুর্বল জৈব অ্যাসিড বা দুর্বল জৈব ক্ষারক দ্রবণের pH বা অম্লত্ব ও ক্ষারত্বের পরিবর্তনের সাথে সাথে সুনির্দিষ্ট সীমার মধ্যে নিজস্ব বর্ণ পরিবর্তন করে দ্রবণের অম্লীয় বা ক্ষারীয় প্রকৃতি নির্দেশ করে, তাদেরকে অম্ল-ক্ষারক নির্দেশক বলে।</p>
+                        </div>
+
+                        <!-- Responsive Table of Indicators -->
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">প্রধান অম্ল-ক্ষারক নির্দেশক ও বিভিন্ন মাধ্যমে বর্ণ পরিবর্তন:</div>
+                            <table class="w-full table-fixed border-collapse text-xs sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2.5 border border-stone-300 w-[34%]">নির্দেশকের নাম</th>
+                                        <th class="p-2.5 border border-stone-300 w-[33%]">অম্লীয় মাধ্যমে বর্ণ</th>
+                                        <th class="p-2.5 border border-stone-300 w-[33%]">ক্ষারীয় মাধ্যমে বর্ণ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="p-2.5 border border-stone-200 font-semibold">লিটমাস (Litmus)</td>
+                                        <td class="p-2.5 border border-stone-200 text-red-700 font-semibold">লাল</td>
+                                        <td class="p-2.5 border border-stone-200 text-blue-700 font-semibold">নীল</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2.5 border border-stone-200 font-semibold">ফেনলফথ্যালিন (Phenolphthalein)</td>
+                                        <td class="p-2.5 border border-stone-200">বর্ণহীন (প্রশম দ্রবণেও বর্ণহীন)</td>
+                                        <td class="p-2.5 border border-stone-200 text-pink-700 font-semibold">গোলাপি / লালচে-বেগুনি</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 border border-stone-200 font-semibold">মিথাইল অরেঞ্জ (Methyl Orange)</td>
+                                        <td class="p-2.5 border border-stone-200 text-red-700 font-semibold">লাল / গোলাপি</td>
+                                        <td class="p-2.5 border border-stone-200 text-amber-700 font-semibold">হলুদ</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>নির্দেশকের বর্ণ পরিবর্তিত হয় কেন?</strong> অম্ল-ক্ষারক নির্দেশকের বর্ণ পরিবর্তনের মূল কারণ হলো দ্রবণের হাইড্রোজেন আয়ন (H<sup>+</sup>) বা হাইড্রোক্সাইড আয়ন (OH<sup>&minus;</sup>)-এর ঘনত্বের পরিবর্তনের ফলে নির্দেশক অণুর আয়নিক অবস্থা ও রাসায়নিক গাঠনিক রূপের (Tautomeric/Structural form) পরিবর্তন। একটি নির্দেশককে দুর্বল জৈব অ্যাসিড (HIn) ধরা হলে জলীয় দ্রবণে এটি আংশিকভাবে বিয়োজিত হয়ে সাম্যাবস্থা তৈরি করে:</p>
+                            <div class="chem-rxn">HIn (বর্ণ-১) &#8652; H<sup>+</sup> + In<sup>&minus;</sup> (বর্ণ-২)</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>অম্লীয় মাধ্যমে:</strong> দ্রবণে অ্যাসিড বা H<sup>+</sup> আয়নের পরিমাণ বাড়লে লা শাতেলিয়ার নীতি (Le Chatelier&rsquo;s Principle) অনুযায়ী সাম্যাবস্থা বাম দিকে সরে যায় এবং অবিয়োজিত HIn অণুর আধিক্য ঘটে—ফলে HIn-এর নিজস্ব রঙ দেখা যায়।</li>
+                                <li><strong>ক্ষারীয় মাধ্যমে:</strong> দ্রবণে ক্ষার বা OH<sup>&minus;</sup> আয়ন যোগ করলে তা দ্রবণের H<sup>+</sup> আয়নকে প্রশমিত করে (H<sup>+</sup> + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O); ফলে H<sup>+</sup>-এর ঘনত্ব কমে যায় এবং সাম্যাবস্থা ডান দিকে সরে গিয়ে In<sup>&minus;</sup> আয়নের পরিমাণ বৃদ্ধি পায়—তখন In<sup>&minus;</sup>-এর রঙ ফুটে ওঠে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: প্রশমন বিক্রিয়া ও গুরুত্ব -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রশমন বিক্রিয়া ও দৈনন্দিন জীবনে এর গুরুত্ব (৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>প্রশমন বিক্রিয়া (Neutralization Reaction):</strong> যে রাসায়নিক বিক্রিয়ায় কোনো অ্যাসিড ও ক্ষারক পরস্পরের সাথে বিক্রিয়া করে নিজ নিজ ধর্ম হারিয়ে সম্পূর্ণ নতুন ধর্মবিশিষ্ট লবণ ও পানি উৎপন্ন করে, তাকে প্রশমন বিক্রিয়া বলে। এটি একটি তাপোৎপাদী বিক্রিয়া।</p>
+                            <div class="chem-rxn">HCl (অ্যাসিড) + NaOH (ক্ষার) &longrightarrow; NaCl (লবণ) + H<sub>2</sub>O (পানি) &nbsp;&nbsp;[আয়নিক রূপ: H<sup>+</sup> + OH<sup>&minus;</sup> &longrightarrow; H<sub>2</sub>O]</div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">প্রশমন বিক্রিয়ার প্রয়োজনীয়তা বা গুরুত্ব:</div>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>১. পাকস্থলীর অ্যাসিডিটি নিরাময়:</strong> পাকস্থলীতে অতিরিক্ত হাইড্রোক্লোরিক অ্যাসিড (HCl) নিঃসৃত হলে ক্ষারকীয় অ্যান্টাসিড ওষুধ যেমন— ম্যাগনেসিয়াম হাইড্রোক্সাইড (Mg(OH)<sub>2</sub>) সেবন করলে প্রশমন বিক্রিয়ার মাধ্যমে অ্যাসিড প্রশমিত হয়ে ব্যথা ও জ্বালাপোড়া দূর হয়:
+                                    <div class="chem-rxn">2HCl + Mg(OH)<sub>2</sub> &longrightarrow; MgCl<sub>2</sub> + 2H<sub>2</sub>O</div>
+                                </li>
+                                <li><strong>২. কৃষি জমির অম্লত্ব দূর করা:</strong> মাটি অতিরিক্ত অম্লীয় হয়ে গেলে জমিতে ক্ষারকীয় চুন (CaO) বা চুনাপাথর (CaCO<sub>3</sub>) প্রয়োগ করলে প্রশমন বিক্রিয়ার মাধ্যমে মাটির অতিরিক্ত অ্যাসিড প্রশমিত হয়ে উর্বরতা ফিরে আসে:
+                                    <div class="chem-rxn">CaO + 2HCl (মাটির অ্যাসিড) &longrightarrow; CaCl<sub>2</sub> + H<sub>2</sub>O</div>
+                                </li>
+                                <li><strong>৩. পোকার কামড়ের জ্বালাপোড়া উপশম:</strong> পিঁপড়া বা মৌমাছি কামড়ালে ত্বকে ফরমিক অ্যাসিড (HCOOH) প্রবেশ করে জ্বালা সৃষ্টি করে। আক্রান্ত স্থানে মৃদু ক্ষারক বেকিং সোডা (NaHCO<sub>3</sub>) বা চুন লাগালে প্রশমন বিক্রিয়ায় অ্যাসিড নিষ্ক্রিয় হয়ে যায়:
+                                    <div class="chem-rxn">HCOOH + NaHCO<sub>3</sub> &longrightarrow; HCOONa + H<sub>2</sub>O + CO<sub>2</sub>&uarr;</div>
+                                </li>
+                                <li><strong>৪. দাঁতের ক্ষয় রোধ:</strong> মুখের ভেতর ব্যাকটেরিয়া শর্করা ভেঙে যে অ্যাসিড তৈরি করে তা দাঁতের এনামেল ক্ষয় করে। ক্ষারীয় টুথপেস্ট দিয়ে দাঁত ব্রাশ করলে প্রশমন বিক্রিয়ার মাধ্যমে ওই অ্যাসিড প্রশমিত হয়ে দাঁত সুরক্ষিত থাকে।</li>
+                                <li><strong>৫. শিল্পবর্জ্য পরিশোধন:</strong> কলকারখানার অম্লীয় বর্জ্য সরাসরি নদী বা জলাশয়ে ফেলার আগে চুন বা ক্ষারীয় পদার্থ মিশিয়ে প্রশমিত করা হয়, যাতে জলজ পরিবেশ ও জীববৈচিত্র্য রক্ষা পায়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: রাজঅম্ল, মিল্ক অফ লাইম, ফেনল, কস্টিক সোডা ও কাপড় কাচার সোডা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গুরুত্বপূর্ণ রাসায়নিক যৌগ ও মিশ্রণসমূহ (৪৬ ও ৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. রাজঅম্ল বা অ্যাকুয়া রেজিয়া (Aqua Regia)</div>
+                            <p>৩ ভাগ আয়তনের গাঢ় হাইড্রোক্লোরিক অ্যাসিড (HCl) এবং ১ ভাগ আয়তনের গাঢ় নাইট্রিক অ্যাসিড (HNO<sub>3</sub>)-এর মিশ্রণকে রাজঅম্ল বা অ্যাকুয়া রেজিয়া বলে। অত্যন্ত শক্তিশালী এই অম্লীয় মিশ্রণে জায়মান ক্লোরিন ([Cl]) ও নাইট্রোসিল ক্লোরাইড (NOCl) উৎপন্ন হয়, যা সোনা (Gold) ও প্ল্যাটিনামের মতো নিষ্ক্রিয় ও অভিজাত ধাতুকেও দ্রবীভূত করতে সক্ষম।</p>
+                            <div class="chem-rxn">3HCl (গাঢ়) + HNO<sub>3</sub> (গাঢ়) &longrightarrow; NOCl + 2H<sub>2</sub>O + 2[Cl]</div>
+                            <p><strong>ব্যবহার:</strong> সোনা ও প্ল্যাটিনাম গলিয়ে গহনা তৈরি ও বিশুদ্ধকরণে, মূল্যবান ধাতু নিষ্কাশনে এবং গবেষণাগারে কাঁচের সূক্ষ্ম যন্ত্রপাতি থেকে জৈব ও ধাতব ময়লা সম্পূর্ণরূপে পরিষ্কার করতে রাজঅম্ল ব্যবহৃত হয়।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. মিল্ক অফ লাইম (Milk of Lime)</div>
+                            <p>ক্যালসিয়াম হাইড্রোক্সাইড (Ca(OH)<sub>2</sub>)-এর পানিতে তৈরি সাদা, দুধের মতো ঘোলা সাসপেনশন বা তরল মিশ্রণকে মিল্ক অফ লাইম বলে। ক্যালসিয়াম অক্সাইড বা পোড়াচুনের (CaO) সাথে অতিরিক্ত পানি যোগ করলে এই দুধের মতো সাদা তরল তৈরি হয়:</p>
+                            <div class="chem-rxn">CaO (s) + H<sub>2</sub>O (l) &longrightarrow; Ca(OH)<sub>2</sub> (সাসপেনশন)</div>
+                            <p>পানিতে Ca(OH)<sub>2</sub>-এর দ্রাব্যতা কম হওয়ায় এর অধিকাংশই সূক্ষ্ম কণা হিসেবে পানিতে ভাসমান থাকে বলে দেখতে দুধের মতো মনে হয়। এটি মৃদু ক্ষারক হিসেবে চিনি শিল্পে রস পরিশোধনে, বর্জ্য পানি শোধনে এবং অম্লীয় মাটির অম্লত্ব কমাতে ব্যবহৃত হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. ফেনল বা কার্বলিক অ্যাসিড (C<sub>6</sub>H<sub>5</sub>OH)</div>
+                            <p>বেনজিন বলয়ের একটি হাইড্রোজেন পরমাণু হাইড্রোক্সিল মূলক (&minus;OH) দ্বারা প্রতিস্থাপিত হয়ে যে অ্যারোমেটিক জৈব যৌগ গঠিত হয়, তাকে ফেনল বা কার্বলিক অ্যাসিড (C<sub>6</sub>H<sub>5</sub>OH) বলে। এটি বর্ণহীন স্ফটিকাকার কঠিন পদার্থ এবং মৃদু অম্লধর্মী।</p>
+                            <p><strong>ব্যবহার:</strong> শক্তিশালী জীবাণুনাশক বা অ্যান্টিসেপটিক হিসেবে হাসপাতাল, ঘরবাড়ি ও শৌচাগার পরিষ্কারে; বসতবাড়িতে সাপের উপদ্রব ঠেকাতে; এবং প্লাস্টিক (যেমন— ব্যাকেলাইট), কৃত্রিম রেজিন, নাইলন, রং ও বিভিন্ন ওষুধ (যেমন— অ্যাসপিরিন) উৎপাদনে কাঁচামাল হিসেবে ব্যবহৃত হয়।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">৪. কস্টিক সোডা (NaOH)</div>
+                                <p>সোডিয়াম হাইড্রোক্সাইড (NaOH)-এর বাণিজ্যিক নাম হলো কস্টিক সোডা। এটি একটি সাদা, আর্দ্রতাগ্রাহী, অত্যন্ত তীব্র ক্ষার ও ক্ষয়কারক রাসায়নিক যৌগ।</p>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li><strong>সাবান ও ডিটারজেন্ট শিল্প:</strong> তেল বা চর্বির সাথে বিক্রিয়া ঘটিয়ে সাবান ও ডিটারজেন্ট তৈরিতে।</li>
+                                    <li><strong>কাগজ ও বস্ত্র শিল্প:</strong> কাঠের মণ্ড থেকে সেলুলোজ আলাদা করতে এবং সুতি কাপড় উজ্জ্বল ও মজবুত করতে (Mercerization)।</li>
+                                    <li><strong>পরিষ্কারক হিসেবে:</strong> টয়লেট ক্লিনার ও ড্রেনের জমে থাকা চর্বি পরিষ্কার করতে।</li>
+                                    <li><strong>রাসায়নিক পরীক্ষাগার ও শিল্প:</strong> অ্যাসিড প্রশমিত করতে এবং অ্যালুমিনিয়াম নিষ্কাশনে।</li>
+                                </ul>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">৫. কাপড় কাচার সোডা (Na<sub>2</sub>CO<sub>3</sub>&middot;10H<sub>2</sub>O)</div>
+                                <p>১০ অণু কেলাস পানিযুক্ত সোডিয়াম কার্বনেট বা সোডিয়াম কার্বনেট ডেকাহাইড্রেটকে কাপড় কাচার সোডা বা ওয়াশিং সোডা বলে।</p>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li><strong>কাপড় পরিষ্কারকরণ:</strong> কাপড়ের তেল, গ্রিজ ও ময়লা দূর করার জন্য লন্ড্রি পরিষ্কারক হিসেবে।</li>
+                                    <li><strong>পানির খরতা দূরীকরণ:</strong> খর পানিতে থাকা ক্যালসিয়াম ও ম্যাগনেসিয়াম লবণ অধঃক্ষিপ্ত করে পানিকে মৃদু করতে।</li>
+                                    <li><strong>কাঁচ, সাবান ও কাগজ শিল্প:</strong> কাঁচ গলানোর ফ্লাক্স হিসেবে এবং সাবান ও কাগজ উৎপাদনে।</li>
+                                    <li><strong>রাসায়নিক দ্রব্য উৎপাদন:</strong> সোডিয়াম বাইকার্বনেট ও বোরাক্স তৈরিতে।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: তৃতীয় অধ্যায়: ক্ষারক, ক্ষার ও অম্ল-ক্ষারকের আধুনিক মতবাদ</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: দৈনন্দিন জীবনে ব্যবহার, সতর্কতা ও সামাজিক প্রভাব →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: দৈনন্দিন জীবনে ব্যবহার, সতর্কতা ও সামাজিক প্রভাব ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: দৈনন্দিন জীবনে ব্যবহার, সতর্কতা ও সামাজিক প্রভাব</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: দৈনন্দিন জীবনে অম্ল ও ক্ষারকের ব্যবহার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দৈনন্দিন জীবনে অম্ল ও ক্ষারকের ব্যবহার (৩৭তম বিসিএস)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-amber-600/25 pb-1">দৈনন্দিন জীবনে অম্ল বা অ্যাসিডের ব্যবহার</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li>ভিনেগার বা অ্যাসিটিক অ্যাসিড (CH<sub>3</sub>COOH) আচার, চাটনি ও সালাদ সংরক্ষণে এবং খাবারের স্বাদ বাড়াতে ব্যবহৃত হয়।</li>
+                                <li>কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>) সোডা ওয়াটার ও কোমল পানীয়তে ঝাঁঝালো স্বাদ তৈরি করতে ব্যবহৃত হয়।</li>
+                                <li>অ্যাসকরবিক অ্যাসিড (ভিটামিন সি) রোগ প্রতিরোধ ক্ষমতা বাড়াতে ও স্কার্ভি রোগ প্রতিরোধে অপরিহার্য।</li>
+                                <li>গাড়ি ও আইপিএসের লেড-অ্যাসিড ব্যাটারিতে তড়িৎ বিশ্লেষ্য হিসেবে সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>) ব্যবহৃত হয়।</li>
+                                <li>লঘু হাইড্রোক্লোরিক অ্যাসিড (HCl) বা ফসফরিক অ্যাসিড (H<sub>3</sub>PO<sub>4</sub>) ধাতব বস্তু বা টয়লেটের দাগ ও মরিচা দূর করতে ব্যবহৃত হয়।</li>
+                                <li>রাসায়নিক সার (অ্যামোনিয়াম সালফেট, সুপার ফসফেট), রং ও ডিটারজেন্ট তৈরিতে সালফিউরিক অ্যাসিড কাঁচামাল হিসেবে ব্যবহৃত হয়।</li>
+                                <li>পাকস্থলীতে ক্ষরিত হাইড্রোক্লোরিক অ্যাসিড (HCl) খাদ্য হজমে সহায়তা করে ও জীবাণু ধ্বংস করে।</li>
+                                <li>টারটারিক অ্যাসিড বেকিং পাউডারের উপাদান হিসেবে কেক ও পাউরুটি ফোলাতে এবং নাইট্রিক অ্যাসিড ও রাজঅম্ল গহনা পরিষ্কার ও ধাতু বিশুদ্ধকরণে ব্যবহৃত হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">দৈনন্দিন জীবনে ক্ষারকের ব্যবহার</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li>পাকস্থলীর অতিরিক্ত অ্যাসিড প্রশমিত করতে ম্যাগনেসিয়াম হাইড্রোক্সাইড (Mg(OH)<sub>2</sub>) ও অ্যালুমিনিয়াম হাইড্রোক্সাইড (Al(OH)<sub>3</sub>) অ্যান্টাসিড হিসেবে ব্যবহৃত হয়।</li>
+                                <li>চর্বি বা তেলের সাথে স্যাপোনিফিকেশন বিক্রিয়ায় কস্টিক সোডা (NaOH) ও কস্টিক পটাশ (KOH) দিয়ে সাবান তৈরি করা হয়।</li>
+                                <li>অম্লীয় কৃষিজমির উর্বরতা বাড়াতে পোড়াচুন (CaO) ও ক্যালসিয়াম হাইড্রোক্সাইড (Ca(OH)<sub>2</sub>) প্রয়োগ করা হয়।</li>
+                                <li>রান্নাঘর বা বাথরুমের পাইপে জমে থাকা চর্বি ও জৈব ময়লা গলাতে সোডিয়াম হাইড্রোক্সাইড ভিত্তিক ক্লিনার ব্যবহৃত হয়।</li>
+                                <li>ক্যালসিয়াম হাইড্রোক্সাইডের সাথে ক্লোরিন গ্যাস চালনা করে জীবাণুনাশক ব্লিচিং পাউডার তৈরি করা হয়।</li>
+                                <li>পিঁপড়া বা মৌমাছির কামড়ের অ্যাসিডজনিত জ্বালা কমাতে চুন বা বেকিং সোডার প্রলেপ দেওয়া হয়।</li>
+                                <li>বিভিন্ন অগ্নি নির্বাপক ব্যবস্থায় সোডিয়াম বাইকার্বনেট (NaHCO<sub>3</sub>) এবং চিনি ও পানি পরিশোধনে মিল্ক অফ লাইম ব্যবহৃত হয়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: ব্যবহারের সাবধানতা, অ্যাসিডে পানি না ঢালা ও সংরক্ষণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অম্ল ও ক্ষার ব্যবহারে সাবধানতা এবং রাসায়নিক সংরক্ষণ ও পরিষ্কারক</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4">
+                            <strong>দৈনন্দিন জীবনে অম্ল ও ক্ষারের ব্যবহারের সাবধানতা:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>গাঢ় অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>, HCl, HNO<sub>3</sub>) ও গাঢ় ক্ষার (NaOH) অত্যন্ত ক্ষয়কারক হওয়ায় খালি হাতে বা সুরক্ষা ছাড়া স্পর্শ করা উচিত নয়।</li>
+                                <li>অ্যাসিড ও পানির মিশ্রণ তৈরির সময় সর্বদা বেশি পরিমাণ পানিতে ধীরে ধীরে অ্যাসিড ঢালতে হবে; কখনোই অ্যাসিডে পানি ঢালা যাবে না।</li>
+                                <li>ব্যবহারের সময় চোখে গগলস, হাতে রাবারের গ্লাভস এবং গায়ে অ্যাপ্রোন পরা নিরাপদ এবং কাঁচ বা প্রতিরোধক পাত্রে স্পষ্ট লেবেলসহ শিশুদের নাগালের বাইরে সংরক্ষণ করতে হবে।</li>
+                                <li>বোতলের মুখ খোলার সময় মুখ বা চোখ বোতলের সরাসরি সামনে রাখা উচিত নয় এবং অজানা রাসায়নিক তরল শুঁকে বা চেখে দেখা যাবে না।</li>
+                                <li>ত্বকে বা চোখে গাঢ় অ্যাসিড বা ক্ষার লাগলে প্রচুর পরিমাণে ঠান্ডা পানি দিয়ে দীর্ঘক্ষণ ধুয়ে চিকিৎসকের পরামর্শ নিতে হবে; ভুলবশত গিলে ফেললে বমি করানোর চেষ্টা না করে জরুরি ভিত্তিতে হাসপাতালে নিতে হবে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>১. কোনো অ্যাসিডকে পাতলা করতে অ্যাসিডে পানি না ঢেলে পানিতে কেন অ্যাসিড ঢালা হয়?</strong> গাঢ় অ্যাসিড (বিশেষত সালফিউরিক অ্যাসিড) পানিতে দ্রবীভূত হওয়ার প্রক্রিয়াটি অত্যন্ত তাপোৎপাদী (Exothermic), অর্থাৎ এতে প্রচুর পরিমাণে তাপ উৎপন্ন হয়। যদি গাঢ় অ্যাসিডের মধ্যে পানি ঢালা হয়, তবে পানির ঘনত্ব অ্যাসিডের চেয়ে কম হওয়ায় পানি অ্যাসিডের ওপর ভেসে থাকে এবং সংযোগস্থলে হঠাৎ বিপুল তাপ উৎপন্ন হয়ে পানি তাৎক্ষণিকভাবে বাষ্পীভূত হয়ে বিস্ফোরণের মতো অ্যাসিডসহ চারদিকে ছিটকে পড়তে পারে। পক্ষান্তরে, বেশি পরিমাণ পানির মধ্যে ধীরে ধীরে অ্যাসিড ঢেলে নাড়তে থাকলে পানির উচ্চ আপেক্ষিক তাপের কারণে উৎপন্ন তাপ পুরো পানিতে ছড়িয়ে পড়ে শোষিত হয় এবং কোনো দুর্ঘটনা ঘটে না।</p>
+
+                            <p><strong>২. নাইট্রিক অ্যাসিড বাদামি বোতলে রাখা হয় কেন?</strong> গাঢ় নাইট্রিক অ্যাসিড (HNO<sub>3</sub>) একটি আলোক-সংবেদনশীল (Photosensitive) রাসায়নিক যৌগ। সাধারণ স্বচ্ছ কাঁচের বোতলে রাখলে সূর্যের আলো বা তীব্র আলোর উপস্থিতিতে এটি ধীরে ধীরে বিয়োজিত হয়ে বিষাক্ত ও বাদামি বর্ণের নাইট্রোজেন ডাই-অক্সাইড (NO<sub>2</sub>) গ্যাস, পানি ও অক্সিজেন উৎপন্ন করে এবং এর অম্লীয় গুণাগুণ নষ্ট হয়ে যায়:</p>
+                            <div class="chem-rxn">4HNO<sub>3</sub> (l) &xrightarrow;<sup>আলো</sup> 4NO<sub>2</sub> (g)&uarr; + 2H<sub>2</sub>O (l) + O<sub>2</sub> (g)&uarr;</div>
+                            <p>গাঢ় বাদামি বা অ্যাম্বার রঙের কাঁচের বোতল সূর্যের অতিবেগুনি ও ক্ষতিকর আলোকরশ্মিকে ভেতরে প্রবেশ করতে বাধা দেয়, ফলে অ্যাসিডের আলোক-বিয়োজন রোধ হয়।</p>
+
+                            <p><strong>৩. নাইট্রিক অ্যাসিডের ব্যবহারে সতর্কতা:</strong> গাঢ় নাইট্রিক অ্যাসিড (HNO<sub>3</sub>) একাধারে একটি তীব্র অম্ল এবং অত্যন্ত শক্তিশালী জারক পদার্থ। এটি ত্বক বা শরীরের সংস্পর্শে এলে ত্বকের প্রোটিনের সাথে জ্যান্থোপ্রোটিক বিক্রিয়া ঘটিয়ে ত্বক পুড়িয়ে হলুদ বর্ণের ক্ষত ও মারাত্মক রাসায়নিক দগ্ধতা সৃষ্টি করে এবং এর বিষাক্ত বাদামি ধোঁয়া (NO<sub>2</sub>) শ্বাসতন্ত্রের তীব্র প্রদাহ ঘটায়।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">টয়লেট ক্লিনার হিসেবে NaOH ব্যবহার</div>
+                                <p>টয়লেট ক্লিনারের মূল উপাদান হিসেবে তীব্র ক্ষার সোডিয়াম হাইড্রোক্সাইড (NaOH) ব্যবহার করা হয়, কারণ এটি টয়লেট ও বেসিনের পাইপে জমে থাকা চর্বি, তেল, প্রোটিন এবং জৈব ময়লার সাথে বিক্রিয়া করে সাবান ও গ্লিসারিন উৎপন্ন করে (স্যাপোনিফিকেশন বিক্রিয়া)। ফলে জমাট বাঁধা ময়লা গলে পানির সাথে সহজেই ধুয়ে যায় এবং জীবাণু ও দুর্গন্ধ দূর হয়।</p>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">গ্লাস ক্লিনারে অ্যামোনিয়ার ব্যবহার</div>
+                                <p>গ্লাস ক্লিনারের প্রধান সক্রিয় উপাদান হিসেবে অ্যামোনিয়া দ্রবণ বা অ্যামোনিয়াম হাইড্রোক্সাইড (NH<sub>4</sub>OH) ব্যবহৃত হয়। কাঁচের জানালা বা আয়নায় জমে থাকা তেল ও চর্বিজাতীয় ময়লাকে অ্যামোনিয়ার ক্ষারীয় দ্রবণ সহজেই দ্রবীভূত করে এবং অত্যন্ত উদ্বায়ী হওয়ায় কাঁচ মোছার পরপরই দ্রুত বাষ্পীভূত হয়ে বাতাসে মিশে যায়; ফলে কাঁচে কোনো দাগ বা আস্তরণ থাকে না।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: দৈনন্দিন জীবনের মজার রসায়ন ও স্বাস্থ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দৈনন্দিন জীবনের রসায়ন, স্বাস্থ্য ও পাকস্থলীর অ্যাসিডিটি (৪৫, ৪০ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>১. অ্যাসকরবিক অ্যাসিডের কাজ কী? (৪৫তম বিসিএস):</strong> অ্যাসকরবিক অ্যাসিড মূলত ভিটামিন সি (Vitamin C)-এর রাসায়নিক নাম, যা মানবদেহের জন্য একটি অপরিহার্য পুষ্টি উপাদান। এটি দেহের রোগ প্রতিরোধ ক্ষমতা (Immunity) বৃদ্ধি করে এবং সর্দি-কাশি ও সংক্রমণ প্রতিরোধে সহায়তা করে। মানবদেহের ক্ষতস্থান দ্রুত শুকাতে এবং ত্বক, দাঁতের মাড়ি ও রক্তনালির কোলাজেন (Collagen) প্রোটিন গঠনে এটি প্রধান ভূমিকা রাখে। অ্যাসকরবিক অ্যাসিডের অভাবে মারাত্মক স্কার্ভি (Scurvy) রোগ হয়, যার ফলে দাঁতের মাড়ি ফুলে যায় ও রক্ত পড়ে। এছাড়া এটি একটি শক্তিশালী অ্যান্টি-অক্সিডেন্ট হিসেবে কাজ করে এবং খাবার থেকে লৌহ (Iron) শোষণে সাহায্য করে।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>২. মৌমাছি হুল ফোটালে বা পিঁপড়া কামড় দিলে জ্বলে কেন?</strong> মৌমাছি হুল ফোটালে বা লাল পিঁপড়া কামড়ালে এগুলো আমাদের ত্বকের ভেতরে ফরমিক অ্যাসিড বা মিথানয়িক অ্যাসিড (HCOOH) ও অন্যান্য বিষাক্ত রাসায়নিক পদার্থ প্রবেশ করিয়ে দেয়। এই অ্যাসিড ত্বকের কোষ ও স্নায়ুপ্রান্তকে উত্তেজিত করে তীব্র জ্বালাপোড়া ও চুলকানি সৃষ্টি করে। আক্রান্ত স্থানে চুন, বেকিং সোডা বা ক্যালসিয়াম কার্বনেটের মতো মৃদু ক্ষারকীয় পদার্থ লাগালে অ্যাসিড প্রশমিত হয়ে আরাম পাওয়া যায়।</p>
+                            <p><strong>৩. পেঁয়াজ কাটার সময় চোখ জ্বালা করে কেন?</strong> পেঁয়াজের কোষে সালফারযুক্ত অ্যামিনো অ্যাসিড (সালফোক্সাইড) এবং অ্যালিনেজ (Alliinase) নামক এনজাইম থাকে। পেঁয়াজ কাটার সময় কোষগুলো ভেঙে গেলে এনজাইমটি সালফারযুক্ত যৌগের সাথে বিক্রিয়া করে উদ্বায়ী গ্যাস সিন-প্রোপেনথায়াল-এস-অক্সাইড (Syn-propanethial-S-oxide) উৎপন্ন করে। এই গ্যাস চোখের পানির সংস্পর্শে এলে বিক্রিয়া করে সামান্য পরিমাণে সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>) ও সালফেনিক অ্যাসিড তৈরি করে, যা চোখের কর্নিয়া ও স্নায়ুতে তীব্র জ্বালাপোড়া সৃষ্টি করে।</p>
+                            <p><strong>৪. কচু খেয়ে গলা চুলকালে তেঁতুল খেতে হয় কেন?</strong> কচুতে সূক্ষ্ম সুঁচের মতো ক্যালসিয়াম অক্সালেট (CaC<sub>2</sub>O<sub>4</sub>)-এর কেলাস বা র&zwj;্যাফাইড (Raphides) থাকে, যা গলার নরম মিউকাস ঝিল্লিতে বিঁধে গিয়ে চুলকানি সৃষ্টি করে। তেঁতুলে প্রচুর পরিমাণে জৈব অ্যাসিড— বিশেষত টারটারিক অ্যাসিড (C<sub>4</sub>H<sub>6</sub>O<sub>6</sub>) থাকায় তেঁতুল খেলে তা অদ্রবণীয় ক্যালসিয়াম অক্সালেট কেলাসকে আংশিকভাবে দ্রবীভূত ও প্রশমিত করে গলার চুলকানি কমায়।</p>
+                            <p><strong>৫. বিভিন্ন ধরনের ওষুধ তিতা স্বাদযুক্ত হয় কেন?</strong> বিভিন্ন ধরনের ওষুধে সক্রিয় রাসায়নিক উপাদান হিসেবে অ্যালকালয়েড (Alkaloid) ও অন্যান্য জৈব ক্ষারকীয় যৌগ উপস্থিত থাকে, যেগুলোর প্রকৃতি মূলত ক্ষারীয়। ক্ষারকীয় পদার্থের অন্যতম সাধারণ বৈশিষ্ট্য হলো কটু বা তিক্ত স্বাদযুক্ত হওয়া, যা জিহ্বার স্বাদকোরকের তিক্ততা সংবেদী রিসেপ্টরকে উদ্দীপ্ত করে।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">৬. পাকস্থলীতে অ্যাসিডিটি বা অম্লত্ব ও সফট ড্রিংকসের প্রভাব (৪০ ও ৩৬তম বিসিএস)</div>
+                            <p><strong>অ্যাসিডিটি কী:</strong> পাকস্থলীর গ্যাস্ট্রিক গ্রন্থি থেকে স্বাভাবিকের তুলনায় অতিরিক্ত পরিমাণে হাইড্রোক্লোরিক অ্যাসিড (HCl) নিঃসৃত হলে অথবা পাকস্থলী ও খাদ্যনালির সংযোগস্থলের ভালভ দুর্বল হয়ে অ্যাসিড খাদ্যনালিতে উঠে এলে যে অস্বস্তিকর অবস্থার সৃষ্টি হয়, তাকে অ্যাসিডিটি বা অম্লত্ব বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>কারণ ও লক্ষণ:</strong> অনিয়মিত ও দীর্ঘ সময় না খেয়ে থাকা, অতিরিক্ত তেল-মসলাযুক্ত ও ভাজাপোড়া খাবার, ক্যাফেইন, কার্বনেটেড পানীয়, মানসিক চাপ, ধূমপান ও ব্যথানাশক ওষুধের পার্শ্বপ্রতিক্রিয়ায় অ্যাসিডিটি হয়। এর ফলে বুকের মাঝখানে জ্বালাপোড়া (Heartburn), মুখে টক বা তেতো স্বাদ, ঘনঘন টক ঢেকুর ও পেট ফাঁপা দেখা দেয়।</li>
+                                <li><strong>সঠিক খাদ্য নির্বাচন ও প্রতিকার:</strong> আঁশযুক্ত খাবার (ওটস, লাল চাল, শাকসবজি), কলা, আপেল, তরমুজ ও পর্যাপ্ত পানি গ্রহণ উপকারী; অতিরিক্ত ঝাল, চর্বিযুক্ত খাবার, টক ফল, কফি ও সফট ড্রিংকস এড়িয়ে চলা উচিত। ঘুমানোর ২&ndash;৩ ঘণ্টা আগে রাতের খাবার শেষ করা এবং প্রয়োজনে চিকিৎসকের পরামর্শে অ্যান্টাসিড বা ওমিপ্রাজল সেবন করা যেতে পারে।</li>
+                                <li><strong>অতিরিক্ত সফট ড্রিংকস পান করলে পেট ব্যথা হয় কেন? (৩৬তম বিসিএস):</strong> সফট ড্রিংকসে দ্রবীভূত কার্বন ডাই-অক্সাইড (CO<sub>2</sub>) গ্যাস এবং কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>) থাকায় অতিরিক্ত পরিমাণে পান করলে পাকস্থলীতে দ্রুত গ্যাস জমে ও চাপ তৈরি হয়। এতে পেট ফাঁপা বা ব্লোটিং (Bloating) সৃষ্টি হয়ে পাকস্থলীর দেয়ালে টান পড়ে এবং সফট ড্রিংকসের উচ্চ অম্লীয় প্রকৃতি ও অতিরিক্ত চিনি পাকস্থলীর আস্তরণকে উত্তেজিত করে পেটে মোচড়ানো বা ব্যথা সৃষ্টি করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: অ্যাসিডের অপব্যবহারের সামাজিক প্রভাব ও আইন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অ্যাসিডের অপব্যবহারের সামাজিক প্রভাব ও বিদ্যমান আইন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4">
+                            <strong>অ্যাসিডের অপব্যবহারের সামাজিক প্রভাব:</strong> অ্যাসিড নিক্ষেপ বা অ্যাসিডের অপব্যবহার সমাজে চরম অমানবিকতা, শারীরিক পঙ্গুত্ব এবং গভীর মানসিক ট্রমা সৃষ্টি করে। এর ফলে আক্রান্ত ব্যক্তি স্থায়ীভাবে বিকলাঙ্গ বা দৃষ্টিশক্তিহীন হয়ে পড়েন, যা তাঁর স্বাভাবিক জীবনযাপন, শিক্ষা ও কর্মসংস্থানকে মারাত্মকভাবে বাধাগ্রস্ত করে। ভুক্তভোগীর পরিবারও সামাজিক, মানসিক ও অর্থনৈতিক সংকটের মুখে পড়ে এবং অনেক ক্ষেত্রে ভুক্তভোগীকে সামাজিকভাবে একঘরে বা হীনম্মন্যতার শিকার হতে হয়। সামগ্রিকভাবে এটি সমাজে নিরাপত্তাহীনতা বাড়ায়, নারীর চলাফেরার স্বাধীনতা সংকুচিত করে এবং মানবাধিকার লঙ্ঘনের এক ভয়াবহ দৃষ্টান্ত স্থাপন করে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>অ্যাসিডের অপব্যবহার রোধে বিদ্যমান আইন:</strong> বাংলাদেশে অ্যাসিডের অবাধ বেচাকেনা নিয়ন্ত্রণ এবং অ্যাসিড সন্ত্রাস বা অপব্যবহারের কঠোর শাস্তি নিশ্চিত করতে <strong>‘অ্যাসিড নিয়ন্ত্রণ আইন, ২০০২’</strong> প্রণয়ন করা হয়েছে, যা অ্যাসিডের লাইসেন্সিং, সংরক্ষণ, পরিবহন ও অপরাধের বিচার প্রক্রিয়াকে সুনির্দিষ্ট করেছে। এই আইনে অ্যাসিড নিক্ষেপে কারও মৃত্যু ঘটলে সর্বোচ্চ মৃত্যুদণ্ড বা যাবজ্জীবন কারাদণ্ড এবং অঙ্গহানি বা ক্ষতির মাত্রা অনুযায়ী কঠোর কারাদণ্ড ও অর্থদণ্ডের বিধান রাখা হয়েছে। এর আগে নারী ও শিশুর প্রতি সহিংসতা দমনে <strong>‘নারী ও শিশু নির্যাতন (বিশেষ বিধান) আইন, ১৯৯৫’</strong> (পরবর্তীতে যা <strong>নারী ও শিশু নির্যাতন দমন আইন, ২০০০</strong> দ্বারা প্রতিস্থাপিত হয়)-এর আওতায় নারী ও শিশুর ওপর অ্যাসিড নিক্ষেপসহ গুরুতর নির্যাতনের বিরুদ্ধে কঠোর আইনগত ব্যবস্থা নেওয়ার ধারা যুক্ত ছিল। এই আইনগুলোর যথাযথ প্রয়োগ এবং জনসচেতনতা বৃদ্ধির ফলে দেশে অ্যাসিড সন্ত্রাসের হার অনেকাংশে নিয়ন্ত্রণে এসেছে।
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: চতুর্থ অধ্যায়: নির্দেশক, প্রশমন বিক্রিয়া ও যৌগসমূহ</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: pH স্কেল, গুরুত্ব, মাটি ও অম্লবৃষ্টি →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: pH স্কেল, গুরুত্ব, মাটি ও অম্লবৃষ্টি ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: pH স্কেল, গুরুত্ব, মাটি ও অম্লবৃষ্টি</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: pH-এর সংজ্ঞা, স্কেল, গাণিতিক সমস্যা ও পরিমাপ পদ্ধতি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">pH স্কেল, গাণিতিক সমস্যা ও পরিমাপ পদ্ধতি (৪৭, ৪৬, ৪০ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p><strong>pH-এর সংজ্ঞা:</strong> কোনো জলীয় দ্রবণে উপস্থিত হাইড্রোজেন আয়ন (H<sup>+</sup>) বা হাইড্রোনিয়াম আয়ন (H<sub>3</sub>O<sup>+</sup>)-এর মোলার ঘনমাত্রার (mol&middot;L<sup>&minus;1</sup>) ঋণাত্মক লগারিদমকে ওই দ্রবণের pH বলে। গাণিতিকভাবে:</p>
+                            <div class="chem-rxn">pH = &minus;log<sub>10</sub>[H<sup>+</sup>] &nbsp;&nbsp;বা&nbsp;&nbsp; pH = &minus;log<sub>10</sub>[H<sub>3</sub>O<sup>+</sup>]</div>
+                            <p>(সাধারণত ২৫&deg;C তাপমাত্রায় pH স্কেল 0 থেকে 14 পর্যন্ত বিস্তৃত এবং বিশুদ্ধ পানির pH = 7, যা প্রশম নির্দেশ করে।)</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>অ্যাসিড:</strong> ২৫&deg;C তাপমাত্রায় যে সকল জলীয় দ্রবণের pH-এর মান 7-এর কম (অর্থাৎ 0 থেকে 7-এর মধ্যে), তাদেরকে অ্যাসিড বা অম্লীয় দ্রবণ বলে। pH-এর মান যত কম হয়, অ্যাসিডের তীব্রতা তত বেশি হয় (যেমন— খনিজ অ্যাসিড HCl ও H<sub>2</sub>SO<sub>4</sub>-এর pH খুব কম 0&ndash;2, কিন্তু জৈব অ্যাসিড CH<sub>3</sub>COOH ও সাইট্রিক অ্যাসিডের pH তুলনামূলক বেশি 3&ndash;5)।</li>
+                                <li><strong>ক্ষার:</strong> ২৫&deg;C তাপমাত্রায় যে সকল জলীয় দ্রবণের pH-এর মান 7-এর বেশি (অর্থাৎ 7 থেকে 14-এর মধ্যে), তাদেরকে ক্ষার বা ক্ষারীয় দ্রবণ বলে। pH-এর মান যত বেশি হয়, ক্ষারের তীব্রতা তত বেশি হয়।</li>
+                            </ul>
+                        </div>
+
+                        <!-- Diagram 6.1: pH Scale (0 to 14) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: ২৫&deg;C তাপমাত্রায় pH স্কেল (০ থেকে ১৪) — অম্লীয়, প্রশম ও ক্ষারীয় অঞ্চল</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="০ থেকে ১৪ পর্যন্ত pH স্কেলের চিত্র">
+                                <defs>
+                                    <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#dc2626"/>
+                                        <stop offset="25%" stop-color="#f59e0b"/>
+                                        <stop offset="50%" stop-color="#16a34a"/>
+                                        <stop offset="75%" stop-color="#2563eb"/>
+                                        <stop offset="100%" stop-color="#4338ca"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Scale Bar -->
+                                <rect x="40" y="55" width="680" height="32" rx="8" fill="url(#phGrad)" stroke="#1c1917" stroke-width="1.2"/>
+
+                                <!-- Numbers 0 to 14 -->
+                                <g font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">
+                                    <text x="64" y="75">0</text>
+                                    <text x="112" y="75">1</text>
+                                    <text x="161" y="75">2</text>
+                                    <text x="210" y="75">3</text>
+                                    <text x="258" y="75">4</text>
+                                    <text x="307" y="75">5</text>
+                                    <text x="355" y="75">6</text>
+                                    <text x="380" y="75">7</text>
+                                    <text x="428" y="75">8</text>
+                                    <text x="477" y="75">9</text>
+                                    <text x="526" y="75">10</text>
+                                    <text x="574" y="75">11</text>
+                                    <text x="623" y="75">12</text>
+                                    <text x="672" y="75">13</text>
+                                    <text x="704" y="75">14</text>
+                                </g>
+
+                                <!-- Neutral Marker at 7 -->
+                                <line x1="380" y1="36" x2="380" y2="105" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <text x="380" y="26" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">প্রশম (pH = 7, বিশুদ্ধ পানি)</text>
+
+                                <!-- Acidic & Basic Arrows -->
+                                <line x1="360" y1="115" x2="55" y2="115" stroke="#dc2626" stroke-width="2"/>
+                                <polygon points="62,110 50,115 62,120" fill="#dc2626"/>
+                                <text x="205" y="135" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle" font-family="Noto Serif Bengali, serif">&larr; অম্লত্ব বৃদ্ধি পায় (pH &lt; 7)</text>
+
+                                <line x1="400" y1="115" x2="705" y2="115" stroke="#1d4ed8" stroke-width="2"/>
+                                <polygon points="698,110 710,115 698,120" fill="#1d4ed8"/>
+                                <text x="555" y="135" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle" font-family="Noto Serif Bengali, serif">ক্ষারত্ব বৃদ্ধি পায় (pH &gt; 7) &rarr;</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">গাণিতিক সমস্যা (৪০তম বিসিএস): বিশুদ্ধ পানিতে অ্যাসিড যুক্ত করার ফলে যদি হাইড্রোজেন আয়নের ঘনমাত্রা 10 গুণ বৃদ্ধি পায়, তাহলে pH কত হবে?</div>
+                            <p>২৫&deg;C তাপমাত্রায় বিশুদ্ধ পানিতে হাইড্রোজেন আয়নের স্বাভাবিক ঘনমাত্রা: <strong>[H<sup>+</sup>]<sub>প্রাথমিক</sub> = 1.0 &times; 10<sup>&minus;7</sup> mol&middot;L<sup>&minus;1</sup></strong> (যার ফলে প্রাথমিক pH = &minus;log<sub>10</sub>(10<sup>&minus;7</sup>) = 7)।</p>
+                            <p>এখন হাইড্রোজেন আয়নের ঘনমাত্রা 10 গুণ বৃদ্ধি পেলে নতুন ঘনমাত্রা হবে:</p>
+                            <div class="chem-rxn">[H<sup>+</sup>]<sub>নতুন</sub> = 10 &times; (1.0 &times; 10<sup>&minus;7</sup>) mol&middot;L<sup>&minus;1</sup> = 1.0 &times; 10<sup>&minus;6</sup> mol&middot;L<sup>&minus;1</sup><br>অতএব, নতুন pH = &minus;log<sub>10</sub>(1.0 &times; 10<sup>&minus;6</sup>) = 6</div>
+                            <p>সুতরাং, হাইড্রোজেন আয়নের ঘনমাত্রা 10 গুণ বৃদ্ধি পেলে দ্রবণের pH কমে <strong>6</strong> হবে (অর্থাৎ দ্রবণটি সামান্য অম্লীয় হবে)।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">pH পরিমাপ পদ্ধতি ও টাইট্রেশনের মাধ্যমে pH নির্ণয় (৪৬তম বিসিএস):</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সার্বজনীন নির্দেশক (Universal Indicator) পদ্ধতি:</strong> এটি একাধিক নির্দেশকের মিশ্রণ, যা 0 থেকে 14 pH পরিসরে ভিন্ন ভিন্ন pH মানে নির্দিষ্ট বর্ণ ধারণ করে। উৎপন্ন রঙের সাথে প্রমাণ বর্ণ চার্ট (Color Chart) মিলিয়ে আনুমানিক pH মান নির্ণয় করা হয়।</li>
+                                <li><strong>pH পেপার (pH Paper) পদ্ধতি:</strong> সার্বজনীন নির্দেশকে ভেজানো কাগজের ফালি পরীক্ষাধীন দ্রবণে ডোবালে বা দ্রবণের এক ফোঁটা ফেললে রঙ পরিবর্তিত হয়, যা রঙের চার্টের সাথে মিলিয়ে দ্রুত pH মান জানা যায়।</li>
+                                <li><strong>pH মিটার (pH Meter) পদ্ধতি:</strong> এটি সবচেয়ে আধুনিক ও নির্ভুল যান্ত্রিক পদ্ধতি। এতে একটি গ্লাস ইলেকট্রোড ও একটি রেফারেন্স ইলেকট্রোড থাকে, যা দ্রবণের হাইড্রোজেন আয়ন সক্রিয়তার ফলে সৃষ্ট বিভব পার্থক্য পরিমাপ করে ডিজিটাল ডিসপ্লেতে সরাসরি সঠিক pH মান প্রদর্শন করে।</li>
+                                <li><strong>টাইট্রেশনের মাধ্যমে দ্রবণের pH নির্ণয়:</strong> টাইট্রেশন প্রক্রিয়ায় জানা ঘনমাত্রার প্রমাণ অ্যাসিড বা ক্ষারক (টাইট্র্যান্ট) ধীরে ধীরে অজানা দ্রবণে (টাইট্র্যান্ড) যোগ করে সমতুল্য বিন্দু (Equivalence Point) নির্ণয় করা হয়। উপযুক্ত নির্দেশকের বর্ণ পরিবর্তন অথবা টাইট্রেশন চলাকালীন pH মিটার ব্যবহার করে প্রতিটি নির্দিষ্ট আয়তনের দ্রবণ যোগ করার পর pH মান লিপিবদ্ধ করে টাইট্রেশন বক্ররেখা অঙ্কনের মাধ্যমে দ্রবণের pH ও পরিবর্তন নির্ণয় করা যায়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: pH-এর গুরুত্ব, রক্ত ও দাঁতের pH, পানি ও কৃষি মাটি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রত্যহ জীবনে pH-এর গুরুত্ব, পানি বিশুদ্ধতা ও কৃষি মাটি (৫০, ৪৭, ৪১, ৪০ ও ৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. দৈনন্দিন জীবনে pH-এর গুরুত্ব (৪৭তম বিসিএস)</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>মানবদেহ ও ধমনীর রক্তের pH:</strong> মানবদেহের স্বাভাবিক ধমনীর রক্তের pH হলো <strong>7.35 থেকে 7.45 (গড়ে 7.4)</strong>, যা সামান্য ক্ষারীয়। এটি সামান্য পরিবর্তিত হলেও জীবন বিপন্ন হতে পারে; আবার পাকস্থলীর pH (1.5 &ndash; 3.5) খাদ্য হজমে সাহায্য করে।</li>
+                                <li><strong>মুখের pH রক্ষায় টুথপেস্টের ভূমিকা:</strong> খাওয়ার পর মুখে লেগে থাকা শর্করা ব্যাকটেরিয়া ভেঙে অ্যাসিড উৎপন্ন করে, ফলে মুখের pH কমে প্রায় 5.5-এর নিচে নেমে আসে এবং দাঁতের এনামেল (ক্যালসিয়াম ফসফেট) ক্ষয় হতে শুরু করে। মৃদু ক্ষারীয় টুথপেস্ট দিয়ে ব্রাশ করলে প্রশমন বিক্রিয়ার মাধ্যমে ওই অ্যাসিড প্রশমিত হয়ে মুখের pH স্বাভাবিক মাত্রায় ফিরে আসে এবং দাঁত ক্ষয় রোধ হয়।</li>
+                                <li><strong>কৃষি ও জলজ জীবন:</strong> উদ্ভিদের পুষ্টি শোষণ মাটির pH-এর ওপর নির্ভর করে এবং নদী-পুকুরের পানির pH (6.5 &ndash; 8.5) থাকলে মাছ ও জলজ প্রাণী সুস্থভাবে বেঁচে থাকে।</li>
+                                <li><strong>শিল্প ও খাদ্য সংরক্ষণ:</strong> খাদ্য সংরক্ষণ, পানীয় প্রস্তুত, ওষুধের স্থায়িত্ব এবং শিল্পবর্জ্য শোধনে সঠিক pH নিয়ন্ত্রণ অপরিহার্য।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>২. পিএইচ নিয়ন্ত্রণের মাধ্যমে পানির বিশুদ্ধতা নিশ্চিতকরণ (৫০তম বিসিএস):</strong> পানীয় জলের আদর্শ pH সীমা সাধারণত <strong>6.5 থেকে 8.5</strong>। পানির pH অতিরিক্ত কমে গেলে (অম্লীয় হলে) পাইপ থেকে সীসা বা তামার মতো বিষাক্ত ধাতু পানিতে দ্রবীভূত হয়, আর pH অতিরিক্ত বেড়ে গেলে (ক্ষারীয় হলে) পানি কটু স্বাদযুক্ত হয় এবং ক্লোরিন জীবাণুনাশকের কার্যকারিতা কমে যায়। পানি পরিশোধনাগারে অম্লীয় পানিতে চুন (Ca(OH)<sub>2</sub>) বা সোডা অ্যাশ এবং ক্ষারীয় পানিতে লঘু অ্যাসিড বা CO<sub>2</sub> যোগ করে pH আদর্শ সীমায় নিয়ন্ত্রণ করা হয়, যা ক্ষতিকর অণুজীব ধ্বংস ও ভারী ধাতু অধঃক্ষিপ্ত করে পানির বিশুদ্ধতা নিশ্চিত করে।</p>
+                            <p><strong>৩. সালফিউরিক অ্যাসিড যুক্ত শিল্পবর্জ্য জলাশয়ে ফেললে জলজ প্রাণীর বসবাস অনুপযুক্ত হয় কেন? (৪০তম বিসিএস):</strong> শিল্পকারখানার বর্জ্যে থাকা H<sub>2</sub>SO<sub>4</sub> জলাশয়ে পড়লে পানিতে প্রচুর পরিমাণে H<sup>+</sup> আয়ন মুক্ত হয়ে পানির pH দ্রুত কমে তীব্র অম্লীয় পরিবেশ সৃষ্টি করে। এতে মাছ ও জলজ প্রাণীর ফুলকা ও ত্বকের শ্লেষ্মা স্তর ক্ষতিগ্রস্ত হয়ে শ্বাস-প্রশ্বাসে ব্যাঘাত ঘটে; পাশাপাশি পানির অম্লত্ব বৃদ্ধির ফলে তলানির ভারী ধাতু (অ্যালুমিনিয়াম, সীসা, পারদ) দ্রবীভূত হয়ে বিষাক্ত হয়ে ওঠে এবং ফাইটোপ্লাংকটন নষ্ট হয়ে খাদ্যশৃঙ্খল ভেঙে পড়ে।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>৪. মাটির pH-এর গুরুত্ব ও মাটির অম্লত্ব সৃষ্টির কারণ (৪১তম বিসিএস):</strong> বেশিরভাগ ফসলের জন্য আদর্শ মাটির pH হলো <strong>6.0 থেকে 7.5</strong>। মাটির pH অতিরিক্ত কমে গেলে অ্যালুমিনিয়াম বা ম্যাঙ্গানিজের মতো বিষাক্ত আয়নের দ্রাব্যতা বেড়ে শিকড়ের ক্ষতি করে এবং উপকারী ব্যাকটেরিয়ার কার্যকারিতা কমে যায়; আবার pH অতিরিক্ত বেড়ে গেলে লোহা, দস্তা ও ফসফরাস উদ্ভিদ সহজে শোষণ করতে পারে না। অতিরিক্ত বৃষ্টিপাত, অম্লবৃষ্টি, অ্যামোনিয়ামজাতীয় রাসায়নিক সারের দীর্ঘমেয়াদি ব্যবহার এবং জৈব পদার্থের পচনে উৎপন্ন জৈব অ্যাসিডের কারণে মাটিতে অম্লত্ব সৃষ্টি হয়।</p>
+                            <p><strong>৫. কৃষি জমিতে অ্যাসিড-ক্ষার, চুনাপাথর ও লবণাক্ত মাটি চাষাবাদের আওতায় আনা (৩৮ ও ৩৭তম বিসিএস):</strong> অতিরিক্ত অম্লীয় মাটিতে ক্ষারকীয় চুন (CaO), কলিচুন (Ca(OH)<sub>2</sub>) বা চুনাপাথর (CaCO<sub>3</sub>) প্রয়োগ করলে তা মাটির অতিরিক্ত অ্যাসিডের সাথে প্রশমন বিক্রিয়া ঘটিয়ে মাটির pH আদর্শ মাত্রায় ফিরিয়ে আনে:</p>
+                            <div class="chem-rxn">CaCO<sub>3</sub> (s) + 2H<sup>+</sup> (aq) &longrightarrow; Ca<sup>2+</sup> (aq) + H<sub>2</sub>O (l) + CO<sub>2</sub> (g)&uarr;</div>
+                            <p>অপরদিকে, অতিরিক্ত ক্ষারীয় বা লবণাক্ত মাটিকে শস্য চাষাবাদের আওতায় আনতে জিপসাম (CaSO<sub>4</sub>&middot;2H<sub>2</sub>O) বা সালফারজাতীয় অম্লীয় সংশোধক প্রয়োগ, সুষ্ঠু নিষ্কাশন ব্যবস্থার মাধ্যমে সেচ দিয়ে অতিরিক্ত লবণ ধুয়ে ফেলা (Leaching), জৈব সার ব্যবহার এবং লবণসহিষ্ণু ফসলের জাত চাষ করা হয়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: অম্লবৃষ্টির কারণ ও ক্ষতিকর প্রতিক্রিয়া -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অম্লবৃষ্টির কারণ ও ক্ষতিকর প্রতিক্রিয়া (৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>অম্লবৃষ্টি (Acid Rain):</strong> স্বাভাবিক বৃষ্টির পানিতে বায়ুমণ্ডলের কার্বন ডাই-অক্সাইড দ্রবীভূত থাকায় এর pH প্রায় 5.6 হয়। যখন বৃষ্টির পানির pH <strong>5.6-এর নিচে</strong> নেমে আসে, তখন তাকে অম্লবৃষ্টি বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সালফার ডাই-অক্সাইড (SO<sub>2</sub>) নিঃসরণ:</strong> কয়লা ও পেট্রোলিয়ামভিত্তিক বিদ্যুৎকেন্দ্র ও কলকারখানা থেকে নির্গত SO<sub>2</sub> বায়ুর অক্সিজেন ও জলীয় বাষ্পের সাথে বিক্রিয়া করে সালফিউরিক অ্যাসিড (H<sub>2</sub>SO<sub>4</sub>) গঠন করে।</li>
+                                <li><strong>নাইট্রোজেনের অক্সাইড (NO<sub>x</sub>) নিঃসরণ:</strong> মোটরযান, শিল্পকারখানা ও বজ্রপাতের সময় উৎপন্ন নাইট্রোজেনের অক্সাইড বায়ুমণ্ডলে জলীয় বাষ্প ও অক্সিজেনের সাথে বিক্রিয়া করে নাইট্রিক অ্যাসিড (HNO<sub>3</sub>) উৎপন্ন করে।</li>
+                                <li><strong>অ্যাসিড কণার অবতরণ:</strong> বায়ুমণ্ডলে গঠিত এই H<sub>2</sub>SO<sub>4</sub> ও HNO<sub>3</sub> বৃষ্টির ফোঁটার সাথে মিশে ভূপৃষ্ঠে নেমে এলে অম্লবৃষ্টি ঘটে।</li>
+                            </ul>
+                            <div class="chem-rxn">2SO<sub>2</sub> + O<sub>2</sub> + 2H<sub>2</sub>O &longrightarrow; 2H<sub>2</sub>SO<sub>4</sub> &nbsp;&nbsp;|&nbsp;&nbsp; 4NO<sub>2</sub> + O<sub>2</sub> + 2H<sub>2</sub>O &longrightarrow; 4HNO<sub>3</sub></div>
+                        </div>
+
+                        <!-- Diagram 6.2: Acid Rain Formation -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.২: বায়ুমণ্ডলে SO<sub>2</sub> ও NO<sub>x</sub> গ্যাস থেকে অম্লবৃষ্টি (H<sub>2</sub>SO<sub>4</sub> ও HNO<sub>3</sub>) সৃষ্টির প্রক্রিয়া</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="অম্লবৃষ্টি সৃষ্টির চিত্র">
+                                <!-- Factory & Vehicle Sources -->
+                                <rect x="45" y="105" width="90" height="45" rx="4" fill="#78716c"/>
+                                <rect x="65" y="75" width="18" height="30" fill="#57534e"/>
+                                <text x="45" y="164" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">কলকারখানা ও যানবাহন</text>
+
+                                <!-- Arrows Rising -->
+                                <line x1="90" y1="70" x2="175" y2="38" stroke="#dc2626" stroke-width="2"/>
+                                <polygon points="168,35 180,36 172,44" fill="#dc2626"/>
+                                <text x="85" y="45" font-size="11" font-weight="bold" fill="#dc2626">SO₂, NOₓ গ্যাস</text>
+
+                                <!-- Cloud -->
+                                <ellipse cx="345" cy="42" rx="135" ry="26" fill="#e7e5e4" stroke="#57534e" stroke-width="1.8"/>
+                                <text x="345" y="39" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">মেঘের জলীয় বাষ্প (H₂O) + O₂</text>
+                                <text x="345" y="55" font-size="11" font-weight="bold" fill="#b45309" text-anchor="middle">H₂SO₄ ও HNO₃ গঠন</text>
+
+                                <!-- Acid Rain Drops -->
+                                <line x1="275" y1="72" x2="255" y2="115" stroke="#1d4ed8" stroke-dasharray="4,3" stroke-width="2"/>
+                                <line x1="345" y1="72" x2="325" y2="115" stroke="#1d4ed8" stroke-dasharray="4,3" stroke-width="2"/>
+                                <line x1="415" y1="72" x2="395" y2="115" stroke="#1d4ed8" stroke-dasharray="4,3" stroke-width="2"/>
+                                <text x="330" y="135" font-size="11" font-weight="bold" fill="#1d4ed8" text-anchor="middle" font-family="Noto Serif Bengali, serif">অম্লবৃষ্টি (pH &lt; 5.6)</text>
+
+                                <!-- Impact Box -->
+                                <rect x="505" y="32" width="215" height="115" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                                <text x="518" y="54" font-size="11" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">ক্ষতিকর প্রভাবসমূহ:</text>
+                                <text x="518" y="74" font-size="10.5" fill="#1c1917" font-family="Noto Serif Bengali, serif">&bull; বনভূমি ও ফসলের ক্ষতি</text>
+                                <text x="518" y="93" font-size="10.5" fill="#1c1917" font-family="Noto Serif Bengali, serif">&bull; জলাশয়ের মাছ ও জীববৈচিত্র্য ধ্বংস</text>
+                                <text x="518" y="112" font-size="10.5" fill="#1c1917" font-family="Noto Serif Bengali, serif">&bull; মার্বেল স্থাপত্য ও ধাতব কাঠামোর ক্ষয়</text>
+                                <text x="518" y="131" font-size="10.5" fill="#1c1917" font-family="Noto Serif Bengali, serif">&bull; মাটির উর্বরতা ও অনুজীব নষ্ট</text>
+                            </svg>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4">
+                            <strong>অম্লবৃষ্টির ক্ষতিকর প্রতিক্রিয়া:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>গাছের পাতার কিউটিকল ও ক্লোরোফিল নষ্ট করে সালোকসংশ্লেষণ কমিয়ে দেয় ও বনভূমি ধ্বংস করে।</li>
+                                <li>মাটির pH কমিয়ে উপকারী অনুজীব ধ্বংস করে, প্রয়োজনীয় পুষ্টি উপাদান (Ca, Mg) ধুয়ে নিয়ে যায় এবং বিষাক্ত অ্যালুমিনিয়াম আয়ন মুক্ত করে শিকড়ের ক্ষতি করে।</li>
+                                <li>নদী, খাল ও হ্রদের পানিকে অম্লীয় করে মাছ, ব্যাঙ ও জলজ জীবের ডিম ও পোনা নষ্ট করে জীববৈচিত্র্য কমিয়ে দেয়।</li>
+                                <li>চুনাপাথর বা মার্বেল পাথর (CaCO<sub>3</sub>) দিয়ে তৈরি ভবন ও ভাস্কর্য অ্যাসিডের সাথে বিক্রিয়া করে ক্ষয়প্রাপ্ত হয়; লোহা ও ইস্পাতের সেতু বা পাইপের ক্ষয় ত্বরান্বিত হয় এবং শ্বাসতন্ত্রের রোগ বাড়ে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পঞ্চম অধ্যায়: দৈনন্দিন জীবনে ব্যবহার, সতর্কতা ও সামাজিক প্রভাব</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সপ্তম অধ্যায়: বাফার দ্রবণ ও ক্রিয়াকৌশল →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: বাফার দ্রবণ ও ক্রিয়াকৌশল ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সপ্তম অধ্যায়: বাফার দ্রবণ ও ক্রিয়াকৌশল</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: বাফার দ্রবণ, বৈশিষ্ট্য ও প্রকারভেদ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বাফার দ্রবণ, প্রধান বৈশিষ্ট্য ও প্রকারভেদ (৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>বাফার দ্রবণ (Buffer Solution):</strong> যে দ্রবণে সামান্য পরিমাণে তীব্র অ্যাসিড বা তীব্র ক্ষার যোগ করলে অথবা দ্রবণটিকে লঘু করলেও দ্রবণের pH মানের কোনো উল্লেখযোগ্য পরিবর্তন ঘটে না, অর্থাৎ pH মান প্রায় অপরিবর্তিত থাকে, তাকে বাফার দ্রবণ বলে। বাফার দ্রবণ মূলত একটি দুর্বল অম্ল ও তার অনুবন্ধী ক্ষারকের লবণ অথবা একটি দুর্বল ক্ষারক ও তার অনুবন্ধী অম্লের লবণের মিশ্রণ। দ্রবণের pH মান স্থির রাখার এই ক্ষমতাকে <strong>বাফার ক্ষমতা</strong> বলে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>বাফার দ্রবণের প্রধান বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>স্থির pH মান:</strong> প্রতিটি বাফার দ্রবণের একটি সুনির্দিষ্ট ও স্থির pH মান থাকে।</li>
+                                <li><strong>অ্যাসিড ও ক্ষার প্রতিরোধ ক্ষমতা:</strong> এতে সামান্য পরিমাণ শক্তিশালী অ্যাসিড বা ক্ষার যোগ করলেও pH-এর মান প্রায় অপরিবর্তিত থাকে।</li>
+                                <li><strong>লঘুকরণে অপরিবর্তিত থাকা:</strong> বাফার দ্রবণে পানি যোগ করে লঘু করলেও এর pH মানের কোনো পরিবর্তন হয় না।</li>
+                                <li><strong>দীর্ঘস্থায়ী স্থায়িত্ব:</strong> দীর্ঘদিন রেখে দিলেও বাফার দ্রবণের pH মান সহজে পরিবর্তিত হয় না।</li>
+                                <li><strong>সংরক্ষিত অম্লত্ব বা ক্ষারত্ব:</strong> বাফার দ্রবণে সংরক্ষিত অম্লত্ব ও সংরক্ষিত ক্ষারত্ব উভয়ই বিদ্যমান থাকে, যা বাইরে থেকে যোগ করা H<sup>+</sup> বা OH<sup>&minus;</sup> আয়নকে প্রশমিত করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. অম্লীয় বাফার দ্রবণ (Acidic Buffer)</div>
+                                <p>একটি দুর্বল অ্যাসিড এবং ওই দুর্বল অ্যাসিডের সাথে তীব্র ক্ষারের বিক্রিয়ায় উৎপন্ন লবণের জলীয় দ্রবণকে অম্লীয় বাফার দ্রবণ বলে (এর pH সাধারণত 7-এর কম হয়)।</p>
+                                <p><strong>উদাহরণ:</strong> ইথানয়িক অ্যাসিড (CH<sub>3</sub>COOH) ও সোডিয়াম ইথানয়েট (CH<sub>3</sub>COONa)-এর মিশ্রণ; অথবা কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>) ও সোডিয়াম বাইকার্বনেট (NaHCO<sub>3</sub>)-এর মিশ্রণ।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">২. ক্ষারীয় বাফার দ্রবণ (Basic Buffer)</div>
+                                <p>একটি দুর্বল ক্ষার এবং ওই দুর্বল ক্ষারের সাথে তীব্র অ্যাসিডের বিক্রিয়ায় উৎপন্ন লবণের জলীয় দ্রবণকে ক্ষারীয় বাফার দ্রবণ বলে (এর pH সাধারণত 7-এর বেশি হয়)।</p>
+                                <p><strong>উদাহরণ:</strong> অ্যামোনিয়াম হাইড্রোক্সাইড (NH<sub>4</sub>OH) ও অ্যামোনিয়াম ক্লোরাইড (NH<sub>4</sub>Cl)-এর মিশ্রণ।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: অম্লীয় বাফার ও CH3COOH + CH3COONa-এর ক্রিয়াকৌশল -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অম্লীয় বাফার ও CH<sub>3</sub>COOH + CH<sub>3</sub>COONa দ্রবণের বাফার ক্রিয়াকৌশল (৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>অম্লীয় বাফার দ্রবণের সাধারণ ক্রিয়াকৌশল (HA + NaA):</strong> একটি দুর্বল জৈব অ্যাসিড (HA) জলীয় দ্রবণে সামান্য পরিমাণে বিয়োজিত হয়ে সাম্যাবস্থায় থাকে, কিন্তু তীব্র ক্ষারের সাথে ওই অ্যাসিডের লবণ (NaA) সম্পূর্ণরূপে বিয়োজিত হয়ে প্রচুর পরিমাণে অ্যানায়ন (A<sup>&minus;</sup>) উৎপন্ন করে:</p>
+                            <div class="chem-rxn">HA &#8652; H<sup>+</sup> + A<sup>&minus;</sup> &nbsp;&nbsp;|&nbsp;&nbsp; NaA &longrightarrow; Na<sup>+</sup> + A<sup>&minus;</sup></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সামান্য তীব্র অ্যাসিড (H<sup>+</sup>) যোগ করলে:</strong> লবণের অতিরিক্ত অ্যানায়ন (A<sup>&minus;</sup>) আগত H<sup>+</sup> আয়নের সাথে যুক্ত হয়ে অবিয়োজিত দুর্বল অ্যাসিড (HA) গঠন করে (<strong>H<sup>+</sup> + A<sup>&minus;</sup> &rarr; HA</strong>); ফলে মুক্ত H<sup>+</sup> বাড়তে পারে না এবং pH অপরিবর্তিত থাকে।</li>
+                                <li><strong>সামান্য তীব্র ক্ষার (OH<sup>&minus;</sup>) যোগ করলে:</strong> অবিয়োজিত দুর্বল অ্যাসিড (HA) আগত OH<sup>&minus;</sup> আয়নের সাথে বিক্রিয়া করে পানি ও অ্যানায়ন উৎপন্ন করে (<strong>HA + OH<sup>&minus;</sup> &rarr; H<sub>2</sub>O + A<sup>&minus;</sup></strong>); ফলে অতিরিক্ত OH<sup>&minus;</sup> প্রশমিত হয় এবং pH স্থির থাকে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">CH<sub>3</sub>COOH এবং CH<sub>3</sub>COONa-এর সমমোলার দ্রবণ কীভাবে বাফার হিসেবে কাজ করে?</div>
+                            <p>ইথানয়িক অ্যাসিড (CH<sub>3</sub>COOH) একটি দুর্বল অ্যাসিড এবং সোডিয়াম ইথানয়েট (CH<sub>3</sub>COONa) একটি তীব্র তড়িৎ বিশ্লেষ্য লবণ। এদের সমমোলার মিশ্রণে দুর্বল অ্যাসিডটি আংশিকভাবে বিয়োজিত হয়ে সাম্যাবস্থায় থাকে এবং লবণটি সম্পূর্ণরূপে বিয়োজিত হয়ে প্রচুর পরিমাণে ইথানয়েট আয়ন (CH<sub>3</sub>COO<sup>&minus;</sup>) তৈরি করে:</p>
+                            <div class="chem-rxn">CH<sub>3</sub>COOH (aq) &#8652; CH<sub>3</sub>COO<sup>&minus;</sup> (aq) + H<sup>+</sup> (aq)<br>CH<sub>3</sub>COONa (aq) &longrightarrow; CH<sub>3</sub>COO<sup>&minus;</sup> (aq) + Na<sup>+</sup> (aq)</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>তীব্র অ্যাসিড (যেমন— HCl) যোগ করলে:</strong> দ্রবণে H<sup>+</sup> আয়ন বৃদ্ধি পেলে লবণ থেকে প্রাপ্ত অতিরিক্ত ইথানয়েট আয়ন (CH<sub>3</sub>COO<sup>&minus;</sup>) আগত H<sup>+</sup> আয়নের সাথে যুক্ত হয়ে অবিয়োজিত দুর্বল CH<sub>3</sub>COOH অণু গঠন করে। যেহেতু উৎপন্ন CH<sub>3</sub>COOH অতি সামান্য বিয়োজিত হয়, তাই দ্রবণে মুক্ত H<sup>+</sup> আয়নের ঘনমাত্রা অপরিবর্তিত থাকে এবং pH কমে না:
+                                    <div class="chem-rxn">CH<sub>3</sub>COO<sup>&minus;</sup> (aq) + H<sup>+</sup> (aq) &longrightarrow; CH<sub>3</sub>COOH (aq)</div>
+                                </li>
+                                <li><strong>তীব্র ক্ষার (যেমন— NaOH) যোগ করলে:</strong> দ্রবণে উৎপন্ন OH<sup>&minus;</sup> আয়ন অবিয়োজিত CH<sub>3</sub>COOH-এর সাথে বিক্রিয়া করে পানি ও ইথানয়েট আয়ন তৈরি করে; ফলে আগত OH<sup>&minus;</sup> আয়ন সম্পূর্ণরূপে প্রশমিত হয়ে পানিতে পরিণত হয় এবং দ্রবণের pH বৃদ্ধি পায় না:
+                                    <div class="chem-rxn">CH<sub>3</sub>COOH (aq) + OH<sup>&minus;</sup> (aq) &longrightarrow; CH<sub>3</sub>COO<sup>&minus;</sup> (aq) + H<sub>2</sub>O (l)</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Diagram 7.1: Acetate Buffer Mechanism -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৭.১: অ্যাসিটেট বাফার দ্রবণে (CH<sub>3</sub>COOH + CH<sub>3</sub>COONa) অতিরিক্ত H<sup>+</sup> ও OH<sup>&minus;</sup> আয়ন প্রশমনের ক্রিয়াকৌশল</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="বাফার দ্রবণের ক্রিয়াকৌশল চিত্র">
+                                <!-- Left Box: Adding Acid -->
+                                <rect x="25" y="25" width="225" height="125" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.8"/>
+                                <text x="137" y="48" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">তীব্র অ্যাসিড (H⁺) যোগ করলে</text>
+                                <text x="137" y="74" font-size="11" fill="#1c1917" text-anchor="middle">CH₃COO⁻ + H⁺ &rarr; CH₃COOH</text>
+                                <text x="137" y="98" font-size="10.5" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">অবিয়োজিত দুর্বল অ্যাসিড গঠিত হয়</text>
+                                <text x="137" y="125" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">&there4; pH মান অপরিবর্তিত থাকে</text>
+
+                                <!-- Center Box: Buffer Reservoir -->
+                                <rect x="275" y="20" width="210" height="135" rx="12" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.2"/>
+                                <text x="380" y="46" font-size="12" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">অম্লীয় বাফার দ্রবণ</text>
+                                <text x="380" y="72" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle">CH₃COOH (সংরক্ষিত অম্ল)</text>
+                                <text x="380" y="92" font-size="12" font-weight="bold" fill="#0f4c3a" text-anchor="middle">+</text>
+                                <text x="380" y="112" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle">CH₃COO⁻ (সংরক্ষিত ক্ষারক)</text>
+                                <text x="380" y="138" font-size="10.5" font-weight="bold" fill="#b45309" text-anchor="middle" font-family="Noto Serif Bengali, serif">স্থির pH বজায় রাখে</text>
+
+                                <!-- Right Box: Adding Base -->
+                                <rect x="510" y="25" width="225" height="125" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.8"/>
+                                <text x="622" y="48" font-size="11.5" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">তীব্র ক্ষার (OH⁻) যোগ করলে</text>
+                                <text x="622" y="74" font-size="11" fill="#1c1917" text-anchor="middle">CH₃COOH + OH⁻ &rarr; CH₃COO⁻ + H₂O</text>
+                                <text x="622" y="98" font-size="10.5" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">অতিরিক্ত OH⁻ প্রশমিত হয়ে পানি হয়</text>
+                                <text x="622" y="125" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">&there4; pH মান অপরিবর্তিত থাকে</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: মানবদেহের রক্তে বাফার ক্রিয়া -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মানবদেহের রক্তে বাফার ক্রিয়া</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p>মানবদেহের রক্ত একটি অত্যন্ত কার্যকর প্রাকৃতিক বাফার দ্রবণ, যার স্বাভাবিক pH মান <strong>7.35 থেকে 7.45 (গড়ে 7.4)</strong>-এর মধ্যে সীমাবদ্ধ থাকে। রক্তে প্রধানত <strong>কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>) ও বাইকার্বনেট আয়ন (HCO<sub>3</sub><sup>&minus;</sup>)</strong> বাফার তন্ত্র হিসেবে কাজ করে:</p>
+                            <div class="chem-rxn">H<sub>2</sub>CO<sub>3</sub> (aq) &#8652; H<sup>+</sup> (aq) + HCO<sub>3</sub><sup>&minus;</sup> (aq)</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>রক্তে অ্যাসিড (H<sup>+</sup>) প্রবেশ করলে:</strong> বিপাকীয় ক্রিয়ার ফলে রক্তে কোনো অ্যাসিড প্রবেশ করলে রক্তের বাইকার্বনেট আয়ন (HCO<sub>3</sub><sup>&minus;</sup>) সেই অতিরিক্ত H<sup>+</sup> আয়ন গ্রহণ করে দুর্বল কার্বনিক অ্যাসিড গঠন করে, যা পরবর্তীতে ভেঙে পানি ও কার্বন ডাই-অক্সাইড হয়ে নিঃশ্বাসের সাথে বেরিয়ে যায়:
+                                    <div class="chem-rxn">HCO<sub>3</sub><sup>&minus;</sup> (aq) + H<sup>+</sup> (aq) &longrightarrow; H<sub>2</sub>CO<sub>3</sub> (aq) &longrightarrow; H<sub>2</sub>O (l) + CO<sub>2</sub> (g)&uarr;</div>
+                                </li>
+                                <li><strong>রক্তে ক্ষারীয় উপাদান (OH<sup>&minus;</sup>) প্রবেশ করলে:</strong> রক্তে কোনো ক্ষারীয় উপাদান প্রবেশ করলে রক্তের কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>) আগত OH<sup>&minus;</sup> আয়নকে প্রশমিত করে বাইকার্বনেট আয়ন ও পানি উৎপন্ন করে:
+                                    <div class="chem-rxn">H<sub>2</sub>CO<sub>3</sub> (aq) + OH<sup>&minus;</sup> (aq) &longrightarrow; HCO<sub>3</sub><sup>&minus;</sup> (aq) + H<sub>2</sub>O (l)</div>
+                                </li>
+                            </ul>
+                            <p>এই স্বয়ংক্রিয় বাফার ক্রিয়ার ফলে রক্তে সামান্য পরিমাণ অ্যাসিড বা ক্ষার যুক্ত হলেও রক্তের pH মানের কোনো উল্লেখযোগ্য পরিবর্তন ঘটে না, বরং তা 7.4-এর কাছাকাছি স্থির থাকে।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ষষ্ঠ অধ্যায়: pH স্কেল, গুরুত্ব, মাটি ও অম্লবৃষ্টি</button>
+                <button onclick="switchTab(8)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: অষ্টম অধ্যায়: লবণ, প্রকারভেদ ও শিল্প-দৈনন্দিন ব্যবহার →</button>
+            </div>
+        </section>
+
+        <!-- ========== অষ্টম অধ্যায়: লবণ, প্রকারভেদ ও শিল্প-দৈনন্দিন ব্যবহার ========== -->
+        <section id="tab-8" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">অষ্টম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • অম্ল, ক্ষারক ও লবণ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">অষ্টম অধ্যায়: লবণ, প্রকারভেদ ও শিল্প-দৈনন্দিন ব্যবহার</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: লবণ, বৈশিষ্ট্য ও প্রকারভেদ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">লবণ, সাধারণ বৈশিষ্ট্য ও লবণের প্রকারভেদ (৪৭ ও ৪৩তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>লবণ (Salt):</strong> অ্যাসিড ও ক্ষারকের প্রশমন বিক্রিয়ার ফলে অ্যাসিডের প্রতিস্থাপনীয় হাইড্রোজেন পরমাণু (H<sup>+</sup>) ধাতব আয়ন বা ধাতুর মতো আচরণকারী মূলক (যেমন— NH<sub>4</sub><sup>+</sup>) দ্বারা সম্পূর্ণ বা আংশিকভাবে প্রতিস্থাপিত হয়ে যে আয়নিক যৌগ গঠিত হয়, তাকে লবণ বলে। যেমন— সোডিয়াম ক্লোরাইড (NaCl), কপার সালফেট (CuSO<sub>4</sub>), সোডিয়াম বাইকার্বনেট (NaHCO<sub>3</sub>) ইত্যাদি।</p>
+                            <div class="chem-rxn">HCl (aq) + NaOH (aq) &longrightarrow; NaCl (aq) + H<sub>2</sub>O (l)</div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>লবণের সাধারণ বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>লবণ সাধারণত ধনাত্মক আয়ন (ক্যাটায়ন) ও ঋণাত্মক আয়ন (অ্যানায়ন) দ্বারা গঠিত স্ফটিকাকার আয়নিক যৌগ।</li>
+                                <li>আয়নগুলোর মধ্যে শক্তিশালী স্থিরতড়িৎ আকর্ষণ বল থাকায় লবণের গলনাঙ্ক ও স্ফুটনাঙ্ক সাধারণত খুব উচ্চ হয়।</li>
+                                <li>অধিকাংশ লবণ পানিতে দ্রবণীয় (তবে কিছু লবণ, যেমন— AgCl বা BaSO<sub>4</sub>, পানিতে অদ্রবণীয় বা স্বল্প দ্রবণীয়)।</li>
+                                <li>কঠিন অবস্থায় লবণের আয়নগুলো আবদ্ধ থাকায় এটি তড়িৎ পরিবহন করে না, কিন্তু গলিত বা জলীয় দ্রবণ অবস্থায় মুক্ত আয়ন থাকায় তড়িৎ সুপরিবাহী হয়।</li>
+                                <li>প্রশম লবণের জলীয় দ্রবণ নীল বা লাল লিটমাসের কোনো রঙ পরিবর্তন করে না; তবে অম্লীয় লবণ নীল লিটমাসকে লাল এবং ক্ষারীয় লবণ লাল লিটমাসকে নীল করতে পারে।</li>
+                            </ul>
+                        </div>
+
+                        <!-- 4 Types of Salts in 2x2 Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. প্রশম বা সাধারণ লবণ (Neutral Salt)</div>
+                                <p>অ্যাসিডের সকল প্রতিস্থাপনীয় হাইড্রোজেন পরমাণু প্রতিস্থাপিত হয়ে যে লবণ তৈরি হয় এবং যার জলীয় দ্রবণ সাধারণত প্রশম থাকে।</p>
+                                <p><strong>উদাহরণ:</strong> সোডিয়াম ক্লোরাইড (NaCl), পটাশিয়াম নাইট্রেট (KNO<sub>3</sub>), সোডিয়াম সালফেট (Na<sub>2</sub>SO<sub>4</sub>), ক্যালসিয়াম কার্বনেট (CaCO<sub>3</sub>)।</p>
+                            </div>
+
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">২. অম্লীয় লবণ (Acidic Salt)</div>
+                                <p>বহুক্ষারকীয় অ্যাসিডের (H<sub>2</sub>SO<sub>4</sub>, H<sub>3</sub>PO<sub>4</sub>, H<sub>2</sub>CO<sub>3</sub>) আংশিক প্রতিস্থাপনের ফলে যে লবণে প্রতিস্থাপনীয় হাইড্রোজেন পরমাণু অবশিষ্ট থাকে।</p>
+                                <p><strong>উদাহরণ:</strong> সোডিয়াম বাইসালফেট (NaHSO<sub>4</sub>), সোডিয়াম বাইকার্বনেট (NaHCO<sub>3</sub> — দ্রষ্টব্য: রাসায়নিকভাবে অম্লীয় লবণ হলেও এর জলীয় দ্রবণ মৃদু ক্ষারীয় আচরণ করে), সোডিয়াম ডাইহাইড্রোজেন ফসফেট (NaH<sub>2</sub>PO<sub>4</sub>)।</p>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">৩. ক্ষারীয় লবণ (Basic Salt)</div>
+                                <p>বহু-অম্লীয় ক্ষারকের অসম্পূর্ণ প্রশমনের ফলে যে লবণে এক বা একাধিক হাইড্রোক্সিল মূলক (&minus;OH) বা অক্সাইড আয়ন যুক্ত থাকে এবং যা জলীয় দ্রবণে ক্ষারীয় ধর্ম প্রদর্শন করে।</p>
+                                <p><strong>উদাহরণ:</strong> বেসিক কপার কার্বনেট (CuCO<sub>3</sub>&middot;Cu(OH)<sub>2</sub>), বেসিক লেড ক্লোরাইড (Pb(OH)Cl), বেসিক জিংক ক্লোরাইড (Zn(OH)Cl)।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">৪. যুগ্ম বা দ্বি-লবণ (Double Salt)</div>
+                                <p>দুটি ভিন্ন লবণের নির্দিষ্ট আনুপাতিক মিশ্রণের জলীয় দ্রবণকে বাষ্পীভূত করলে যে স্ফটিকাকার লবণ গঠিত হয়, যা জলীয় দ্রবণে নিজ নিজ আয়নসমূহে সম্পূর্ণরূপে বিয়োজিত হয়।</p>
+                                <p><strong>উদাহরণ:</strong> পটাশ অ্যালাম বা ফিটকিরি (K<sub>2</sub>SO<sub>4</sub>&middot;Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>&middot;24H<sub>2</sub>O) এবং মোর লবণ (FeSO<sub>4</sub>&middot;(NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>&middot;6H<sub>2</sub>O)।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">সোডিয়াম কার্বনেট একটি সাধারণ লবণ, তবুও এর জলীয় দ্রবণ ক্ষারীয় কেন?</div>
+                            <p>সোডিয়াম কার্বনেট (Na<sub>2</sub>CO<sub>3</sub>) একটি তীব্র ক্ষার সোডিয়াম হাইড্রোক্সাইড (NaOH) এবং একটি দুর্বল অ্যাসিড কার্বনিক অ্যাসিড (H<sub>2</sub>CO<sub>3</sub>)-এর বিক্রিয়ায় উৎপন্ন সাধারণ লবণ। কিন্তু এটি পানিতে দ্রবীভূত হলে এর লবণ আর্দ্রবিশ্লেষণ (Salt Hydrolysis) ঘটে:</p>
+                            <div class="chem-rxn">Na<sub>2</sub>CO<sub>3</sub> (s) + 2H<sub>2</sub>O (l) &#8652; 2NaOH (aq) + H<sub>2</sub>CO<sub>3</sub> (aq)</div>
+                            <p>জলীয় দ্রবণে তীব্র ক্ষার NaOH সম্পূর্ণরূপে বিয়োজিত হয়ে প্রচুর পরিমাণে মুক্ত হাইড্রোক্সাইড আয়ন (OH<sup>&minus;</sup>) উৎপন্ন করে, কিন্তু দুর্বল অ্যাসিড H<sub>2</sub>CO<sub>3</sub> অতি সামান্য বিয়োজিত হওয়ায় মুক্ত H<sup>+</sup> আয়ন খুব কম থাকে। ফলে দ্রবণে [OH<sup>&minus;</sup>] &gt; [H<sup>+</sup>] হওয়ায় এর জলীয় দ্রবণ ক্ষারীয় হয় এবং লাল লিটমাসকে নীল করে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: খাবার লবণ প্রস্তুতি, ভেজাল, বর্ষাকালে ভেজা ও আয়োডিন যুক্তকরণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খাবার লবণ প্রস্তুতি, আয়োডিন যুক্তকরণ, ভেজাল ও বর্ষাকালে ভিজে যাওয়ার কারণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. সমুদ্রের পানি থেকে কীভাবে খাবার উপযোগী সাধারণ লবণ প্রস্তুত করা হয়?</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সোলার ইভাপোরেশন বা বাষ্পীভবন:</strong> উপকূলীয় অঞ্চলে সমুদ্রের পানি বাঁধ বা প্যানের মাধ্যমে অগভীর লবণচাষের মাঠে আটকে রাখা হয়। সূর্যের তাপ ও বাতাসে ধীরে ধীরে পানি বাষ্পীভূত হয়ে ঘনীভূত ব্রাইন দ্রবণ তৈরি করে এবং অপরিশোধিত লবণের কেলাস জমা হয়।</li>
+                                <li><strong>সংগ্রহ ও পরিশোধন:</strong> সংগৃহীত অপরিশোধিত লবণে বালি, কাদা, মাটি এবং ম্যাগনেসিয়াম ও ক্যালসিয়ামের লবণের মতো অশুদ্ধি থাকে। এগুলোকে পানি দিয়ে ধুয়ে, দ্রবীভূত করে, পরিস্রাবণ (Filtration) ও পুনঃকেলাসন (Recrystallization) প্রক্রিয়ায় বিশুদ্ধ করা হয়।</li>
+                                <li><strong>আয়োডিন যুক্তকরণ ও শুকানো:</strong> বিশুদ্ধ খাবার লবণকে শুকিয়ে এর সাথে নির্ধারিত মাত্রায় পটাশিয়াম আয়োডেট (KIO<sub>3</sub>) বা পটাশিয়াম আয়োডাইড (KI) মিশিয়ে আয়োডিনযুক্ত খাদ্য লবণ হিসেবে বাজারজাত করা হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>২. খাবার লবণের সাথে বর্তমানে কী মেশানো হয় এবং কেন?</strong> বর্তমানে খাবার লবণের (NaCl) সাথে আয়োডিন (সাধারণত পটাশিয়াম আয়োডেট, KIO<sub>3</sub> অথবা পটাশিয়াম আয়োডাইড, KI যৌগ আকারে) মেশানো হয়। মানবদেহের থাইরয়েড গ্রন্থি থেকে থাইরক্সিন (Thyroxine) হরমোন সংশ্লেষের জন্য আয়োডিন অপরিহার্য। শরীরে আয়োডিনের ঘাটতি হলে থাইরয়েড গ্রন্থি ফুলে গিয়ে গলগণ্ড বা গয়টার (Goiter) রোগ হয়, শিশুদের শারীরিক ও মানসিক বৃদ্ধি ব্যাহত হয় এবং বুদ্ধিমত্তা (IQ) কমে যেতে পারে। যেহেতু লবণ সবার দৈনন্দিন খাদ্যতালিকায় নিয়মিত থাকে, তাই খাবার লবণকে আয়োডিনযুক্ত (Iodized Salt) করলে সহজেই আয়োডিনের ঘাটতিজনিত রোগ প্রতিরোধ করা যায়।</p>
+                            <p><strong>৩. খাদ্য লবণে কী কী ভেজাল থাকে?</strong> অপরিশোধিত বা ভেজালযুক্ত খাদ্য লবণে সাধারণত আর্দ্রতাগ্রাহী লবণ ম্যাগনেসিয়াম ক্লোরাইড (MgCl<sub>2</sub>) ও ক্যালসিয়াম ক্লোরাইড (CaCl<sub>2</sub>), অদ্রবণীয় কঠিন পদার্থ যেমন— সূক্ষ্ম বালি, কাদা, ধুলা বা চকের গুঁড়া এবং অন্যান্য লবণ যেমন— ক্যালসিয়াম সালফেট (CaSO<sub>4</sub>) ও সোডিয়াম সালফেট (Na<sub>2</sub>SO<sub>4</sub>) থাকতে পারে।</p>
+                            <p><strong>৪. বর্ষাকালে খাদ্য লবণ ভিজে যায় কেন?</strong> খাদ্য লবণে (NaCl) সামান্য পরিমাণে ম্যাগনেসিয়াম ক্লোরাইড (MgCl<sub>2</sub>) ও ক্যালসিয়াম ক্লোরাইড (CaCl<sub>2</sub>)-এর মতো উদগ্রাহী বা ডেলিকুয়েসেন্ট (Deliquescent) / হাইগ্রোস্কোপিক লবণ অশুদ্ধি হিসেবে উপস্থিত থাকে। বর্ষাকালে বায়ুমণ্ডলে জলীয় বাষ্প বা আর্দ্রতার পরিমাণ অনেক বেশি থাকায় এই লবণগুলো বাতাস থেকে জলীয় বাষ্প শোষণ করে নিজেদের দ্রবীভূত করে ফেলে, যার ফলে লবণ ভিজে যায় বা স্যাঁতসেঁতে হয়ে দলা বেঁধে যায়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: বেকিং পাউডার, টেস্টিং সল্ট, ব্রাইন এবং দৈনন্দিন, কৃষি ও শিল্পে ব্যবহার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বেকিং পাউডার, টেস্টিং সল্ট, ব্রাইন এবং দৈনন্দিন, কৃষি ও শিল্পে লবণের ব্যবহার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. বেকিং পাউডার ও কেক তৈরিতে অ্যাসিড-ক্ষারের ভূমিকা</div>
+                            <p><strong>বেকিং পাউডার:</strong> সোডিয়াম বাইকার্বনেট বা বেকিং সোডা (NaHCO<sub>3</sub>)-এর সাথে এক বা একাধিক খাদ্যোপযোগী দুর্বল অ্যাসিড বা অ্যাসিডিক লবণ (যেমন— টারটারিক অ্যাসিড, C<sub>4</sub>H<sub>6</sub>O<sub>6</sub> বা মনো-ক্যালসিয়াম ফসফেট) এবং আর্দ্রতা শোষক হিসেবে সামান্য কর্নস্টার্চ মেশানো শুষ্ক মিশ্রণকে বেকিং পাউডার বলে। কেক বা পাউরুটির মিশ্রণে পানি যোগ করে বেকিং বা তাপ প্রয়োগ করলে অ্যাসিড ও ক্ষারকীয় বেকিং সোডা বিক্রিয়া করে কার্বন ডাই-অক্সাইড (CO<sub>2</sub>) গ্যাস উৎপন্ন করে:</p>
+                            <div class="chem-rxn">2NaHCO<sub>3</sub> + C<sub>4</sub>H<sub>6</sub>O<sub>6</sub> &xrightarrow;<sup>&Delta;</sup> Na<sub>2</sub>C<sub>4</sub>H<sub>4</sub>O<sub>6</sub> + 2H<sub>2</sub>O + 2CO<sub>2</sub>&uarr;</div>
+                            <p>উৎপন্ন এই CO<sub>2</sub> গ্যাস কেকের ভেতর অসংখ্য ক্ষুদ্র বুদবুদ তৈরি করে বেরিয়ে আসার সময় কেকটিকে ফোলাতে, নরম ও স্পঞ্জি করতে সাহায্য করে এবং টারটারিক অ্যাসিড বেকিং সোডার তিক্ত ক্ষারীয় স্বাদ প্রশমিত করে।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">২. টেস্টিং সল্ট (Tasting Salt)</div>
+                                <p>টেস্টিং সল্ট হলো একধরনের স্বাদবর্ধক লবণ বা ফুড অ্যাডিটিভ, যা রান্না করা খাবার, স্যুপ, নুডলস বা প্রক্রিয়াজাত খাবারে ‘উমামি’ বা মজাদার স্বাদ যোগ করে। এর রাসায়নিক নাম <strong>মনোসোডিয়াম গ্লুটামেট (Monosodium Glutamate &mdash; MSG)</strong> এবং রাসায়নিক সংকেত <strong>C<sub>5</sub>H<sub>8</sub>NO<sub>4</sub>Na</strong> (সাধারণত মনোহাইড্রেট C<sub>5</sub>H<sub>8</sub>NO<sub>4</sub>Na&middot;H<sub>2</sub>O রূপে থাকে)।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">৩. ব্রাইন (Brine)</div>
+                                <p>সোডিয়াম ক্লোরাইড (NaCl)-এর উচ্চ ঘনমাত্রার জলীয় দ্রবণকে (সাধারণত প্রায় 20% থেকে 26% বা সম্পৃক্তের কাছাকাছি লবণের জলীয় দ্রবণ) ব্রাইন বলে। ক্লোর-অ্যালকালি শিল্পে ব্রাইনের তড়িৎ বিশ্লেষণে কস্টিক সোডা (NaOH), ক্লোরিন গ্যাস (Cl<sub>2</sub>) ও হাইড্রোজেন গ্যাস (H<sub>2</sub>) উৎপন্ন হয়; এছাড়া খাদ্য সংরক্ষণ ও হিমাগার ব্যবস্থায় শীতলকারক দ্রবণ হিসেবে ব্রাইন ব্যবহৃত হয়।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">৪. দৈনন্দিন জীবন, কৃষি ও শিল্পে লবণের গুরুত্ব ও ব্যবহার</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>দৈনন্দিন জীবনে গুরুত্ব:</strong> সাধারণ লবণ (NaCl) খাবারের স্বাদ বাড়ায়, মানবদেহের স্নায়ু সংকেত পরিবহন, পেশির সংকোচন ও দেহে তরলের ভারসাম্য রক্ষা করে; ক্লোরাইড আয়ন (Cl<sup>&minus;</sup>) পাকস্থলীতে HCl গঠনে সহায়তা করে; মাছ, মাংস ও আচার সংরক্ষণে অভিস্রবণ প্রক্রিয়ায় পচন রোধ করে; এবং ডায়রিয়ায় খাবার স্যালাইন ও গলা ব্যথায় গরম পানিতে গড়গড়া করতে ব্যবহৃত হয়।</li>
+                                <li><strong>কৃষিতে ব্যবহার:</strong> নির্দিষ্ট খনিজ লবণ (পটাশিয়াম বা ক্যালসিয়াম লবণ) মাটির পুষ্টি ও আয়ন বিনিময়ে ভূমিকা রাখে (তবে অতিরিক্ত NaCl মাটির উর্বরতা নষ্ট করে বলে এড়িয়ে চলা হয়); গবাদিপশুর খাদ্যতালিকায় খনিজ লবণ (Mineral block) প্রাণীর বৃদ্ধি ও দুধ উৎপাদনে সহায়তা করে।</li>
+                                <li><strong>শিল্পে ব্যবহার:</strong> ক্লোর-অ্যালকালি শিল্পে ব্রাইনের তড়িৎ বিশ্লেষণে NaOH, Cl<sub>2</sub> ও H<sub>2</sub> উৎপাদনে; সলভে (Solvay) পদ্ধতিতে সোডা অ্যাশ (Na<sub>2</sub>CO<sub>3</sub>) ও বেকিং সোডা (NaHCO<sub>3</sub>) উৎপাদনে; চামড়া প্রক্রিয়াকরণ (Curing/Tanning) ও বস্ত্র রঞ্জন শিল্পে রঙের স্থায়িত্ব বাড়াতে; এবং HCl উৎপাদন ও হিমাগার ব্যবস্থায় লবণ অপরিহার্য।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: সপ্তম অধ্যায়: বাফার দ্রবণ ও ক্রিয়াকৌশল</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">অম্ল, ক্ষারক ও লবণ • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
