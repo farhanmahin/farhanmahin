@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমাদের সম্পদ | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Formula / Equation Pill */
+        .chem-rxn {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(15, 76, 58, 0.2);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.9rem;
+            margin-top: 0.45rem;
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+            color: #1c1917;
+            line-height: 1.75;
+        }
+
+        /* Diagram container strictly placed below topic text */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>আমাদের সম্পদ</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    আমাদের সম্পদ <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>আমাদের সম্পদ</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ক্রমানুসারে বিগত বিসিএস লিখিত প্রশ্নাবলি, মাটি ও মৃত্তিকার গঠন ও দিগবলয়, মাটির প্রকারভেদ, রাসায়নিক ধর্ম ও উর্বরতা, মাটি দূষণ ও লবণাক্ততা ব্যবস্থাপনা এবং কৃষিতে পরমাণু শক্তির ব্যবহার, জীবাশ্ম ও সবুজ জ্বালানি, প্রাকৃতিক গ্যাস ও এলএনজি, পেট্রোলিয়ামের আংশিক পাতন, কয়লা ও তাপবিদ্যুৎ উৎপাদন এবং নবায়নযোগ্য শক্তি, বায়োগ্যাস, জীববৈচিত্র্য ও বন সংরক্ষণ প্রাসঙ্গিক চিত্র ও তুলনামূলক ছকসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (8 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৮টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: মাটি ও মৃত্তিকার গঠন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: মাটির প্রকারভেদ, রাসায়নিক ধর্ম ও উর্বরতা</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: মাটি দূষণ, লবণাক্ততা ব্যবস্থাপনা ও পরমাণু শক্তি</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: জীবাশ্ম জ্বালানি, সবুজ জ্বালানি ও প্রাকৃতিক গ্যাস</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: পেট্রোলিয়াম, আংশিক পাতন ও জ্বালানি তেল</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সপ্তম অধ্যায়: কয়লা, বিদ্যুৎ উৎপাদন ও জ্বালানি সংরক্ষণ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(8)" data-tab="8" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৮</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">অষ্টম অধ্যায়: নবায়নযোগ্য শক্তি, বায়োগ্যাস ও জীববৈচিত্র্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত বছরের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- ৪৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. কোন কোন প্রাকৃতিক সম্পদ বাংলাদেশের অর্থনীতিতে সবচেয়ে বেশি অবদান রেখেছে এবং কীভাবে?</p>
+                        <p>খ. মাটি দূষণের তিনটি প্রধান কারণ এবং এর ক্ষতিকর প্রভাবগুলো সম্পর্কে লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. LPG-এর পূর্ণরূপ কী? LPG-এর প্রধান গ্যাসগুলো কী কী লিখুন। বাংলাদেশের প্রাকৃতিক গ্যাসের প্রধান উপাদানগুলো কী কী?</p>
+                    </div>
+                </article>
+
+                <!-- ৪৫তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. জ্বালানি হিসেবে প্রাকৃতিক গ্যাসের সুবিধাগুলো কী কী?</p>
+                    </div>
+                </article>
+
+                <!-- ৪৪তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৪তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. সবুজ জ্বালানি কী?</p>
+                        <p>খ. বাংলাদেশের কয়লা ক্ষেত্রগুলোর নাম লিখুন। কয়লার ক্যালরি পরিমাপের একক কী?</p>
+                        <p>গ. প্রাকৃতিক গ্যাসের ব্যবহারের সংক্ষিপ্ত বিবরণ দিন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৩তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৩তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পার্থক্য লিখুন: লবণাক্ত মাটি ও অম্লীয় মাটি।</p>
+                    </div>
+                </article>
+
+                <!-- ৪১তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪১তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. নবায়নযোগ্য জ্বালানির গুরুত্ব আলোচনা করুন।</p>
+                        <p>খ. জীববৈচিত্র্য সংরক্ষণের গুরুত্ব আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪০তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. জীবাশ্ম জ্বালানি কী? প্রকৃতিতে কীভাবে এই জ্বালানি সৃষ্টি হয়?</p>
+                        <p>খ. পেট্রোলিয়াম গ্যাস কী? আংশিক পাতনের সাহায্যে কীভাবে অপরিশোধিত তেল থেকে পেট্রোলিয়াম গ্যাস ও গ্যাসোলিন পাওয়া যায় বর্ণনা করুন।</p>
+                        <p>গ. বায়োমাস ও বায়োগ্যাস কী? বায়োগ্যাসের প্রধান উপাদানসহ এর প্রস্তুত প্রণালী ও ব্যবহার সংক্ষেপে লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৮তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৮তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. সমস্যাযুক্ত মাটি বলতে কী বোঝায়? বাংলাদেশের সমস্যাযুক্ত মাটি সম্পর্কে আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বিদ্যুৎ এবং সার উৎপাদনে প্রাকৃতিক গ্যাসের ব্যবহার কেন প্রয়োজন?</p>
+                        <p>খ. খনিজ কয়লার উৎপত্তি সম্পর্কে বর্ণনা দিন।</p>
+                        <p>গ. রামপাল বিদ্যুৎ কেন্দ্র দেশের অর্থনীতিতে গুরুত্বপূর্ণ ভূমিকা রাখবে—আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. রিনিউয়েবল রিসোর্স বলতে কী বোঝায়?</p>
+                    </div>
+                </article>
+
+                <!-- ৩৫তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বাংলাদেশের বরেন্দ্র এলাকার মাটির বৈশিষ্ট্য কী?</p>
+                        <p>খ. মৃত্তিকায় অতিরিক্ত চুনকরণের ফলে কী কী ক্ষতি হতে পারে?</p>
+                        <p>গ. কৃষিক্ষেত্রে পরমাণু শক্তির ব্যবহার লিখুন।</p>
+                        <p>ঘ. মাটির রঙ লালচে হওয়ার কারণ কী?</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: মাটি ও মৃত্তিকার গঠন →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: মাটি ও মৃত্তিকার গঠন ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: মাটি ও মৃত্তিকার গঠন</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: মাটি ও মাটির প্রয়োজনীয়তা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটি ও মাটির প্রয়োজনীয়তা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>মাটি:</strong> ভূপৃষ্ঠের উপরিভাগের নরম ও আলগা জৈব ও অজৈব পদার্থের মিশ্রণকে মাটি বলে, যা উদ্ভিদের জন্ম, বৃদ্ধি ও জীববৈচিত্র্য ধারণে সক্ষম।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>মাটির প্রয়োজনীয়তা:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1.5">
+                                <li><strong>খাদ্য উৎপাদন:</strong> ফসল ও শাকসবজি ফলিয়ে মানুষের মৌলিক খাদ্য চাহিদা পূরণ করে।</li>
+                                <li><strong>উদ্ভিদের আশ্রয় ও পুষ্টি:</strong> গাছপালাকে দৃঢ়ভাবে দাঁড়াতে সাহায্য করে এবং খনিজ লবণ ও পুষ্টি সরবরাহ করে।</li>
+                                <li><strong>পানি ধারণ ও পরিশোধন:</strong> বৃষ্টির পানি ধরে রাখে, ভূগর্ভস্থ পানি রিচার্জ করে এবং প্রাকৃতিক ফিল্টার হিসেবে পানি পরিশোধন করে।</li>
+                                <li><strong>জীববৈচিত্র্যের আবাসস্থল:</strong> ব্যাকটেরিয়া, ছত্রাক, কেঁচো, পোকামাকড় ও অণুজীবের নিরাপদ আবাসস্থল হিসেবে কাজ করে।</li>
+                                <li><strong>বনাঞ্চল ও পরিবেশের ভারসাম্য:</strong> বনভূমি টিকিয়ে রেখে অক্সিজেন উৎপাদন ও কার্বন ডাইঅক্সাইড শোষণে সহায়তা করে।</li>
+                                <li><strong>নির্মাণ ও অবকাঠামো:</strong> ঘরবাড়ি, রাস্তাঘাট, বাঁধ ও সেতু নির্মাণের ভিত্তি ও কাঁচামাল জোগায়।</li>
+                                <li><strong>মৃৎশিল্প ও কুটিরশিল্প:</strong> হাঁড়ি-পাতিল, টেরাকোটা ও বিভিন্ন মৃৎশিল্প তৈরির প্রধান উপাদান হলো মাটি।</li>
+                                <li><strong>খনিজ ও জ্বালানি সম্পদ:</strong> মাটির নিচে বা স্তরে বিভিন্ন খনিজ, ধাতু ও সম্পদের সন্ধান পাওয়া যায়।</li>
+                                <li><strong>বর্জ্য ও জৈব পদার্থের পুনর্ব্যবহার:</strong> মৃত জীবদেহ ও জৈব বর্জ্য পচিয়ে পুনরায় পুষ্টিচক্রে ফিরিয়ে আনে।</li>
+                                <li><strong>অর্থনৈতিক ভিত্তি:</strong> কৃষি, বনায়ন ও ভূমিভিত্তিক শিল্পের মাধ্যমে দেশের অর্থনীতিকে সচল রাখে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: মাটির গঠন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটির গঠন (আদর্শ মাটির উপাদানসমূহ)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p>আদর্শ মাটি প্রধানত চারটি মূল উপাদানের সমন্বয়ে গঠিত—<strong>খনিজ পদার্থ, জৈব পদার্থ, মাটির পানি এবং মাটির বায়ু</strong>। আয়তনের দিক থেকে একটি আদর্শ শুষ্ক-ভেজা মাটিতে প্রায় <strong>৪৫%</strong> অজৈব বা খনিজ পদার্থ থাকে, যা মূল শিলা ক্ষয় হয়ে তৈরি বালি, পলি ও কাদা কণা নিয়ে গঠিত। মাটির প্রায় <strong>৫%</strong> হলো জৈব পদার্থ বা হিউমাস, যা উদ্ভিদ ও প্রাণীর দেহাবশেষ পচে সৃষ্টি হয় এবং মাটির উর্বরতা বাড়ায়। বাকি প্রায় <strong>৫০%</strong> অংশ থাকে মাটির রন্ধ্র বা ফাঁকা জায়গা, যার প্রায় <strong>২৫%</strong> দখল করে থাকে মাটির পানি। অবশিষ্ট প্রায় <strong>২৫%</strong> অংশে থাকে মাটির বায়ু, যা উদ্ভিদের শিকড় ও উপকারী অণুজীবের শ্বসনের জন্য অপরিহার্য। এসব উপাদানের অনুপাত স্থান, জলবায়ু ও ভূপ্রকৃতিভেদে পরিবর্তিত হয়। খনিজ কণা, জৈব পদার্থ, পানি ও বায়ুর এই পারস্পরিক বিন্যাসই মাটির ভৌত, রাসায়নিক ও জৈবিক গঠন নির্ধারণ করে। সুগঠিত মাটি উদ্ভিদের শিকড়ের বিস্তার ও পুষ্টি গ্রহণের জন্য আদর্শ পরিবেশ তৈরি করে।</p>
+                        </div>
+
+                        <!-- Diagram 2.1: Soil Composition Bar & Breakdown (Placed strictly below topic) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.১: আয়তনের ভিত্তিতে একটি আদর্শ মাটির চারটি মূল উপাদানের অনুপাত</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="আদর্শ মাটির গঠনের শতকরা হারের চিত্র">
+                                <!-- Stacked Horizontal Composition Bar -->
+                                <rect x="30" y="22" width="315" height="42" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="187" y="48" font-size="13" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Noto Serif Bengali, serif">খনিজ পদার্থ (৪৫%)</text>
+
+                                <rect x="348" y="22" width="44" height="42" rx="4" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="370" y="48" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">৫%</text>
+
+                                <rect x="395" y="22" width="166" height="42" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                                <text x="478" y="48" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle" font-family="Noto Serif Bengali, serif">মাটির পানি (২৫%)</text>
+
+                                <rect x="564" y="22" width="166" height="42" rx="4" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="647" y="48" font-size="13" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">মাটির বায়ু (২৫%)</text>
+
+                                <!-- Bracket for Pore Space (50%) -->
+                                <path d="M 395 72 L 395 82 L 730 82 L 730 72" fill="none" stroke="#4338ca" stroke-width="1.8"/>
+                                <text x="562" y="99" font-size="11" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">মাটির রন্ধ্র বা ফাঁকা জায়গা = ৫০% (পানি ২৫% + বায়ু ২৫%)</text>
+
+                                <!-- Legend Boxes -->
+                                <rect x="30" y="114" width="14" height="14" rx="3" fill="#fef3c7" stroke="#d97706"/>
+                                <text x="50" y="125" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">বালি, পলি ও কাদা কণা (৪৫%)</text>
+
+                                <rect x="240" y="114" width="14" height="14" rx="3" fill="#dcfce7" stroke="#0f4c3a"/>
+                                <text x="260" y="125" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">জৈব পদার্থ বা হিউমাস (৫%)</text>
+
+                                <rect x="455" y="114" width="14" height="14" rx="3" fill="#dbeafe" stroke="#2563eb"/>
+                                <text x="475" y="125" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">রন্ধ্রস্থানের পানি ও বায়ু (২৫% + ২৫%)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: মাটিতে বিদ্যমান পানির ভূমিকা ও মাটির বায়োম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটিতে বিদ্যমান পানির ভূমিকা ও মাটির বায়োম</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. মাটিতে বিদ্যমান পানির ভূমিকা</div>
+                            <p>মাটির কণাগুলোর মধ্যবর্তী ফাঁকা স্থানে থাকা পানি উদ্ভিদ ও মাটির জীবের জন্য অত্যন্ত গুরুত্বপূর্ণ। উদ্ভিদ মাটির রসে দ্রবীভূত খনিজ লবণ শিকড়ের মাধ্যমে শোষণ করে, কারণ কঠিন লবণ সরাসরি উদ্ভিদ গ্রহণ করতে পারে না। মাটির পানি সালোকসংশ্লেষণ প্রক্রিয়ার অন্যতম প্রধান কাঁচামাল হিসেবে কাজ করে এবং কোষের স্ফীতি ও বৃদ্ধি বজায় রাখে। এটি মাটির তাপমাত্রা নিয়ন্ত্রণ করতে সাহায্য করে, ফলে হঠাৎ তাপমাত্রার পরিবর্তনে শিকড় ক্ষতিগ্রস্ত হয় না। এছাড়া মাটিতে বসবাসকারী উপকারী ব্যাকটেরিয়া, ছত্রাক ও কেঁচোর জীবনধারণ ও জৈব পদার্থ পচনের জন্য আর্দ্রতা অপরিহার্য। মাটির রাসায়নিক বিক্রিয়া ও খনিজ আবহাওয়াবিকার প্রক্রিয়াতেও পানির সক্রিয় ভূমিকা রয়েছে। তবে অতিরিক্ত পানি জমে গেলে বায়ু চলাচল ব্যাহত হয়ে শিকড় পচে যেতে পারে।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">২. মাটির বায়োম (Soil Biome)</div>
+                            <p>মাটির বায়োম বলতে মাটির অভ্যন্তরে বসবাসকারী অণুজীব, উদ্ভিদ মূল ও প্রাণিকূলের সমন্বয়ে গঠিত সজীব জৈব সম্প্রদায় ও তাদের পারস্পরিক ক্রিয়া-বিক্রিয়াকে বোঝায়। এর মধ্যে ব্যাকটেরিয়া, ছত্রাক, অ্যাক্টিনোমাইসিটিস, প্রোটোজোয়া, নেমাটোড, কেঁচো ও বিভিন্ন পতঙ্গ অন্তর্ভুক্ত থাকে। এই জীবগুলো জৈব পদার্থ বিয়োজিত করে হিউমাস তৈরি করে এবং নাইট্রোজেন সংবদ্ধকরণের মাধ্যমে মাটির উর্বরতা বাড়ায়। মাটির বায়োমের ভারসাম্য মাটির গঠন, পুষ্টিচক্র ও ফসলের ফলনকে সরাসরি প্রভাবিত করে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: মাটির দিগবলয় বা হরাইজন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটির দিগবলয় বা হরাইজন (Soil Horizons &amp; Profile)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>মাটির দিগবলয় বা হরাইজন:</strong> ভূপৃষ্ঠ থেকে নিচের দিকে মূল শিলা পর্যন্ত মাটির উল্লম্ব প্রস্থচ্ছেদে যে সমান্তরাল স্তরগুলো সৃষ্টি হয়, তাদের প্রত্যেকটিকে মাটির দিগবলয় বা হরাইজন বলে। এই স্তরগুলোর সমষ্টিকে <strong>সয়েল প্রোফাইল (Soil Profile)</strong> বলা হয়।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <strong>মাটির বিভিন্ন স্তর:</strong>
+                            <ul class="list-disc pl-5 space-y-2">
+                                <li><strong>হরাইজন এ (A-Horizon / Topsoil):</strong> এটি মাটির উপরের উর্বর স্তর, যেখানে জৈব পদার্থ বা হিউমাস বেশি থাকে এবং রঙ সাধারণত গাঢ় হয়। উদ্ভিদের শিকড় ও অণুজীবের অধিকাংশ কার্যক্রম এই স্তরেই ঘটে।</li>
+                                <li><strong>হরাইজন বি (B-Horizon / Subsoil):</strong> এটি এ-স্তরের নিচে অবস্থিত উপমৃত্তিকা স্তর, যেখানে উপর থেকে ধুয়ে আসা কাদা, লৌহ, অ্যালুমিনিয়াম ও খনিজ পদার্থ জমা হয়। এর রঙ তুলনামূলকভাবে হালকা বা লালচে-হলদে হতে পারে এবং জৈব পদার্থ কম থাকে।</li>
+                                <li><strong>হরাইজন সি (C-Horizon / Substratum):</strong> এটি বি-স্তরের নিচে অবস্থিত আংশিক ক্ষয়প্রাপ্ত বা আবহাওয়াবিকারগ্রস্ত মূল শিলার খণ্ড নিয়ে গঠিত স্তর। এতে জৈব পদার্থ প্রায় থাকে না এবং উদ্ভিদের শিকড় সাধারণত পৌঁছায় না।</li>
+                                <li><strong>হরাইজন ডি বা আর (D/R-Horizon / Bedrock):</strong> এটি সবচেয়ে নিচের স্তর, যা শক্ত ও অক্ষত মূল শিলা বা বেডরক নিয়ে গঠিত। মাটি সৃষ্টির প্রাথমিক উৎস হলো এই স্তরের শিলা।</li>
+                            </ul>
+                        </div>
+
+                        <!-- Diagram 2.2: Soil Profile / Horizons (Strictly below the topic) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.২: মাটির উল্লম্ব প্রস্থচ্ছেদ বা সয়েল প্রোফাইল (হরাইজন A, B, C এবং D/R স্তর)</div>
+                            <svg viewBox="0 0 760 275" class="w-full h-auto" role="img" aria-label="মাটির দিগবলয় বা সয়েল প্রোফাইলের চিত্র">
+                                <!-- Plant on Top -->
+                                <path d="M 145 36 L 145 12 M 145 24 Q 130 15 124 22 M 145 20 Q 160 11 166 18" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 145 36 Q 135 55 128 66 M 145 36 Q 155 58 162 72 M 145 45 L 145 76" fill="none" stroke="#78350f" stroke-width="2"/>
+
+                                <!-- Horizon A -->
+                                <rect x="40" y="36" width="210" height="52" fill="#451a03" stroke="#1c1917" stroke-width="1.5"/>
+                                <text x="145" y="66" font-size="13" font-weight="bold" fill="#fef3c7" text-anchor="middle">Horizon A (Topsoil)</text>
+                                <line x1="250" y1="62" x2="285" y2="62" stroke="#0f4c3a" stroke-width="2"/>
+                                <rect x="285" y="38" width="445" height="48" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="300" y="58" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">হরাইজন এ (Topsoil): গাঢ় রঙের উর্বর স্তর; হিউমাস, শিকড় ও অণুজীব বেশি থাকে।</text>
+                                <text x="300" y="76" font-size="11" fill="#166534" font-family="Noto Serif Bengali, serif">ফসল ও উদ্ভিদের পুষ্টি গ্রহণের প্রধান অঞ্চল।</text>
+
+                                <!-- Horizon B -->
+                                <rect x="40" y="88" width="210" height="56" fill="#b45309" stroke="#1c1917" stroke-width="1.5"/>
+                                <text x="145" y="120" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">Horizon B (Subsoil)</text>
+                                <line x1="250" y1="116" x2="285" y2="116" stroke="#d97706" stroke-width="2"/>
+                                <rect x="285" y="92" width="445" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="300" y="112" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">হরাইজন বি (Subsoil): উপমৃত্তিকা স্তর; ধুয়ে আসা কাদা, লৌহ ও খনিজ জমা হয়।</text>
+                                <text x="300" y="130" font-size="11" fill="#78350f" font-family="Noto Serif Bengali, serif">রঙ লালচে-হলদে বা হালকা; জৈব পদার্থ তুলনামূলক কম।</text>
+
+                                <!-- Horizon C -->
+                                <rect x="40" y="144" width="210" height="56" fill="#a8a29e" stroke="#1c1917" stroke-width="1.5"/>
+                                <polygon points="75,162 92,155 102,172 80,178" fill="#78716c"/>
+                                <polygon points="180,165 205,158 212,182 184,185" fill="#78716c"/>
+                                <text x="145" y="176" font-size="13" font-weight="bold" fill="#1c1917" text-anchor="middle">Horizon C (Substratum)</text>
+                                <line x1="250" y1="172" x2="285" y2="172" stroke="#4338ca" stroke-width="2"/>
+                                <rect x="285" y="148" width="445" height="48" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                                <text x="300" y="168" font-size="12" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">হরাইজন সি (Substratum): আংশিক ক্ষয়প্রাপ্ত মূল শিলার খণ্ড নিয়ে গঠিত স্তর।</text>
+                                <text x="300" y="186" font-size="11" fill="#312e81" font-family="Noto Serif Bengali, serif">জৈব পদার্থ প্রায় অনুপস্থিত এবং শিকড় সাধারণত পৌঁছায় না।</text>
+
+                                <!-- Horizon D/R -->
+                                <rect x="40" y="200" width="210" height="56" fill="#44403c" stroke="#1c1917" stroke-width="1.5"/>
+                                <text x="145" y="232" font-size="13" font-weight="bold" fill="#f5f5f4" text-anchor="middle">Horizon D/R (Bedrock)</text>
+                                <line x1="250" y1="228" x2="285" y2="228" stroke="#b91c1c" stroke-width="2"/>
+                                <rect x="285" y="204" width="445" height="48" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                                <text x="300" y="224" font-size="12" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">হরাইজন ডি বা আর (Bedrock): সবচেয়ে নিচের শক্ত ও অক্ষত মূল শিলাস্তর।</text>
+                                <text x="300" y="242" font-size="11" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">আবহাওয়াবিকারের মাধ্যমে মাটি সৃষ্টির প্রাথমিক উৎস হলো এই শিলা।</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: মাটির প্রকারভেদ, রাসায়নিক ধর্ম ও উর্বরতা →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: মাটির প্রকারভেদ, রাসায়নিক ধর্ম ও উর্বরতা ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: মাটির প্রকারভেদ, রাসায়নিক ধর্ম ও উর্বরতা</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: মাটির প্রকারভেদ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটির প্রকারভেদ (বুনট ও কণার আকার অনুসারে)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p class="text-stone-700">কণাগুলোর আকার ও অনুপাতের ভিত্তিতে মাটিকে প্রধানত <strong>বালি মাটি, পলি মাটি, কাদা মাটি ও দোআঁশ মাটিতে</strong> (পাশাপাশি পলি-দোআঁশ বা বুনটভেদে আরও শ্রেণিতে) ভাগ করা হয়।</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. বালি মাটি (Sandy Soil)</div>
+                                <p>এই মাটিতে বালুকণার পরিমাণ বেশি থাকে এবং কণাগুলো তুলনামূলকভাবে বড় ও মোটা হয়। এর পানি ধারণক্ষমতা খুব কম এবং বায়ু চলাচল সহজ হওয়ায় দ্রুত শুকিয়ে যায়। তরমুজ, চীনাবাদাম বা কিছু মূলজাতীয় ফসলের জন্য এটি উপযোগী হলেও সাধারণ ফসলের জন্য কম উর্বর।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">২. পলি মাটি (Silty Soil)</div>
+                                <p>নদীর তীর বা প্লাবনভূমিতে পলি জমে এই মাটি গঠিত হয়, যার কণাগুলো বালির চেয়ে সূক্ষ্ম কিন্তু কাদার চেয়ে বড়। এটি বেশ উর্বর এবং মাঝারি মাত্রায় পানি ধরে রাখতে পারে। ধান, পাট ও শীতকালীন ফসলের জন্য পলি মাটি বেশ ভালো।</p>
+                            </div>
+
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">৩. কাদা মাটি (Clayey Soil)</div>
+                                <p>এই মাটিতে অতি সূক্ষ্ম কাদাকণার আধিক্য থাকে এবং কণাগুলো পরস্পরের সাথে আঁটোসাঁটোভাবে লেগে থাকে। এর পানি ধারণক্ষমতা অত্যন্ত বেশি, তবে ভেজা অবস্থায় কাদা ও শুকনো অবস্থায় শক্ত ফাটল ধরে। বায়ু চলাচল কম হওয়ায় চাষাবাদে কিছুটা শ্রমসাধ্য হলেও রোপা আমন ধানের জন্য এটি উপযোগী।</p>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">৪. দোআঁশ মাটি (Loamy Soil)</div>
+                                <p>এতে বালি, পলি ও কাদা কণা প্রায় সমান বা সুষম অনুপাতে মিশে থাকে। এটি পানি ধরে রাখা ও অতিরিক্ত পানি নিষ্কাশন—উভয় ক্ষেত্রেই ভারসাম্য বজায় রাখে এবং বায়ু চলাচলও ভালো থাকে। কৃষিকাজের জন্য দোআঁশ মাটিকে সবচেয়ে উত্তম ও আদর্শ মাটি বলা হয়।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: লবণাক্ত মাটি ও অম্লীয় মাটি এবং পার্থক্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">লবণাক্ত মাটি ও অম্লীয় মাটি এবং পার্থক্য (৪৩ ও ৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">লবণাক্ত মাটি (Saline Soil)</div>
+                                <p>যে মাটিতে দ্রবণীয় লবণের (যেমন সোডিয়াম ক্লোরাইড, সালফেট ইত্যাদি) পরিমাণ স্বাভাবিকের চেয়ে বেশি থাকে, তাকে লবণাক্ত মাটি বলে। উপকূলীয় অঞ্চল বা অতিরিক্ত সেচ ও বাষ্পীভবনের এলাকায় এমন মাটি দেখা যায়।</p>
+                            </div>
+
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">অম্লীয় মাটি (Acidic Soil)</div>
+                                <p>যে মাটির <strong>pH</strong> মান <strong>৭.০</strong>-এর কম এবং যাতে হাইড্রোজেন (<strong>H<sup>+</sup></strong>) ও অ্যালুমিনিয়াম (<strong>Al<sup>3+</sup></strong>) আয়নের আধিক্য থাকে, তাকে অম্লীয় মাটি বলে। সাধারণত বেশি বৃষ্টিপাত হয় এমন পাহাড়ি বা আর্দ্র অঞ্চলে এই মাটি তৈরি হয়।</p>
+                            </div>
+                        </div>
+
+                        <!-- Fit-to-screen Table -->
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">লবণাক্ত মাটি ও অম্লীয় মাটির মধ্যে পার্থক্য:</div>
+                            <table class="w-full table-fixed border-collapse text-xs sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 sm:p-2.5 border border-stone-300 w-[24%]">পার্থক্যের বিষয়</th>
+                                        <th class="p-2 sm:p-2.5 border border-stone-300 w-[38%]">লবণাক্ত মাটি</th>
+                                        <th class="p-2 sm:p-2.5 border border-stone-300 w-[38%]">অম্লীয় মাটি</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200 font-semibold">প্রধান আধিক্য</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">দ্রবণীয় লবণ ও সোডিয়াম/ক্লোরাইড/সালফেট আয়নের আধিক্য থাকে।</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">হাইড্রোজেন (<strong>H<sup>+</sup></strong>) ও অ্যালুমিনিয়াম (<strong>Al<sup>3+</sup></strong>) আয়নের আধিক্য থাকে।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2 sm:p-2.5 border border-stone-200 font-semibold">pH মাত্রা</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">সাধারণত pH মান নিরপেক্ষ বা সামান্য ক্ষারীয়/লবণাক্ত বৈশিষ্ট্যযুক্ত হয় (পরিস্থিতিভেদে পরিবর্তিত)।</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">মাটির pH মান <strong>৭.০</strong>-এর নিচে (সাধারণত <strong>৪.৫ থেকে ৬.৫</strong>) থাকে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200 font-semibold">ভৌগোলিক অবস্থান</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">উপকূলীয় এলাকা, শুষ্ক বা লবণাক্ত জলবায়ু অঞ্চলে বেশি দেখা যায়।</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">উচ্চ বৃষ্টিপাতযুক্ত এলাকা, পাহাড়ি বা লাল/টেরেস অঞ্চলে বেশি দেখা যায়।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2 sm:p-2.5 border border-stone-200 font-semibold">সৃষ্টির কারণ</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">সমুদ্রের লোনা পানির প্রভাব, জোয়ার-ভাটা বা অতিরিক্ত বাষ্পীভবনের ফলে লবণ জমে সৃষ্টি হয়।</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">বৃষ্টিপাতে ক্ষারীয় পুষ্টি উপাদান ধুয়ে যাওয়া এবং জৈব অম্ল বা অ্যালুমিনিয়ামের প্রভাবে সৃষ্টি হয়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200 font-semibold">উদ্ভিদের ওপর প্রভাব</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">অভিস্রবণিক চাপ বাড়িয়ে উদ্ভিদের পানি শোষণে বাধা দেয় ও ফসল ঝলসে দিতে পারে।</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">ফসফরাসের প্রাপ্যতা কমায় ও অ্যালুমিনিয়াম/ম্যাঙ্গানিজ বিষাক্ততা তৈরি করে শিকড়ের ক্ষতি করে।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-2 sm:p-2.5 border border-stone-200 font-semibold">সংশোধনের উপায়</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">জিপসাম প্রয়োগ, লবণাক্ততা সহনশীল জাতের চাষ ও সঠিক জলনিষ্কাশন ব্যবস্থা নেওয়া হয়।</td>
+                                        <td class="p-2 sm:p-2.5 border border-stone-200">চুন (যেমন কৃষি চুন বা ডলোমাইট) প্রয়োগ করে মাটির অম্লত্ব কমানো হয়।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: পিটি মাটি ও খড়ি মাটি এবং বরেন্দ্র এলাকার মাটির বৈশিষ্ট্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পিটি মাটি, খড়ি মাটি ও বাংলাদেশের বরেন্দ্র এলাকার মাটির বৈশিষ্ট্য (৩৮ ও ৩৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. পিটি মাটি (Peat Soil)</div>
+                                <p>জলাভূমি বা নিচু এলাকায় পানির নিচে উদ্ভিদের দেহাবশেষ অক্সিজেনের অভাবে আংশিক পচে যে কালো বা বাদামি রঙের জৈব পদার্থসমৃদ্ধ মাটি তৈরি হয়, তাকে পিটি মাটি বলে। এতে জৈব পদার্থ বা হিউমাসের পরিমাণ খুব বেশি থাকে এবং এটি বেশ হালকা ও স্পঞ্জের মতো নরম হয়। শুকালে এটি সহজেই জ্বালানি হিসেবে ব্যবহার করা যায় এবং আর্দ্র অবস্থায় এর পানি ধারণক্ষমতা অনেক বেশি থাকে। তবে সঠিক নিষ্কাশন ও ব্যবস্থাপনা ছাড়া এতে সরাসরি সব ফসল ভালো হয় না।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">২. খড়ি মাটি (Chalky Soil)</div>
+                                <p>ক্যালসিয়াম কার্বনেট (<strong>CaCO<sub>3</sub></strong>) সমৃদ্ধ নরম, সাদা বা হালকা ধূসর রঙের চুনাপাথর বা খড়ি জাতীয় পদার্থ থেকে সৃষ্ট মাটিকে খড়ি মাটি বলে। এটি সাধারণত ক্ষারীয় বা উচ্চ <strong>pH</strong> যুক্ত হয়ে থাকে এবং ক্যালসিয়ামের পরিমাণ বেশি থাকে। খড়ি মাটি কাদা বা দোআঁশের সাথে মিশ্রিত থাকলে গঠন বেশ ঝুরঝুরে হয়, তবে এতে ফসফরাসের মতো কিছু পুষ্টি উপাদান আবদ্ধ হয়ে যেতে পারে। চুন বা সিমেন্ট শিল্পে এর কাঁচামাল হিসেবে ব্যবহার রয়েছে।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. বাংলাদেশের বরেন্দ্র এলাকার মাটির বৈশিষ্ট্য (৩৫তম বিসিএস)</div>
+                            <p>বাংলাদেশের উত্তর-পশ্চিমাঞ্চলের (রাজশাহী, দিনাজপুর, বগুড়া ও রংপুর অংশের) বরেন্দ্র ভূমির মাটি মূলত প্লাইস্টোসিন যুগের সোপান বা লালচে-বাদামি রঙের এঁটেল ও পলি-এঁটেল প্রকৃতির। এই মাটিতে জৈব পদার্থ ও নাইট্রোজেনের পরিমাণ তুলনামূলকভাবে কম এবং প্রকৃতিগতভাবে এটি সামান্য অম্লীয় থেকে মধ্যম অম্লীয় (<strong>pH</strong> প্রায় <strong>৫.০–৬.৫</strong>)। মাটির কণাগুলো সূক্ষ্ম ও আঁটোসাঁটো হওয়ায় ভেজা অবস্থায় আঠালো ও কাদাময় হয়, কিন্তু শুষ্ক মৌসুমে খুব শক্ত হয়ে ফেটে যায়। এর পানি ধারণক্ষমতা মাঝারি হলেও নিচের স্তরে শক্ত কাদাস্তর থাকায় পানির অনুপ্রবেশ ধীরগতির হয়। শুষ্ক মৌসুমে সেচ ছাড়া ফসল ফলানো কঠিন হলেও আমন ধান, গম, আলু ও আম চাষের জন্য উপযুক্ত ব্যবস্থাপনায় এটি বেশ কার্যকর।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: মৃত্তিকায় পিএইচ এবং পিএফ-এর গুরুত্ব -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ফসল উৎপাদনে মৃত্তিকায় পিএইচ (pH) এবং পিএফ (pF)-এর গুরুত্ব</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. মৃত্তিকায় পিএইচ (pH)-এর গুরুত্ব</div>
+                            <p>মাটির <strong>pH</strong> হলো মাটির দ্রবণে হাইড্রোজেন আয়নের ঘনত্বের ঋণাত্মক লগারিদম, যা মাটির অম্লত্ব বা ক্ষারত্ব নির্দেশ করে। অধিকাংশ ফসলের জন্য আদর্শ <strong>pH</strong> হলো প্রায় <strong>৬.০ থেকে ৭.৫</strong>, কারণ এই মাত্রায় নাইট্রোজেন, ফসফরাস ও পটাশিয়ামের মতো পুষ্টি উপাদান উদ্ভিদের জন্য সহজে সহজলভ্য থাকে। মাটির <strong>pH</strong> খুব কমে গেলে অ্যালুমিনিয়াম ও ম্যাঙ্গানিজ দ্রবণীয় হয়ে উদ্ভিদের জন্য বিষাক্ত হয়ে উঠতে পারে এবং ফসফরাস আটকে যায়। আবার <strong>pH</strong> খুব বেড়ে গেলে দস্তা ও লোহার মতো অনুখাদ্যের অভাব দেখা দেয়। এছাড়া উপকারী ব্যাকটেরিয়া ও নাইট্রোজেন সংবদ্ধকারী জীবাণুর কার্যকারিতাও <strong>pH</strong>-এর ওপর নির্ভরশীল। তাই সঠিক <strong>pH</strong> বজায় রাখা উচ্চ ফলনের জন্য অত্যন্ত জরুরি।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. পিএফ (pF) কী এবং ফসল উৎপাদনে এর গুরুত্ব</div>
+                            <p>মাটিতে থাকা পানির টান বা সাকশন চাপকে (যে চাপে উদ্ভিদের শিকড় মাটি থেকে পানি টেনে নেয়) সেন্টিমিটার পানি স্তম্ভের উচ্চতার সাধারণ লগারিদম হিসেবে প্রকাশ করা হলে তাকে <strong>pF</strong> বলে (<strong>pF = log<sub>10</sub> h</strong>)। ফসল উৎপাদনে এর গুরুত্ব হলো—</p>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>উদ্ভিদের পানি প্রাপ্তি নির্ণয়:</strong> মাটিতে পানি থাকলেই উদ্ভিদ তা নিতে পারে না; pF মান থেকে বোঝা যায় পানি কতটা সহজে শিকড় শোষণ করতে পারবে।</li>
+                                <li><strong>ফিল্ড ক্যাপাসিটি ও উইল্টিং পয়েন্ট বোঝা:</strong> উদ্ভিদের ব্যবহারযোগ্য পানি কোন সীমার মধ্যে আছে (যেমন ফিল্ড ক্যাপাসিটি ও স্থায়ী নেতিয়ে পড়ার সীমা), তা pF মানের মাধ্যমে নির্ণয় করা যায়।</li>
+                                <li><strong>সেচের সময় নির্ধারণ:</strong> pF মান বেড়ে গেলে বোঝা যায় মাটিতে পানি টান বাড়ছে, ফলে কখন ও কতটুকু সেচ দিতে হবে তা ঠিক করা সহজ হয়।</li>
+                                <li><strong>মাটির গঠন ও বুনট বিশ্লেষণ:</strong> বালি, পলি ও কাদা মাটির পানি ধরে রাখার সক্ষমতার পার্থক্য pF বক্ররেখার মাধ্যমে স্পষ্টভাবে বোঝা যায়।</li>
+                                <li><strong>শিকড়ের বৃদ্ধি ও শ্বসন:</strong> অতিরিক্ত কম বা বেশি pF মাটির বায়ু ও পানির ভারসাম্য নির্দেশ করে, যা শিকড়ের সুস্থ বৃদ্ধি ও শ্বসনে সহায়তা করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: মাটির অম্লত্ব সৃষ্টির কারণ, অতিরিক্ত চুনকরণের ক্ষতি ও লালচে রঙের কারণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটির অম্লত্ব সৃষ্টির কারণ, অতিরিক্ত চুনকরণের ক্ষতি ও লালচে রঙের কারণ (৩৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. মাটির অম্লত্ব সৃষ্টির কারণ</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>অতিরিক্ত বৃষ্টিপাত:</strong> প্রবল বৃষ্টিপাতের ফলে মাটির উপরের ক্যালসিয়াম, ম্যাগনেসিয়াম ও পটাশিয়ামের মতো ক্ষারীয় আয়নগুলো নিচে ধুয়ে যায় এবং হাইড্রোজেন আয়ন অবশিষ্ট থাকে।</li>
+                                <li><strong>অ্যামোনিয়ামভিত্তিক সারের অতিরিক্ত ব্যবহার:</strong> ইউরিয়া বা অ্যামোনিয়াম সালফেটের মতো সার অতিরিক্ত প্রয়োগ করলে নাইট্রিফিকেশন প্রক্রিয়ায় হাইড্রোজেন আয়ন মুক্ত হয়ে মাটিকে অম্লীয় করে।</li>
+                                <li><strong>জৈব পদার্থের পচন:</strong> জৈব পদার্থ ভাঙার সময় বিভিন্ন জৈব অ্যাসিড ও কার্বনিক অ্যাসিড উৎপন্ন হয়, যা মাটির অম্লত্ব বাড়ায়।</li>
+                                <li><strong>মূল শিলার প্রকৃতি:</strong> গ্রানাইট বা বেলেপাথরের মতো অম্লধর্মী মূল শিলা থেকে সৃষ্ট মাটি স্বভাবতই অম্লীয় হয়।</li>
+                                <li><strong>অ্যালুমিনিয়াম ও লোহার হাইড্রোলাইসিস:</strong> অম্লীয় অবস্থায় অ্যালুমিনিয়াম ও লোহার যৌগ পানির সাথে বিক্রিয়া করে অতিরিক্ত <strong>H<sup>+</sup></strong> আয়ন তৈরি করে।</li>
+                                <li><strong>শিকড় ও অণুজীবের শ্বসন:</strong> উদ্ভিদের শিকড় ও মাটির অণুজীবের শ্বসনে নির্গত <strong>CO<sub>2</sub></strong> পানির সাথে মিশে কার্বনিক অ্যাসিড গঠন করে।</li>
+                                <li><strong>অ্যাসিড বৃষ্টি ও শিল্পদূষণ:</strong> বায়ুমণ্ডলের সালফার ডাইঅক্সাইড ও নাইট্রোজেন অক্সাইড থেকে সৃষ্ট অ্যাসিড বৃষ্টি মাটিতে পড়ে অম্লত্ব সৃষ্টি করে।</li>
+                                <li><strong>উদ্ভিদের মাধ্যমে ক্ষারীয় পুষ্টি অপসারণ:</strong> ফসল কাটার সময় গাছের সাথে ক্যালসিয়াম ও ম্যাগনেসিয়ামের মতো ক্ষারীয় উপাদান মাঠ থেকে সরে গেলে মাটি অম্লীয় হয়ে ওঠে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. মৃত্তিকায় অতিরিক্ত চুনকরণের ফলে কী কী ক্ষতি হতে পারে? (৩৫তম বিসিএস)</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>অণুখাদ্যের অভাব দেখা দেওয়া:</strong> অতিরিক্ত চুন প্রয়োগে মাটির <strong>pH</strong> বেড়ে ক্ষারীয় হয়ে যায়, ফলে লোহা, দস্তা (জিংক), তামা, বোরন ও ম্যাঙ্গানিজের প্রাপ্যতা কমে উদ্ভিদে অভাবজনিত রোগ দেখা দেয়।</li>
+                                <li><strong>ফসফরাসের সহজলভ্যতা হ্রাস:</strong> মাটিতে ক্যালসিয়ামের আধিক্য বেড়ে গেলে ফসফরাস অদ্রবণীয় ক্যালসিয়াম ফসফেট যৌগে পরিণত হয়ে উদ্ভিদের জন্য অপ্রাপ্য হয়ে পড়ে।</li>
+                                <li><strong>পটাশিয়াম ও ম্যাগনেসিয়াম শোষণে বাধা:</strong> অতিরিক্ত ক্যালসিয়াম আয়ন উদ্ভিদের শিকড় কর্তৃক পটাশিয়াম ও ম্যাগনেসিয়াম গ্রহণে প্রতিবন্ধকতা সৃষ্টি করে।</li>
+                                <li><strong>জৈব পদার্থের দ্রুত ক্ষয়:</strong> চুনের প্রভাবে অণুজীবের কার্যকারিতা হঠাৎ বেড়ে গিয়ে মাটির হিউমাস ও জৈব পদার্থ দ্রুত ভেঙে নিঃশেষ হতে পারে।</li>
+                                <li><strong>মাটির ভৌত গঠন নষ্ট হওয়া:</strong> মাত্রাতিরিক্ত চুন প্রয়োগে মাটির কণাগুলো অতিরিক্ত জমাট বেঁধে পানি ও বায়ু চলাচল ব্যাহত হতে পারে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. মাটির রঙ লালচে হওয়ার কারণ (৩৫তম বিসিএস)</div>
+                            <p>মাটিতে লৌহ বা আয়রন (Iron) সমৃদ্ধ খনিজ পদার্থের উপস্থিতি এবং জারণ (Oxidation) প্রক্রিয়ার কারণে মাটির রঙ লালচে হয়। উষ্ণ ও আর্দ্র জলবায়ুতে বৃষ্টিপাতের ফলে মাটির সিলিকা ও ক্ষারীয় উপাদান ধুয়ে গেলে লোহা ও অ্যালুমিনিয়ামের অক্সাইড অবশিষ্ট থাকে। বাতাসের অক্সিজেন ও পানির সংস্পর্শে এসে লোহা জারিত হয়ে ফেরিক অক্সাইড বা হেমাটাইট (<strong>Fe<sub>2</sub>O<sub>3</sub></strong>) গঠন করে, যা মরিচার মতো লাল বা লালচে-বাদামি রঙ সৃষ্টি করে। বাংলাদেশে মধুপুর ও বরেন্দ্র অঞ্চলের মাটিতে এই কারণেই লালচে রঙ দেখা যায়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 6: মাটির উর্বরতা, হিউমাস, কম্পোস্ট ও সবুজ সার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটির উর্বরতা বৃদ্ধির নিয়ামক, হিউমাস, কম্পোস্ট সার ও সবুজ সার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. মাটির উর্বরতা বৃদ্ধির নিয়ামক</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>জৈব পদার্থ বা হিউমাসের পরিমাণ:</strong> মাটিতে হিউমাস বেশি থাকলে পুষ্টি উপাদান ধরে রাখার ক্ষমতা ও উর্বরতা বাড়ে।</li>
+                                <li><strong>সুষম খনিজ পুষ্টি উপাদান:</strong> নাইট্রোজেন, ফসফরাস, পটাশিয়ামসহ প্রয়োজনীয় মুখ্য ও অণুখাদ্যের পর্যাপ্ত উপস্থিতি।</li>
+                                <li><strong>মাটির উপযুক্ত pH মাত্রা:</strong> নিরপেক্ষ বা সামান্য অম্লীয়-নিরপেক্ষ pH (<strong>৬.০–৭.৫</strong>) বজায় থাকলে পুষ্টি উপাদান উদ্ভিদের জন্য সহজলভ্য থাকে।</li>
+                                <li><strong>উপকারী অণুজীবের কার্যক্রম:</strong> নাইট্রোজেন সংবদ্ধকারী ব্যাকটেরিয়া, ছত্রাক ও কেঁচো জৈব পদার্থ ভেঙে মাটিকে উর্বর করে।</li>
+                                <li><strong>মাটির বুনট ও সুগঠন:</strong> বালি, পলি ও কাদার সুষম অনুপাত (যেমন দোআঁশ মাটি) শিকড়ের বৃদ্ধি ও পুষ্টি ধারণে সহায়ক।</li>
+                                <li><strong>পর্যাপ্ত পানি ধারণ ও নিষ্কাশন ক্ষমতা:</strong> মাটিতে প্রয়োজনীয় আর্দ্রতা থাকা এবং অতিরিক্ত পানি জমে না থাকা উর্বরতার গুরুত্বপূর্ণ শর্ত।</li>
+                                <li><strong>মাটির বায়ু চলাচল:</strong> শিকড় ও অণুজীবের শ্বসনের জন্য মাটির রন্ধ্রে পর্যাপ্ত অক্সিজেন চলাচল জরুরি।</li>
+                                <li><strong>শস্য পরিক্রমা ও সবুজ সার চাষ:</strong> ডালজাতীয় ফসল বা ধইঞ্চা চাষ করলে প্রাকৃতিকভাবে মাটিতে নাইট্রোজেন ও জৈব পদার্থ যুক্ত হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. হিউমাস ও হিউমাসকে ‘মাটির প্রাণ’ বলার কারণ</div>
+                            <p><strong>হিউমাস:</strong> উদ্ভিদ ও প্রাণীর মৃত দেহাবশেষ মাটির অণুজীব দ্বারা আংশিক ও সম্পূর্ণরূপে বিয়োজিত হয়ে যে গাঢ় বাদামি বা কালো রঙের, জটিল ও স্থায়ী জৈব পদার্থ তৈরি হয়, তাকে হিউমাস বলে।</p>
+                            <p><strong>হিউমাসকে মাটির প্রাণ বলার কারণ:</strong> হিউমাস মাটির ভৌত, রাসায়নিক ও জৈবিক—এই তিনটি গুণাগুণকেই সচল ও উন্নত রাখে। এটি মাটিতে নাইট্রোজেন, ফসফরাস ও সালফারের মতো অত্যাবশ্যকীয় পুষ্টি উপাদানের ভাণ্ডার হিসেবে কাজ করে এবং ধীরে ধীরে উদ্ভিদকে সরবরাহ করে। হিউমাস স্পঞ্জের মতো পানি ধরে রেখে মাটির আর্দ্রতা বজায় রাখে এবং বালি বা কাদা মাটির গঠন ঝুরঝুরে ও বায়ু চলাচলের উপযোগী করে। তদুপরি, এটি মাটির উপকারী ব্যাকটেরিয়া, ছত্রাক ও কেঁচোর প্রধান খাদ্য ও আবাসস্থল জোগায়। হিউমাস ছাড়া মাটি নিষ্প্রাণ বালু বা শক্ত ঢেলায় পরিণত হয় বলেই একে মাটির প্রাণ বলা হয়।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">৩. কম্পোস্ট সারের উপকারিতা</div>
+                                <p>কম্পোস্ট সার মাটিতে জৈব পদার্থ বা হিউমাসের পরিমাণ বাড়িয়ে মাটির ভৌত গঠন ঝুরঝুরে ও উর্বর করে তোলে। এটি মাটির পানি ধারণক্ষমতা ও বায়ু চলাচল উন্নত করে, ফলে উদ্ভিদের শিকড় সহজে বিস্তার লাভ করতে পারে। কম্পোস্ট সারে উদ্ভিদের প্রয়োজনীয় প্রায় সব মুখ্য ও অণুখাদ্য সুষমভাবে থাকে এবং তা ধীরে ধীরে দীর্ঘসময় ধরে গাছকে পুষ্টি জোগায়। এছাড়া এটি মাটির উপকারী অণুজীবের বংশবিস্তার বাড়ায় এবং রাসায়নিক সারের ওপর নির্ভরতা কমিয়ে পরিবেশবান্ধব ও টেকসই কৃষিতে সহায়তা করে।</p>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">৪. জমিতে সবুজ সার ব্যবহারের কারণ</div>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>নাইট্রোজেন সংযোজন:</strong> ধইঞ্চা, শণ বা ডালজাতীয় সবুজ সার গাছের শিকড়ের নডিউলে থাকা রাইজোবিয়াম ব্যাকটেরিয়ার মাধ্যমে বায়ুমণ্ডল থেকে নাইট্রোজেন ধরে মাটিতে যুক্ত করে।</li>
+                                    <li><strong>জৈব পদার্থ বা হিউমাস বৃদ্ধি:</strong> সবুজ গাছ মাটিতে মিশিয়ে দিলে তা পচে প্রচুর হিউমাস তৈরি করে এবং মাটির স্থায়ী উর্বরতা বাড়ায়।</li>
+                                    <li><strong>মাটির গঠন ও পানি ধারণক্ষমতা উন্নয়ন:</strong> বেলে মাটির পানি ধারণক্ষমতা বাড়ায় এবং এঁটেল মাটিকে নরম ও ঝুরঝুরে করে।</li>
+                                    <li><strong>মাটির ক্ষয় ও আগাছা নিয়ন্ত্রণ:</strong> জমিতে সবুজ আবরণ তৈরি করে বৃষ্টি বা বাতাসে মাটি ক্ষয় রোধ করে এবং আগাছার বৃদ্ধি কমায়।</li>
+                                    <li><strong>রাসায়নিক সারের ব্যয় ও দূষণ হ্রাস:</strong> প্রাকৃতিক পুষ্টি সরবরাহ করায় কৃত্রিম রাসায়নিক সারের ব্যবহার ও খরচ কমে এবং পরিবেশ দূষণ রোধ হয়।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: দ্বিতীয় অধ্যায়: মাটি ও মৃত্তিকার গঠন</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: মাটি দূষণ, লবণাক্ততা ব্যবস্থাপনা ও পরমাণু শক্তি →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: মাটি দূষণ, লবণাক্ততা ব্যবস্থাপনা ও পরমাণু শক্তি ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: মাটি দূষণ, লবণাক্ততা ব্যবস্থাপনা ও কৃষিতে পরমাণু শক্তি</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: মাটি দূষণ ও কারণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটি দূষণ ও মাটি দূষণের কারণ (৪৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>মাটি দূষণ:</strong> মাটিতে অনাকাঙ্ক্ষিত ও ক্ষতিকর রাসায়নিক, জৈব বা ভৌত পদার্থের সংযোজনের ফলে যখন মাটির স্বাভাবিক গুণাগুণ, উর্বরতা ও জীববৈচিত্র্য নষ্ট হয় এবং তা উদ্ভিদ, প্রাণী ও মানবস্বাস্থ্যের জন্য ক্ষতিকর হয়ে ওঠে, তখন তাকে মাটি দূষণ বলে।
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">মাটি দূষণের কারণ:</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>রাসায়নিক সারের অতিরিক্ত ব্যবহার:</strong> ফসলের অতিফলনের আশায় মাত্রাতিরিক্ত ইউরিয়া, টিএসপি বা এমওপি সার ব্যবহার করলে মাটির রাসায়নিক ভারসাম্য নষ্ট হয়।</li>
+                                <li><strong>কীটনাশক, আগাছানাশক ও ছত্রাকনাশকের প্রয়োগ:</strong> এসব বিষাক্ত রাসায়নিক মাটিতে দীর্ঘদিন জমে থেকে উপকারী অণুজীব ধ্বংস করে ও মাটিকে বিষাক্ত করে তোলে।</li>
+                                <li><strong>শিল্পকারখানার বর্জ্য ও বিষাক্ত তরল:</strong> ট্যানারি, টেক্সটাইল, রঙ ও রাসায়নিক কারখানার অপরিশোধিত বর্জ্য ও ভারী ধাতু (যেমন—সীসা, ক্যাডমিয়াম, ক্রোমিয়াম) সরাসরি মাটিতে মিশে দূষণ ঘটায়।</li>
+                                <li><strong>পলিথিন ও প্লাস্টিক বর্জ্য:</strong> অপচনশীল পলিথিন ও প্লাস্টিক মাটির ভেতরে জমা হয়ে পানি ও বায়ু চলাচলে বাধা দেয় এবং মাটির গঠন নষ্ট করে।</li>
+                                <li><strong>অপরিকল্পিত গৃহস্থালি ও পৌর বর্জ্য:</strong> শহরাঞ্চলের আবর্জনা, ব্যাটারি, ইলেকট্রনিক বর্জ্য ও হাসপাতাল বর্জ্য যত্রতত্র ফেলার ফলে মাটি দূষিত হয়।</li>
+                                <li><strong>অ্যাসিড বৃষ্টি:</strong> বায়ুমণ্ডলের সালফার ডাইঅক্সাইড ও নাইট্রোজেন অক্সাইড থেকে সৃষ্ট অ্যাসিড বৃষ্টি মাটিতে পড়ে মাটির অম্লত্ব বাড়ায় ও পুষ্টি উপাদান নষ্ট করে।</li>
+                                <li><strong>তেল, গ্যাস ও জ্বালানি নিঃসরণ:</strong> খনিজ তেল পরিশোধন, পরিবহন বা পাইপলাইন লিকেজ থেকে হাইড্রোকার্বন ও জ্বালানি তেল মাটিতে মিশে দূষণ সৃষ্টি করে।</li>
+                                <li><strong>লোনা পানির অনুপ্রবেশ ও ভুল সেচ ব্যবস্থাপনা:</strong> উপকূলে লোনা পানির আগ্রাসন বা অপরিকল্পিত সেচের ফলে মাটিতে লবণ জমে মাটির গুণগত মান নষ্ট হয়।</li>
+                                <li><strong>খনিজ উত্তোলন ও পাথর/বালি উত্তোলন:</strong> খনি বা কোয়ারি কার্যক্রম থেকে নির্গত খনিজ ধাতু ও বর্জ্য আশপাশের কৃষিজমির মাটিকে দূষিত করে।</li>
+                                <li><strong>তেজস্ক্রিয় ও চিকিৎসা বর্জ্য:</strong> তেজস্ক্রিয় পদার্থ বা সংক্রামক হাসপাতাল বর্জ্য মাটিতে পুঁতে রাখলে বা ফেললে দীর্ঘমেয়াদী ও মারাত্মক মাটি দূষণ ঘটে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: মাটি দূষণের প্রভাব ও দূষণমুক্ত রাখার উপায় -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মাটি দূষণের প্রভাব ও মাটি দূষণমুক্ত রাখার উপায় (৪৭তম বিসিএস)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-red-700/20 pb-1">মাটি দূষণের প্রভাব বা ফলাফল</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>মাটির উর্বরতা হ্রাস:</strong> বিষাক্ত পদার্থ ও রাসায়নিকের প্রভাবে মাটির প্রাকৃতিক পুষ্টি ও হিউমাস নষ্ট হয়ে ফসল ফলানোর ক্ষমতা কমে যায়।</li>
+                                <li><strong>ফসলের ফলন ও গুণগত মান কমে যাওয়া:</strong> দূষিত মাটিতে শিকড়ের বৃদ্ধি ব্যাহত হয়, ফলে ফসলের উৎপাদন হ্রাস পায় এবং শস্যের পুষ্টিগুণ নষ্ট হয়।</li>
+                                <li><strong>খাদ্যশৃঙ্খলে বিষাক্ত পদার্থের প্রবেশ:</strong> মাটি থেকে সীসা, আর্সেনিক বা ক্যাডমিয়ামের মতো ভারী ধাতু ফসলে প্রবেশ করে এবং খাদ্যচক্রের মাধ্যমে মানুষ ও প্রাণীর দেহে জমা হয়।</li>
+                                <li><strong>মানবস্বাস্থ্যের ক্ষতি:</strong> দূষিত মাটি থেকে উৎপন্ন খাদ্য বা ধূলিকণার মাধ্যমে কিডনি ও লিভারের সমস্যা, স্নায়বিক ত্রুটি, চর্মরোগ এমনকি ক্যান্সারের ঝুঁকিও তৈরি হতে পারে।</li>
+                                <li><strong>উপকারী অণুজীব ও মাটির জীববৈচিত্র্য ধ্বংস:</strong> মাটির কেঁচো, নাইট্রোজেন সংবদ্ধকারী ব্যাকটেরিয়া ও ছত্রাক মারা গিয়ে মাটির স্বাভাবিক জৈব প্রক্রিয়া ভেঙে পড়ে।</li>
+                                <li><strong>জলাবদ্ধতা ও ড্রেনেজ সমস্যা:</strong> পলিথিন ও প্লাস্টিক বর্জ্যে মাটির রন্ধ্র বন্ধ হয়ে পানি নিষ্কাশন ব্যাহত হয় এবং জলাবদ্ধতা দেখা দেয়।</li>
+                                <li><strong>ভূগর্ভস্থ ও পৃষ্ঠস্থ পানি দূষণ:</strong> মাটিতে জমে থাকা ক্ষতিকর রাসায়নিক ও লবণ বৃষ্টির পানির সাথে মিশে নদী, খাল ও ভূগর্ভস্থ পানিকেও দূষিত করে।</li>
+                                <li><strong>মাটির ক্ষয় বৃদ্ধি:</strong> উদ্ভিদের আবরণ ও জৈব গঠনের দুর্বলতার কারণে বৃষ্টি বা বাতাসে মাটির উপরের উর্বর স্তর সহজে ক্ষয়ে যায়।</li>
+                                <li><strong>বাস্তুতন্ত্রের ভারসাম্য নষ্ট হওয়া:</strong> মাটির উদ্ভিদ ও প্রাণীকুলের মধ্যে পারস্পরিক নির্ভরশীলতা নষ্ট হয়ে স্থানীয় বাস্তুতন্ত্র ক্ষতিগ্রস্ত হয়।</li>
+                                <li><strong>কৃষিনির্ভর অর্থনীতিতে নেতিবাচক প্রভাব:</strong> চাষাবাদ ক্ষতিগ্রস্ত হওয়ায় কৃষকের আয় কমে এবং সামগ্রিকভাবে কৃষি ও খাদ্য নিরাপত্তার ওপর চাপ সৃষ্টি হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">মাটি দূষণমুক্ত রাখার উপায়</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>সুষম ও পরিমিত সার ব্যবহার:</strong> মাটি পরীক্ষা করে প্রয়োজন অনুযায়ী রাসায়নিক সার প্রয়োগ করতে হবে এবং জৈব সার বা কম্পোস্টের ব্যবহার বাড়াতে হবে।</li>
+                                <li><strong>জৈব ও সমন্বিত বালাই ব্যবস্থাপনা (IPM):</strong> রাসায়নিক কীটনাশকের পরিবর্তে জৈব বালাইনাশক, ফেরোমন ফাঁদ ও প্রাকৃতিক শত্রু ব্যবহার করে পোকা দমন করতে হবে।</li>
+                                <li><strong>পলিথিন ও প্লাস্টিক ব্যবহার নিয়ন্ত্রণ:</strong> পলিথিনের ব্যবহার কমিয়ে পাট, কাগজ বা কাপড়ের ব্যাগ ব্যবহার করতে হবে এবং প্লাস্টিক রিসাইকেল করতে হবে।</li>
+                                <li><strong>শিল্পবর্জ্য শোধন করে নিষ্কাশন:</strong> প্রতিটি শিল্পকারখানায় ইটিপি (<strong>ETP</strong>) স্থাপন ও কার্যকর রেখে বর্জ্য শোধন করার পর নিরাপদ উপায়ে নিষ্কাশন করতে হবে।</li>
+                                <li><strong>বর্জ্য পৃথকীকরণ ও নিরাপদ ব্যবস্থাপনা:</strong> গৃহস্থালি, প্লাস্টিক, ধাতব ও চিকিৎসা বর্জ্য আলাদা করে নির্ধারিত স্থানে বা পরিবেশবান্ধব ল্যান্ডফিলে ফেলতে হবে।</li>
+                                <li><strong>বনায়ন ও সবুজ আচ্ছাদন বৃদ্ধি:</strong> খালি জমি ও ঢালে গাছ লাগিয়ে মাটির ক্ষয় রোধ করতে হবে এবং জৈব পদার্থের জোগান বাড়াতে হবে।</li>
+                                <li><strong>সঠিক সেচ ও জলনিষ্কাশন ব্যবস্থা:</strong> অতিরিক্ত সেচ ও লোনা পানির অনুপ্রবেশ ঠেকাতে কার্যকর সেচ ও নিষ্কাশন ব্যবস্থা গড়ে তুলতে হবে।</li>
+                                <li><strong>অ্যাসিড বৃষ্টি ও বায়ুদূষণ নিয়ন্ত্রণ:</strong> কলকারখানা ও যানবাহনের ক্ষতিকর ধোঁয়া নিয়ন্ত্রণ করে বায়ুদূষণ ও অ্যাসিড বৃষ্টির ঝুঁকি কমাতে হবে।</li>
+                                <li><strong>তেল ও রাসায়নিকের নিরাপদ সংরক্ষণ:</strong> জ্বালানি তেল, রঙ বা রাসায়নিক সংরক্ষণ ও পরিবহনে লিকেজ রোধ করতে হবে।</li>
+                                <li><strong>জনসচেতনতা ও আইন প্রয়োগ:</strong> মাটি দূষণের ক্ষতিকর দিক সম্পর্কে গণসচেতনতা তৈরি করতে হবে এবং পরিবেশ সংরক্ষণ আইন কঠোরভাবে প্রয়োগ করতে হবে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: লবণাক্ত মাটিকে শস্য চাষাবাদের আওতায় আনা ও কৃষিক্ষেত্রে পরমাণু শক্তি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">লবণাক্ত মাটি চাষাবাদের উপযোগীকরণ এবং কৃষিক্ষেত্রে পরমাণু শক্তির ব্যবহার (৩৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. কীভাবে লবণাক্ত মাটিকে শস্য চাষাবাদের আওতায় আনা যায়?</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>লবণ সহনশীল ফসলের জাত ব্যবহার:</strong> ব্রি ধান বা বারি উদ্ভাবিত লবণাক্ততা সহনশীল ধান, গম, বার্লি, সূর্যমুখী বা ডালজাতীয় ফসলের জাত চাষ করতে হবে।</li>
+                                <li><strong>লিচিং বা অতিরিক্ত লবণ ধুয়ে ফেলা:</strong> ভালো মানের মিঠা পানি দিয়ে জমিতে সেচ ও নিষ্কাশন (Leaching) প্রক্রিয়ার মাধ্যমে মাটির মূল অঞ্চল থেকে অতিরিক্ত লবণ নিচে বা বাইরে বের করে দিতে হবে।</li>
+                                <li><strong>কার্যকর জলনিষ্কাশন ব্যবস্থা তৈরি:</strong> জমিতে নালা বা সাব-সারফেস ড্রেন তৈরি করে জমে থাকা লোনা পানি দ্রুত বের করার ব্যবস্থা রাখতে হবে।</li>
+                                <li><strong>জৈব সার ও সবুজ সার প্রয়োগ:</strong> গোবর, কম্পোস্ট বা ধইঞ্চা সবুজ সার ব্যবহার করলে মাটির গঠন উন্নত হয়, পানি ধারণ ক্ষমতা বাড়ে এবং লবণের ক্ষতিকর প্রভাব কমে।</li>
+                                <li><strong>জিপসাম বা সংশোধক পদার্থ প্রয়োগ:</strong> সোডিয়াম বা লবণাক্ততার ক্ষতিকর প্রভাব কমাতে মাটির ধরন অনুযায়ী জিপসাম বা উপযুক্ত ভূমি সংশোধক ব্যবহার করা যেতে পারে।</li>
+                                <li><strong>মিঠা পানি সংরক্ষণ ও পরিমিত সেচ:</strong> বর্ষাকালে খাল, পুকুর বা রিলে ড্রেন কেটে মিঠা পানি সংরক্ষণ করে শুষ্ক মৌসুমে সাশ্রয়ী পদ্ধতিতে সেচ দিতে হবে।</li>
+                                <li><strong>মালচিং পদ্ধতি ব্যবহার:</strong> খড়, কচুরিপানা বা জৈব আবরণ দিয়ে মাটি ঢেকে রাখলে বাষ্পীভবন কমে এবং নিচ থেকে লবণ ওপরে উঠে আসার প্রবণতা হ্রাস পায়।</li>
+                                <li><strong>উঁচু বেড বা আইল তৈরি করে চাষাবাদ:</strong> জমিতে বেড বা আইল তৈরি করে ফসল লাগালে শিকড়ের অংশে লবণ জমার ঝুঁকি কমে ও পানি নিষ্কাশন সহজ হয়।</li>
+                                <li><strong>লোনা পানির অনুপ্রবেশ রোধ:</strong> উপকূলীয় এলাকায় বাঁধ, স্লুইসগেট ও ম্যানগ্রোভ বনায়নের মাধ্যমে জোয়ারের লোনা পানি কৃষিজমিতে প্রবেশ করা ঠেকাতে হবে।</li>
+                                <li><strong>সঠিক শস্য পরিক্রমা ও মৌসুম নির্বাচন:</strong> লবণাক্ততা কম থাকা মৌসুমে (যেমন বর্ষাকাল বা শুরু/শেষের অনুকূল সময়ে) উপযোগী ফসল চাষ করে শস্য পরিক্রমা অনুসরণ করতে হবে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. কৃষিক্ষেত্রে পরমাণু শক্তির ব্যবহার (৩৫তম বিসিএস)</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>উন্নত ও উচ্চফলনশীল ফসলের জাত উদ্ভাবন:</strong> গামা রশ্মি বা বিকিরণ ব্যবহার করে মিউটেশন প্রজননের মাধ্যমে খরা, লবণাক্ততা ও রোগপ্রতিরোধী ফসলের জাত তৈরি করা হয়।</li>
+                                <li><strong>ক্ষতিকর পোকামাকড় দমন (SIT প্রযুক্তি):</strong> বিকিরণ প্রয়োগে পুরুষ পোকাদের প্রজননক্ষমতা নষ্ট করে (Sterile Insect Technique) পরিবেশবান্ধব উপায়ে ফসলের পোকা নিয়ন্ত্রণ করা হয়।</li>
+                                <li><strong>খাদ্য ও কৃষিপণ্য সংরক্ষণ:</strong> আলু, পেঁয়াজ, মশলা ও শস্যে পরিমিত বিকিরণ প্রয়োগ করে অঙ্কুরোদগম রোধ ও পচন বিলম্বিত করা হয়।</li>
+                                <li><strong>সারের কার্যকারিতা ও পুষ্টি শোষণ নির্ণয়:</strong> তেজস্ক্রিয় আইসোটোপ (যেমন <strong><sup>15</sup>N, <sup>32</sup>P</strong>) ব্যবহার করে উদ্ভিদ কতটুকু সার গ্রহণ করছে তা নির্ভুলভাবে পরিমাপ করা হয়।</li>
+                                <li><strong>মাটির আর্দ্রতা ও সেচ ব্যবস্থাপনা:</strong> নিউট্রন ময়েশ্চার মিটারের সাহায্যে মাটির পানির পরিমাণ মেপে সঠিক সময়ে পরিমিত সেচ দেওয়া যায়।</li>
+                                <li><strong>ভূগর্ভস্থ পানির উৎস ও মান পরীক্ষা:</strong> আইসোটোপ হাইড্রোলজির মাধ্যমে সেচের পানির উৎস, প্রবাহ ও দূষণের মাত্রা শনাক্ত করা হয়।</li>
+                                <li><strong>গবাদিপশুর রোগ নির্ণয় ও প্রজনন উন্নয়ন:</strong> পারমাণবিক ও আইসোটোপভিত্তিক প্রযুক্তির মাধ্যমে পশুর রোগ শনাক্তকরণ ও পুষ্টি ব্যবস্থাপনা উন্নত করা হয়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: তৃতীয় অধ্যায়: মাটির প্রকারভেদ, রাসায়নিক ধর্ম ও উর্বরতা</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: জীবাশ্ম জ্বালানি, সবুজ জ্বালানি ও প্রাকৃতিক গ্যাস →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: জীবাশ্ম জ্বালানি, সবুজ জ্বালানি ও প্রাকৃতিক গ্যাস ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: জীবাশ্ম জ্বালানি, সবুজ জ্বালানি ও প্রাকৃতিক গ্যাস</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: জীবাশ্ম জ্বালানি ও সবুজ জ্বালানি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জীবাশ্ম জ্বালানি, অপচয় রোধ এবং সবুজ জ্বালানি (৪৪ ও ৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>জীবাশ্ম জ্বালানি (Fossil Fuel):</strong> লক্ষ লক্ষ বছর আগে ভূগর্ভে চাপা পড়া প্রাচীন উদ্ভিদ ও প্রাণীর জীবাশ্ম থেকে সৃষ্ট কার্বনসমৃদ্ধ জ্বালানিকে জীবাশ্ম জ্বালানি বলে। এটি অনবায়নযোগ্য শক্তি উৎস, যা পুড়িয়ে তাপ ও বিদ্যুৎ শক্তি পাওয়া যায়। <strong>উদাহরণ:</strong> কয়লা, খনিজ তেল বা পেট্রোলিয়াম এবং প্রাকৃতিক গ্যাস।</p>
+                            <p><strong>প্রকৃতিতে জীবাশ্ম জ্বালানি সৃষ্টির প্রক্রিয়া (৪০তম বিসিএস):</strong> অতীতের বিভিন্ন ভূতাত্ত্বিক যুগে বিপুল পরিমাণ উদ্ভিদ, শৈবাল ও সামুদ্রিক জীবের দেহাবশেষ নদী, পলি ও তলানির নিচে চাপা পড়ে। অক্সিজেনের অনুপস্থিতিতে ব্যাকটেরিয়া ও অণুজীবের আংশিক বিয়োজনে এই জৈব পদার্থগুলো প্রাথমিকভাবে পরিবর্তিত হতে থাকে। সময়ের সাথে সাথে উপর্যুপরি পলি ও শিলাস্তরের ভারে ভূগর্ভের গভীরতা বাড়তে থাকে। গভীরতা বৃদ্ধির সাথে সাথে প্রচণ্ড চাপ ও উচ্চ তাপমাত্রা জৈব পদার্থগুলোর রাসায়নিক গঠনে আমূল পরিবর্তন ঘটায়। জৈব উপাদানের ধরন, তাপমাত্রা ও চাপের তারতম্যের ওপর ভিত্তি করে কঠিন কয়লা, তরল খনিজ তেল এবং গ্যাসীয় প্রাকৃতিক গ্যাস সৃষ্টি হয়। এই সম্পূর্ণ প্রক্রিয়াটি সম্পন্ন হতে কয়েক লাখ থেকে কোটি কোটি বছর সময় লাগে। তাই সীমিত মজুতের কারণে জীবাশ্ম জ্বালানি পুনরায় দ্রুত তৈরি হতে পারে না।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">সবুজ জ্বালানি (Green Energy — ৪৪তম বিসিএস)</div>
+                            <p>সবুজ জ্বালানি হলো এমন এক ধরনের পরিচ্ছন্ন ও পরিবেশবান্ধব শক্তি উৎস, যা ব্যবহারের সময় গ্রিনহাউস গ্যাস বা ক্ষতিকর কার্বন নিঃসরণ অত্যন্ত কম হয় অথবা একেবারেই হয় না। এটি সাধারণত প্রাকৃতিক ও নবায়নযোগ্য উৎস—যেমন সূর্যের আলো, বায়ুপ্রবাহ, জলপ্রবাহ, ভূ-তাপ ও জৈববস্তু থেকে উৎপন্ন হয়। জীবাশ্ম জ্বালানির মতো এতে পরিবেশ দূষণ বা বৈশ্বিক উষ্ণায়নের ঝুঁকি তৈরি হয় না। টেকসই উন্নয়ন ও জলবায়ু পরিবর্তন মোকাবিলায় সবুজ জ্বালানি আধুনিক বিশ্বের অন্যতম প্রধান ভরসা।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">জীবাশ্ম জ্বালানি অপচয় রোধে করণীয়:</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>গণপরিবহনের ব্যবহার বাড়ানো:</strong> ব্যক্তিগত গাড়ির পরিবর্তে বাস, ট্রেন বা মেট্রোরেল ব্যবহার করলে জ্বালানি তেল ও গ্যাসের সাশ্রয় হয়।</li>
+                                <li><strong>শক্তি সাশ্রয়ী যন্ত্রপাতি ব্যবহার:</strong> এলইডি (LED) বাতি, ইনভার্টার এসি ও স্টার-রেটিংযুক্ত বৈদ্যুতিক সরঞ্জাম ব্যবহার করে বিদ্যুৎ উৎপাদনে জ্বালানির চাপ কমানো যায়।</li>
+                                <li><strong>অপ্রয়োজনে বাতি, পাখা ও যন্ত্র বন্ধ রাখা:</strong> ঘর বা অফিস থেকে বের হওয়ার সময় অপ্রয়োজনীয় বিদ্যুৎ ও গ্যাসের সংযোগ বন্ধ রাখতে হবে।</li>
+                                <li><strong>শিল্পকারখানায় এনার্জি অডিট ও আধুনিকায়ন:</strong> পুরনো ও অদক্ষ বয়লার বা যন্ত্রপাতির বদলে আধুনিক ও সাশ্রয়ী প্রযুক্তি ব্যবহার করতে হবে।</li>
+                                <li><strong>গৃহস্থালিতে গ্যাসের সাশ্রয়ী ব্যবহার:</strong> রান্নার সময় ঢাকনা ব্যবহার করা, পাত্রের আকার অনুযায়ী চুলার শিখা রাখা এবং কাজ শেষে চুলা বন্ধ রাখা জরুরি।</li>
+                                <li><strong>পাইপলাইন ও সিস্টেমের লিকেজ মেরামত:</strong> গ্যাস, তেল বা বাষ্প পরিবহন লাইনের ছিদ্র ও লিকেজ দ্রুত সারিয়ে অপচয় রোধ করতে হবে।</li>
+                                <li><strong>নবায়নযোগ্য শক্তির ব্যবহার বৃদ্ধি:</strong> সৌরবিদ্যুৎ, বায়ুশক্তি ও বায়োগ্যাসের ব্যবহার বাড়িয়ে জীবাশ্ম জ্বালানির ওপর নির্ভরতা কমানো যায়।</li>
+                                <li><strong>যানবাহনের নিয়মিত রক্ষণাবেক্ষণ:</strong> ইঞ্জিন টিউনিং ও টায়ারে সঠিক বাতাসের চাপ রাখলে জ্বালানি পোড়ার দক্ষতা বাড়ে ও অপচয় কমে।</li>
+                                <li><strong>ভবনের তাপ নিরোধক ও প্রাকৃতিক আলোর ব্যবহার:</strong> দিনের বেলায় সূর্যের আলো ও বায়ু চলাচলের সুব্যবস্থা রাখলে কৃত্রিম আলো ও শীতাতপ নিয়ন্ত্রণের চাহিদা কমে।</li>
+                                <li><strong>সচেতনতা ও মূল্যায়ন নীতি:</strong> জ্বালানি সাশ্রয়ের গুরুত্ব নিয়ে প্রচারণা চালানো এবং অপচয় নিরুৎসাহিত করার কার্যকর ব্যবস্থা নেওয়া প্রয়োজন।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: প্রাকৃতিক গ্যাস, উৎস ও প্রক্রিয়াকরণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রাকৃতিক গ্যাস, উপাদান, উৎস ও প্রক্রিয়াকরণ (৪৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>প্রাকৃতিক গ্যাস ও এর উপাদান (৪৬তম বিসিএস):</strong> ভূগর্ভের গভীর শিলাস্তরে আবদ্ধ অবস্থায় থাকা দাহ্য হাইড্রোকার্বন গ্যাসের মিশ্রণকে প্রাকৃতিক গ্যাস বলে, যা একটি গুরুত্বপূর্ণ জীবাশ্ম জ্বালানি। প্রাকৃতিক গ্যাসের প্রধান উপাদান হলো <strong>মিথেন (CH<sub>4</sub>)</strong>, যা সাধারণত এর মোট আয়তনের প্রায় <strong>৮০% থেকে ৯৫%</strong> পর্যন্ত থাকে। এর সাথে সামান্য পরিমাণে <strong>ইথেন (C<sub>2</sub>H<sub>6</sub>)</strong>, <strong>প্রোপেন (C<sub>3</sub>H<sub>8</sub>)</strong> এবং <strong>বিউটেন (C<sub>4</sub>H<sub>10</sub>)</strong>-এর মতো অন্যান্য হালকা হাইড্রোকার্বন থাকে। এছাড়াও এতে খুব অল্প মাত্রায় কার্বন ডাইঅক্সাইড (<strong>CO<sub>2</sub></strong>), নাইট্রোজেন (<strong>N<sub>2</sub></strong>), হাইড্রোজেন সালফাইড (<strong>H<sub>2</sub>S</strong>) ও জলীয় বাষ্প থাকতে পারে। বিশুদ্ধ অবস্থায় প্রাকৃতিক গ্যাস বর্ণহীন, গন্ধহীন ও বায়ুর চেয়ে হালকা হয়। নিরাপত্তার স্বার্থে লিকেজ বোঝার জন্য এতে আলাদাভাবে গন্ধযুক্ত রাসায়নিক (যেমন মারক্যাপ্টান) মেশানো হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">প্রাকৃতিক গ্যাসের উৎস:</div>
+                            <p>প্রাকৃতিক গ্যাসের প্রধান উৎস হলো ভূগর্ভস্থ পাললিক শিলাস্তরের গ্যাসক্ষেত্র, যেখানে এটি ছিদ্রযুক্ত শিলার ভেতরে ও অভেদ্য কাদা বা লবণশিলা স্তরের নিচে আটকে থাকে; কখনো কখনো খনিজ তেলের ক্ষেত্রের সাথেও (Associated Gas) এটি পাওয়া যায়। লক্ষ লক্ষ বছর আগে সামুদ্রিক জীব, প্ল্যাঙ্কটন ও জৈব পদার্থ সমুদ্র বা জলাশয়ের তলানিতে পলি ও কাদার নিচে চাপা পড়ে। অক্সিজেনের অনুপস্থিতিতে সূক্ষ্ম জীবাণু জৈব পদার্থগুলোকে বিয়োজিত করে প্রাথমিকভাবে কেরোজেন তৈরি করে। পরবর্তীতে ভূগর্ভের গভীরে তাপমাত্রা ও চাপ আরও বেড়ে গেলে জৈব যৌগগুলো ভেঙে তরল তেল ও গ্যাসীয় হাইড্রোকার্বনে রূপান্তরিত হয়। সাধারণত খনিজ তেল তৈরির চেয়েও বেশি তাপ ও গভীরতায় জৈব পদার্থ আরও বেশি ভাঙনের ফলে প্রাকৃতিক গ্যাস সৃষ্টি হয়। উৎপন্ন হালকা গ্যাস উপরের দিকে উঠতে গিয়ে অভেদ্য শিলাস্তরে আটকে গিয়ে প্রাকৃতিক গ্যাসের ভাণ্ডার গঠন করে।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">প্রাকৃতিক গ্যাসের প্রক্রিয়াকরণ:</div>
+                            <p><strong>প্রাপ্তি:</strong> ভূতাত্ত্বিক জরিপ ও সিসমিক পরীক্ষার মাধ্যমে গ্যাসক্ষেত্র শনাক্ত করে খননযন্ত্র (Rig) দিয়ে গভীর কূপ খনন করে প্রাকৃতিক গ্যাস উত্তোলন করা হয়। কূপের মুখে থাকা ক্রিসমাস ট্রি (Christmas Tree) ও ভালভ ব্যবস্থার মাধ্যমে গ্যাসের প্রবাহ নিয়ন্ত্রণ করা হয়।</p>
+                            <div class="font-semibold">ধাপে ধাপে প্রক্রিয়াকরণ:</div>
+                            <ol class="list-decimal pl-5 space-y-1.5">
+                                <li><strong>তরল ও কঠিন পদার্থ পৃথকীকরণ:</strong> কূপ থেকে ওঠা কাঁচা গ্যাসের সাথে থাকা পানি, বালুকণা ও ভারী তরল হাইড্রোকার্বন (কনডেনসেট/তেল) সেপারেটরের মাধ্যমে আলাদা করা হয়।</li>
+                                <li><strong>পানি ও আর্দ্রতা অপসারণ:</strong> গ্যাসে থাকা জলীয় বাষ্প গ্লাইকল বা আণবিক চালুনির (Molecular Sieve) মাধ্যমে শুষে নেওয়া হয়, যাতে পাইপলাইনে জং না ধরে বা গ্যাস হাইড্রেট না জমে।</li>
+                                <li><strong>অ্যাসিড গ্যাস অপসারণ:</strong> হাইড্রোজেন সালফাইড (<strong>H<sub>2</sub>S</strong>) ও অতিরিক্ত কার্বন ডাইঅক্সাইড (<strong>CO<sub>2</sub></strong>) অ্যামিন দ্রবণ বা শোষক প্রক্রিয়ায় দূর করা হয়, কারণ এগুলো ক্ষয়কারক ও বিষাক্ত।</li>
+                                <li><strong>ভারী হাইড্রোকার্বন ও এনজিএল (NGL) পৃথকীকরণ:</strong> তাপমাত্রা ও চাপ নিয়ন্ত্রণ করে ইথেন, প্রোপেন ও বিউটেনের মতো ভারী অংশ আলাদা করা হয়, যা থেকে এলপিজি বা পেট্রোকেমিক্যাল কাঁচামাল পাওয়া যায়।</li>
+                                <li><strong>পারদ ও অন্যান্য অশুদ্ধি অপসারণ:</strong> প্রয়োজনে সামান্য পরিমাণ পারদ বা অন্যান্য অশুদ্ধি দূর করে গ্যাসকে বিশুদ্ধ করা হয়।</li>
+                                <li><strong>গন্ধ সংযোজন ও সঞ্চালন:</strong> নিরাপদ ব্যবহারের জন্য সামান্য গন্ধযুক্ত পদার্থ মিশিয়ে উচ্চ চাপে সঞ্চালন পাইপলাইনে পাঠানো হয়।</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: প্রাকৃতিক গ্যাসের ব্যবহার, সুবিধা এবং বিদ্যুৎ ও সার উৎপাদনে গুরুত্ব -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রাকৃতিক গ্যাসের ব্যবহার, জ্বালানি হিসেবে সুবিধা ও বিদ্যুৎ-সার উৎপাদনে প্রয়োজনীয়তা (৪৫, ৪৪ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">প্রাকৃতিক গ্যাসের ব্যবহার (৪৪তম বিসিএস)</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>বিদ্যুৎ উৎপাদন:</strong> গ্যাস টারবাইন বা কম্বাইন্ড সাইকেল বিদ্যুৎকেন্দ্রে জ্বালানি হিসেবে ব্যবহার করে বিদ্যুৎ তৈরি করা হয়।</li>
+                                    <li><strong>রাসায়নিক সার উৎপাদন:</strong> ইউরিয়া ও অ্যামোনিয়া সার তৈরির প্রধান কাঁচামাল হিসেবে প্রাকৃতিক গ্যাস ব্যবহৃত হয়।</li>
+                                    <li><strong>গৃহস্থালির রান্না ও তাপ:</strong> বাসাবাড়ির চুলায় রান্না ও শীতপ্রধান দেশে ঘর গরম রাখতে এটি ব্যবহৃত হয়।</li>
+                                    <li><strong>পরিবহন জ্বালানি:</strong> সিএনজি (CNG) বা এলএনজি (LNG) রূপে বাস, ট্রাক, প্রাইভেট কার ও নৌযানে জ্বালানি হিসেবে চলে।</li>
+                                    <li><strong>শিল্পকারখানার বয়লার ও চুল্লি:</strong> টেক্সটাইল, সিমেন্ট, সিরামিক, কাচ ও ইস্পাত কারখানায় তাপ ও বাষ্প উৎপাদনে ব্যবহৃত হয়।</li>
+                                    <li><strong>পেট্রোকেমিক্যাল ও প্লাস্টিক শিল্প:</strong> মিথানল, ইথিলিন ও বিভিন্ন রাসায়নিক যৌগ তৈরির ভিত্তি হিসেবে কাজ করে।</li>
+                                    <li><strong>হাইড্রোজেন উৎপাদন:</strong> স্টিম রিফর্মিং প্রক্রিয়ায় প্রাকৃতিক গ্যাস থেকে শিল্পের জন্য হাইড্রোজেন তৈরি করা হয়।</li>
+                                    <li><strong>ইটভাটা ও নির্মাণ সামগ্রী:</strong> কিছু ক্ষেত্রে ইট বা সিরামিক পোড়ানোর জ্বালানি হিসেবে ব্যবহার করা হয়।</li>
+                                    <li><strong>এলপিজি (LPG) উৎপাদন:</strong> প্রাকৃতিক গ্যাস প্রক্রিয়াকরণের সময় প্রাপ্ত প্রোপেন ও বিউটেন থেকে এলপিজি তৈরি হয়।</li>
+                                    <li><strong>ক্যাপটিভ পাওয়ার (Captive Power):</strong> বড় কলকারখানার নিজস্ব বিদ্যুৎ চাহিদা মেটাতে জেনারেটরে প্রাকৃতিক গ্যাস ব্যবহৃত হয়।</li>
+                                </ul>
+                            </div>
+
+                            <div class="def-box-bn rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">জ্বালানি হিসেবে প্রাকৃতিক গ্যাসের সুবিধা (৪৫তম বিসিএস)</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>তুলনামূলকভাবে পরিচ্ছন্ন জ্বালানি:</strong> কয়লা বা খনিজ তেলের তুলনায় পোড়ালে কার্বন ডাইঅক্সাইড, সালফার ও ছাই অনেক কম উৎপন্ন হয়।</li>
+                                    <li><strong>উচ্চ তাপীয় দক্ষতা:</strong> এটি সহজে ও সম্পূর্ণভাবে জ্বলে এবং প্রতি একক ভরে ভালো তাপশক্তি দেয়।</li>
+                                    <li><strong>পাইপলাইনে নিরবচ্ছিন্ন সরবরাহ:</strong> পাইপলাইন নেটওয়ার্ক থাকলে বাসাবাড়ি ও কারখানায় সহজে ও ধারাবাহিকভাবে সরবরাহ করা যায়।</li>
+                                    <li><strong>ছাই বা ভারী বর্জ্য তৈরি করে না:</strong> কয়লার মতো এতে ছাই বা কঠিন বর্জ্য জমে না, ফলে যন্ত্রপাতির রক্ষণাবেক্ষণ তুলনামূলক সহজ হয়।</li>
+                                    <li><strong>যন্ত্রপাতির আয়ু বাড়াতে সহায়ক:</strong> পরিচ্ছন্ন দহনের কারণে ইঞ্জিন বা বয়লারে কার্বন ও সালফারজনিত ক্ষয় কম হয়।</li>
+                                    <li><strong>বহুমুখী ব্যবহারযোগ্যতা:</strong> তাপ, বিদ্যুৎ, পরিবহন ও রাসায়নিক শিল্প—সব ক্ষেত্রেই এটি কার্যকরভাবে ব্যবহার করা যায়।</li>
+                                    <li><strong>অ্যাসিড বৃষ্টির ঝুঁকি কমায়:</strong> সালফার ডাইঅক্সাইডের নিঃসরণ খুব কম হওয়ায় অ্যাসিড বৃষ্টি সৃষ্টিতে এর ভূমিকা নগণ্য।</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">বিদ্যুৎ এবং সার উৎপাদনে প্রাকৃতিক গ্যাসের ব্যবহার কেন প্রয়োজন? (৩৭তম বিসিএস)</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>নিরবচ্ছিন্ন ও দ্রুত সাড়া দেওয়া বিদ্যুৎ উৎপাদন:</strong> গ্যাসভিত্তিক বিদ্যুৎকেন্দ্র দ্রুত চালু ও লোড সমন্বয় করতে পারে, যা জাতীয় গ্রিডের স্থিতিশীলতা বজায় রাখে।</li>
+                                <li><strong>কম কার্বন নিঃসরণে বিদ্যুৎ:</strong> কয়লা বা ফার্নেস অয়েলের তুলনায় গ্যাস থেকে বিদ্যুৎ উৎপাদনে পরিবেশ দূষণ তুলনামূলকভাবে কম হয়।</li>
+                                <li><strong>ইউরিয়া সারের প্রধান কাঁচামাল:</strong> প্রাকৃতিক গ্যাসের মিথেন থেকে অ্যামোনিয়া ও পরবর্তীতে ইউরিয়া সার তৈরি হয়, যা কৃষির জন্য অপরিহার্য।</li>
+                                <li><strong>খরচ ও উৎপাদনশীলতা:</strong> দেশীয় গ্যাস সহজলভ্য হলে সার ও বিদ্যুৎ উৎপাদনের ব্যয় তুলনামূলকভাবে নিয়ন্ত্রণে রাখা সহজ হয়।</li>
+                                <li><strong>খাদ্য নিরাপত্তা নিশ্চিতকরণ:</strong> পর্যাপ্ত সার ও সেচের বিদ্যুৎ ছাড়া উচ্চফলনশীল ফসল উৎপাদন ব্যাহত হয়ে খাদ্য নিরাপত্তায় ঝুঁকি তৈরি হয়।</li>
+                                <li><strong>শিল্প ও অর্থনীতির চালিকাশক্তি:</strong> নিরবচ্ছিন্ন বিদ্যুৎ শিল্পকারখানা সচল রাখে এবং অর্থনৈতিক প্রবৃদ্ধিকে ত্বরান্বিত করে।</li>
+                                <li><strong>আমদানি নির্ভরতা কমানোর সম্ভাবনা:</strong> নিজস্ব গ্যাস থাকলে ব্যয়বহুল জ্বালানি তেল বা সার আমদানির ওপর চাপ কমে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: প্রাকৃতিক গ্যাসের সীমাবদ্ধতা ও সংরক্ষণ, LPG, CNG এবং LNG আমদানি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রাকৃতিক গ্যাসের সীমাবদ্ধতা ও সংরক্ষণ, এলপিজি (LPG), সিএনজি (CNG) ও এলএনজি (LNG) (৪৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">প্রাকৃতিক গ্যাসের সীমাবদ্ধতা</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>অনবায়নযোগ্য ও সীমিত মজুত:</strong> এটি একবার ফুরিয়ে গেলে প্রাকৃতিক নিয়মে দ্রুত পুনরায় তৈরি হয় না।</li>
+                                    <li><strong>গ্রিনহাউস গ্যাসের প্রভাব:</strong> পোড়ালে কার্বন ডাইঅক্সাইড তৈরি হয় এবং নিষ্কাশন বা পাইপলাইনে মিথেন লিক হলে তা শক্তিশালী গ্রিনহাউস গ্যাস হিসেবে কাজ করে।</li>
+                                    <li><strong>দাহ্যতা ও বিস্ফোরণের ঝুঁকি:</strong> গ্যাস লিক হলে আগুন বা বিস্ফোরণের মারাত্মক দুর্ঘটনা ঘটতে পারে।</li>
+                                    <li><strong>পরিবহন ও সংরক্ষণের জটিলতা:</strong> দূরবর্তী এলাকায় নিতে পাইপলাইন, কম্প্রেশন বা তরলীকরণের (LNG) মতো ব্যয়বহুল অবকাঠামো লাগে।</li>
+                                </ul>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">প্রাকৃতিক গ্যাস সংরক্ষণ</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>অপচয় ও সিস্টেম লস কমানো:</strong> পাইপলাইনের লিকেজ ও অবৈধ সংযোগ বন্ধ করে গ্যাসের অপচয় রোধ করতে হবে।</li>
+                                    <li><strong>দক্ষ ও সাশ্রয়ী যন্ত্রপাতি ব্যবহার:</strong> বিদ্যুৎকেন্দ্র, শিল্প ও গৃহস্থালিতে উচ্চ দক্ষতাসম্পন্ন যন্ত্রপাতি ব্যবহার করতে হবে।</li>
+                                    <li><strong>বিকল্প ও নবায়নযোগ্য শক্তির সমন্বয়:</strong> সৌর, বায়ু ও জৈবশক্তির ব্যবহার বাড়িয়ে গ্যাসের ওপর চাপ কমাতে হবে।</li>
+                                    <li><strong>সুষ্ঠু মজুত ও রেশনিং ব্যবস্থাপনা:</strong> ভবিষ্যৎ প্রজন্ম ও অগ্রাধিকার খাতের কথা ভেবে পরিকল্পিতভাবে গ্যাস উত্তোলন ও বণ্টন করতে হবে।</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">এলপিজি (LPG - Liquefied Petroleum Gas) (৪৬তম বিসিএস)</div>
+                                <p><strong>LPG</strong>-এর পূর্ণরূপ <strong>Liquefied Petroleum Gas</strong>। এটি মূলত <strong>প্রোপেন (C<sub>3</sub>H<sub>8</sub>)</strong> ও <strong>বিউটেন (C<sub>4</sub>H<sub>10</sub>)</strong> গ্যাসের মিশ্রণ, যা মাঝারি চাপে তরল অবস্থায় সিলিন্ডারে সংরক্ষণ করা হয়। যেসব এলাকায় পাইপলাইনের গ্যাস নেই, সেখানে গৃহস্থালির রান্নায় সিলিন্ডারের মাধ্যমে এলপিজি ব্যাপকভাবে ব্যবহৃত হয়। এছাড়া হোটেল-রেস্তোরাঁ, ছোট বাণিজ্যিক প্রতিষ্ঠান এবং অটোগ্যাস হিসেবে কিছু যানবাহনেও এলপিজি ব্যবহার করা হয়।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">সিএনজি (CNG - Compressed Natural Gas)</div>
+                                <p><strong>CNG</strong>-এর পূর্ণরূপ <strong>Compressed Natural Gas</strong>। এটি মূলত প্রাকৃতিক গ্যাস (প্রধানত <strong>মিথেন</strong>), যা অত্যন্ত উচ্চ চাপে (প্রায় <strong>২০০–২৫০ বার</strong>) সংকুচিত করে সিলিন্ডারে ভরা হয়। পরিবহন খাতে পেট্রোল বা ডিজেলের বিকল্প হিসেবে বাস, ট্যাক্সি, অটোরিকশা ও প্রাইভেট কারে সিএনজি জ্বালানি হিসেবে ব্যবহৃত হয়। কিছু শিল্পকারখানা বা নির্দিষ্ট ক্ষেত্রেও সংকুচিত গ্যাস হিসেবে এর ব্যবহার দেখা যায়। সব মিলিয়ে এলপিজি সহজে বহনযোগ্য সিলিন্ডারভিত্তিক জ্বালানি হিসেবে এবং সিএনজি যানবাহনের জ্বালানি হিসেবে আধুনিক ব্যবহারে গুরুত্বপূর্ণ ভূমিকা রাখছে।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">বাংলাদেশে এলএনজি (LNG) আমদানি</div>
+                            <p>বাংলাদেশে ক্রমবর্ধমান জনসংখ্যা, নগরায়ন ও শিল্পায়নের সাথে পাল্লা দিয়ে বিদ্যুৎ ও গ্যাসের চাহিদা দ্রুত বেড়েছে। কিন্তু পুরনো গ্যাসক্ষেত্রগুলোর উৎপাদন ক্রমেই কমে আসায় এবং নতুন বড় গ্যাসক্ষেত্রের সরবরাহ চাহিদার তুলনায় সীমিত হওয়ায় ঘাটতি তৈরি হয়েছে। এই ঘাটতি পূরণ করে বিদ্যুৎকেন্দ্রগুলো সচল রাখতে এবং গ্যাসের অভাবে শিল্পকারখানার উৎপাদন ব্যাহত হওয়া ঠেকাতে এলএনজি আমদানি জরুরি। গ্যাসভিত্তিক বিদ্যুৎ উৎপাদন টিকিয়ে রাখলে সেচ, গৃহস্থালি ও শিল্পখাতে নিরবচ্ছিন্ন বিদ্যুৎ সরবরাহ সম্ভব হয়। পাশাপাশি সার কারখানাগুলোতে গ্যাস সরবরাহ বজায় রেখে কৃষির উৎপাদন ও খাদ্য নিরাপত্তা সুরক্ষিত রাখা যায়। পরিবহন ও বাণিজ্যিক খাতে জ্বালানি সংকট কমাতেও এলএনজি সহায়ক ভূমিকা পালন করে। দীর্ঘমেয়াদে দেশীয় গ্যাস অনুসন্ধান ও নবায়নযোগ্য শক্তির পাশাপাশি এলএনজি আমদানি জ্বালানি নিরাপত্তার একটি সেতুবন্ধন হিসেবে কাজ করে। তবে আন্তর্জাতিক বাজারে এলএনজির দামের ওঠানামা ও বৈদেশিক মুদ্রার ব্যয়ের বিষয়টি মাথায় রেখে পরিকল্পিত ও সাশ্রয়ী মাত্রায় আমদানি করা অত্যন্ত গুরুত্বপূর্ণ।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: চতুর্থ অধ্যায়: মাটি দূষণ, লবণাক্ততা ব্যবস্থাপনা ও পরমাণু শক্তি</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: পেট্রোলিয়াম, আংশিক পাতন ও জ্বালানি তেল →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: পেট্রোলিয়াম, আংশিক পাতন ও জ্বালানি তেল ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: পেট্রোলিয়াম, আংশিক পাতন ও জ্বালানি তেল</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: পেট্রোলিয়াম বা খনিজ তেল -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পেট্রোলিয়াম বা খনিজ তেল: উৎস, প্রক্রিয়াকরণ ও ব্যবহার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>পেট্রোলিয়াম বা খনিজ তেল:</strong> পেট্রোলিয়াম হলো ভূগর্ভের পাললিক শিলাস্তরে সঞ্চিত গাঢ় বাদামি বা কালচে রঙের, দুর্গন্ধযুক্ত ও ঘন তরল জীবাশ্ম জ্বালানি, যা মূলত বিভিন্ন আণবিক ভরবিশিষ্ট হাইড্রোকার্বনের জটিল মিশ্রণ। ‘পেট্রোলিয়াম’ শব্দটি ল্যাটিন শব্দ <em>Petra</em> (পাথর) এবং <em>Oleum</em> (তেল) থেকে এসেছে, যার অর্থ পাথরের তেল। অপরিশোধিত অবস্থায় একে <strong>ক্রুড অয়েল (Crude Oil)</strong> বলা হয়।</p>
+                            <p><strong>উৎস ও উৎপত্তি:</strong> পেট্রোলিয়ামের প্রধান উৎস হলো সমুদ্রতলদেশ বা প্রাচীন জলাভূমির নিচে অবস্থিত পাললিক শিলাস্তর। লক্ষ লক্ষ বছর আগে অসংখ্য সামুদ্রিক উদ্ভিদ, শৈবাল ও ক্ষুদ্র প্রাণীর (প্ল্যাঙ্কটন) দেহাবশেষ সমুদ্রের তলদেশে পলি ও কাদার নিচে চাপা পড়ে। অক্সিজেনের অনুপস্থিতিতে জীবাণুর আংশিক বিয়োজন এবং পরবর্তীতে ভূগর্ভের প্রচণ্ড চাপ ও উচ্চ তাপমাত্রার প্রভাবে এসব জৈব পদার্থ রাসায়নিকভাবে পরিবর্তিত হয়ে তরল হাইড্রোকার্বন বা পেট্রোলিয়ামে রূপান্তরিত হয়। উৎপন্ন তেল ছিদ্রযুক্ত শিলাস্তর দিয়ে উপরে উঠতে গিয়ে অভেদ্য শিলাস্তরের নিচে আটকে পড়ে তেলের খনি গঠন করে।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">প্রক্রিয়াকরণ</div>
+                                <p>ভূতাত্ত্বিক জরিপের মাধ্যমে তেলের খনি শনাক্ত করার পর খননযন্ত্র (Rig) দিয়ে গভীর কূপ খনন করে অপরিশোধিত পেট্রোলিয়াম উত্তোলন করা হয়। উত্তোলিত ক্রুড অয়েল থেকে প্রথমে পানি, বালি ও গ্যাস আলাদা করা হয় এবং এরপর পরিশোধনাগারে (Refinery) নিয়ে আংশিক পাতন (Fractional Distillation) প্রক্রিয়ায় স্ফুটনাঙ্কের পার্থক্যের ভিত্তিতে বিভিন্ন উপাদানে পৃথক ও পরিশোধন করা হয়।</p>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">ব্যবহার</div>
+                                <p>পরিশোধিত পেট্রোলিয়াম থেকে প্রাপ্ত পেট্রোল, ডিজেল ও জেট ফুয়েল সড়ক, নৌ ও আকাশপথের যানবাহনে প্রধান জ্বালানি হিসেবে ব্যবহৃত হয়। কেরোসিন গৃহস্থালির রান্না ও আলো জ্বালাতে এবং ফার্নেস অয়েল শিল্পকারখানা ও বিদ্যুৎ উৎপাদনে কাজে লাগে। এছাড়া এর উপজাত ন্যাপথা, প্যারাফিন মোম ও বিটুমিন যথাক্রমে প্লাস্টিক-রাসায়নিক শিল্প, মোমবাতি ও প্রসাধনী তৈরি এবং রাস্তা পাকা করার কাজে ব্যবহৃত হয়।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: আংশিক পাতন প্রক্রিয়া -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আংশিক পাতন প্রক্রিয়ায় অপরিশোধিত তেলের পৃথকীকরণ (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>আংশিক পাতন প্রক্রিয়া:</strong> অপরিশোধিত পেট্রোলিয়ামে থাকা বিভিন্ন হাইড্রোকার্বনের স্ফুটনাঙ্ক ভিন্ন ভিন্ন হয়। এই স্ফুটনাঙ্কের পার্থক্যের ওপর ভিত্তি করে ক্রুড অয়েলকে প্রায় <strong>400&deg;C</strong> তাপমাত্রায় উত্তপ্ত করে বাষ্পীভূত করা হয় এবং একটি লম্বা আংশিক পাতন কলামে (Fractionating Column) প্রবেশ করানো হয়। কলামটির নিচের অংশে তাপমাত্রা সবচেয়ে বেশি থাকে এবং উপরের দিকে তাপমাত্রা ক্রমান্বয়ে কমতে থাকে। বাষ্প উপরে ওঠার সময় প্রত্যেক উপাদান তার নিজ নিজ স্ফুটনাঙ্কের কাছাকাছি তাপমাত্রার স্তরে পৌঁছে শীতল ও ঘনীভূত হয়ে তরলে পরিণত হয় এবং কলামের বিভিন্ন স্তর থেকে আলাদাভাবে সংগৃহীত হয়।
+                        </div>
+
+                        <!-- Fit-to-screen Table of Fractions -->
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">আংশিক পাতনে প্রাপ্ত বিভিন্ন অংশের তালিকা ও ব্যবহার:</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[22%]">অংশের নাম</th>
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[20%]">তাপমাত্রা</th>
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[16%]">কার্বন সংখ্যা</th>
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[42%]">প্রধান ব্যবহার</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">পেট্রোলিয়াম গ্যাস</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">20&deg;C-এর নিচে</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>1</sub> &ndash; C<sub>4</sub></td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">সিলিন্ডারজাত এলপিজি (LPG) হিসেবে গৃহস্থালির রান্নায়, হোটেল-রেস্তোরাঁয় এবং পেট্রোকেমিক্যাল কাঁচামাল হিসেবে।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">পেট্রোল (গ্যাসোলিন)</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">20&deg;C &ndash; 70&deg;C</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>5</sub> &ndash; C<sub>10</sub></td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রাইভেট কার, মোটরসাইকেল ও হালকা ইঞ্জিনচালিত যানবাহনের জ্বালানি এবং দ্রাবক হিসেবে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">ন্যাপথা</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">70&deg;C &ndash; 120&deg;C</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>7</sub> &ndash; C<sub>14</sub></td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">পেট্রোকেমিক্যাল শিল্পে প্লাস্টিক, পলিথিন, কৃত্রিম তন্তু ও বিভিন্ন রাসায়নিক দ্রব্য তৈরির কাঁচামাল হিসেবে।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">কেরোসিন</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">120&deg;C &ndash; 170&deg;C</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>11</sub> &ndash; C<sub>16</sub></td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">বিমানের জেট ইঞ্জিনের জ্বালানি (জেট ফুয়েল), গ্রামীণ গৃহস্থালির চুলা ও ল্যাম্প জ্বালাতে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">ডিজেল তেল</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">170&deg;C &ndash; 270&deg;C</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>15</sub> &ndash; C<sub>20</sub></td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">বাস, ট্রাক, রেলগাড়ি, জাহাজ, কৃষি সেচপাম্প ও ভারী জেনারেটরের জ্বালানি হিসেবে।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">লুব্রিকেটিং ও জ্বালানি তেল</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">270&deg;C &ndash; 340&deg;C</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>20</sub> &ndash; C<sub>35</sub></td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">যন্ত্রপাতির ঘর্ষণ কমাতে পিচ্ছিলকারক (মবিল/লুব্রিকেন্ট) হিসেবে এবং জাহাজ ও বিদ্যুৎকেন্দ্রে ফার্নেস অয়েল হিসেবে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">প্যারাফিন মোম ও পিচ (বিটুমিন)</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">340&deg;C-এর উপরে (অবশেষ)</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">C<sub>35</sub>-এর বেশি</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্যারাফিন মোম দিয়ে মোমবাতি, ভ্যাসলিন ও প্রসাধনী তৈরি হয়; পিচ বা বিটুমিন দিয়ে রাস্তা পাকা ও ছাদ জলরোধী করা হয়।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Diagram 6.1: Fractional Distillation Column (Strictly below the topic) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: আংশিক পাতন কলামে (Fractionating Column) স্ফুটনাঙ্কের পার্থক্যে ক্রুড অয়েল পৃথকীকরণ</div>
+                            <svg viewBox="0 0 760 280" class="w-full h-auto" role="img" aria-label="পেট্রোলিয়ামের আংশিক পাতন কলামের চিত্র">
+                                <!-- Furnace / Heater -->
+                                <rect x="25" y="195" width="155" height="58" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                                <text x="102" y="218" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">অপরিশোধিত তেল উত্তপ্তকরণ</text>
+                                <text x="102" y="238" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle">(&approx; 400&deg;C বাষ্প)</text>
+
+                                <line x1="180" y1="224" x2="235" y2="224" stroke="#b91c1c" stroke-width="3"/>
+                                <polygon points="229,219 241,224 229,229" fill="#b91c1c"/>
+
+                                <!-- Fractionating Tower -->
+                                <rect x="242" y="18" width="170" height="245" rx="14" fill="#f5f5f4" stroke="#0f4c3a" stroke-width="2.5"/>
+
+                                <!-- Trays inside Tower -->
+                                <rect x="246" y="22" width="162" height="30" rx="6" fill="#eef2ff"/>
+                                <text x="327" y="41" font-size="11" font-weight="bold" fill="#1e1b4b" text-anchor="middle">&lt; 20&deg;C (শীর্ষ: শীতলতম)</text>
+
+                                <rect x="246" y="55" width="162" height="30" fill="#dcfce7"/>
+                                <text x="327" y="74" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle">20&deg;C &ndash; 70&deg;C</text>
+
+                                <rect x="246" y="88" width="162" height="30" fill="#fef3c7"/>
+                                <text x="327" y="107" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle">70&deg;C &ndash; 120&deg;C</text>
+
+                                <rect x="246" y="121" width="162" height="30" fill="#ffedd5"/>
+                                <text x="327" y="140" font-size="11" font-weight="bold" fill="#9a3412" text-anchor="middle">120&deg;C &ndash; 170&deg;C</text>
+
+                                <rect x="246" y="154" width="162" height="30" fill="#fee2e2"/>
+                                <text x="327" y="173" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle">170&deg;C &ndash; 270&deg;C</text>
+
+                                <rect x="246" y="187" width="162" height="30" fill="#fecaca"/>
+                                <text x="327" y="206" font-size="11" font-weight="bold" fill="#7f1d1d" text-anchor="middle">270&deg;C &ndash; 340&deg;C</text>
+
+                                <rect x="246" y="220" width="162" height="39" rx="6" fill="#44403c"/>
+                                <text x="327" y="243" font-size="11" font-weight="bold" fill="#fef3c7" text-anchor="middle">&gt; 340&deg;C (তলদেশ: উষ্ণতম)</text>
+
+                                <!-- Outlet Arrows & Fraction Names -->
+                                <line x1="412" y1="37" x2="465" y2="37" stroke="#4338ca" stroke-width="2"/>
+                                <text x="472" y="41" font-size="11.5" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">পেট্রোলিয়াম গ্যাস (LPG) — C₁–C₄</text>
+
+                                <line x1="412" y1="70" x2="465" y2="70" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="472" y="74" font-size="11.5" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">পেট্রোল / গ্যাসোলিন — C₅–C₁₀</text>
+
+                                <line x1="412" y1="103" x2="465" y2="103" stroke="#d97706" stroke-width="2"/>
+                                <text x="472" y="107" font-size="11.5" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ন্যাপথা (রাসায়নিক কাঁচামাল) — C₇–C₁₄</text>
+
+                                <line x1="412" y1="136" x2="465" y2="136" stroke="#c2410c" stroke-width="2"/>
+                                <text x="472" y="140" font-size="11.5" font-weight="bold" fill="#9a3412" font-family="Noto Serif Bengali, serif">কেরোসিন (জেট ফুয়েল) — C₁₁–C₁₆</text>
+
+                                <line x1="412" y1="169" x2="465" y2="169" stroke="#dc2626" stroke-width="2"/>
+                                <text x="472" y="173" font-size="11.5" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">ডিজেল তেল — C₁₅–C₂₀</text>
+
+                                <line x1="412" y1="202" x2="465" y2="202" stroke="#7f1d1d" stroke-width="2"/>
+                                <text x="472" y="206" font-size="11.5" font-weight="bold" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">লুব্রিকেটিং ও ফার্নেস অয়েল — C₂₀–C₃₅</text>
+
+                                <line x1="412" y1="239" x2="465" y2="239" stroke="#1c1917" stroke-width="2"/>
+                                <text x="472" y="243" font-size="11.5" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">প্যারাফিন মোম ও পিচ (বিটুমিন) — &gt; C₃₅</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: পেট্রোলিয়াম গ্যাস এবং পেট্রোল, ডিজেল ও কেরোসিনের মধ্যে পার্থক্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পেট্রোলিয়াম গ্যাস এবং পেট্রোল, ডিজেল ও কেরোসিনের মধ্যে পার্থক্য (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>পেট্রোলিয়াম গ্যাস (৪০তম বিসিএস):</strong> অপরিশোধিত পেট্রোলিয়ামে দ্রবীভূত থাকা হালকা ও নিম্ন স্ফুটনাঙ্কবিশিষ্ট হাইড্রোকার্বন গ্যাসের (যেমন—মিথেন, ইথেন, প্রোপেন ও বিউটেন) মিশ্রণকে পেট্রোলিয়াম গ্যাস বলে। পরিশোধনাগারে অপরিশোধিত তেলকে আংশিক পাতন কলামে উত্তপ্ত করা হলে এই গ্যাসীয় উপাদানগুলোর স্ফুটনাঙ্ক সবচেয়ে কম (প্রায় <strong>20&deg;C</strong>-এর নিচে) হওয়ায় এগুলো তরলে পরিণত না হয়ে কলামের একেবারে শীর্ষভাগে উঠে আসে। সেখান থেকে গ্যাস আকারে এদের সংগ্রহ করা হয়, যা পরবর্তীতে পরিশোধন ও চাপ প্রয়োগ করে তরল পেট্রোলিয়াম গ্যাস বা এলপিজি (LPG)-তে রূপান্তর করা হয়। এছাড়া তেল উত্তোলনের সময় কূপ থেকে সরাসরি নির্গত প্রাকৃতিক গ্যাসের সাথেও এটি পাওয়া যায়।
+                        </div>
+
+                        <!-- Fit-to-screen 4-column comparison table -->
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">পেট্রোল, ডিজেল ও কেরোসিনের মধ্যে পার্থক্য:</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[19%]">পার্থক্যের বিষয়</th>
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[27%]">পেট্রোল (গ্যাসোলিন)</th>
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[27%]">কেরোসিন</th>
+                                        <th class="p-1.5 sm:p-2.5 border border-stone-300 w-[27%]">ডিজেল</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">স্ফুটনাঙ্ক পরিসর</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রায় <strong>20&deg;C &ndash; 70&deg;C</strong> (সবচেয়ে কম)।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রায় <strong>120&deg;C &ndash; 170&deg;C</strong> (মাঝারি)।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রায় <strong>170&deg;C &ndash; 270&deg;C</strong> (তুলনামূলক বেশি)।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">কার্বন শিকলের দৈর্ঘ্য</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রতি অণুতে 5 থেকে 10টি কার্বন পরমাণু (<strong>C<sub>5</sub> &ndash; C<sub>10</sub></strong>) থাকে।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রতি অণুতে 11 থেকে 16টি কার্বন পরমাণু (<strong>C<sub>11</sub> &ndash; C<sub>16</sub></strong>) থাকে।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">প্রতি অণুতে 15 থেকে 20টি কার্বন পরমাণু (<strong>C<sub>15</sub> &ndash; C<sub>20</sub></strong>) থাকে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">উদ্বায়ীতা ও দাহ্যতা</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">অত্যন্ত উদ্বায়ী ও অতি দাহ্য; কক্ষ তাপমাত্রাতেই দ্রুত বাষ্পীভূত হয়ে আগুন ধরে।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">মাঝারি উদ্বায়ী; পেট্রোলের তুলনায় কম দাহ্য এবং সহজে বাষ্পীভূত হয় না।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">কম উদ্বায়ী ও ভারী তরল; সাধারণ তাপমাত্রায় সহজে আগুন ধরে না, উচ্চ চাপে জ্বলে।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">ঘনত্ব ও সান্দ্রতা</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">সবচেয়ে হালকা ও কম সান্দ্রতাবিশিষ্ট।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">পেট্রোলের চেয়ে ভারী কিন্তু ডিজেলের চেয়ে হালকা।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">তিনটি জ্বালানির মধ্যে সবচেয়ে ভারী ও বেশি সান্দ্র।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">ইঞ্জিনের ধরন</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">স্পার্ক ইগনিশন (Spark Ignition) ইঞ্জিনে ব্যবহৃত হয়।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">গ্যাস টারবাইন বা জেট ইঞ্জিনে ব্যবহৃত হয়।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">কম্প্রেশন ইগনিশন (Compression Ignition) ইঞ্জিনে ব্যবহৃত হয়।</td>
+                                    </tr>
+                                    <tr class="bg-cream-50/70">
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200 font-semibold">প্রধান ব্যবহার</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">মোটরসাইকেল, প্রাইভেট কার ও হালকা যানবাহনের জ্বালানি এবং দ্রাবক হিসেবে।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">উড়োজাহাজের জেট ফুয়েল, স্টোভ বা চুলায় রান্না ও বাতি জ্বালাতে।</td>
+                                        <td class="p-1.5 sm:p-2.5 border border-stone-200">বাস, ট্রাক, ট্রেন, জাহাজ, সেচপাম্প ও ভারী জেনারেটরের জ্বালানি হিসেবে।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: পেট্রোলের আগুন পানি দিয়ে নেভানো যায় না কেন ও জেট ফুয়েল -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পেট্রোলের আগুন পানি দিয়ে নেভানো যায় না কেন এবং জেট ফুয়েল</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-red-700/20 pb-1">১. পেট্রোলের আগুন পানি দিয়ে নেভানো যায় না কেন?</div>
+                            <p>পেট্রোল একটি অত্যন্ত হালকা ও পানিতে অদ্রবণীয় হাইড্রোকার্বন জ্বালানি, যার ঘনত্ব পানির ঘনত্বের চেয়ে কম (প্রায় <strong>0.7 &ndash; 0.75 g/cm<sup>3</sup></strong>) এবং এটি পানির সাথে মেশে না। জ্বলন্ত পেট্রোলের আগুনে পানি ঢালা হলে ভারী হওয়ায় পানি নিচে চলে যায় এবং হালকা পেট্রোল পানির ওপর ভেসে ওঠে। ফলে পেট্রোল বাতাসের অক্সিজেনের সংস্পর্শে থেকেই ক্রমাগত জ্বলতে থাকে এবং নিচে নামার পরিবর্তে আগুন আরও বড় জায়গায় ছড়িয়ে পড়ে। তাছাড়া প্রচণ্ড তাপে পানি দ্রুত বাষ্পীভূত হয়ে জ্বলন্ত তেলের কণা চারদিকে ছিটিয়ে দিয়ে দুর্ঘটনা আরও বাড়িয়ে দিতে পারে। এজন্য পেট্রোলের আগুন নেভাতে পানির পরিবর্তে ফোম, বালি বা কার্বন ডাইঅক্সাইড (<strong>CO<sub>2</sub></strong>) অগ্নিনির্বাপক ব্যবহার করা হয়, যা অক্সিজেনের সরবরাহ বন্ধ করে আগুন নিভিয়ে দেয়।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-indigo-700/20 pb-1">২. জেট ফুয়েল বা জেট জ্বালানি</div>
+                            <p>জেট ফুয়েল বা জেট জ্বালানি হলো অপরিশোধিত পেট্রোলিয়ামের আংশিক পাতনে প্রাপ্ত কেরোসিন-ভিত্তিক এক প্রকার বিশেষ পরিশোধিত তরল জ্বালানি, যা গ্যাস টারবাইন ইঞ্জিনচালিত উড়োজাহাজে ব্যবহৃত হয়। এর হিমাঙ্ক (Freezing point) অত্যন্ত কম রাখা হয়, যাতে অধিক উচ্চতায় প্রচণ্ড ঠান্ডাতেও জ্বালানি জমে না যায়। জেট ফুয়েলের তাপীয় শক্তি বা ক্যালরি মান অনেক বেশি এবং এতে আর্দ্রতা ও অশুদ্ধি প্রায় শূন্যের কোঠায় রাখা হয়। বাণিজ্যিক বিমান ও সামরিক জেট ইঞ্জিনে নিরাপদ ও উচ্চক্ষমতাসম্পন্ন দহনের জন্য এটি অপরিহার্য।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পঞ্চম অধ্যায়: জীবাশ্ম জ্বালানি, সবুজ জ্বালানি ও প্রাকৃতিক গ্যাস</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সপ্তম অধ্যায়: কয়লা, বিদ্যুৎ উৎপাদন ও জ্বালানি সংরক্ষণ →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: কয়লা, বিদ্যুৎ উৎপাদন ও জ্বালানি সংরক্ষণ ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সপ্তম অধ্যায়: কয়লা, বিদ্যুৎ উৎপাদন ও জ্বালানি সংরক্ষণ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: কয়লা, উপাদান, উৎপত্তি ও প্রকারভেদ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">কয়লা: উপাদান, উৎপত্তি ও প্রকারভেদ (৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>কয়লা:</strong> কয়লা হলো ভূগর্ভের পাললিক শিলাস্তরে সঞ্চিত কালো বা গাঢ় বাদামি রঙের, দাহ্য ও কঠিন জীবাশ্ম জ্বালানি, যা মূলত প্রাচীন উদ্ভিদের দেহাবশেষ থেকে কোটি কোটি বছর ধরে রূপান্তরিত হয়ে সৃষ্টি হয়।</p>
+                            <p><strong>কয়লার উপাদান:</strong> কয়লার প্রধান ও মূল উপাদান হলো <strong>কার্বন (C)</strong>, যার শতকরা হার কয়লার মানভেদে কমবেশি হয়। এছাড়া এতে হাইড্রোজেন (H), অক্সিজেন (O), নাইট্রোজেন (N) ও সালফার (S)-এর মতো মৌল এবং সামান্য পরিমাণ খনিজ পদার্থ বা ছাই (Ash) ও জলীয় বাষ্প থাকে। কয়লায় কার্বনের পরিমাণ যত বেশি হয়, তার তাপ উৎপাদন ক্ষমতা ও জ্বালানি মান তত উন্নত হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">উৎস ও খনিজ কয়লার উৎপত্তি (ধাপে ধাপে) (৩৭তম বিসিএস):</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>প্রথম ধাপ — উদ্ভিদের জমা হওয়া:</strong> প্রাচীন ভূতাত্ত্বিক যুগে বিশাল বনভূমি, জলাভূমি ও অগভীর জলাশয়ের বিপুল পরিমাণ গাছপালা, ফার্ন ও উদ্ভিদের দেহাবশেষ জমে পুরু স্তর তৈরি করে।</li>
+                                <li><strong>দ্বিতীয় ধাপ — পলি ও শিলাস্তরে চাপা পড়া:</strong> ভূমিকম্প, ভূমিধ্বস বা বন্যার প্রভাবে এসব উদ্ভিদস্তরের ওপর পলি, কাদা ও বালির আস্তরণ পড়ে এগুলো ভূগর্ভের নিচে চাপা পড়ে যায়।</li>
+                                <li><strong>তৃতীয় ধাপ — অক্সিজেনহীন পচন ও পিট গঠন:</strong> বাতাস বা অক্সিজেনের অনুপস্থিতিতে ব্যাকটেরিয়া ও অণুজীবের আংশিক বিয়োজনে উদ্ভিদাংশ রূপান্তরিত হয়ে প্রথমে নরম ও জৈব পদার্থসমৃদ্ধ পিট (Peat) তৈরি করে।</li>
+                                <li><strong>চতুর্থ ধাপ — চাপ ও তাপে রূপান্তর (কয়লায় রূপান্তর):</strong> সময়ের সাথে গভীরতা বাড়ায় ভূগর্ভের প্রচণ্ড চাপ ও উচ্চ তাপমাত্রায় জলীয় বাষ্প ও উদ্বায়ী গ্যাস বেরিয়ে যায় এবং কার্বনের অনুপাত ক্রমশ বেড়ে গিয়ে খনিজ কয়লা সৃষ্টি হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">কয়লার প্রধান প্রকারভেদ:</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>অ্যানথ্রাসাইট (Anthracite):</strong> এতে সাধারণত প্রায় <strong>৮৬% থেকে ৯৮%</strong> (কোনো কোনো শ্রেণিতে ৮৫%–৯৫%+) কার্বন থাকে। এটি সবচেয়ে উন্নত, শক্ত, চকচকে ও ধোঁয়াহীনভাবে জ্বলে এবং তাপমাত্রা বা ক্যালরি মান সবচেয়ে বেশি হওয়ায় এটিকে সবচেয়ে ভালো কয়লা বলা হয়।</li>
+                                <li><strong>বিটুমিনাস (Bituminous):</strong> এতে সাধারণত প্রায় <strong>৪৫% থেকে ৮৬%</strong> (সাধারণত ৬০%–৮০% বা ৮৫% পর্যন্ত) কার্বন থাকে। এটি বহুল ব্যবহৃত ও মাঝারি-উচ্চ মানের কয়লা, যা বিদ্যুৎ উৎপাদন, শিল্প ও কোক তৈরিতে ব্যাপকভাবে কাজে লাগে।</li>
+                                <li><strong>লিগনাইট (Lignite):</strong> এতে সাধারণত প্রায় <strong>২৫% থেকে ৩৫%</strong> (বা প্রায় ২৫%–৫৫% পরিসরে) কার্বন থাকে এবং জলীয় বাষ্প ও উদ্বায়ী পদার্থ বেশি থাকে। এটি নরম, বাদামি রঙের ও কম তাপ উৎপাদনক্ষম হওয়ায় তুলনামূলকভাবে নিম্নমানের বা খারাপ কয়লা হিসেবে পরিচিত।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: বাংলাদেশের কয়লা ক্ষেত্র, BTU, প্রক্রিয়াকরণ ও ব্যবহার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বাংলাদেশের কয়লা ক্ষেত্র, বিটিইউ (BTU), প্রক্রিয়াকরণ ও ব্যবহার (৪৪তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">১. বাংলাদেশের কয়লা ক্ষেত্রগুলো (৪৪তম বিসিএস)</div>
+                                <p>বাংলাদেশে প্রধানত উত্তর-পশ্চিমাঞ্চলের গন্ডোয়ানা অববাহিকায় পাঁচটি প্রধান কয়লা খনি বা কয়লা ক্ষেত্র আবিষ্কৃত হয়েছে। এগুলো হলো:</p>
+                                <ol class="list-decimal pl-5 font-semibold space-y-1">
+                                    <li>বড়পুকুরিয়া (দিনাজপুর)</li>
+                                    <li>ফুলবাড়ি (দিনাজপুর)</li>
+                                    <li>দিঘিপাড়া (দিনাজপুর)</li>
+                                    <li>খালাসপীর (রংপুর)</li>
+                                    <li>জামালগঞ্জ (জয়পুরহাট)</li>
+                                </ol>
+                            </div>
+
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">২. কয়লার ক্যালরি পরিমাপের একক: বিটিইউ (BTU)</div>
+                                <p>কয়লা বা জ্বালানির তাপশক্তি বা ক্যালরি মান পরিমাপের প্রচলিত একটি একক হলো <strong>বিটিইউ (BTU - British Thermal Unit)</strong>। এক পাউন্ড (<strong>1 lb</strong>) পানির তাপমাত্রা <strong>1&deg;F</strong> (ফারেনহাইট) বাড়াতে যে পরিমাণ তাপশক্তির প্রয়োজন হয়, তাকে <strong>১ বিটিইউ (1 BTU)</strong> বলে। কয়লার বিটিইউ মান যত বেশি হয়, প্রতি একক ভরে তত বেশি তাপ পাওয়া যায় এবং জ্বালানি হিসেবে সেই কয়লা তত বেশি কার্যকর হয়।</p>
+                            </div>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. কয়লা প্রক্রিয়াকরণ</div>
+                            <p>খনি থেকে উত্তোলিত কাঁচা কয়লায় মাটি, পাথর, সালফার ও ছাইয়ের মতো অশুদ্ধি মিশে থাকে, তাই সরাসরি ব্যবহারের আগে একে প্রক্রিয়াজাত করা হয়। প্রথমে বড় কয়লার খণ্ডগুলোকে ক্রাশার বা ভাঙার যন্ত্রের মাধ্যমে প্রয়োজনীয় ছোট আকারে চূর্ণ করা হয়। এরপর স্ক্রিনিং ও ধৌতকরণ (Washing) প্রক্রিয়ায় ঘনত্বের পার্থক্য ব্যবহার করে কয়লা থেকে পাথর, বালি ও অবাঞ্ছিত খনিজ আলাদা করা হয়। প্রয়োজনে জৈব বা রাসায়নিক পদ্ধতিতে সালফার ও ছাই কমানো হয় এবং অতিরিক্ত আর্দ্রতা শুকিয়ে নেওয়া হয়। সবশেষে কয়লাকে গ্রেডিং করে বিদ্যুৎকেন্দ্র, শিল্প বা কোক তৈরির উপযোগী করে বাজারজাত বা পরিবহন করা হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৪. কয়লার ব্যবহার</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>বিদ্যুৎ উৎপাদন:</strong> তাপবিদ্যুৎ কেন্দ্রে কয়লা পুড়িয়ে বাষ্প তৈরি করে টারবাইনের মাধ্যমে বিদ্যুৎ উৎপাদন করা হয়।</li>
+                                <li><strong>ইস্পাত ও ধাতু শিল্প:</strong> উচ্চ তাপমাত্রায় কয়লা থেকে তৈরি কোক (Coke) ব্লাস্ট ফার্নেসে লোহা গলানো ও ইস্পাত তৈরিতে ব্যবহৃত হয়।</li>
+                                <li><strong>সিমেন্ট কারখানা:</strong> ক্লিংকার ও সিমেন্ট উৎপাদনের চুল্লিতে উচ্চ তাপ জোগাতে কয়লা জ্বালানি হিসেবে ব্যবহৃত হয়।</li>
+                                <li><strong>ইটভাটা ও সিরামিক শিল্প:</strong> ইট, টাইলস ও সিরামিক পণ্য পোড়ানোর কাজে কয়লা ব্যবহার করা হয়।</li>
+                                <li><strong>রাসায়নিক ও সিন্থেটিক জ্বালানি:</strong> কয়লা থেকে তরল জ্বালানি, গ্যাস, অ্যামোনিয়া ও বিভিন্ন রাসায়নিক যৌগ তৈরি করা যায়।</li>
+                                <li><strong>বয়লার ও শিল্পের বাষ্প উৎপাদন:</strong> বস্ত্র, কাগজ বা প্রক্রিয়াজাতকরণ শিল্পের বয়লারে বাষ্প তৈরিতে ব্যবহৃত হয়।</li>
+                                <li><strong>গৃহস্থালি ও ঐতিহ্যগত তাপ:</strong> যেসব অঞ্চলে সহজলভ্য, সেখানে রান্না বা ঘর গরম রাখার কাজে কয়লা ব্যবহৃত হয়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: কয়লাভিত্তিক বিদ্যুৎ কেন্দ্রে বিদ্যুৎ উৎপাদনের প্রক্রিয়া -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">কয়লাভিত্তিক বিদ্যুৎ কেন্দ্রে বিদ্যুৎ উৎপাদনের প্রক্রিয়া ও সুবিধা-অসুবিধা (৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>বিদ্যুৎ উৎপাদনের প্রক্রিয়া:</strong> কয়লাভিত্তিক বিদ্যুৎ কেন্দ্রে প্রথমে কয়লাকে সূক্ষ্ম গুঁড়ো (Pulverized coal) করে বয়লারের চুল্লিতে পোড়ানো হয়। কয়লা পোড়ানোর ফলে উৎপন্ন প্রচণ্ড তাপে বয়লারের ভেতরের নলের বিশুদ্ধ পানি ফুটে উচ্চ চাপ ও উচ্চ তাপমাত্রার বাষ্পে (Steam) পরিণত হয়। এই উচ্চ চাপের বাষ্প প্রবল বেগে গিয়ে বাষ্প টারবাইনের (Steam Turbine) ব্লেডে আঘাত করে এবং টারবাইনকে দ্রুত ঘোরায়। টারবাইনের শ্যাফট জেনারেটরের (Generator) সাথে যুক্ত থাকায় যান্ত্রিক ঘূর্ণন শক্তি তড়িৎচৌম্বকীয় আবেশের মাধ্যমে বিদ্যুৎ শক্তিতে রূপান্তরিত হয়। পরবর্তীতে টারবাইন থেকে বের হওয়া বাষ্প কনডেন্সারে শীতল হয়ে পুনরায় পানিতে পরিণত হয়ে বয়লারে ফিরে যায় এবং উৎপন্ন বিদ্যুৎ ট্রান্সফর্মারের মাধ্যমে ভোল্টেজ বাড়িয়ে জাতীয় গ্রিডে সঞ্চালন করা হয়।
+                        </div>
+
+                        <!-- Diagram 7.1: Coal-fired Power Plant Diagram (Strictly below topic text) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৭.১: কয়লাভিত্তিক তাপবিদ্যুৎ কেন্দ্রে বিদ্যুৎ উৎপাদনের ধারাবাহিক প্রক্রিয়া</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="কয়লাভিত্তিক বিদ্যুৎ কেন্দ্রের কার্যপ্রণালীর চিত্র">
+                                <!-- Step 1: Coal & Boiler -->
+                                <rect x="18" y="25" width="150" height="75" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                                <text x="93" y="52" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">১. গুঁড়ো কয়লা দহন</text>
+                                <text x="93" y="72" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">ও বয়লারে বাষ্প তৈরি</text>
+                                <text x="93" y="90" font-size="10" fill="#7f1d1d" text-anchor="middle" font-family="Noto Serif Bengali, serif">(তাপশক্তি)</text>
+
+                                <line x1="168" y1="62" x2="198" y2="62" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="193,57 204,62 193,67" fill="#0f4c3a"/>
+
+                                <!-- Step 2: Steam Turbine -->
+                                <rect x="206" y="25" width="150" height="75" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="281" y="52" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Noto Serif Bengali, serif">২. উচ্চ চাপের বাষ্পে</text>
+                                <text x="281" y="72" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">টারবাইন ঘূর্ণন</text>
+                                <text x="281" y="90" font-size="10" fill="#78350f" text-anchor="middle" font-family="Noto Serif Bengali, serif">(যান্ত্রিক শক্তি)</text>
+
+                                <line x1="356" y1="62" x2="386" y2="62" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="381,57 392,62 381,67" fill="#0f4c3a"/>
+
+                                <!-- Step 3: Generator -->
+                                <rect x="394" y="25" width="150" height="75" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="469" y="52" font-size="11.5" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">৩. জেনারেটরে তড়িৎ</text>
+                                <text x="469" y="72" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">চৌম্বকীয় আবেশ</text>
+                                <text x="469" y="90" font-size="10" fill="#166534" text-anchor="middle" font-family="Noto Serif Bengali, serif">(বিদ্যুৎ শক্তি)</text>
+
+                                <line x1="544" y1="62" x2="574" y2="62" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="569,57 580,62 569,67" fill="#0f4c3a"/>
+
+                                <!-- Step 4: Transformer & Grid -->
+                                <rect x="582" y="25" width="160" height="75" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="662" y="52" font-size="11.5" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">৪. ট্রান্সফর্মার ও</text>
+                                <text x="662" y="72" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">জাতীয় গ্রিডে সঞ্চালন</text>
+                                <text x="662" y="90" font-size="10" fill="#312e81" text-anchor="middle" font-family="Noto Serif Bengali, serif">(উচ্চ ভোল্টেজ)</text>
+
+                                <!-- Condenser Return Loop -->
+                                <path d="M 281 100 L 281 142 L 93 142 L 93 106" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="5,3"/>
+                                <polygon points="88,109 93,99 98,109" fill="#2563eb"/>
+                                <text x="187" y="158" font-size="10.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle" font-family="Noto Serif Bengali, serif">কনডেন্সারে বাষ্প শীতল হয়ে পুনরায় পানিরূপে বয়লারে প্রত্যাবর্তন</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">কয়লাভিত্তিক বিদ্যুৎ কেন্দ্রের সুবিধা (রামপাল ও জাতীয় অর্থনীতি)</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>নিরবচ্ছিন্ন ও বেসলোড বিদ্যুৎ:</strong> দিন-রাত বা আবহাওয়া নির্বিশেষে স্থিতিশীল ও নিরবচ্ছিন্নভাবে বিপুল পরিমাণ বিদ্যুৎ উৎপাদন করা যায়।</li>
+                                    <li><strong>উচ্চ উৎপাদন ক্ষমতা:</strong> বড় ক্ষমতাসম্পন্ন বিদ্যুৎকেন্দ্র স্থাপন করে জাতীয় বা আঞ্চলিক বিশাল বিদ্যুতের চাহিদা মেটানো সম্ভব।</li>
+                                    <li><strong>প্রযুক্তিগতভাবে প্রমাণিত ও সহজলভ্য:</strong> বাষ্প-টারবাইন বিদ্যুৎ উৎপাদন প্রযুক্তি বহুদিন ধরে পরীক্ষিত, নির্ভরযোগ্য এবং রক্ষণাবেক্ষণে পরিচিত।</li>
+                                    <li><strong>জ্বালানির তুলনামূলক স্থিতিশীলতা:</strong> কয়লা মজুত ও আমদানির দীর্ঘমেয়াদী চুক্তির মাধ্যমে জ্বালানি সরবরাহ পরিকল্পনা করা সহজ হয়।</li>
+                                    <li><strong>আবহাওয়ানির্ভর নয়:</strong> সৌর বা বায়ুশক্তির মতো রোদ বা বাতাসের ওপর নির্ভরশীল না থাকায় সার্বক্ষণিক লোড পূরণ করতে পারে।</li>
+                                    <li><strong>শিল্পায়ন ও অর্থনীতিতে অবদান:</strong> নির্ভরযোগ্য বিদ্যুৎ সরবরাহ শিল্পকারখানার উৎপাদন বাড়ায় ও কর্মসংস্থানের সুযোগ তৈরি করে।</li>
+                                    <li><strong>উপজাত ব্যবহারের সুযোগ:</strong> নির্দিষ্ট ব্যবস্থাপনায় ফ্লাই অ্যাশ (Fly Ash) সিমেন্ট বা নির্মাণসামগ্রী তৈরিতে কাজে লাগানো যায়।</li>
+                                </ul>
+                            </div>
+
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">কয়লাভিত্তিক বিদ্যুৎ কেন্দ্রের অসুবিধা</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>কার্বন নিঃসরণ ও বৈশ্বিক উষ্ণায়ন:</strong> কয়লা পোড়ালে প্রচুর কার্বন ডাইঅক্সাইড (<strong>CO<sub>2</sub></strong>) নির্গত হয়, যা জলবায়ু পরিবর্তন ও বৈশ্বিক উষ্ণায়ন বাড়ায়।</li>
+                                    <li><strong>বায়ুদূষণ ও অ্যাসিড বৃষ্টি:</strong> সালফার ডাইঅক্সাইড (<strong>SO<sub>2</sub></strong>), নাইট্রোজেন অক্সাইড (<strong>NO<sub>x</sub></strong>) ও সূক্ষ্ম ধূলিকণা বাতাসে মিশে শ্বাসকষ্ট ও অ্যাসিড বৃষ্টি ঘটায়।</li>
+                                    <li><strong>ছাই (Fly Ash ও Bottom Ash) ব্যবস্থাপনা:</strong> বিপুল পরিমাণ ছাই তৈরি হয়, যাতে ভারী ধাতু থাকতে পারে এবং যা জমি বা পানি দূষণের ঝুঁকি তৈরি করে।</li>
+                                    <li><strong>উত্তোলন ও ভূমি/পরিবেশগত প্রভাব:</strong> খনন বা উন্মুক্ত খনি কার্যক্রমে কৃষিজমি, জলস্তর ও স্থানীয় বসতি ক্ষতিগ্রস্ত হতে পারে।</li>
+                                    <li><strong>বিপুল পরিমাণ পানির চাহিদা:</strong> বয়লার ও কুলিং সিস্টেমে প্রচুর পানি লাগে, যা গরম পানি নির্গমনের মাধ্যমে জলজ জীববৈচিত্র্যে প্রভাব ফেলতে পারে।</li>
+                                    <li><strong>অনবায়নযোগ্য জ্বালানির সীমাবদ্ধতা:</strong> কয়লার মজুত সীমিত হওয়ায় এটি দীর্ঘমেয়াদে টেকসই সমাধান নয়।</li>
+                                    <li><strong>পরিবহন ও আমদানি ব্যয়:</strong> দূরবর্তী খনি বা বিদেশ থেকে বিপুল পরিমাণ কয়লা পরিবহন ও আমদানিতে অর্থনৈতিক ও অবকাঠামোগত চাপ পড়ে।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: আলকাতরা, ন্যাপথলিন এবং জ্বালানি সংরক্ষণের প্রয়োজনীয়তা ও উপায় -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলকাতরা, ন্যাপথলিন এবং জ্বালানি শক্তি সংরক্ষণের প্রয়োজনীয়তা ও উপায়</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. আলকাতরা (Coal Tar / Tar)</div>
+                                <p>আলকাতরা হলো কয়লা বা কাঠের অন্তর্ধূম পাতন (Destructive Distillation) প্রক্রিয়ায় প্রাপ্ত অত্যন্ত ঘন, কালো ও আঠালো তরল উপজাত। এতে বিভিন্ন অ্যারোমেটিক হাইড্রোকার্বন, ফেনল, ক্রিসল ও জটিল জৈব যৌগ মিশ্রিত থাকে। রাস্তাঘাট নির্মাণ ও মেরামত, কাঠ ও নৌকাকে পানি ও পচন থেকে রক্ষা করতে প্রলেপ হিসেবে এবং ছাদ জলরোধী করতে আলকাতরা ব্যবহৃত হয়। এছাড়া রাসায়নিক শিল্পে রঙ, ওষুধ ও বিভিন্ন যৌগ তৈরির কাঁচামাল হিসেবেও এর ব্যবহার রয়েছে।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">২. ন্যাপথলিন (Naphthalene, C<sub>10</sub>H<sub>8</sub>)</div>
+                                <p>ন্যাপথলিন (<strong>C<sub>10</sub>H<sub>8</sub></strong>) হলো আলকাতরা বা পেট্রোলিয়াম থেকে প্রাপ্ত সাদা রঙের, তীব্র গন্ধযুক্ত ও উদ্বায়ী (Sublimable) কঠিন অ্যারোমেটিক হাইড্রোকার্বন যৌগ, যা তাপ বা সাধারণ অবস্থায় তরল না হয়ে সরাসরি বাষ্পে পরিণত হয়। পোকামাকড় ও ছত্রাকের আক্রমণ থেকে কাপড়চোপড় ও বইপত্র রক্ষা করতে আলমারি বা ট্রাঙ্কে ন্যাপথলিন বল ব্যবহৃত হয়। এছাড়া বাথরুম ও স্যাঁতসেঁতে স্থানের দুর্গন্ধ দূর করতে এবং রাসায়নিক শিল্পে রঙ, প্লাস্টিক ও থ্যালিক অ্যানহাইড্রাইড তৈরির কাঁচামাল হিসেবে এর ব্যাপক ব্যবহার রয়েছে।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>জ্বালানি সংরক্ষণের প্রয়োজনীয়তা:</strong> জীবাশ্ম জ্বালানির মজুত প্রকৃতিতে সীমিত হওয়ায় তা দ্রুত ফুরিয়ে যাওয়ার ঝুঁকি তৈরি হয়েছে, তাই ভবিষ্যতের জ্বালানি নিরাপত্তা নিশ্চিত করতে জ্বালানি সংরক্ষণ অত্যন্ত জরুরি। জ্বালানির অপচয় রোধ করলে আমদানিনির্ভরতা কমে এবং দেশের মূল্যবান বৈদেশিক মুদ্রা সাশ্রয় হয়। অতিরিক্ত জ্বালানি পোড়ালে কার্বন ডাইঅক্সাইড ও অন্যান্য ক্ষতিকর গ্যাস নিঃসৃত হয়ে বৈশ্বিক উষ্ণায়ন ও বায়ুদূষণ বাড়ায়, যা সংরক্ষণের মাধ্যমে অনেকটাই নিয়ন্ত্রণ করা যায়। ক্রমবর্ধমান জনসংখ্যা ও শিল্পায়নের চাপে জ্বালানির চাহিদা বাড়লেও সরবরাহ সবসময় সমান থাকে না বলে দক্ষ ব্যবহার অপরিহার্য। সাশ্রয়ী ও পরিকল্পিত জ্বালানি ব্যবহার উৎপাদন খরচ কমিয়ে অর্থনীতি ও জীবনযাত্রাকে টেকসই রাখে। একই সাথে নবায়নযোগ্য শক্তির দিকে রূপান্তরের সময়কালে জীবাশ্ম জ্বালানির আয়ু বাড়াতে জ্বালানি সংরক্ষণের কোনো বিকল্প নেই।</p>
+
+                            <div class="font-bold text-base pt-1">জ্বালানি শক্তি সংরক্ষণের উপায়:</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>শক্তি সাশ্রয়ী যন্ত্রপাতির ব্যবহার:</strong> এলইডি (LED) বাতি, ইনভার্টার এসি ও উচ্চ দক্ষতাসম্পন্ন মোটর ব্যবহার করে বিদ্যুৎ ও জ্বালানির অপচয় কমানো যায়।</li>
+                                <li><strong>অপ্রয়োজনে বিদ্যুৎ ও গ্যাসের ব্যবহার বন্ধ রাখা:</strong> ঘর বা কর্মস্থল থেকে বের হওয়ার সময় বাতি, পাখা, এসি ও চুলার সংযোগ বন্ধ রাখতে হবে।</li>
+                                <li><strong>গণপরিবহন ও স্মার্ট যাতায়াত:</strong> ব্যক্তিগত গাড়ির বদলে গণপরিবহন ব্যবহার এবং প্রয়োজনে কারপুল বা স্বল্প দূরত্বে হাঁটা/সাইকেল ব্যবহারে জ্বালানি সাশ্রয় হয়।</li>
+                                <li><strong>শিল্পকারখানায় এনার্জি অডিট ও আধুনিকায়ন:</strong> পুরনো বয়লার বা যন্ত্রপাতি আধুনিকায়ন করে তাপ ও বিদ্যুতের সাশ্রয়ী ব্যবহার নিশ্চিত করতে হবে।</li>
+                                <li><strong>সৌর ও নবায়নযোগ্য শক্তির ব্যবহার বৃদ্ধি:</strong> ছাদের সোলার, সৌর সেচ বা বায়োগ্যাস ব্যবহার করে প্রচলিত জ্বালানির ওপর চাপ কমানো যায়।</li>
+                                <li><strong>পাইপলাইন ও যন্ত্রপাতির নিয়মিত রক্ষণাবেক্ষণ:</strong> গ্যাস বা পানির লিকেজ মেরামত এবং যানবাহনের ইঞ্জিন ও টায়ার ঠিক রাখলে জ্বালানির দক্ষতা বাড়ে।</li>
+                                <li><strong>প্রাকৃতিক আলো ও বায়ু চলাচলের ব্যবহার:</strong> ভবন নির্মাণে দিনের আলো ও বাতাস চলাচলের ব্যবস্থা রাখলে কৃত্রিম আলো ও শীতাতপ নিয়ন্ত্রণের চাহিদা কমে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ষষ্ঠ অধ্যায়: পেট্রোলিয়াম, আংশিক পাতন ও জ্বালানি তেল</button>
+                <button onclick="switchTab(8)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: অষ্টম অধ্যায়: নবায়নযোগ্য শক্তি, বায়োগ্যাস ও জীববৈচিত্র্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== অষ্টম অধ্যায়: নবায়নযোগ্য শক্তি, বায়োগ্যাস ও জীববৈচিত্র্য ========== -->
+        <section id="tab-8" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">অষ্টম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আমাদের সম্পদ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">অষ্টম অধ্যায়: নবায়নযোগ্য শক্তি, বায়োগ্যাস ও জীববৈচিত্র্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: নবায়নযোগ্য জ্বালানি, অনবায়নযোগ্য শক্তি ও সৌরশক্তি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">নবায়নযোগ্য জ্বালানি (রিনিউয়েবল রিসোর্স), অনবায়নযোগ্য শক্তি ও সৌরশক্তি (৪১ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">১. নবায়নযোগ্য জ্বালানি বা রিনিউয়েবল রিসোর্স (৩৬তম বিসিএস)</div>
+                                <p>যেসব শক্তি উৎস প্রাকৃতিক প্রক্রিয়ায় ক্রমাগত বা তুলনামূলক স্বল্প সময়ে পুনঃসৃজিত হয় এবং ব্যবহারের ফলে নিঃশেষ হয়ে যায় না, তাদের নবায়নযোগ্য জ্বালানি বা শক্তি বলে। এসব উৎস সাধারণত পরিবেশবান্ধব ও কার্বন নিঃসরণ কম বা শূন্য হয়ে থাকে।</p>
+                                <p><strong>উদাহরণ:</strong> সৌরশক্তি (Solar Energy), বায়ুশক্তি (Wind Energy), জলবিদ্যুৎ (Hydro Power), বায়োগ্যাস ও বায়োমাস শক্তি, জোয়ার-ভাটা বা সামুদ্রিক শক্তি এবং ভূ-তাপীয় শক্তি (Geothermal Energy)।</p>
+                            </div>
+
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">২. অনবায়নযোগ্য শক্তি (Non-renewable Energy)</div>
+                                <p>যেসব শক্তির উৎস প্রকৃতিতে সীমিত পরিমাণে মজুত থাকে এবং একবার ব্যবহৃত বা নিঃশেষ হয়ে গেলে প্রাকৃতিক নিয়মে খুব দ্রুত বা মানুষের জীবনকালে পুনরায় তৈরি হয় না, তাদের অনবায়নযোগ্য শক্তি বলে।</p>
+                                <p><strong>উদাহরণ:</strong> কয়লা, খনিজ তেল বা পেট্রোলিয়াম, প্রাকৃতিক গ্যাস এবং পারমাণবিক শক্তি (যেমন ইউরেনিয়ামভিত্তিক জ্বালানি)।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">৩. নবায়নযোগ্য জ্বালানির গুরুত্ব (৪১তম বিসিএস) ও বাংলাদেশের অবস্থান</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>জীবাশ্ম জ্বালানির ওপর নির্ভরতা হ্রাস:</strong> সীমিত ও ব্যয়বহুল কয়লা, তেল ও গ্যাসের ওপর চাপ কমিয়ে দীর্ঘমেয়াদী জ্বালানি নিরাপত্তা নিশ্চিত করে।</li>
+                                <li><strong>পরিবেশ দূষণ নিয়ন্ত্রণ:</strong> ক্ষতিকর ধোঁয়া, সালফার, ছাই ও গ্রিনহাউস গ্যাস কম নিঃসরণ করে বায়ু ও পরিবেশকে পরিচ্ছন্ন রাখে।</li>
+                                <li><strong>জলবায়ু পরিবর্তন মোকাবিলা:</strong> কার্বন নিঃসরণ কমিয়ে বৈশ্বিক উষ্ণায়ন ও জলবায়ু পরিবর্তনের বিরূপ প্রভাব প্রশমনে ভূমিকা রাখে।</li>
+                                <li><strong>গ্রামীণ ও দুর্গম এলাকায় বিদ্যুৎ সুবিধা:</strong> জাতীয় গ্রিড পৌঁছানো কঠিন এমন চর, দ্বীপ বা পাহাড়ি অঞ্চলেও সহজে বিদ্যুৎ সরবরাহ করা যায়।</li>
+                                <li><strong>বৈদেশিক মুদ্রা সাশ্রয়:</strong> জ্বালানি তেল, কয়লা বা এলএনজি আমদানির ব্যয় কমিয়ে অর্থনীতির ওপর চাপ হ্রাস করে।</li>
+                                <li><strong>টেকসই উন্নয়ন ও কর্মসংস্থান:</strong> সবুজ প্রযুক্তি, সৌর ও বায়োগ্যাস খাতে নতুন বিনিয়োগ ও স্থানীয় কর্মসংস্থানের সুযোগ তৈরি করে।</li>
+                                <li><strong>কৃষি ও সেচ ব্যবস্থায় সহায়তা:</strong> সৌরচালিত সেচপাম্প ও বায়োগ্যাস প্ল্যান্ট কৃষিকাজ ও গ্রামীণ অর্থনীতিকে গতিশীল করে।</li>
+                            </ul>
+                            <p class="pt-1"><strong>নবায়নযোগ্য জ্বালানি বিষয়ে বাংলাদেশের অবস্থান:</strong> বাংলাদেশ বর্তমানে জীবাশ্ম জ্বালানি ও আমদানিনির্ভরতার চাপ কমিয়ে নবায়নযোগ্য জ্বালানির সম্প্রসারণে নীতিগত ও প্রাতিষ্ঠানিক উদ্যোগ জোরদার করেছে। স্রেডা (<strong>SREDA</strong>)-এর তত্ত্বাবধানে এবং নবায়নযোগ্য জ্বালানি নীতিমালা ও রোডম্যাপের আওতায় সৌর, জল, বায়ু ও বায়োগ্যাস খাতে সক্ষমতা বাড়ানোর কাজ চলছে। দেশে কোটি কোটি মানুষের ঘরে সোলার হোম সিস্টেম (<strong>SHS</strong>) পৌঁছে যাওয়ায় গ্রামীণ আলোকায়নে বাংলাদেশ আন্তর্জাতিকভাবে প্রশংসিত হয়েছে। পাশাপাশি রুফটপ সোলার, নেট মিটারিং ও ইউটিলিটি স্কেল সৌরবিদ্যুৎ প্রকল্পের মাধ্যমে নবায়নযোগ্য অংশ বাড়ানোর লক্ষ্য নির্ধারণ করা হয়েছে। তবে মোট বিদ্যুৎ উৎপাদনে নবায়নযোগ্য শক্তির হিস্যা এখনও তুলনামূলকভাবে কম এবং অধিকাংশ বিদ্যুৎ গ্যাস, কয়লা ও তেলনির্ভর। সীমিত জমির প্রাপ্যতা, গ্রিড সঞ্চালন সক্ষমতা, ব্যাটারি স্টোরেজ ও অর্থায়নের চ্যালেঞ্জ মোকাবিলা করাই এখন প্রধান অগ্রাধিকার। তবুও উচ্চ সূর্যালোক প্রাপ্তি ও ক্রমবর্ধমান সবুজ নীতিমালার কারণে বাংলাদেশে নবায়নযোগ্য শক্তির ভবিষ্যৎ অগ্রগতির ক্ষেত্র তৈরি হচ্ছে।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">৪. সৌরশক্তির বর্তমান ব্যবহার এবং এর সম্ভাবনা</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>সোলার হোম সিস্টেম (SHS):</strong> গ্রামীণ ও অফ-গ্রিড এলাকার বাসাবাড়িতে আলো, পাখা ও চার্জিংয়ের কাজে ব্যবহৃত হচ্ছে।</li>
+                                <li><strong>সৌর সেচপাম্প:</strong> ডিজেলচালিত পাম্পের বিকল্প হিসেবে কৃষিজমিতে সেচ দেওয়ার কাজে সৌরবিদ্যুৎ ব্যবহৃত হচ্ছে।</li>
+                                <li><strong>রুফটপ সোলার ও নেট মিটারিং:</strong> বাসাবাড়ি, বাণিজ্যিক ভবন ও কলকারখানার ছাদে সৌর প্যানেল বসিয়ে নিজস্ব চাহিদা মেটানো ও গ্রিডে বিদ্যুৎ সরবরাহ করা হচ্ছে।</li>
+                                <li><strong>সোলার স্ট্রিট লাইট:</strong> শহর, সড়ক, বাজার ও গ্রামীণ রাস্তায় আলোর জন্য সৌরবাতি ব্যবহৃত হচ্ছে।</li>
+                                <li><strong>সৌরচালিত জলের পাম্প ও পানীয় জল সরবরাহ:</strong> দুর্গম বা উপকূলীয় এলাকায় সুপেয় পানি উত্তোলন ও বিশুদ্ধকরণে ব্যবহার হচ্ছে।</li>
+                                <li><strong>সৌর কুকার ও ড্রায়ার:</strong> রান্না এবং কৃষি পণ্য বা মাছ শুকানোর কাজে সৌর তাপ ব্যবহার করা হচ্ছে।</li>
+                                <li><strong>ইউটিলিটি স্কেল সোলার পাওয়ার প্ল্যান্ট:</strong> বড় আকারের সৌর বিদ্যুৎকেন্দ্র থেকে জাতীয় গ্রিডে বিদ্যুৎ যুক্ত করা হচ্ছে।</li>
+                            </ul>
+                            <p class="pt-1"><strong>সৌরশক্তির সম্ভাবনা:</strong> ভৌগোলিক অবস্থানের কারণে বাংলাদেশে প্রায় সারা বছরই ভালো মাত্রায় সূর্যালোক পাওয়া যায়, যা সৌরবিদ্যুতের জন্য অনুকূল। কলকারখানার ছাদ, জলাশয়ের ওপর ভাসমান সোলার, অনুর্বর জমি ও সেচ খাতে সৌরশক্তি সম্প্রসারণের বড় সুযোগ রয়েছে। ব্যাটারি স্টোরেজ প্রযুক্তি ও নীতিগত প্রণোদনার মাধ্যমে দিনের অতিরিক্ত সৌরবিদ্যুৎ সন্ধ্যা বা রাতে ব্যবহার করে জ্বালানি নিরাপত্তা জোরদার করা সম্ভব।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: বায়োমাস ও বায়োগ্যাস এবং বায়োগ্যাস প্ল্যান্ট -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বায়োমাস ও বায়োগ্যাস: উপাদান, প্রস্তুত প্রণালী, প্ল্যান্ট, সুবিধা ও ব্যবহার (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">১. বায়োমাস (Biomass — ৪০তম বিসিএস)</div>
+                                <p>বায়োমাস হলো উদ্ভিদ, প্রাণী বা জৈব উৎস থেকে প্রাপ্ত সব ধরনের জৈব পদার্থ, যা সরাসরি বা রূপান্তরিত হয়ে শক্তির উৎস হিসেবে কাজ করে। এর মধ্যে কাঠ, খড়, তুষ, ফসলের অবশিষ্টাংশ, গোবর, জৈব আবর্জনা ও বিশেষ জ্বালানি ফসল অন্তর্ভুক্ত। বায়োমাস কঠিন, তরল বা গ্যাসীয়—যেকোনো রূপেই থাকতে পারে এবং পুড়িয়ে তাপ বা বিদ্যুৎ উৎপাদনে ব্যবহৃত হয়।</p>
+                            </div>
+
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">২. বায়োগ্যাস ও এর প্রধান উপাদান (৪০তম বিসিএস)</div>
+                                <p>বায়োগ্যাস হলো অক্সিজেনের অনুপস্থিতিতে (অ্যানঅ্যারোবিক ডাইজেশন / অবাত পচন প্রক্রিয়ায়) গোবর, পশুপাখির বিষ্ঠা, কৃষি বর্জ্য বা জৈব আবর্জনা পচে সৃষ্ট এক প্রকার দাহ্য ও পরিবেশবান্ধব গ্যাসের মিশ্রণ। এর প্রধান উপাদান হলো <strong>মিথেন (CH<sub>4</sub>)</strong>, যা প্রায় <strong>৫০% থেকে ৭০%</strong> থাকে এবং <strong>কার্বন ডাইঅক্সাইড (CO<sub>2</sub>)</strong> প্রায় <strong>২৫% থেকে ৪৫%</strong> থাকে। এছাড়া সামান্য পরিমাণে <strong>N<sub>2</sub>, H<sub>2</sub>, H<sub>2</sub>S</strong> ও জলীয় বাষ্প মিশ্রিত থাকে।</p>
+                            </div>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">৩. বায়োগ্যাসের প্রস্তুত প্রণালী ও বায়োগ্যাস প্ল্যান্ট (৪০তম বিসিএস)</div>
+                            <p>বায়োগ্যাস উৎপাদনের প্রধান উপাদান হলো গোবর, হাঁস-মুরগির বিষ্ঠা, কৃষি বর্জ্য বা পচনশীল জৈব পদার্থ এবং পানি, যা অক্সিজেনবিহীন পরিবেশে মিথানোজেনিক ব্যাকটেরিয়ার মাধ্যমে গাঁজন বা পচন প্রক্রিয়ায় গ্যাসে রূপান্তরিত হয়। একটি বায়োগ্যাস প্ল্যান্টে সাধারণত <strong>মিক্সিং ট্যাংক, অক্সিজেনমুক্ত ভূগর্ভস্থ বা আবদ্ধ ডাইজেস্টার চেম্বার, গ্যাস হোল্ডার বা গম্বুজ, ইনলেট ও আউটলেট পাইপ এবং স্লারি পিট</strong> থাকে। প্রস্তুত প্রণালীতে গোবর বা অন্য জৈব পদার্থের সাথে সাধারণত <strong>১ : ২</strong> অনুপাতে (১ ভাগ গোবর বা জৈব পদার্থ ও ২ ভাগ পানি) মিশিয়ে তরল কাদা বা স্লারি তৈরি করা হয়। এই মিশ্রণটি ইনলেট পাইপ দিয়ে ডাইজেস্টার চেম্বারে প্রবেশ করানো হয়, যেখানে বায়ুর অনুপস্থিতিতে অণুজীবগুলো জৈব পদার্থ ভেঙে মিথেনসমৃদ্ধ বায়োগ্যাস তৈরি করে। উৎপন্ন গ্যাস পাইপের মাধ্যমে চুলায় বা জেনারেটরে নিয়ে রান্না, আলো বা বিদ্যুৎ উৎপাদনে ব্যবহার করা হয়। গ্যাস তৈরির পর আউটলেট দিয়ে বের হওয়া অবশিষ্ট স্লারি জমিতে উন্নত জৈব সার হিসেবে প্রয়োগ করা হয়। নিয়মিত স্লারি সরবরাহ ও বায়ুর প্রবেশ রোধ করতে পারলে প্ল্যান্টটি নিরবচ্ছিন্নভাবে কাজ করে।</p>
+                        </div>
+
+                        <!-- Diagram 8.1: Biogas Plant Structure (Strictly below the topic text) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৮.১: স্থির গম্বুজবিশিষ্ট বায়োগ্যাস প্ল্যান্টের গঠন ও কার্যপ্রণালী</div>
+                            <svg viewBox="0 0 760 220" class="w-full h-auto" role="img" aria-label="বায়োগ্যাস প্ল্যান্টের গঠনের চিত্র">
+                                <!-- Mixing Tank (Left) -->
+                                <rect x="35" y="75" width="115" height="65" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="92" y="102" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Noto Serif Bengali, serif">মিক্সিং ট্যাংক</text>
+                                <text x="92" y="120" font-size="10" fill="#78350f" text-anchor="middle" font-family="Noto Serif Bengali, serif">(গোবর : পানি = ১ : ২)</text>
+
+                                <!-- Inlet Pipe -->
+                                <line x1="150" y1="125" x2="265" y2="165" stroke="#78350f" stroke-width="8"/>
+                                <text x="192" y="164" font-size="10" font-weight="bold" fill="#78350f" font-family="Noto Serif Bengali, serif">ইনলেট পাইপ</text>
+
+                                <!-- Digester & Gas Dome (Center) -->
+                                <path d="M 255 125 A 125 80 0 0 1 505 125 Z" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <rect x="255" y="125" width="250" height="72" rx="6" fill="#e7e5e4" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <text x="380" y="96" font-size="11.5" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">গ্যাস হোল্ডার / গম্বুজ (CH₄ + CO₂)</text>
+                                <text x="380" y="158" font-size="11.5" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">অক্সিজেনমুক্ত ডাইজেস্টার চেম্বার</text>
+                                <text x="380" y="177" font-size="10" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">(মিথানোজেনিক ব্যাকটেরিয়া দ্বারা অবাত পচন)</text>
+
+                                <!-- Gas Outlet Pipe (Top) -->
+                                <line x1="380" y1="45" x2="380" y2="18" stroke="#b91c1c" stroke-width="4"/>
+                                <line x1="380" y1="18" x2="545" y2="18" stroke="#b91c1c" stroke-width="4"/>
+                                <polygon points="540,13 551,18 540,23" fill="#b91c1c"/>
+                                <text x="648" y="22" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">চুলা / জেনারেটরে গ্যাস সরবরাহ</text>
+
+                                <!-- Outlet Pipe & Slurry Pit (Right) -->
+                                <line x1="505" y1="165" x2="610" y2="125" stroke="#78350f" stroke-width="8"/>
+                                <text x="566" y="164" font-size="10" font-weight="bold" fill="#78350f" font-family="Noto Serif Bengali, serif">আউটলেট</text>
+
+                                <rect x="610" y="75" width="115" height="65" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="667" y="102" font-size="11" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">স্লারি পিট</text>
+                                <text x="667" y="120" font-size="10" fill="#312e81" text-anchor="middle" font-family="Noto Serif Bengali, serif">(উৎকৃষ্ট জৈব সার)</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">৪. বায়োগ্যাসের ব্যবহার বা প্রয়োগ (৪০তম বিসিএস)</div>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>গৃহস্থালির রান্না:</strong> গ্রামীণ ও শহরতলির বাসাবাড়িতে চুলার জ্বালানি হিসেবে রান্নার কাজে ব্যবহৃত হয়।</li>
+                                    <li><strong>বিদ্যুৎ উৎপাদন:</strong> বায়োগ্যাস জেনারেটর চালিয়ে খামার, বাড়ি বা ক্ষুদ্র শিল্পে বিদ্যুৎ তৈরি করা যায়।</li>
+                                    <li><strong>আলোকসজ্জা:</strong> বিশেষ ধরনের বায়োগ্যাস ল্যাম্প বা ম্যান্টল বাতি জ্বালিয়ে আলো পাওয়া যায়।</li>
+                                    <li><strong>পোল্ট্রি ও ডেইরি খামারের তাপ নিয়ন্ত্রণ:</strong> মুরগি বা গবাদিপশুর খামারে বাচ্চা ফোটানো ও শীতকালে তাপমাত্রা ঠিক রাখতে কাজে লাগে।</li>
+                                    <li><strong>জৈব সার বা স্লারি হিসেবে ব্যবহার:</strong> বায়োগ্যাস প্ল্যান্ট থেকে নির্গত অবশিষ্ট স্লারি উৎকৃষ্ট জৈব সার হিসেবে ফসলের জমিতে ব্যবহৃত হয়।</li>
+                                    <li><strong>ক্ষুদ্র ও কুটির শিল্পে তাপ:</strong> ছোটখাটো খাদ্য প্রক্রিয়াজাতকরণ বা তাপনির্ভর কাজে জ্বালানি হিসেবে ব্যবহার করা যায়।</li>
+                                    <li><strong>পরিবহন জ্বালানি (বায়ো-সিএনজি):</strong> পরিশোধন ও সংকুচিত করে বায়ো-সিএনজি রূপে যানবাহনে ব্যবহারের সুযোগ রয়েছে।</li>
+                                    <li><strong>বর্জ্য ব্যবস্থাপনা ও পয়োনিষ্কাশন:</strong> গোবর, কৃষি ও জৈব বর্জ্যকে নিরাপদ শক্তিতে রূপান্তর করে বর্জ্য ব্যবস্থাপনায় সাহায্য করে।</li>
+                                    <li><strong>মাছ চাষে স্লারির ব্যবহার:</strong> প্রক্রিয়াজাত জৈব স্লারি পুকুরে ফাইটোপ্লাঙ্কটন বাড়িয়ে মাছের খাদ্যচক্রে সহায়ক হতে পারে।</li>
+                                    <li><strong>গ্রামীণ জ্বালানি স্বয়ম্ভরতা:</strong> কাঠ বা লাকড়ির ওপর চাপ কমিয়ে গ্রামীণ পরিবারকে জ্বালানিতে স্বাবলম্বী করে তোলে।</li>
+                                </ul>
+                            </div>
+
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">৫. বায়োগ্যাস ব্যবহারের সুবিধা ও প্রয়োজনীয়তা</div>
+                                <ul class="list-disc pl-5 space-y-1">
+                                    <li><strong>পরিবেশবান্ধব ও পরিচ্ছন্ন জ্বালানি:</strong> লাকড়ি বা কয়লার মতো ধোঁয়া ও ছাই কম সৃষ্টি করে এবং ঘরের ভেতরের বায়ুদূষণ কমায়।</li>
+                                    <li><strong>উৎকৃষ্ট জৈব সার প্রাপ্তি:</strong> গ্যাস তৈরির পর অবশিষ্ট স্লারি জমির উর্বরতা ও হিউমাস বাড়ায়।</li>
+                                    <li><strong>বর্জ্যের সদ্ব্যবহার:</strong> পশুপাখির বর্জ্য ও জৈব আবর্জনা জমে দুর্গন্ধ ও রোগজীবাণু ছড়ানোর ঝুঁকি কমায়।</li>
+                                    <li><strong>লাকড়ি ও বনজ সম্পদ রক্ষা:</strong> জ্বালানি কাঠের চাহিদা কমিয়ে গাছ কাটা ও বন উজাড় রোধে সাহায্য করে।</li>
+                                    <li><strong>দীর্ঘমেয়াদী সাশ্রয়:</strong> একবার প্ল্যান্ট স্থাপন করলে নিয়মিত জৈব উপাদান দিয়ে দীর্ঘদিন সাশ্রয়ী জ্বালানি পাওয়া যায়।</li>
+                                </ul>
+                                <p class="pt-1"><strong>প্রয়োজনীয়তা:</strong> বর্ধনশীল জ্বালানি চাহিদা, গ্যাসের সংকট এবং গ্রামীণ এলাকায় জ্বালানি কাঠের ওপর অতিরিক্ত নির্ভরতা কমাতে বায়োগ্যাসের প্রয়োজনীয়তা অত্যন্ত বেশি। পশুপালন ও কৃষিনির্ভর দেশে গোবর ও জৈব বর্জ্য সহজেই পাওয়া যায় বলে বিকেন্দ্রীকৃত শক্তি উৎপাদনে এটি কার্যকর ভূমিকা রাখে। রাসায়নিক সারের পাশাপাশি জৈব স্লারি ব্যবহার করে মাটির স্বাস্থ্য রক্ষা ও টেকসই কৃষি উৎপাদন বজায় রাখা সম্ভব হয়। একই সাথে জৈব বর্জ্য ব্যবস্থাপনার মাধ্যমে গ্রামীণ পরিবেশ পরিচ্ছন্ন ও স্বাস্থ্যসম্মত থাকে। তাই সাশ্রয়ী ও পরিবেশবান্ধব বিকল্প শক্তি হিসেবে বায়োগ্যাসের সম্প্রসারণ আজ সময়ের দাবি।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: জীববৈচিত্র্য, গুরুত্ব, অবনতির কারণ, সংরক্ষণের পদ্ধতি ও রেইনফরেস্ট -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জীববৈচিত্র্য: গুরুত্ব, অবনতির কারণ, সংরক্ষণের পদ্ধতি এবং রেইনফরেস্ট (৪১তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>জীববৈচিত্র্য (Biodiversity):</strong> কোনো নির্দিষ্ট অঞ্চল বা সমগ্র পৃথিবীর বাস্তুতন্ত্রে বসবাসকারী উদ্ভিদ, প্রাণী ও অণুজীবের প্রজাতিগত বৈচিত্র্য, জিনগত ভিন্নতা এবং বাস্তুতন্ত্রের বৈচিত্র্যের সমষ্টিকে জীববৈচিত্র্য বলে। এটি প্রকৃতির জীবনধারার ভিত্তি ও ভারসাম্য রক্ষা করে।</p>
+                            <div class="font-bold text-base">জীববৈচিত্র্যের গুরুত্ব (৪১তম বিসিএস):</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>বাস্তুতন্ত্রের স্থিতিশীলতা:</strong> খাদ্যশৃঙ্খল ও পুষ্টিচক্র সচল রেখে প্রকৃতির স্বাভাবিক ভারসাম্য বজায় রাখে।</li>
+                                <li><strong>খাদ্য ও কৃষি বৈচিত্র্য:</strong> ফসল, মাছ, ফলমূল ও গবাদিপশুর বৈচিত্র্য খাদ্য নিরাপত্তা এবং উন্নত ও রোগপ্রতিরোধী জাত উদ্ভাবনে সহায়তা করে।</li>
+                                <li><strong>ওষুধ ও চিকিৎসা সামগ্রী:</strong> অসংখ্য উদ্ভিদ ও প্রাণী থেকে জীবনরক্ষাকারী ওষুধ ও আধুনিক চিকিৎসার উপাদান পাওয়া যায়।</li>
+                                <li><strong>জলবায়ু ও পরিবেশ নিয়ন্ত্রণ:</strong> বনভূমি, জলাভূমি ও জীববৈচিত্র্য কার্বন শোষণ, পানিচক্র ও মাটির উর্বরতা ধরে রাখতে সাহায্য করে।</li>
+                                <li><strong>অর্থনীতি ও জীবিকা:</strong> কৃষি, মৎস্য, বনায়ন, পর্যটন ও কুটিরশিল্পের মাধ্যমে কোটি মানুষের কর্মসংস্থান ও আয়ের উৎস জোগায়।</li>
+                                <li><strong>নৈতিক ও সাংস্কৃতিক মূল্য:</strong> মানুষের মানসিক প্রশান্তি, ঐতিহ্য, সৌন্দর্যবোধ ও ভবিষ্যৎ প্রজন্মের অধিকার রক্ষায় জীববৈচিত্র্য অপরিহার্য।</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">জীববৈচিত্র্য অবনতির কারণ</div>
+                                <p>মানুষের অপরিকল্পিত কর্মকাণ্ড ও প্রাকৃতিক পরিবর্তনের ফলে বিশ্বজুড়ে জীববৈচিত্র্য দ্রুত কমছে। বন উজাড়, জলাভূমি ভরাট ও নগরায়নের ফলে বন্যপ্রাণীর আবাসস্থল ধ্বংস ও খণ্ডিত হচ্ছে, যা প্রজাতি বিলুপ্তির অন্যতম প্রধান কারণ। অতিরিক্ত কীটনাশক, রাসায়নিক সার, প্লাস্টিক ও শিল্পবর্জ্যের কারণে মাটি, পানি ও বায়ু দূষিত হয়ে বহু প্রজাতির জীবন বিপন্ন হচ্ছে। জলবায়ু পরিবর্তন, তাপমাত্রা বৃদ্ধি ও প্রাকৃতিক দুর্যোগ অনেক জীবের অভিযোজন ক্ষমতাকে ছাড়িয়ে যাচ্ছে। পাশাপাশি অবৈধ শিকার, চোরাচালান, অতি-আহরণ এবং আগ্রাসী বহিরাগত প্রজাতির বিস্তার স্থানীয় জীববৈচিত্র্যের ভারসাম্য নষ্ট করছে।</p>
+                            </div>
+
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-indigo-700/20 pb-1">জীববৈচিত্র্য সংরক্ষণের পদ্ধতি (In-situ ও Ex-situ)</div>
+                                <p>জীববৈচিত্র্য রক্ষায় মূলত <strong>ইন-সিটু (In-situ — প্রাকৃতিক আবাসস্থলেই সংরক্ষণ)</strong> এবং <strong>এক্স-সিটু (Ex-situ — কৃত্রিম বা নিয়ন্ত্রিত পরিবেশে সংরক্ষণ)</strong>—এই দুই প্রধান পদ্ধতি অনুসরণ করা হয়। জাতীয় উদ্যান, অভয়ারণ্য, সংরক্ষিত বন ও মেরিন রিজার্ভ ঘোষণা করে প্রাকৃতিক পরিবেশে জীবজন্তু ও উদ্ভিদ রক্ষা করা ইন-সিটু সংরক্ষণের অন্তর্ভুক্ত। অন্যদিকে চিড়িয়াখানা, বোটানিক্যাল গার্ডেন, জিন ব্যাংক, বীজ ব্যাংক ও ক্যাপটিভ ব্রিডিং কেন্দ্রের মাধ্যমে বিপন্ন প্রজাতি সংরক্ষণ করা হয় এক্স-সিটু পদ্ধতিতে। এর পাশাপাশি টেকসই বনায়ন, দূষণ নিয়ন্ত্রণ, অবৈধ শিকার বন্ধে কঠোর আইন প্রয়োগ এবং স্থানীয় জনগোষ্ঠীর সচেতনতা ও অংশগ্রহণ নিশ্চিত করা জরুরি।</p>
+                            </div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">রেইনফরেস্ট (Rainforest) ও এর গুরুত্ব</div>
+                            <p>যেসব ঘন ও চিরহরিৎ বনে সারা বছর প্রচুর বৃষ্টিপাত (সাধারণত বার্ষিক প্রায় <strong>1750 &ndash; 2000 mm</strong>-এর বেশি) এবং উষ্ণ ও আর্দ্র জলবায়ু বিরাজ করে, তাকে রেইনফরেস্ট বা অতিবৃষ্টি অরণ্য বলে।</p>
+                            <p><strong>রেইনফরেস্টের গুরুত্ব:</strong> রেইনফরেস্টকে প্রায়ই ‘পৃথিবীর ফুসফুস’ বলা হয়, কারণ এটি বিপুল পরিমাণ কার্বন ডাইঅক্সাইড শোষণ করে এবং বায়ুমণ্ডলে অক্সিজেন ও জলীয় বাষ্প যুক্ত করে। স্থলভাগের মোট প্রজাতির একটি বিশাল অংশ এই বনে বসবাস করে বলে এটি বৈশ্বিক জীববৈচিত্র্যের অন্যতম প্রধান ভাণ্ডার। স্থানীয় ও আঞ্চলিক বৃষ্টিপাত নিয়ন্ত্রণ এবং পানিচক্র সচল রাখতে রেইনফরেস্ট গুরুত্বপূর্ণ ভূমিকা পালন করে। আধুনিক চিকিৎসা বিজ্ঞানে ব্যবহৃত বহু ভেষজ ও ওষুধের উপাদান রেইনফরেস্টের উদ্ভিদ থেকেই এসেছে। মাটির ক্ষয় রোধ, ভূগর্ভস্থ পানি ধরে রাখা এবং আদিবাসী ও বননির্ভর জনগোষ্ঠীর জীবিকা টিকিয়ে রাখতেও এটি অপরিহার্য। জলবায়ু পরিবর্তন প্রশমনে রেইনফরেস্ট সংরক্ষণ বিশ্বব্যাপী অত্যন্ত গুরুত্বপূর্ণ হয়ে উঠেছে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: বাংলাদেশে বাঘ সংরক্ষণের হুমকি, বন ও পরিবেশের ভারসাম্য এবং বন উজাড়ের ক্ষতি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বাংলাদেশে বাঘ সংরক্ষণের হুমকি, পরিবেশের ভারসাম্যে বন ও বন উজাড়ের ক্ষতি (৪৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. বাংলাদেশে বাঘ সংরক্ষণের হুমকি</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>আবাসস্থল ধ্বংস ও ক্ষয়:</strong> সুন্দরবন ও আশপাশের বনভূমির ওপর চাপ, গাছ কাটা ও পরিবেশগত পরিবর্তন বাঘের বিচরণক্ষেত্র সংকুচিত করছে।</li>
+                                <li><strong>অবৈধ শিকার ও চোরাচালান:</strong> চামড়া, হাড় ও অঙ্গপ্রত্যঙ্গের পাচারের উদ্দেশ্যে বাঘ শিকার বা ফাঁদ পাতা বড় হুমকি।</li>
+                                <li><strong>শিকার প্রাণীর (Prey base) ঘাটতি:</strong> হরিণ ও বন্যশূকর শিকার কমে গেলে বাঘের পর্যাপ্ত খাদ্য সংগ্রহে সংকট তৈরি হয়।</li>
+                                <li><strong>মানব-বন্যপ্রাণী সংঘাত:</strong> বনসংলগ্ন গ্রামে বাঘ ঢুকে পড়লে বা মানুষ বনে প্রবেশ করলে সংঘাতে বাঘ ও মানুষ উভয়েরই প্রাণহানি ঘটে।</li>
+                                <li><strong>লবণাক্ততা বৃদ্ধি ও জলবায়ু পরিবর্তন:</strong> সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি, ঘূর্ণিঝড়, জলোচ্ছ্বাস ও লবণাক্ততার পরিবর্তন সুন্দরবনের বাস্তুতন্ত্রে প্রভাব ফেলছে।</li>
+                                <li><strong>নদী ও জলপথের দূষণ:</strong> বনসংলগ্ন নৌযান চলাচল, তেল নিঃসরণ ও দূষণ সুন্দরবনের জলজ ও স্থলজ পরিবেশকে ক্ষতিগ্রস্ত করছে।</li>
+                                <li><strong>জিনগত বৈচিত্র্য কমে যাওয়ার ঝুঁকি:</strong> আবাসস্থল খণ্ডিত ও বিচ্ছিন্ন হয়ে পড়লে বাঘের জনগোষ্ঠীতে জিনগত বৈচিত্র্য কমে যাওয়ার আশঙ্কা তৈরি হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">২. বন কীভাবে পরিবেশের ভারসাম্য রক্ষা করে?</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>অক্সিজেন ও কার্বন ডাইঅক্সাইডের ভারসাম্য:</strong> সালোকসংশ্লেষণের মাধ্যমে অক্সিজেন দেয় এবং বায়ুমণ্ডল থেকে কার্বন ডাইঅক্সাইড শোষণ করে।</li>
+                                    <li><strong>তাপমাত্রা ও জলবায়ু নিয়ন্ত্রণ:</strong> ছায়া ও প্রস্বেদনের (Transpiration) মাধ্যমে আশপাশের তাপমাত্রা শীতল ও সহনীয় রাখে।</li>
+                                    <li><strong>বৃষ্টিপাত ও পানিচক্র সচল রাখা:</strong> জলীয় বাষ্প নির্গত করে মেঘ সৃষ্টি ও বৃষ্টিপাতে সহায়ক ভূমিকা পালন করে।</li>
+                                    <li><strong>মাটির ক্ষয় ও ভূমিধস রোধ:</strong> গাছের শিকড় মাটিকে শক্তভাবে ধরে রেখে বৃষ্টি বা বাতাসে মাটি ক্ষয় ও পাহাড়ি ভূমিধস ঠেকায়।</li>
+                                    <li><strong>ঝড়, জলোচ্ছ্বাস ও বন্যা নিয়ন্ত্রণ:</strong> উপকূলীয় বন (যেমন সুন্দরবন) ঘূর্ণিঝড় ও জলোচ্ছ্বাসের গতি ও শক্তি কমিয়ে ঢাল হিসেবে কাজ করে।</li>
+                                    <li><strong>জীববৈচিত্র্যের আশ্রয়স্থল:</strong> অসংখ্য পাখি, বন্যপ্রাণী, কীটপতঙ্গ ও উদ্ভিদের প্রাকৃতিক আবাস ও খাদ্য জোগায়।</li>
+                                    <li><strong>শব্দ ও বায়ুদূষণ কমানো:</strong> ধূলিকণা ও কিছু ক্ষতিকর গ্যাস শুষে নিয়ে এবং শব্দ প্রতিহত করে পরিবেশ পরিচ্ছন্ন রাখে।</li>
+                                </ul>
+                            </div>
+
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">৩. বন উজাড়ের ফলে পরিবেশের কী কী ক্ষতি হয়?</div>
+                                <ul class="list-disc pl-5 space-y-1.5">
+                                    <li><strong>বৈশ্বিক উষ্ণায়ন ও জলবায়ু পরিবর্তন:</strong> কার্বন শোষণ কমে যাওয়ায় বায়ুমণ্ডলে গ্রিনহাউস গ্যাস বেড়ে গিয়ে তাপমাত্রা বৃদ্ধি পায়।</li>
+                                    <li><strong>অক্সিজেনের ঘাটতি ও বায়ুদূষণ বৃদ্ধি:</strong> গাছ কাটার ফলে বায়ু পরিশোধন ক্ষমতা কমে এবং ধূলিকণা ও দূষণ বাড়ে।</li>
+                                    <li><strong>জীববৈচিত্র্য হ্রাস ও প্রজাতি বিলুপ্তি:</strong> আবাসস্থল নষ্ট হওয়ায় বন্যপ্রাণী ও উদ্ভিদের বহু প্রজাতি বিপন্ন বা বিলুপ্ত হয়ে যায়।</li>
+                                    <li><strong>মাটির ক্ষয় ও উর্বরতা নষ্ট হওয়া:</strong> গাছের আবরণ না থাকায় বৃষ্টির পানিতে মাটির উপরের উর্বর স্তর ধুয়ে যায়।</li>
+                                    <li><strong>বন্যা, খরা ও মরুকরণের ঝুঁকি:</strong> পানি ধরে রাখার ক্ষমতা কমে গিয়ে কখনো অতিবৃষ্টি-বন্যা এবং কখনো অনাবৃষ্টি-খরা ও মরুকরণ দেখা দেয়।</li>
+                                    <li><strong>পাহাড়ি এলাকায় ভূমিধস:</strong> ঢালের গাছপালা কেটে ফেললে বর্ষায় ভূমিধসের প্রকোপ বহুগুণ বেড়ে যায়।</li>
+                                    <li><strong>উপকূলীয় অঞ্চলে দুর্যোগের তীব্রতা বৃদ্ধি:</strong> ম্যানগ্রোভ বা উপকূলীয় বন কমলে ঘূর্ণিঝড় ও জলোচ্ছ্বাসে ক্ষয়ক্ষতির মাত্রা বাড়ে।</li>
+                                    <li><strong>বৃষ্টিপাতের অস্বাভাবিকতা:</strong> স্থানীয় জলীয় বাষ্পের চক্র ব্যাহত হয়ে বৃষ্টিপাতের পরিমাণ ও সময়সূচিতে অনিয়ম দেখা দেয়।</li>
+                                    <li><strong>ভূগর্ভস্থ পানির স্তর নিচে নামা:</strong> বৃষ্টির পানি মাটিতে শোষিত হওয়ার স্বাভাবিক প্রক্রিয়া ব্যাহত হওয়ায় পানির স্তর কমে যেতে পারে।</li>
+                                    <li><strong>মানব-বন্যপ্রাণী সংঘাত ও জীবিকার সংকট:</strong> খাবার ও আশ্রয়ের খোঁজে বন্যপ্রাণী লোকালয়ে চলে আসে এবং বননির্ভর মানুষের জীবিকা ক্ষতিগ্রস্ত হয়।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: সপ্তম অধ্যায়: কয়লা, বিদ্যুৎ উৎপাদন ও জ্বালানি সংরক্ষণ</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">আমাদের সম্পদ • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
