@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চুম্বকত্ব | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Diagram container inside topics */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>চুম্বকত্ব</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    চুম্বকত্ব <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>চুম্বকত্ব</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ক্রমানুসারে বিগত বিসিএস লিখিত প্রশ্নাবলি, চুম্বক ও চুম্বকত্বের মৌলিক ধর্ম, দণ্ড চুম্বক-মেরু ও বলরেখা, চৌম্বক ক্ষেত্র-কুলম্বের সূত্র ও টর্ক, ভূ-চুম্বকত্ব ও চুম্বকমান যন্ত্র, চৌম্বক পদার্থের শ্রেণিবিভাগ ও হিস্টেরেসিস লুপ এবং তড়িৎ চুম্বক, সলিনয়েড ও শক্তির রূপান্তর প্রাসঙ্গিক চিত্রসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (7 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৭টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: চুম্বক, চুম্বকত্ব ও মৌলিক ধর্ম</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: দণ্ড চুম্বক, মেরু ও বলরেখা</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: চৌম্বক ক্ষেত্র, কুলম্বের সূত্র ও টর্ক</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: ভূ-চুম্বকত্ব ও চুম্বকমান যন্ত্র</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: চৌম্বক পদার্থের শ্রেণিবিভাগ ও হিস্টেরেসিস</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সপ্তম অধ্যায়: তড়িৎ চুম্বক, সলিনয়েড ও শক্তির রূপান্তর</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত বছরের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- ৫০তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৫০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. কৃত্রিম চুম্বক ও প্রাকৃতিক চুম্বকের মধ্যে ২টি পার্থক্য লিখুন।</p>
+                        <p>খ. চৌম্বকীয় ডোমেইন কী? প্যারাচুম্বক, ফেরোচুম্বক ও ডায়াচুম্বক পদার্থের মধ্যে উদাহরণসহ পার্থক্য লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পৃথিবী একটি বৃহৎ চুম্বক শলাকা—ব্যাখ্যা করুন। পৃথিবীর ভৌগোলিক উত্তর মেরু চৌম্বকীয় দক্ষিণ মেরুর কাছে অবস্থিত কেন?</p>
+                    </div>
+                </article>
+
+                <!-- ৪৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পৃথিবী একটি বিরাট চুম্বক—ব্যাখ্যা করো।</p>
+                        <p>খ. চুম্বক এবং চৌম্বক পদার্থ বলতে কী বোঝো? একটি চৌম্বক পদার্থকে কীভাবে চুম্বকে পরিণত করা যায়? ব্যাখ্যা করো।</p>
+                        <p>গ. প্যারাচুম্বক, ফেরোচুম্বক ও ডায়াচুম্বক পদার্থ বলতে কী বোঝো? উদাহরণ দাও।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৫তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. প্রাকৃতিক চুম্বক ও কৃত্রিম চুম্বকের মধ্যে পার্থক্য লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৪তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৪তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. চুম্বক ডোমেইনের সংজ্ঞা দিন।</p>
+                        <p>খ. হিস্টেরেসিস লুপ ব্যাখ্যা করুন।</p>
+                        <p>গ. ‘পৃথিবী একটি বৃহৎ চুম্বক’—উক্তিটি ব্যাখ্যা করুন।</p>
+                        <p>ঘ. একটি চুম্বক থেকে কয়টি চুম্বক পাওয়া সম্ভব?</p>
+                    </div>
+                </article>
+
+                <!-- ৪০তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. একটি চুম্বকের পোলারিটি ও কুরি বিন্দু বলতে কী বোঝায়? ফেরোচুম্বক কী? একটি ফেরোচুম্বককে কীভাবে প্যারাম্যাগনেটিকে পরিণত করা যায় বর্ণনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৮তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৮তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. চৌম্বক ক্ষেত্র কী? বিদ্যুৎ প্রবাহের ওপর চুম্বকের ক্রিয়া কীরূপ?</p>
+                    </div>
+                </article>
+
+                <!-- ৩৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. দণ্ড চুম্বকের তিনটি বৈশিষ্ট্য লিখুন।</p>
+                        <p>খ. প্যারাম্যাগনেটিক, ডায়াম্যাগনেটিক ও ফেরোচৌম্বকীয় পদার্থের সংজ্ঞা দিন এবং উল্লিখিত চৌম্বক পদার্থগুলোর দুটি করে ব্যবহার লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. সলিনয়েডে সৃষ্ট চৌম্বক ক্ষেত্রের প্রাবল্য কী কী উপায়ে বৃদ্ধি করা যায় আলোচনা করুন।</p>
+                        <p>খ. ট্রান্সফরমারে তাড়িত চৌম্বক আবেশ কীভাবে কাজ করে তা উল্লেখ করুন।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: চুম্বক, চুম্বকত্ব ও মৌলিক ধর্ম →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: চুম্বক, চুম্বকত্ব ও মৌলিক ধর্ম ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: চুম্বক, চুম্বকত্ব ও মৌলিক ধর্ম</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: চুম্বক, চুম্বকত্ব ও ধর্মাবলী -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বক, চুম্বকত্ব ও চুম্বকের মৌলিক ধর্ম</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বক:</strong> যে বস্তু লোহা, নিকেল বা কোবাল্টের মতো চৌম্বক পদার্থকে আকর্ষণ করে এবং মুক্তভাবে ঝুলিয়ে দিলে উত্তর-দক্ষিণ মুখ করে অবস্থান করে, তাকে চুম্বক বলে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চুম্বকত্ব ও ব্যাখ্যা:</strong> কোনো বস্তুর চৌম্বক পদার্থকে আকর্ষণ করার এবং দিকনির্দেশক ধর্ম প্রদর্শনের সামগ্রিক বৈশিষ্ট্যকে চুম্বকত্ব বলে। চুম্বকত্ব মূলত পদার্থের ভেতরে থাকা ইলেকট্রনের স্পিন ও কক্ষপথীয় গতির ফলে সৃষ্ট এক প্রকার মৌলিক বলের প্রকাশ। যখন কোনো চুম্বককে সুতা দিয়ে বেঁধে বা পালকের ওপর ভাসিয়ে অবাধে ঘুরতে দেওয়া হয়, তখন পৃথিবীর নিজস্ব চৌম্বক ক্ষেত্রের প্রভাবে এর একটি প্রান্ত ভৌগোলিক উত্তরের দিকে এবং অপর প্রান্ত ভৌগোলিক দক্ষিণের দিকে স্থির হয়। আধুনিক পদার্থবিজ্ঞানে তড়িৎ প্রবাহের সাথে চুম্বকত্বের গভীর সম্পর্ককে তড়িৎ-চুম্বকত্ব হিসেবে বিবেচনা করা হয়।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বকের ধর্ম বা বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>আকর্ষণ ক্ষমতা ও দুই প্রান্তে আকর্ষণ বলের সর্বোচ্চ ঘনত্ব।</li>
+                                <li>অবাধে ঝুলিয়ে দিলে উত্তর-দক্ষিণ বরাবর স্থির থাকা (দিকনির্দেশক ধর্ম)।</li>
+                                <li>সমমেরুতে বিকর্ষণ ও বিপরীত মেরুতে আকর্ষণ।</li>
+                                <li>একক মেরুর অস্তিত্ব না থাকা ও সর্বদা জোড়ায় অবস্থান।</li>
+                                <li>চুম্বক বলরেখার অবিচ্ছিন্নতা ও পরস্পরকে ছেদ না করা।</li>
+                                <li>আবেশের মাধ্যমে চৌম্বক পদার্থকে সাময়িক চুম্বকে পরিণত করার ক্ষমতা।</li>
+                                <li>চুম্বকের মেরুদ্বয়ের আকর্ষণ শক্তির সমান ও বিপরীতমুখী প্রকৃতি।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>একটি চুম্বক থেকে কয়টি চুম্বক পাওয়া সম্ভব? (৪৪তম বিসিএস):</strong> একটি চুম্বককে ভাঙলে বা কাটলে যতগুলো খণ্ড তৈরি হয়, ততগুলো স্বাধীন পূর্ণাঙ্গ চুম্বক পাওয়া সম্ভব। কোনো চুম্বকের উত্তর বা দক্ষিণ মেরুকে আলাদা করা যায় না কারণ একক চুম্বক মেরুর বাস্তব অস্তিত্ব নেই। চুম্বকের প্রতিটি ক্ষুদ্র অংশে আণবিক বা ডোমেইন স্তরে উত্তর ও দক্ষিণ উভয় মেরুই সজ্জিত থাকে। তাই একটি দণ্ড চুম্বককে দুই খণ্ডে ভাঙলে প্রতিটি খণ্ডেই নতুন করে উত্তর ও দক্ষিণ মেরু সৃষ্টি হয়ে দুটি স্বতন্ত্র চুম্বক তৈরি হয়। এভাবে ক্ষুদ্রাতিক্ষুদ্র খণ্ডে বিভক্ত করলেও প্রতিটি খণ্ডই একটি সম্পূর্ণ চুম্বক হিসেবে আচরণ করবে।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: চুম্বকের প্রকারভেদ (প্রাকৃতিক-কৃত্রিম ও স্থায়ী-অস্থায়ী) -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বকের প্রকারভেদ: প্রাকৃতিক ও কৃত্রিম এবং স্থায়ী ও অস্থায়ী চুম্বক</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বকের প্রকারভেদ:</strong> চুম্বক প্রধানত দুই প্রকার: <strong>প্রাকৃতিক চুম্বক</strong> এবং <strong>কৃত্রিম চুম্বক</strong>। প্রকৃতিতে প্রাপ্ত ম্যাগনেটাইট বা লোডস্টোন হলো প্রাকৃতিক চুম্বক, যার আকৃতি অনিয়মিত এবং চৌম্বক শক্তি তুলনামূলকভাবে দুর্বল। অন্যদিকে মানুষের তৈরি চুম্বককে কৃত্রিম চুম্বক বলে, যা নির্দিষ্ট আকার ও শক্তিতে প্রস্তুত করা যায়। কৃত্রিম চুম্বক আবার <strong>অস্থায়ী চুম্বক</strong> ও <strong>স্থায়ী চুম্বক</strong>—এই দুই ভাগে বিভক্ত। নরম লোহার তৈরি তড়িৎ চুম্বক হলো অস্থায়ী চুম্বক, কারণ তড়িৎ প্রবাহ বন্ধ করলে এর চুম্বকত্ব থাকে না। ইস্পাত বা বিশেষ সংকর ধাতু দিয়ে তৈরি চুম্বক হলো স্থায়ী চুম্বক, যা দীর্ঘ সময় নিজের চুম্বকত্ব ধরে রাখে।
+                        </div>
+
+                        <!-- Comparative Grid: Natural vs Artificial Magnet -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">প্রাকৃতিক চুম্বক</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                                    <li><strong>উৎপত্তি:</strong> প্রকৃতিতে খনিজ রূপে (যেমন—ম্যাগনেটাইট) পাওয়া যায়।</li>
+                                    <li><strong>আকার ও আকৃতি:</strong> সুনির্দিষ্ট আকার বা আকৃতি থাকে না।</li>
+                                    <li><strong>চৌম্বক শক্তি:</strong> তুলনামূলকভাবে কম বা অনিয়মিত শক্তিসম্পন্ন।</li>
+                                    <li><strong>স্থায়িত্ব ও নিয়ন্ত্রণ:</strong> আকর্ষণ ক্ষমতা সহজে বাড়ানো বা কমানো যায় না।</li>
+                                    <li><strong>ব্যবহারিক উপযোগিতা:</strong> আধুনিক যন্ত্রপাতিতে ব্যবহার সীমিত।</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">কৃত্রিম চুম্বক</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                                    <li><strong>উৎপত্তি:</strong> মানুষের তৈরি প্রক্রিয়ায় লোহা বা সংকর ধাতু থেকে বানানো হয়।</li>
+                                    <li><strong>আকার ও আকৃতি:</strong> প্রয়োজন অনুযায়ী দণ্ড, ইউ বা বৃত্তাকার বানানো যায়।</li>
+                                    <li><strong>চৌম্বক শক্তি:</strong> অনেক বেশি এবং নিয়ন্ত্রিত শক্তিসম্পন্ন হতে পারে।</li>
+                                    <li><strong>স্থায়িত্ব ও নিয়ন্ত্রণ:</strong> তড়িৎ বা চুম্বকায়ন পদ্ধতিতে শক্তি নিয়ন্ত্রণ ও স্থায়ী/অস্থায়ী করা যায়।</li>
+                                    <li><strong>ব্যবহারিক উপযোগিতা:</strong> মোটর, জেনারেটর, কম্পাস ও শিল্পকারখানায় বহুল ব্যবহৃত।</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Separate Boxes: Permanent vs Temporary Magnet Definition & Uses -->
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>স্থায়ী চুম্বক:</strong> যে চুম্বকের চুম্বকত্ব দীর্ঘকাল ধরে স্থায়ী থাকে এবং চুম্বকায়ন বল সরিয়ে নেওয়ার পরও যার চুম্বকত্ব সহজে নষ্ট হয় না, তাকে স্থায়ী চুম্বক বলে (যেমন—ইস্পাত বা অ্যালনিকোর তৈরি চুম্বক)।</p>
+                            <div><strong>ব্যবহারসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>দিকনির্ণয় কম্পাস তৈরিতে।</li>
+                                <li>লাউডস্পিকার ও হেডফোনে।</li>
+                                <li>গ্যালভানোমিটার ও পরিমাপক যন্ত্রে।</li>
+                                <li>ডায়নামো ও ক্ষুদ্র মোটরে।</li>
+                                <li>রেফ্রিজারেটরের দরজার সিল তৈরিতে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>অস্থায়ী চুম্বক:</strong> যে চুম্বক কেবল বাহ্যিক চুম্বকায়ন ক্ষেত্র বা তড়িৎ প্রবাহের উপস্থিতিতে চুম্বকত্ব লাভ করে এবং বাহ্যিক প্রভাব সরিয়ে নিলেই যার চুম্বকত্ব তাৎক্ষণিকভাবে নষ্ট হয়ে যায়, তাকে অস্থায়ী চুম্বক বলে (যেমন—কাঁচা লোহার তৈরি তড়িৎ চুম্বক)।</p>
+                            <div><strong>ব্যবহারসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>বৈদ্যুতিক ঘণ্টা ও টেলিগ্রাফে।</li>
+                                <li>ভারী লোহা ওঠানোর বৈদ্যুতিক ক্রেনে।</li>
+                                <li>ট্রান্সফরমারের মজ্জা (Core) তৈরিতে।</li>
+                                <li>সার্কিট ব্রেকারে নিরাপত্তা ব্যবস্থা হিসেবে।</li>
+                                <li>বৈদ্যুতিক রিলে সুইচে।</li>
+                            </ul>
+                        </div>
+
+                        <!-- Comparative Grid: Permanent vs Temporary Magnet -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">স্থায়ী চুম্বকের বৈশিষ্ট্য</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                                    <li><strong>চুম্বকত্বের স্থায়িত্ব:</strong> এর চুম্বকত্ব দীর্ঘস্থায়ী হয় এবং সহজে নষ্ট হয় না।</li>
+                                    <li><strong>উপাদান:</strong> সাধারণত শক্ত ইস্পাত, অ্যালনিকো (Alnico) বা ফেরাইট দিয়ে তৈরি হয়।</li>
+                                    <li><strong>চুম্বকত্বের নিয়ন্ত্রণ:</strong> এর চুম্বকত্বের শক্তি ইচ্ছামতো বাড়ানো বা কমানো যায় না।</li>
+                                    <li><strong>মেরু পরিবর্তন:</strong> এর উত্তর ও দক্ষিণ মেরু সর্বদা নির্দিষ্ট থাকে, পরিবর্তন করা যায় না।</li>
+                                    <li><strong>হিস্টেরেসিস ধর্ম:</strong> এর ধারণক্ষমতা (Retentivity) এবং নিগ্রহ বল (Coercivity) উভয়ই উচ্চ মানের হয়।</li>
+                                </ul>
+                            </div>
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">অস্থায়ী চুম্বকের বৈশিষ্ট্য</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                                    <li><strong>চুম্বকত্বের স্থায়িত্ব:</strong> এর চুম্বকত্ব ক্ষণস্থায়ী; তড়িৎ প্রবাহ বা চুম্বকায়ন বল সরালেই চুম্বকত্ব লোপ পায়।</li>
+                                    <li><strong>উপাদান:</strong> সাধারণত নরম বা কাঁচা লোহা (Soft Iron) দিয়ে তৈরি হয়।</li>
+                                    <li><strong>চুম্বকত্বের নিয়ন্ত্রণ:</strong> তড়িৎ প্রবাহ বা পাকসংখ্যা পরিবর্তন করে এর চুম্বকত্বের শক্তি সহজেই নিয়ন্ত্রণ করা যায়।</li>
+                                    <li><strong>মেরু পরিবর্তন:</strong> তড়িৎ প্রবাহের দিক পরিবর্তন করে এর মেরু সহজেই উল্টে দেওয়া যায়।</li>
+                                    <li><strong>হিস্টেরেসিস ধর্ম:</strong> এর ধারণক্ষমতা বেশি হলেও নিগ্রহ বল অত্যন্ত কম হয়।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: চুম্বক, চৌম্বক ও অচৌম্বক পদার্থ এবং প্রয়োগ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বক, চৌম্বক ও অচৌম্বক পদার্থ এবং চুম্বকের প্রয়োগ (৪৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বক:</strong> যে বস্তুর নিজস্ব চুম্বকত্ব রয়েছে এবং যা চৌম্বক পদার্থকে আকর্ষণ ও দিকনির্দেশ করতে পারে, তাকে চুম্বক বলে। চুম্বকের ভেতরে আণবিক চুম্বক বা ডোমেইনগুলো সুশৃঙ্খলভাবে বিন্যস্ত থাকে। সব চুম্বকই কোনো না কোনো চৌম্বক পদার্থ থেকে তৈরি হয়।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চৌম্বক পদার্থ (সংজ্ঞা):</strong> যেসব পদার্থ চুম্বক দ্বারা আকৃষ্ট হয় এবং উপযুক্ত ব্যবস্থায় (যেমন—ঘর্ষণ পদ্ধতি, আবেশ পদ্ধতি বা তড়িৎ প্রবাহের মাধ্যমে) চুম্বকে পরিণত হতে পারে, সেগুলোকে চৌম্বক পদার্থ বলে। সাধারণ অবস্থায় চৌম্বক পদার্থে আণবিক চুম্বকগুলো এলোমেলোভাবে ছড়ানো থাকে এবং সব চৌম্বক পদার্থ স্বয়ংক্রিয়ভাবে চুম্বক নয়।
+                        </div>
+
+                        <!-- Comparative Grid: Magnet vs Magnetic Material -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-en rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">চুম্বক</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                                    <li><strong>নিজস্ব চুম্বকত্ব:</strong> নিজস্ব স্থায়ী বা সক্রিয় চুম্বকত্ব থাকে।</li>
+                                    <li><strong>দিকনির্দেশনা:</strong> অবাধে ঝোলালে উত্তর-দক্ষিণ দিক নির্দেশ করে।</li>
+                                    <li><strong>মেরুর উপস্থিতি:</strong> স্পষ্ট উত্তর ও দক্ষিণ মেরু বিদ্যমান।</li>
+                                    <li><strong>আণবিক বিন্যাস:</strong> চুম্বক ডোমেইন বা আণবিক চুম্বক সুবিন্যস্ত থাকে।</li>
+                                    <li><strong>উদাহরণ:</strong> দণ্ড চুম্বক, অশ্বখুরাকৃতি চুম্বক, তড়িৎ চুম্বক।</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-2">
+                                <div class="font-bold text-base border-b border-amber-600/25 pb-1">চৌম্বক পদার্থ</div>
+                                <ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base">
+                                    <li><strong>নিজস্ব চুম্বকত্ব:</strong> স্বাভাবিক অবস্থায় নিজস্ব চুম্বকত্ব থাকে না।</li>
+                                    <li><strong>দিকনির্দেশনা:</strong> অবাধে ঝোলালে নির্দিষ্ট দিক নির্দেশ করে না।</li>
+                                    <li><strong>মেরুর উপস্থিতি:</strong> স্বাভাবিক অবস্থায় সুনির্দিষ্ট মেরু থাকে না।</li>
+                                    <li><strong>আণবিক বিন্যাস:</strong> আণবিক চুম্বকগুলো এলোমেলো অবস্থায় থাকে।</li>
+                                    <li><strong>উদাহরণ:</strong> কাঁচা লোহা, ইস্পাত, নিকেল, কোবাল্ট।</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চৌম্বক পদার্থ:</strong> যেসব পদার্থ চুম্বক দ্বারা তীব্রভাবে বা স্পষ্টভাবে আকৃষ্ট হয় এবং যাদের চুম্বকায়িত করা যায়, তাদের চৌম্বক পদার্থ বলে (যেমন—লোহা, ইস্পাত, নিকেল এবং কোবাল্ট)। চৌম্বক পদার্থের পরমাণুতে বিজোড় ইলেকট্রনের প্রভাব বেশি থাকে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>অচৌম্বক পদার্থ:</strong> যেসব পদার্থ চুম্বক দ্বারা আকৃষ্ট হয় না এবং যাদের সহজে চুম্বকে রূপান্তর করা যায় না, তাদের অচৌম্বক পদার্থ বলে (যেমন—তামা, অ্যালুমিনিয়াম, পিতল, কাঠ, কাচ, প্লাস্টিক ও সোনা)। অচৌম্বক পদার্থে বিজোড় ইলেকট্রনের চৌম্বক প্রভাব অনুপস্থিত বা ভারসাম্যপূর্ণ অবস্থায় থাকে।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>চুম্বক তৈরি করা যায় এমন ধাতু:</strong> লোহা, নিকেল, কোবাল্ট এবং গ্যাডোলিনিয়াম বা ডিসপ্রোসিয়ামের মতো কিছু বিরল মৃত্তিকা ধাতু (বিশেষত নিওডিয়ামিয়াম সংকর) থেকে চুম্বক তৈরি করা যায়।</p>
+                            <div><strong>চুম্বকের প্রয়োগসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>কম্পাসের কাঁটায় দিক নির্ণয়ে।</li>
+                                <li>বৈদ্যুতিক মোটর, জেনারেটর ও ডায়নামোতে।</li>
+                                <li>লাউডস্পিকার, হেডফোন ও মাইক্রোফোনে।</li>
+                                <li>এমআরআই (MRI) যন্ত্র ও চিকিৎসা সরঞ্জামে।</li>
+                                <li>ক্রেনের মাধ্যমে ভারী লোহার সামগ্রী ওঠানো-নামানো এবং বর্জ্য থেকে ধাতু আলাদা করতে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: ভৌত ধর্ম, বিকর্ষণই নিশ্চিত প্রমাণ, সিরামিক ও অশ্বখুরাকৃতি চুম্বক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বকত্বের প্রকৃতি, নিশ্চিত প্রমাণ ও বিশেষ চুম্বক (সিরামিক ও অশ্বখুরাকৃতি)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বকের চুম্বকত্ব: ভৌত ধর্ম না রাসায়নিক ধর্ম?</strong> চুম্বকের চুম্বকত্ব একটি <strong>ভৌত ধর্ম</strong>, রাসায়নিক ধর্ম নয়। কোনো পদার্থ চুম্বকিত বা বিচুম্বকিত হলে তার মৌলিক রাসায়নিক গঠন বা সংযুক্তিতে কোনো পরিবর্তন ঘটে না; লোহাকে চুম্বকিত করলেও তা লোহাই থাকে। এই ধর্ম মূলত পদার্থের ভেতরে ইলেকট্রনের কক্ষীয় গতি ও স্পিন এবং চুম্বক ডোমেইনগুলোর বিন্যাসের ওপর নির্ভর করে। তাপ বা চৌম্বক ক্ষেত্র সরিয়ে নিলে রাসায়নিক বিক্রিয়া ছাড়াই এর ভৌত অবস্থার পরিবর্তন ঘটতে পারে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>বিকর্ষণই চুম্বকত্বের নিশ্চিত প্রমাণ:</strong> একটি দণ্ড বা বস্তুর কাছে কোনো চুম্বক আনলে যদি আকর্ষণ দেখা যায়, তবে সেটি চুম্বক না হয়ে সাধারণ লোহা, নিকেল বা কোবাল্টের মতো চৌম্বক পদার্থও হতে পারে—কারণ চুম্বক আবেশের ফলে চুম্বক যেকোনো চৌম্বক পদার্থকেই আকর্ষণ করে। কিন্তু বস্তুটি যদি চুম্বককে <strong>বিকর্ষণ</strong> করে, তবে নিশ্চিতভাবে প্রমাণিত হয় যে বস্তুটি একটি চুম্বক; কারণ সমমেরু পরস্পরকে বিকর্ষণ করে এবং কেবল দুটি চুম্বকের মধ্যেই বিকর্ষণ ঘটতে পারে। আবেশের ফলে কখনোই বিকর্ষণ সৃষ্টি হয় না। তাই আকর্ষণের চেয়ে বিকর্ষণই চুম্বকত্বের একমাত্র নিশ্চিত প্রমাণ।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>সিরামিক চুম্বক:</strong> ধাতব উপাদানের পরিবর্তে আয়রন অক্সাইড এবং বেরিয়াম, স্ট্রনসিয়াম বা ম্যাঙ্গানিজের মতো ধাতুর অক্সাইডের মিশ্রণকে উচ্চ তাপে সিন্টারিং (Sintering) প্রক্রিয়ায় পুড়িয়ে যে চুম্বক তৈরি করা হয়, তাকে সিরামিক চুম্বক বা ফেরাইট চুম্বক বলে। এগুলো ভঙ্গুর হলেও রাসায়নিকভাবে স্থিতিশীল ও মরিচারোধী। <strong>উদাহরণ:</strong> বেরিয়াম ফেরাইট (BaFe₁₂O₁₉) এবং স্ট্রনসিয়াম ফেরাইট (SrFe₁₂O₁₉) চুম্বক।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>অশ্বখুরাকৃতি চুম্বক:</strong> যে চুম্বককে ইংরেজি 'U' অক্ষর বা ঘোড়ার নালের (Horseshoe) মতো বাঁকানো আকারে তৈরি করা হয়, তাকে অশ্বখুরাকৃতি চুম্বক বলে। এর দুইটি মেরু কাছাকাছি পাশাপাশি অবস্থান করায় মেরুদ্বয়ের মধ্যবর্তী স্থানে শক্তিশালী ও তুলনামূলকভাবে সুষম চৌম্বক ক্ষেত্র সৃষ্টি হয়। এটি সাধারণত বৈদ্যুতিক মোটর, জেনারেটর ও গ্যালভানোমিটারে ব্যবহৃত হয়।
+                        </div>
+
+                        <!-- Diagram 2.1: Horseshoe Magnet -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.১: অশ্বখুরাকৃতি চুম্বক (Horseshoe Magnet) ও এর মেরুদ্বয়ের মধ্যবর্তী সুষম চৌম্বক ক্ষেত্র</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="অশ্বখুরাকৃতি চুম্বক ও চৌম্বক বলরেখার চিত্র">
+                                <!-- U-Shaped / Horseshoe Magnet Body -->
+                                <path d="M 140 50 L 310 50 A 38 38 0 0 1 310 126 L 140 126 L 140 102 L 305 102 A 14 14 0 0 0 305 74 L 140 74 Z" fill="#0f4c3a" stroke="#064e3b" stroke-width="1.5"/>
+                                <!-- North Pole Tip (Red) -->
+                                <rect x="115" y="50" width="45" height="24" rx="2" fill="#dc2626"/>
+                                <text x="131" y="66" font-size="13" font-weight="bold" fill="#ffffff">N</text>
+                                <text x="20" y="66" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">উত্তর মেরু (N)</text>
+
+                                <!-- South Pole Tip (Blue/Indigo) -->
+                                <rect x="115" y="102" width="45" height="24" rx="2" fill="#1d4ed8"/>
+                                <text x="131" y="118" font-size="13" font-weight="bold" fill="#ffffff">S</text>
+                                <text x="20" y="118" font-size="11" font-weight="bold" fill="#1d4ed8" font-family="Noto Serif Bengali, serif">দক্ষিণ মেরু (S)</text>
+
+                                <!-- Uniform Magnetic Field Lines between N and S -->
+                                <line x1="122" y1="74" x2="122" y2="102" stroke="#d97706" stroke-width="2"/>
+                                <polygon points="119,96 122,102 125,96" fill="#d97706"/>
+                                <line x1="137" y1="74" x2="137" y2="102" stroke="#d97706" stroke-width="2"/>
+                                <polygon points="134,96 137,102 140,96" fill="#d97706"/>
+                                <line x1="152" y1="74" x2="152" y2="102" stroke="#d97706" stroke-width="2"/>
+                                <polygon points="149,96 152,102 155,96" fill="#d97706"/>
+
+                                <!-- Annotations -->
+                                <line x1="162" y1="88" x2="395" y2="88" stroke="#44403c" stroke-dasharray="4,3" stroke-width="1.3"/>
+                                <text x="405" y="75" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">দুই মেরু কাছাকাছি থাকায় মধ্যবর্তী অঞ্চলে</text>
+                                <text x="405" y="94" font-size="12" font-weight="bold" fill="#b45309" font-family="Noto Serif Bengali, serif">শক্তিশালী ও সুষম চৌম্বক ক্ষেত্র (N → S) তৈরি হয়</text>
+                                <text x="220" y="154" font-size="11" font-weight="bold" fill="#44403c" font-family="Noto Serif Bengali, serif">বাঁকানো অংশ (Yoke)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: দণ্ড চুম্বক, মেরু ও বলরেখা →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: দণ্ড চুম্বক, মেরু ও বলরেখা ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: দণ্ড চুম্বক, মেরু ও বলরেখা</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: দণ্ড চুম্বক ও লোহার গুঁড়োর আকর্ষণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দণ্ড চুম্বক, বৈশিষ্ট্য ও প্রান্তীয় অঞ্চলে সর্বোচ্চ আকর্ষণ (৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>দণ্ড চুম্বক:</strong> যে চুম্বক একটি সরু, লম্বা আয়তাকার দণ্ড বা শলাকার আকারবিশিষ্ট এবং যার দুই প্রান্তে বিপরীত মেরু (উত্তর ও দক্ষিণ মেরু) অবস্থান করে, তাকে দণ্ড চুম্বক বলে। সাধারণত ইস্পাত বা চৌম্বক পদার্থ দিয়ে এটি তৈরি করা হয়। এর মধ্যবিন্দুতে চুম্বকত্ব সবচেয়ে কম এবং দুই প্রান্তের কাছাকাছি স্থানে চুম্বকত্ব সবচেয়ে বেশি থাকে।
+                        </div>
+
+                        <!-- Diagram 3.1: Bar Magnet & Iron Filings -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.১: দণ্ড চুম্বকের দুই মেরু, উদাসীন অঞ্চল ও লোহার গুঁড়োর আকর্ষণ বিন্যাস</div>
+                            <svg viewBox="0 0 760 165" class="w-full h-auto" role="img" aria-label="দণ্ড চুম্বক ও লোহার গুঁড়োর আকর্ষণ চিত্র">
+                                <!-- Bar Magnet -->
+                                <rect x="180" y="62" width="200" height="40" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="1.5"/>
+                                <rect x="380" y="62" width="200" height="40" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.5"/>
+                                <text x="235" y="87" font-size="14" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">উত্তর মেরু (N)</text>
+                                <text x="440" y="87" font-size="14" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">দক্ষিণ মেরু (S)</text>
+
+                                <!-- Dense Iron Filings at Left End (N) -->
+                                <g fill="#1c1917">
+                                    <circle cx="174" cy="66" r="3.5"/><circle cx="168" cy="74" r="3.5"/><circle cx="173" cy="82" r="3.5"/><circle cx="166" cy="90" r="3.5"/><circle cx="174" cy="98" r="3.5"/>
+                                    <circle cx="184" cy="56" r="3.5"/><circle cx="195" cy="57" r="3.5"/><circle cx="206" cy="58" r="3"/><circle cx="185" cy="108" r="3.5"/><circle cx="197" cy="107" r="3.5"/>
+                                    <circle cx="160" cy="70" r="3"/><circle cx="158" cy="82" r="3.5"/><circle cx="161" cy="94" r="3"/>
+                                </g>
+
+                                <!-- Dense Iron Filings at Right End (S) -->
+                                <g fill="#1c1917">
+                                    <circle cx="586" cy="66" r="3.5"/><circle cx="592" cy="74" r="3.5"/><circle cx="587" cy="82" r="3.5"/><circle cx="594" cy="90" r="3.5"/><circle cx="586" cy="98" r="3.5"/>
+                                    <circle cx="576" cy="56" r="3.5"/><circle cx="565" cy="57" r="3.5"/><circle cx="554" cy="58" r="3"/><circle cx="575" cy="108" r="3.5"/><circle cx="563" cy="107" r="3.5"/>
+                                    <circle cx="600" cy="70" r="3"/><circle cx="602" cy="82" r="3.5"/><circle cx="599" cy="94" r="3"/>
+                                </g>
+
+                                <!-- Neutral Zone Marker -->
+                                <line x1="380" y1="45" x2="380" y2="122" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+                                <text x="315" y="36" font-size="11" font-weight="bold" fill="#b45309" font-family="Noto Serif Bengali, serif">উদাসীন অঞ্চল (আকর্ষণ ≈ শূন্য)</text>
+                                <text x="90" y="138" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">প্রান্তীয় অঞ্চলে লোহার গুঁড়ো ঘনভাবে আটকে থাকে</text>
+                                <text x="465" y="138" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">প্রান্তীয় অঞ্চলে সর্বোচ্চ আকর্ষণ</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>বৈশিষ্ট্যসমূহ:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>দিকনির্দেশক ধর্ম:</strong> একটি দণ্ড চুম্বককে সুতার সাহায্যে অবাধে ঝুলিয়ে দিলে এর উত্তর মেরু ভৌগোলিক উত্তর দিকে এবং দক্ষিণ মেরু ভৌগোলিক দক্ষিণ দিকে মুখ করে স্থির থাকে।</li>
+                                <li><strong>আকর্ষণ ও বিকর্ষণ:</strong> দণ্ড চুম্বকের সমমেরু পরস্পরকে বিকর্ষণ করে এবং বিপরীত মেরু পরস্পরকে আকর্ষণ করে।</li>
+                                <li><strong>মেরুর অবিচ্ছেদ্যতা:</strong> দণ্ড চুম্বককে যত ছোট খণ্ডেই ভাঙা হোক না কেন, প্রতিটি খণ্ডেই একটি উত্তর মেরু ও একটি দক্ষিণ মেরু সৃষ্টি হয়; একক মেরুর অস্তিত্ব থাকে না।</li>
+                                <li><strong>মেরু শক্তির সমতা:</strong> একটি আদর্শ দণ্ড চুম্বকের উত্তর ও দক্ষিণ মেরুর আকর্ষণ বা বিকর্ষণ ক্ষমতা (মেরু শক্তি) সমান থাকে।</li>
+                                <li><strong>চৌম্বক ক্ষেত্র সৃষ্টি:</strong> দণ্ড চুম্বকের চারপাশে একটি চৌম্বক ক্ষেত্র তৈরি হয়, যা অন্য চুম্বক বা চৌম্বক পদার্থের ওপর বল প্রয়োগ করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>লোহার গুঁড়োর মধ্যে দণ্ড চুম্বক ডোবালে প্রান্তে আটকে থাকে কিন্তু মাঝখানে থাকে না কেন?</strong> দণ্ড চুম্বকের চুম্বকত্ব সমগ্র দণ্ডজুড়ে সমানভাবে বণ্টিত থাকে না; এর আকর্ষণ ক্ষমতা দুই প্রান্তের কাছাকাছি <strong>চুম্বক মেরুদ্বয়ে</strong> কেন্দ্রীভূত থাকে এবং মধ্যবিন্দুর দিকে ক্রমে কমতে থাকে। মধ্যবিন্দুতে (উদাসীন অঞ্চলে) চুম্বকীয় আকর্ষণ প্রায় শূন্যের কাছাকাছি থাকে। ফলে লোহার গুঁড়োর মধ্যে ডোবালে দুই প্রান্তে তীব্র চৌম্বক বলের কারণে লোহার গুঁড়ো প্রবলভাবে আকৃষ্ট হয়ে আটকে যায়, কিন্তু মাঝখানে পর্যাপ্ত আকর্ষণ বল না থাকায় লোহার গুঁড়ো আটকে থাকতে পারে না।</p>
+                            <p><strong>চুম্বকের প্রান্তীয় অঞ্চলে আকর্ষণ ক্ষমতা সবচেয়ে বেশি বোঝার উপায়:</strong> একটি দণ্ড চুম্বককে লোহার গুঁড়ো বা আলপিনের স্তূপের ওপর গড়িয়ে দিলে দেখা যায়, লোহার গুঁড়ো বা আলপিনগুলো চুম্বকের ঠিক মাঝখানে প্রায় লেগে থাকে না, বরং দুই প্রান্তের কাছাকাছি স্থানে ঘনভাবে আটকে যায়। এছাড়া চুম্বকের বিভিন্ন অংশে চুম্বক বলরেখার ঘনত্ব পরীক্ষা করলে দুই প্রান্তে বলরেখা সবচেয়ে ঘন দেখা যায়। এই পর্যবেক্ষণ থেকেই বোঝা যায় যে চুম্বকের আকর্ষণ ক্ষমতা প্রান্তীয় মেরু অঞ্চলেই সবচেয়ে বেশি।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: পোলারিটি, মেরুবিন্দু, দ্বিমেরু, উপমেরু ও চৌম্বক দৈর্ঘ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পোলারিটি, মেরুবিন্দু, চুম্বক দ্বিমেরু ও চুম্বক দৈর্ঘ্য (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বকের পোলারিটি:</strong> কোনো চুম্বকের যে বৈশিষ্ট্যের কারণে এর দুই প্রান্ত বিপরীত চৌম্বক ধর্ম প্রদর্শন করে—অর্থাৎ একটি প্রান্ত উত্তর মেরু এবং অপরটি দক্ষিণ মেরু হিসেবে কাজ করে—তাকে ওই চুম্বকের পোলারিটি (Polarity) বলে। সমমেরু পরস্পরকে বিকর্ষণ করে এবং বিপরীত মেরু পরস্পরকে আকর্ষণ করে, যা পোলারিটির প্রধান প্রকাশ।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>মেরুবিন্দু ও চুম্বক মেরু:</strong> চুম্বকের যে দুইটি প্রান্তীয় অঞ্চলে আকর্ষণ ও বিকর্ষণ ক্ষমতা সবচেয়ে বেশি কেন্দ্রীভূত থাকে, সেগুলোকে <strong>চুম্বক মেরু</strong> বলে এবং চুম্বকের ভেতরে অবস্থিত যে কাল্পনিক বিন্দুগুলোতে চুম্বকের সামগ্রিক আকর্ষণ বা বিকর্ষণ বল কেন্দ্রীভূত বলে মনে হয়, তাকে <strong>মেরুবিন্দু</strong> বলে।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বক দ্বিমেরু ও উপমেরু:</strong> সমান মেরু শক্তির দুটি বিপরীত মেরু (উত্তর ও দক্ষিণ) পরস্পরের থেকে অল্প দূরত্বে অবস্থান করলে তাকে <strong>চুম্বক দ্বিমেরু</strong> বলে। কোনো চুম্বককে চুম্বকিত করার সময় বা ত্রুটির কারণে মূল মেরু ছাড়াও চুম্বকের অন্য কোথাও অতিরিক্ত দুর্বল মেরু সৃষ্টি হলে তাকে <strong>উপমেরু</strong> বলে।
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div><strong>চুম্বক দৈর্ঘ্য ও জ্যামিতিক দৈর্ঘ্যের সম্পর্ক:</strong> একটি চুম্বকের দুই প্রান্তের মধ্যবর্তী সরলরৈখিক দূরত্বকে <strong>জ্যামিতিক দৈর্ঘ্য (L_g)</strong> এবং চুম্বকের উত্তর ও দক্ষিণ মেরুবিন্দুর মধ্যবর্তী দূরত্বকে <strong>চুম্বক দৈর্ঘ্য (Lₘ)</strong> বলে। চুম্বক মেরু দুইটি চুম্বকের একেবারে শেষ প্রান্তে না থেকে কিছুটা ভেতরে অবস্থান করে। পরীক্ষা ও বিশ্লেষণে দেখা গেছে, একটি আদর্শ দণ্ড চুম্বকের চুম্বক দৈর্ঘ্য তার জ্যামিতিক দৈর্ঘ্যের প্রায় 0.85 গুণ (বা 6/7 অংশ) হয়:</div>
+                            <div><strong>Lₘ ≈ 0.85 L_g &nbsp;&nbsp;অথবা&nbsp;&nbsp; Lₘ / L_g ≈ 0.85</strong></div>
+                        </div>
+
+                        <!-- Diagram 3.2: Magnetic Length vs Geometric Length -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.২: দণ্ড চুম্বকের জ্যামিতিক দৈর্ঘ্য (L_g) ও চুম্বক দৈর্ঘ্যের (Lₘ ≈ 0.85 L_g) সম্পর্ক</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="জ্যামিতিক দৈর্ঘ্য ও চুম্বক দৈর্ঘ্যের তুলনা">
+                                <!-- Bar Magnet -->
+                                <rect x="130" y="55" width="250" height="38" rx="3" fill="#dc2626"/>
+                                <rect x="380" y="55" width="250" height="38" rx="3" fill="#1d4ed8"/>
+                                <!-- Magnetic Pole Points inside ends -->
+                                <circle cx="168" cy="74" r="6" fill="#fef08a" stroke="#1c1917" stroke-width="1.5"/>
+                                <circle cx="592" cy="74" r="6" fill="#fef08a" stroke="#1c1917" stroke-width="1.5"/>
+                                <text x="150" y="45" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">N মেরুবিন্দু</text>
+                                <text x="572" y="45" font-size="11" font-weight="bold" fill="#1d4ed8" font-family="Noto Serif Bengali, serif">S মেরুবিন্দু</text>
+
+                                <!-- Magnetic Length Bracket (Lm) -->
+                                <line x1="168" y1="108" x2="592" y2="108" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="168" y1="102" x2="168" y2="114" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="592" y1="102" x2="592" y2="114" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="315" y="103" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">চুম্বক দৈর্ঘ্য (Lₘ ≈ 0.85 L_g)</text>
+
+                                <!-- Geometric Length Bracket (Lg) -->
+                                <line x1="130" y1="134" x2="630" y2="134" stroke="#d97706" stroke-width="2"/>
+                                <line x1="130" y1="128" x2="130" y2="140" stroke="#d97706" stroke-width="2"/>
+                                <line x1="630" y1="128" x2="630" y2="140" stroke="#d97706" stroke-width="2"/>
+                                <text x="330" y="148" font-size="11" font-weight="bold" fill="#b45309" font-family="Noto Serif Bengali, serif">জ্যামিতিক দৈর্ঘ্য (L_g)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: চুম্বক বলরেখা ও এর ধর্মাবলী -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বক বলরেখা ও এর ধর্মাবলী</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বক বলরেখা:</strong> একটি চৌম্বক ক্ষেত্রের ভেতর একটি ক্ষুদ্র বিচ্ছিন্ন উত্তর মেরু যে কাল্পনিক বা বাস্তব পথে অবাধে চলাচল করে কিংবা যে রেখার যেকোনো বিন্দুতে অঙ্কিত স্পর্শক ওই বিন্দুতে ক্রিয়াশীল লব্ধি চৌম্বক ক্ষেত্রের দিক নির্দেশ করে, তাকে চুম্বক বলরেখা বলে। এটি মূলত চৌম্বক ক্ষেত্রের তীব্রতা ও দিক বোঝাতে ব্যবহৃত হয়।
+                        </div>
+
+                        <!-- Diagram 3.3: Magnetic Lines of Force -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.৩: দণ্ড চুম্বকের চুম্বক বলরেখা (বাইরে N → S এবং ভেতরে S → N বদ্ধ লুপ)</div>
+                            <svg viewBox="0 0 760 190" class="w-full h-auto" role="img" aria-label="দণ্ড চুম্বকের চুম্বক বলরেখার চিত্র">
+                                <!-- Outer Loops Top -->
+                                <path d="M 270 80 C 230 15, 530 15, 490 80" fill="none" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="384,30 375,26 376,34" fill="#0f4c3a"/>
+                                <path d="M 285 80 C 275 42, 485 42, 475 80" fill="none" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="384,50 375,46 376,54" fill="#0f4c3a"/>
+
+                                <!-- Outer Loops Bottom -->
+                                <path d="M 270 110 C 230 175, 530 175, 490 110" fill="none" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="384,160 375,156 376,164" fill="#0f4c3a"/>
+                                <path d="M 285 110 C 275 148, 485 148, 475 110" fill="none" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="384,140 375,136 376,144" fill="#0f4c3a"/>
+
+                                <!-- Axial Field Lines -->
+                                <line x1="170" y1="95" x2="260" y2="95" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="205,91 196,95 205,99" fill="#0f4c3a"/>
+                                <line x1="500" y1="95" x2="590" y2="95" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="555,91 546,95 555,99" fill="#0f4c3a"/>
+
+                                <!-- Bar Magnet -->
+                                <rect x="260" y="80" width="120" height="30" rx="2" fill="#dc2626"/>
+                                <rect x="380" y="80" width="120" height="30" rx="2" fill="#1d4ed8"/>
+                                <text x="312" y="100" font-size="13" font-weight="bold" fill="#ffffff">N</text>
+                                <text x="436" y="100" font-size="13" font-weight="bold" fill="#ffffff">S</text>
+
+                                <!-- Internal Return Arrow (S -> N) -->
+                                <line x1="425" y1="95" x2="335" y2="95" stroke="#fef08a" stroke-dasharray="3,2" stroke-width="1.8"/>
+                                <polygon points="342,91 333,95 342,99" fill="#fef08a"/>
+
+                                <!-- Labels -->
+                                <text x="530" y="34" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বাইরে: N মেরু → S মেরু</text>
+                                <text x="530" y="52" font-size="11" font-weight="bold" fill="#b45309" font-family="Noto Serif Bengali, serif">ভেতরে: S মেরু → N মেরু</text>
+                                <text x="45" y="99" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">বলরেখা নির্গত হয়</text>
+                                <text x="600" y="99" font-size="11" font-weight="bold" fill="#1d4ed8" font-family="Noto Serif Bengali, serif">বলরেখা প্রবেশ করে</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চুম্বক বলরেখার ধর্মাবলী:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>বদ্ধ বক্ররেখা:</strong> চুম্বক বলরেখা সর্বদা বদ্ধ লুপ বা বদ্ধ বক্ররেখা গঠন করে; চুম্বকের বাইরে এগুলো উত্তর মেরু থেকে শুরু হয়ে দক্ষিণ মেরুতে প্রবেশ করে এবং ভেতরে দক্ষিণ মেরু থেকে উত্তর মেরুতে ফিরে আসে।</li>
+                                <li><strong>পরস্পর ছেদ না করা:</strong> দুটি চুম্বক বলরেখা কখনোই পরস্পরকে ছেদ করে না, কারণ ছেদবিন্দুতে বলের দুটি ভিন্ন দিক থাকতে পারে না।</li>
+                                <li><strong>ঘনত্ব ও তীব্রতা:</strong> যে স্থানে বলরেখার ঘনত্ব বেশি, সেখানে চৌম্বক ক্ষেত্রের প্রাবল্য বা তীব্রতা বেশি হয়; মেরুর কাছে বলরেখা সবচেয়ে ঘন থাকে।</li>
+                                <li><strong>টান ও পার্শ্বচাপ:</strong> লম্বালম্বিভাবে বলরেখাগুলো সংকুচিত হতে চায় (বিপরীত মেরুর আকর্ষণ নির্দেশ করে) এবং পার্শ্বীয়ভাবে পরস্পরকে ঠেলতে বা দূরে সরাতে চায় (সমমেরুর বিকর্ষণ নির্দেশ করে)।</li>
+                                <li><strong>চৌম্বক পদার্থের ভেতর দিয়ে গমন:</strong> চৌম্বক পদার্থের ভেতর দিয়ে বলরেখা সহজেই প্রবেশ করে, ফলে পদার্থের ভেতরে বলরেখার ঘনত্ব বাড়ে।</li>
+                                <li><strong>স্পর্শকের দিক:</strong> বলরেখার যেকোনো বিন্দুতে স্পর্শক টানলে ওই বিন্দুতে চৌম্বক ক্ষেত্রের দিক পাওয়া যায়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: দ্বিতীয় অধ্যায়: চুম্বক, চুম্বকত্ব ও মৌলিক ধর্ম</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: চৌম্বক ক্ষেত্র, কুলম্বের সূত্র ও টর্ক →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: চৌম্বক ক্ষেত্র, কুলম্বের সূত্র ও টর্ক ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: চৌম্বক ক্ষেত্র, কুলম্বের সূত্র ও টর্ক</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: চৌম্বক ক্ষেত্র, চৌম্বক আবেশ, ফ্লাক্স ও তড়িৎ চুম্বক আবেশ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চৌম্বক ক্ষেত্র, চৌম্বক আবেশ, চুম্বক ফ্লাক্স ও তড়িৎ চুম্বক আবেশ (৩৮ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চৌম্বক ক্ষেত্র (Magnetic Field):</strong> কোনো চুম্বক, তড়িৎবাহী পরিবাহী বা চলন্ত আধানের চারপাশের যে অঞ্চলজুড়ে এর চৌম্বক প্রভাব বা বল অনুভূত হয়, তাকে চৌম্বক ক্ষেত্র বলে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চৌম্বক আবেশ (Magnetic Induction):</strong> চৌম্বক ক্ষেত্রের কোনো বিন্দুতে লম্বভাবে রাখা একক মেরু শক্তির ওপর ক্রিয়াশীল চৌম্বক বলকে (অথবা কোনো মাধ্যমে প্রযুক্ত ক্ষেত্র ও সৃষ্ট চুম্বকন ক্ষেত্রের সম্মিলিত প্রভাবকে, <strong>B = μ₀(H + I)</strong>) চৌম্বক আবেশ বা চৌম্বক ফ্লাক্স ঘনত্ব বলে।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চৌম্বক আবেশ ক্রিয়া:</strong> কোনো চুম্বককে একটি চৌম্বক পদার্থের (যেমন—কাঁচা লোহা) কাছে আনলে বা সংস্পর্শে রাখলে পদার্থটির অভ্যন্তরে সাময়িকভাবে বিপরীত মেরু সৃষ্টি হয়ে চুম্বকত্ব লাভ করার প্রক্রিয়াকে চৌম্বক আবেশ ক্রিয়া বলে। এতে চৌম্বক পদার্থে আদিষ্ট চুম্বকত্ব (Induced magnetism) তৈরি হয়।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চুম্বক ফ্লাক্স (Magnetic Flux):</strong> কোনো চৌম্বক ক্ষেত্রে অবস্থিত একটি ক্ষেত্রফলের মধ্য দিয়ে লম্বভাবে অতিক্রান্ত মোট চুম্বক বলরেখার সংখ্যাকে (<strong>Φ = B · A</strong>) চুম্বক ফ্লাক্স বলে।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>তড়িৎ চুম্বক আবেশ ও ট্রান্সফরমারে এর কাজ (৩৬তম বিসিএস):</strong> কোনো বদ্ধ কুণ্ডলী ও চুম্বকের মধ্যে আপেক্ষিক গতি ঘটিয়ে কুণ্ডলীর সাথে জড়িত চুম্বক ফ্লাক্সের পরিবর্তন করলে কুণ্ডলীতে ক্ষণস্থায়ী তড়িচ্চালক শক্তি ও তড়িৎ প্রবাহ সৃষ্টি হওয়ার ঘটনাকে তড়িৎ চুম্বক আবেশ বলে। ট্রান্সফরমারে একই কাঁচা লোহার মজ্জায় জড়ানো মুখ্য কুণ্ডলীতে পরিবর্তী প্রবাহ (AC) চালনা করলে মজ্জায় চুম্বক ফ্লাক্সের নিয়মিত পরিবর্তন ঘটে; ফলে তাড়িত চৌম্বক আবেশ প্রক্রিয়ায় গৌণ কুণ্ডলীতে পরিবর্তী তড়িচ্চালক শক্তি ও প্রবাহ আবিষ্ট হয় এবং ভোল্টেজ রূপান্তরিত হয়।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: চুম্বক বল সংক্রান্ত কুলম্বের সূত্র -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বক বল সংক্রান্ত কুলম্বের সূত্র ও ব্যাখ্যা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>সূত্রের বিবৃতি:</strong> দুটি বিন্দু চুম্বক মেরুর মধ্যে ক্রিয়াশীল আকর্ষণ বা বিকর্ষণ বল (F) মেরু দুটির মেরু শক্তির (m₁ ও m₂) গুণফলের সমানুপাতিক, এদের মধ্যবর্তী দূরত্বের (r) বর্গের ব্যস্তানুপাতিক এবং বলটি মেরুদ্বয়ের সংযোজক সরলরেখা বরাবর ক্রিয়া করে।
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div>গাণিতিকভাবে, <strong>F ∝ (m₁ · m₂) / r²</strong> থেকে পাই:</div>
+                            <div class="text-base sm:text-lg font-bold">F = (μ₀ μᵣ / 4π) · (m₁ m₂ / r²)</div>
+                            <div class="text-xs sm:text-sm">এখানে, <strong>m₁, m₂</strong> = মেরু শক্তি (একক A·m বা Wb), <strong>r</strong> = মধ্যবর্তী দূরত্ব (m), <strong>μ₀ = 4π × 10⁻⁷ T·m/A</strong> (শূন্য মাধ্যমের চৌম্বক প্রবেশ্যতা) এবং <strong>μᵣ</strong> = মাধ্যমের আপেক্ষিক চৌম্বক প্রবেশ্যতা।</div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1">
+                            <div><strong>মূল তাৎপর্য:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>সমমেরু (N-N বা S-S) হলে বিকর্ষণ বল এবং বিপরীত মেরু (N-S) হলে আকর্ষণ বল সৃষ্টি হয়।</li>
+                                <li>দূরত্ব অর্ধেক করলে বল ৪ গুণ বাড়ে এবং দূরত্ব দ্বিগুণ করলে বল এক-চতুর্থাংশ হয়।</li>
+                                <li>মাধ্যমের চৌম্বক প্রবেশ্যতা (μ = μ₀μᵣ) বাড়লে একই মেরু শক্তি ও দূরত্বে বলের মান বৃদ্ধি পায়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: তড়িৎবাহী তারের ওপর চুম্বকের প্রভাব ও টর্ক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">তড়িৎবাহী তারের ওপর চুম্বকের প্রভাব এবং টর্ক ও এর ব্যবহার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>তড়িৎবাহী তারের ওপর চুম্বকের প্রভাব ও পোলারিটির সম্পর্ক (৩৮তম বিসিএস):</strong> গতিশীল বৈদ্যুতিক আধান বা বিদ্যুৎ প্রবাহের ওপর চৌম্বক ক্ষেত্র প্রয়োগ করলে লরেন্টজ বল ক্রিয়া করে। কোনো তড়িৎবাহী পরিবাহী তারকে চৌম্বক ক্ষেত্রে রাখলে তারের ভেতর দিয়ে প্রবাহিত ইলেকট্রনগুলোর গতির ওপর বল প্রযুক্ত হয়, ফলে তারটির ওপর একটি লব্ধি বল বা টর্ক কাজ করে এবং তারটি চৌম্বক ক্ষেত্র ও তড়িৎ প্রবাহের দিকের সাথে লম্বভাবে বেঁকে যায় বা সরে যেতে চায়। বৈদ্যুতিক মোটর এই নীতিতেই ঘোরে। চুম্বকের পোলারিটি (উত্তর বা দক্ষিণ মেরু) উল্টে দিলে অথবা বিদ্যুৎ প্রবাহের দিক বদলালে প্রযুক্ত বলের অভিমুখও বিপরীতমুখী হয়, যা ফ্লেমিংয়ের বামহস্ত নিয়মের মাধ্যমে নির্ণয় করা যায়।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div><strong>টর্ক (Torque):</strong> কোনো দৃঢ় বস্তুর ওপর বল প্রয়োগ করলে যদি বস্তুটি কোনো নির্দিষ্ট অক্ষের সাপেক্ষে ঘূর্ণন গতি লাভ করে বা ঘুরতে প্রয়াসী হয়, তবে ওই ঘূর্ণন প্রবণতা পরিমাপক ভৌত রাশিকে টর্ক (বা বলের ভ্রামক) বলে। কোনো বিন্দু বা অক্ষ সাপেক্ষে প্রযুক্ত বল (F) এবং ওই বিন্দু বা অক্ষ থেকে বলের ক্রিয়াবিন্দুর অবস্থান ভেক্টরের (r) ভেক্টর গুণফলই হলো টর্ক (τ):</div>
+                            <div class="text-base sm:text-lg font-bold">τ = r × F &nbsp;&nbsp;(পরিমাণগতভাবে, τ = rF sinθ)</div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>টর্কের ব্যবহার:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>বৈদ্যুতিক মোটর ও পাখা:</strong> তড়িৎ প্রবাহের ফলে চৌম্বক ক্ষেত্রে কুণ্ডলীর ওপর টর্ক সৃষ্টি হয়ে মোটর বা পাখার রোটর ঘোরে।</li>
+                                <li><strong>দরজা বা জানালা খোলা ও বন্ধ করা:</strong> কব্জা থেকে দূরে হাতলে বল প্রয়োগ করলে কম বলেই বেশি টর্ক তৈরি হয়, ফলে সহজে দরজা খোলা বা বন্ধ করা যায়।</li>
+                                <li><strong>রেঞ্চ বা স্প্যানার ব্যবহার:</strong> নাট বা বোল্ট খুলতে বা লাগাতে লম্বা হাতলের রেঞ্চ ব্যবহার করলে হাতলের দৈর্ঘ্য (r) বাড়ায় কম বলেই বেশি টর্ক পাওয়া যায়।</li>
+                                <li><strong>গাড়ি ও যন্ত্রপাতির ইঞ্জিন:</strong> ইঞ্জিনের ক্র্যাঙ্কশ্যাফ্টে উৎপন্ন টর্ক চাকা বা যন্ত্রাংশ ঘোরানোর ক্ষমতা নির্ধারণ করে।</li>
+                                <li><strong>গ্যালভানোমিটার ও পরিমাপক যন্ত্র:</strong> চলন্ত কুণ্ডলী গ্যালভানোমিটারে প্রবাহিত তড়িৎ টর্কের মাধ্যমে নির্দেশক কাঁটাকে বিক্ষিপ্ত করে।</li>
+                                <li><strong>বাঁকানো বা মোচড়ানোর কাজ:</strong> স্ক্রু-ড্রাইভার ঘোরানো বা কলের চাবি (ট্যাপ) মোচড়ানোর কাজে টর্ক কাজ করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: তৃতীয় অধ্যায়: দণ্ড চুম্বক, মেরু ও বলরেখা</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: ভূ-চুম্বকত্ব ও চুম্বকমান যন্ত্র →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: ভূ-চুম্বকত্ব ও চুম্বকমান যন্ত্র ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: ভূ-চুম্বকত্ব ও চুম্বকমান যন্ত্র</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: পৃথিবী একটি বিশাল চুম্বক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পৃথিবী একটি বিশাল চুম্বক — ব্যাখ্যা (৪৭, ৪৬ ও ৪৪তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>পৃথিবী একটি বিশাল চুম্বক:</strong> অবাধে ঝুলানো চুম্বক শলাকা সবসময় উত্তর-দক্ষিণ মুখ করে স্থির থাকা এবং ভূ-পৃষ্ঠের সর্বত্র চৌম্বক ক্ষেত্রের অস্তিত্ব থেকে প্রমাণিত হয় যে পৃথিবী নিজেই একটি বিশাল চুম্বক হিসেবে আচরণ করে। বিজ্ঞানীদের মতে, পৃথিবীর অভ্যন্তরে বহিঃকোরের (Outer Core) গলিত লোহা ও নিকেলের মতো পরিবাহী তরলের পরিচলন স্রোত এবং পৃথিবীর নিজ অক্ষের আবর্তনের ফলে সৃষ্ট <strong>ডায়নামো ক্রিয়ার (Geo-dynamo)</strong> মাধ্যমে এই শক্তিশালী চৌম্বক ক্ষেত্র তৈরি হয়।</p>
+                            <p><strong>ভৌগোলিক উত্তর মেরু চৌম্বকীয় দক্ষিণ মেরুর কাছে অবস্থিত কেন?</strong> পৃথিবীর চৌম্বক অক্ষ ভৌগোলিক অক্ষের সাথে পুরোপুরি মিলে না থেকে প্রায় <strong>১১.৫° কোণে</strong> হেলে আছে। একটি মুক্ত চুম্বক শলাকার উত্তর মেরু সর্বদা ভৌগোলিক উত্তর দিকে মুখ করে থাকে; যেহেতু বিপরীত মেরু পরস্পরকে আকর্ষণ করে, তাই পৃথিবীর ভৌগোলিক উত্তর মেরুর কাছে পৃথিবীর বিশাল চুম্বকের <strong>চৌম্বক দক্ষিণ মেরু</strong> এবং ভৌগোলিক দক্ষিণ মেরুর কাছে <strong>চৌম্বক উত্তর মেরু</strong> অবস্থান করে। এই বিশাল ভূ-চৌম্বক ক্ষেত্রের বলরেখাগুলো পৃথিবীকে ঘিরে রেখেছে, যা দিকনির্ণয়ে সাহায্য করার পাশাপাশি মহাকাশ থেকে আসা ক্ষতিকর সৌর বায়ু ও কসমিক রশ্মি থেকে বায়ুমণ্ডল ও জীবজগৎকে সুরক্ষা দেয়।</p>
+                        </div>
+
+                        <!-- Diagram 5.1: Earth's Magnetic Field -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৫.১: পৃথিবীর ভৌগোলিক অক্ষ, চৌম্বক অক্ষ (১১.৫° কোণ) ও ভূ-চৌম্বক বলরেখা</div>
+                            <svg viewBox="0 0 760 225" class="w-full h-auto" role="img" aria-label="পৃথিবীর চৌম্বক ক্ষেত্র ও মেরুর অবস্থান">
+                                <!-- Geomagnetic Field Lines -->
+                                <path d="M 355 58 C 190 25, 190 200, 405 168" fill="none" stroke="#15803d" stroke-width="1.8"/>
+                                <polygon points="242,115 238,106 246,107" fill="#15803d"/>
+                                <path d="M 405 168 C 570 200, 570 25, 355 58" fill="none" stroke="#15803d" stroke-width="1.8"/>
+                                <polygon points="518,115 514,107 522,106" fill="#15803d"/>
+
+                                <!-- Earth Circle -->
+                                <circle cx="380" cy="113" r="64" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.5"/>
+
+                                <!-- Geographic Axis (Vertical) -->
+                                <line x1="380" y1="22" x2="380" y2="204" stroke="#1c1917" stroke-dasharray="5,3" stroke-width="1.8"/>
+                                <text x="390" y="28" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">ভৌগোলিক উত্তর মেরু</text>
+                                <text x="390" y="206" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">ভৌগোলিক দক্ষিণ মেরু</text>
+
+                                <!-- Magnetic Axis (Tilted 11.5 deg) -->
+                                <line x1="348" y1="30" x2="412" y2="196" stroke="#dc2626" stroke-width="2"/>
+                                <text x="165" y="38" font-size="11" font-weight="bold" fill="#1d4ed8" font-family="Noto Serif Bengali, serif">চৌম্বক দক্ষিণ মেরু (S)</text>
+                                <text x="165" y="196" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">চৌম্বক উত্তর মেরু (N)</text>
+
+                                <!-- Angle Label -->
+                                <text x="342" y="47" font-size="10" font-weight="bold" fill="#b45309">১১.৫°</text>
+
+                                <!-- Internal Imaginary Bar Magnet -->
+                                <g transform="rotate(-21 380 113)">
+                                    <rect x="366" y="70" width="28" height="43" fill="#1d4ed8"/>
+                                    <rect x="366" y="113" width="28" height="43" fill="#dc2626"/>
+                                    <text x="375" y="96" font-size="12" font-weight="bold" fill="#ffffff">S</text>
+                                    <text x="375" y="138" font-size="12" font-weight="bold" fill="#ffffff">N</text>
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: ট্যাঞ্জেন্ট বা চলচুম্বক গ্যালভানোমিটার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ট্যাঞ্জেন্ট বা চলচুম্বক গ্যালভানোমিটার: গঠন, কার্যপ্রণালী, ব্যবহার ও অসুবিধা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>ট্যাঞ্জেন্ট বা চলচুম্বক গ্যালভানোমিটার:</strong> যে তড়িৎ পরিমাপক যন্ত্রে একটি স্থির বৃত্তাকার কুণ্ডলীর কেন্দ্রে একটি ক্ষুদ্র চুম্বক শলাকা অবাধে ঘুরতে পারে এবং কুণ্ডলীতে প্রবাহিত তড়িৎ প্রবাহমাত্রা (I) চুম্বক শলাকার বিক্ষেপ কোণের (θ) ট্যাঞ্জেন্টের (tanθ) সমানুপাতিক হয় (<strong>I ∝ tanθ</strong>), তাকে ট্যাঞ্জেন্ট বা চলচুম্বক গ্যালভানোমিটার বলে। এটি স্পর্শক সূত্রের (Tangent Law) ওপর ভিত্তি করে কাজ করে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>গঠন:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>বৃত্তাকার কুণ্ডলী:</strong> একটি অচৌম্বক পদার্থের (কাঠ বা পিতল) উল্লম্ব বৃত্তাকার ফ্রেমের খাঁজে অন্তরিত তামার তার অনেক পাক জড়িয়ে কুণ্ডলী তৈরি করা হয় (সাধারণত ২, ৫০ ও ৫০০ পাকের তিনটি টার্মিনাল থাকে)।</li>
+                                <li><strong>কম্পাস বক্স:</strong> কুণ্ডলীর ঠিক কেন্দ্রে একটি অচৌম্বক ধাতব কম্পাস বক্স আনুভূমিকভাবে বসানো থাকে, যার কেন্দ্রে একটি সূক্ষ্ম আলপিনের ওপর ক্ষুদ্র চুম্বক শলাকা অবাধে ঘুরতে পারে।</li>
+                                <li><strong>সূচক ও স্কেল:</strong> চুম্বক শলাকার সাথে লম্বভাবে একটি হালকা অ্যালুমিনিয়ামের সূচক যুক্ত থাকে, যার দুই প্রান্ত 0°–90° চারভাগে বিভক্ত বৃত্তাকার স্কেলের ওপর ঘুরে কোণ নির্দেশ করে।</li>
+                                <li><strong>ভিত্তি ও সমতলকারী স্ক্রু:</strong> পুরো ব্যবস্থাটি তিনটি লেভেলিং স্ক্রুযুক্ত একটি বৃত্তাকার ভিত্তির ওপর বসানো থাকে, যাতে যন্ত্রটিকে পুরোপুরি অনুভূমিক করা যায়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div><strong>কার্যপ্রণালী:</strong> প্রথমে কুণ্ডলীর তলটিকে ভূ-চৌম্বক ক্ষেত্রের অনুভূমিক উপাংশের (H) দিকে অর্থাৎ চৌম্বক মধ্যতলে স্থাপন করলে সূচকটি 0°–0° দাগে স্থির থাকে। কুণ্ডলীতে তড়িৎ প্রবাহ (I) চালনা করলে কেন্দ্রে ভূ-চৌম্বক ক্ষেত্রের লম্ব দিকে নতুন চৌম্বক ক্ষেত্র (B) সৃষ্টি হয় এবং শলাকাটি θ কোণে বিক্ষিপ্ত হয়ে সাম্যাবস্থায় আসে। স্পর্শক সূত্রানুসারে, <strong>B = H tanθ</strong>। আবার n পাকের ও r ব্যাসার্ধের কুণ্ডলীর কেন্দ্রে <strong>B = (μ₀nI) / 2r</strong> হওয়ায় সমীকরণ দাঁড়ায়:</div>
+                            <div class="text-base font-bold">I = (2rH / μ₀n) tanθ = K tanθ &nbsp;&nbsp;(এখানে K হলো পরিবহণ গুণাঙ্ক)</div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">ব্যবহারসমূহ</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>বর্তনীতে প্রবাহিত তড়িৎ প্রবাহের অস্তিত্ব নির্ণয় ও মান পরিমাপ করতে।</li>
+                                    <li>বিভিন্ন তড়িৎ কোষের তড়িচ্চালক শক্তি (EMF) ও অভ্যন্তরীণ রোধ তুলনা করতে।</li>
+                                    <li>কোনো স্থানের ভূ-চৌম্বক ক্ষেত্রের অনুভূমিক উপাংশের (H) মান নির্ণয় করতে।</li>
+                                    <li>যন্ত্রের পরিবহণ গুণাঙ্ক (K) বা অ্যামিটারের পাঠ যাচাই (Calibration) করতে।</li>
+                                    <li>তড়িৎ বিশ্লেষণে তড়িৎ রাসায়নিক তুল্যাঙ্ক নির্ণয়ে স্থির প্রবাহ মাপতে।</li>
+                                </ul>
+                            </div>
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-700/20 pb-1">অসুবিধাসমূহ</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>অত্যন্ত সূক্ষ্ম বা ক্ষীণ তড়িৎ প্রবাহ পরিমাপ করতে পারে না, কারণ বিক্ষেপ কোণ খুবই সামান্য হয়।</li>
+                                    <li>ব্যবহারের আগে প্রতিবার কুণ্ডলীকে নিখুঁতভাবে চৌম্বক মধ্যতলে স্থাপন করতে হয়, যা সময়সাপেক্ষ।</li>
+                                    <li>আশেপাশে চুম্বক, লোহার বস্তু বা তড়িৎবাহী তার থাকলে ভূ-চৌম্বক ক্ষেত্র পরিবর্তিত হয়ে পাঠে ত্রুটি আসে।</li>
+                                    <li>এটি দিয়ে কেবল একমুখী প্রবাহ (DC) মাপা যায়, পরিবর্তী প্রবাহ (AC) মাপা যায় না।</li>
+                                    <li>বিক্ষেপ কোণ 45°-এর কাছাকাছি না হলে পরিমাপে আপেক্ষিক ত্রুটির হার অনেক বেড়ে যায়।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: ম্যাগনেটোমিটার ও কম্পন ম্যাগনেটোমিটার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ম্যাগনেটোমিটার ও কম্পন ম্যাগনেটোমিটার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>ম্যাগনেটোমিটার:</strong> যে যন্ত্রের সাহায্যে কোনো স্থানের চৌম্বক ক্ষেত্রের প্রাবল্য, দিক বা আপেক্ষিক পরিবর্তন এবং কোনো চুম্বকের চৌম্বক ভ্রামক পরিমাপ করা হয়, তাকে ম্যাগনেটোমিটার বা চুম্বকমান যন্ত্র বলে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>কম্পন ম্যাগনেটোমিটার:</strong> যে যন্ত্রে একটি সুষম চৌম্বক ক্ষেত্রের ভেতর কোনো দণ্ড চুম্বককে অনুভূমিক তলে অবাধে ঝুলিয়ে দিয়ে এর ক্ষুদ্র কৌণিক দোলন বা কম্পনের পর্যায়কাল নির্ণয়ের মাধ্যমে দুটি চুম্বকের চৌম্বক ভ্রামক বা দুটি স্থানের ভূ-চৌম্বক ক্ষেত্রের প্রাবল্য তুলনা করা হয়, তাকে কম্পন ম্যাগনেটোমিটার বা কম্পন চুম্বকমান যন্ত্র বলে।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>কম্পন ম্যাগনেটোমিটারের ব্যবহারসমূহ:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>দুটি ভিন্ন দণ্ড চুম্বকের চৌম্বক ভ্রামকের (M₁ ও M₂) অনুপাত নির্ণয় করতে।</li>
+                                <li>একই স্থানের বা ভিন্ন দুটি স্থানের ভূ-চৌম্বক ক্ষেত্রের অনুভূমিক উপাংশের (H₁ ও H₂) তুলনা করতে।</li>
+                                <li>কোনো দণ্ড চুম্বকের জড়তার ভ্রামক জানা থাকলে এর প্রকৃত চৌম্বক ভ্রামক ও মেরু শক্তি নির্ণয় করতে।</li>
+                                <li>তাপমাত্রা বৃদ্ধি বা আঘাতের ফলে কোনো চুম্বকের চুম্বকত্বের হ্রাস-বৃদ্ধি পর্যবেক্ষণ করতে।</li>
+                                <li>বিক্ষেপ ম্যাগনেটোমিটারের সাথে সমন্বয় করে কোনো স্থানের H-এর পরম মান নির্ণয় করতে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: চতুর্থ অধ্যায়: চৌম্বক ক্ষেত্র, কুলম্বের সূত্র ও টর্ক</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: চৌম্বক পদার্থের শ্রেণিবিভাগ ও হিস্টেরেসিস →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: চৌম্বক পদার্থের শ্রেণিবিভাগ ও হিস্টেরেসিস ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: চৌম্বক পদার্থের শ্রেণিবিভাগ ও হিস্টেরেসিস</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: চুম্বকন মাত্রা, ধারকত্ব, প্রবণতা, ডোমেইন ও কুরি বিন্দু -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বকন মাত্রা, ধারকত্ব, প্রবণতা, চুম্বক ডোমেইন ও কুরি বিন্দু (৫০, ৪৪ ও ৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বকন মাত্রা (Intensity of Magnetization):</strong> একক আয়তনের কোনো চৌম্বক পদার্থে সৃষ্ট চৌম্বক ভ্রামককে (<strong>I = M / V</strong>) চুম্বকন মাত্রা বলে। এটি নির্দেশ করে কোনো পদার্থ কতটা তীব্রভাবে চুম্বকিত হয়েছে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চুম্বক ধারকত্ব (Retentivity):</strong> চুম্বকায়ন ক্ষেত্র (H) প্রয়োগ করে কোনো পদার্থকে সম্পৃক্ত অবস্থায় চুম্বকিত করার পর ক্ষেত্রটি শূন্য করে দিলেও পদার্থের ভেতর যে অবশিষ্ট চুম্বকত্ব থেকে যায়, তাকে চুম্বক ধারকত্ব বলে। স্থায়ী চুম্বক তৈরিতে এই ধর্ম অত্যন্ত গুরুত্বপূর্ণ।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বক প্রবণতা (Magnetic Susceptibility):</strong> কোনো পদার্থকে চৌম্বক ক্ষেত্রে রাখলে সৃষ্ট চুম্বকন মাত্রা (I) এবং প্রযুক্ত চুম্বকায়ন ক্ষেত্রের (H) অনুপাতকে চুম্বক প্রবণতা (<strong>χₘ = I / H</strong>) বলে। এটি একটি মাত্রাহীন রাশি, যা পদার্থটি কত সহজে চুম্বকিত হতে পারে তা নির্দেশ করে।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চুম্বক ডোমেইন (Magnetic Domain):</strong> ফেরোচুম্বক পদার্থের অভ্যন্তরে আণুবীক্ষণিক (10⁻⁶ m থেকে 10⁻⁴ m আকারের) অসংখ্য ক্ষুদ্র ক্ষুদ্র স্বতন্ত্র অঞ্চল থাকে, যেগুলোর প্রতিটির ভেতরে অবস্থিত পরমাণুগুলোর চৌম্বক ভ্রামক পরস্পরের সাথে একই দিকে সমান্তরালভাবে সজ্জিত থাকে; এই ক্ষুদ্র অঞ্চলগুলোকে চুম্বক ডোমেইন বলে। বাহ্যিক চৌম্বক ক্ষেত্রের অনুপস্থিতিতে ডোমেইনগুলোর চৌম্বক ভ্রামক এলোমেলোভাবে বিন্যস্ত থাকায় এদের লব্ধি চুম্বকত্ব শূন্য হয়; কিন্তু বাহ্যিক চৌম্বক ক্ষেত্র প্রয়োগ করলে ডোমেইনগুলো ক্ষেত্রের দিকে ঘুরে যায় ও প্রসারিত হয়, ফলে পদার্থটি প্রবলভাবে চুম্বকিত হয়।
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>কুরি বিন্দু ও ফেরোচুম্বককে প্যারাম্যাগনেটিকে রূপান্তর:</strong> যে নির্দিষ্ট সংকট তাপমাত্রার ওপরে উত্তপ্ত করলে কোনো ফেরোচুম্বক পদার্থ তার প্রবল চুম্বকত্ব হারিয়ে প্যারাম্যাগনেটিক পদার্থে রূপান্তরিত হয়, তাকে <strong>কুরি তাপমাত্রা বা কুরি বিন্দু (Curie Point)</strong> বলে। ফেরোচুম্বক পদার্থকে উত্তপ্ত করতে থাকলে অণু-পরমাণুগুলোর তাপীয় কম্পন বা গতিশক্তি ক্রমাগত বাড়তে থাকে। তাপমাত্রা যখন কুরি বিন্দু অতিক্রম করে (যেমন—লোহার কুরি বিন্দু প্রায় 770°C), তখন তীব্র তাপীয় বিশৃঙ্খলার কারণে ডোমেইনগুলোর সুশৃঙ্খল বিন্যাস পুরোপুরি ভেঙে যায়। ফলে পরমাণুগুলোর চৌম্বক ভ্রামক এলোমেলোভাবে বিক্ষিপ্ত হয়ে পড়ে এবং পদার্থটি সাধারণ প্যারাম্যাগনেটিক পদার্থের মতো আচরণ করতে শুরু করে।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: ফেরোচুম্বক, প্যারাম্যাগনেটিক ও ডায়াম্যাগনেটিক পদার্থ ও ব্যবহার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ফেরোচুম্বক, প্যারাম্যাগনেটিক ও ডায়াম্যাগনেটিক পদার্থ এবং ব্যবহার (৪৬ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>১. ফেরোচুম্বক (Ferromagnetic) পদার্থ:</strong> যেসব পদার্থকে কোনো চৌম্বক ক্ষেত্রে স্থাপন করলে চুম্বকায়ন ক্ষেত্রের দিকে অত্যন্ত প্রবলভাবে চুম্বকিত হয় এবং শক্তিশালী চুম্বক দ্বারা প্রবলভাবে আকৃষ্ট হয়, তাদেরকে ফেরোচুম্বক পদার্থ বলে। <strong>উদাহরণ:</strong> লোহা (Fe), নিকেল (Ni), কোবাল্ট (Co), গ্যাডোলিনিয়াম এবং ইস্পাত বা অ্যালনিকো সংকর ধাতু।</p>
+                            <div><strong>ব্যবহারসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>বৈদ্যুতিক ট্রান্সফরমার, জেনারেটর ও মোটরের মজ্জা (Core) তৈরিতে।</li>
+                                <li>স্থায়ী চুম্বক ও শক্তিশালী তড়িৎ চুম্বক নির্মাণে।</li>
+                                <li>হার্ডডিস্ক, ম্যাগনেটিক টেপ ও ডেটা স্টোরেজ ডিভাইস তৈরিতে।</li>
+                                <li>লাউডস্পিকার, মাইক্রোফোন ও হেডফোনের চুম্বকীয় অংশে।</li>
+                                <li>বৈদ্যুতিক রিলে, সার্কিট ব্রেকার ও চুম্বকীয় ক্রেন তৈরিতে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>২. প্যারাম্যাগনেটিক বা পরাচৌম্বক (Paramagnetic) পদার্থ:</strong> যেসব পদার্থকে কোনো চৌম্বক ক্ষেত্রে স্থাপন করলে চুম্বকায়ন ক্ষেত্রের দিকে সামান্য বা ক্ষীণভাবে চুম্বকিত হয় এবং শক্তিশালী চুম্বক দ্বারা ক্ষীণভাবে আকৃষ্ট হয়, তাদেরকে প্যারাম্যাগনেটিক পদার্থ বলে। <strong>উদাহরণ:</strong> অ্যালুমিনিয়াম (Al), সোডিয়াম (Na), প্লাটিনাম (Pt), ক্রোমিয়াম (Cr), ম্যাঙ্গানিজ (Mn) এবং তরল অক্সিজেন (O₂)।</p>
+                            <div><strong>ব্যবহারসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>ক্রায়োজেনিক প্রযুক্তিতে অত্যাধিক নিম্ন তাপমাত্রা (অ্যাডিয়াব্যাটিক ডিম্যাগনেটাইজেশন প্রক্রিয়ায় পরম শূন্যের কাছাকাছি তাপমাত্রা) উৎপাদনে।</li>
+                                <li>চিকিৎসা বিজ্ঞানে এমআরআই (MRI) স্ক্যানে কনট্রাস্ট এজেন্ট হিসেবে (যেমন—গ্যাডোলিনিয়াম যৌগ)।</li>
+                                <li>রাসায়নিক বিশ্লেষণে ইলেকট্রন স্পিন রেজোন্যান্স (ESR) স্পেকট্রোস্কোপিতে মুক্তমূলক শনাক্তকরণে।</li>
+                                <li>গ্যাস বিশ্লেষক যন্ত্রে বায়ু বা মিশ্রণে অক্সিজেনের পরিমাণ নির্ণয় করতে।</li>
+                                <li>বৈজ্ঞানিক গবেষণায় চৌম্বক ক্ষেত্রের সূক্ষ্ম প্রাবল্য পরিমাপক সেন্সর তৈরিতে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>৩. ডায়াম্যাগনেটিক বা তিরশ্চৌম্বক (Diamagnetic) পদার্থ:</strong> যেসব পদার্থকে কোনো চৌম্বক ক্ষেত্রে স্থাপন করলে চুম্বকায়ন ক্ষেত্রের বিপরীত দিকে সামান্য চুম্বকিত হয় এবং শক্তিশালী চুম্বক দ্বারা ক্ষীণভাবে বিকর্ষিত হয়, তাদেরকে ডায়াম্যাগনেটিক পদার্থ বলে। <strong>উদাহরণ:</strong> বিসমাথ (Bi), তামা (Cu), সোনা (Au), রূপা (Ag), পারদ (Hg), পানি (H₂O) এবং হাইড্রোজেন (H₂)।</p>
+                            <div><strong>ব্যবহারসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>ম্যাগলেভ (Maglev) ট্রেন ও ঘর্ষণহীন চুম্বকীয় বেয়ারিংয়ে চুম্বকীয় উত্তোলন (Magnetic Levitation) সৃষ্টিতে।</li>
+                                <li>অতিপরিবাহী (Superconductor) চুম্বক তৈরিতে (মাইসনার প্রভাব কাজে লাগিয়ে)।</li>
+                                <li>সংবেদনশীল বৈজ্ঞানিক যন্ত্রপাতিকে বাহ্যিক চৌম্বক ক্ষেত্রের প্রভাব থেকে আড়াল (Magnetic Shielding) করতে।</li>
+                                <li>স্পর্শকাতর পরিমাপক যন্ত্রের সূচকের কম্পন থামাতে এডি কারেন্ট ড্যাম্পিং ব্যবস্থায় (তামা বা অ্যালুমিনিয়াম ফ্রেম)।</li>
+                                <li>পদার্থবিজ্ঞান ও রসায়ন গবেষণায় অণুর ইলেকট্রনীয় গঠন ও রাসায়নিক বন্ধন বিশ্লেষণে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: পার্থক্যসমূহ (Card-based grid without horizontal scroll or serial numbers) -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ফেরোচুম্বক, প্যারাম্যাগনেটিক ও ডায়াম্যাগনেটিক পদার্থের পার্থক্য (৫০তম বিসিএস)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm sm:text-base leading-relaxed">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-amber-600/25 pb-1">ফেরোচুম্বক পদার্থ</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>চুম্বক দ্বারা প্রভাব:</strong> শক্তিশালী চুম্বক দ্বারা প্রবলভাবে আকৃষ্ট হয়।</li>
+                                <li><strong>চুম্বকায়নের দিক:</strong> প্রযুক্ত চৌম্বক ক্ষেত্রের দিকে প্রবলভাবে চুম্বকিত হয়।</li>
+                                <li><strong>চৌম্বক প্রবেশ্যতা (μᵣ):</strong> এর মান 1-এর চেয়ে অনেক বেশি (μᵣ ≫ 1)।</li>
+                                <li><strong>চুম্বক প্রবণতা (χₘ):</strong> ধনাত্মক এবং অত্যন্ত বড় মানের হয়।</li>
+                                <li><strong>অসম চৌম্বক ক্ষেত্রে আচরণ:</strong> দুর্বল ক্ষেত্র থেকে প্রবল ক্ষেত্রের দিকে দ্রুত সরে যায়।</li>
+                                <li><strong>চুম্বক শলাকার অবস্থান:</strong> অবাধে ঝোলালে চৌম্বক ক্ষেত্রের সমান্তরালে স্থির হয়।</li>
+                                <li><strong>তাপমাত্রার প্রভাব:</strong> কুরি বিন্দুর ওপরে তাপমাত্রা নিলে প্যারাম্যাগনেটিকে পরিণত হয়।</li>
+                                <li><strong>চুম্বক ডোমেইন:</strong> অসংখ্য ক্ষুদ্র ক্ষুদ্র চুম্বক ডোমেইন বিদ্যমান থাকে।</li>
+                                <li><strong>হিস্টেরেসিস ধর্ম:</strong> সুস্পষ্ট হিস্টেরেসিস লুপ প্রদর্শন করে।</li>
+                                <li><strong>ভৌত অবস্থা:</strong> সাধারণত কেলাসিত কঠিন পদার্থ হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">প্যারাম্যাগনেটিক পদার্থ</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>চুম্বক দ্বারা প্রভাব:</strong> শক্তিশালী চুম্বক দ্বারা ক্ষীণভাবে আকৃষ্ট হয়।</li>
+                                <li><strong>চুম্বকায়নের দিক:</strong> প্রযুক্ত চৌম্বক ক্ষেত্রের দিকে সামান্য চুম্বকিত হয়।</li>
+                                <li><strong>চৌম্বক প্রবেশ্যতা (μᵣ):</strong> এর মান 1-এর চেয়ে সামান্য বেশি (μᵣ &gt; 1)।</li>
+                                <li><strong>চুম্বক প্রবণতা (χₘ):</strong> ধনাত্মক এবং খুবই ক্ষুদ্র মানের হয়।</li>
+                                <li><strong>অসম চৌম্বক ক্ষেত্রে আচরণ:</strong> দুর্বল ক্ষেত্র থেকে প্রবল ক্ষেত্রের দিকে ধীরে সরে যায়।</li>
+                                <li><strong>চুম্বক শলাকার অবস্থান:</strong> অবাধে ঝোলালে চৌম্বক ক্ষেত্রের সমান্তরালে স্থির হয়।</li>
+                                <li><strong>তাপমাত্রার প্রভাব:</strong> কুরি সূত্রানুসারে তাপমাত্রা বাড়লে চুম্বকত্ব হ্রাস পায় (χₘ ∝ 1/T)।</li>
+                                <li><strong>চুম্বক ডোমেইন:</strong> কোনো চুম্বক ডোমেইন থাকে না।</li>
+                                <li><strong>হিস্টেরেসিস ধর্ম:</strong> হিস্টেরেসিস ধর্ম প্রদর্শন করে না।</li>
+                                <li><strong>ভৌত অবস্থা:</strong> কঠিন, তরল ও গ্যাসীয়—তিন অবস্থাতেই থাকতে পারে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-red-700/20 pb-1">ডায়াম্যাগনেটিক পদার্থ</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>চুম্বক দ্বারা প্রভাব:</strong> শক্তিশালী চুম্বক দ্বারা ক্ষীণভাবে বিকর্ষিত হয়।</li>
+                                <li><strong>চুম্বকায়নের দিক:</strong> প্রযুক্ত চৌম্বক ক্ষেত্রের বিপরীত দিকে সামান্য চুম্বকিত হয়।</li>
+                                <li><strong>চৌম্বক প্রবেশ্যতা (μᵣ):</strong> এর মান 1-এর চেয়ে সামান্য কম (μᵣ &lt; 1)।</li>
+                                <li><strong>চুম্বক প্রবণতা (χₘ):</strong> ঋণাত্মক এবং খুবই ক্ষুদ্র মানের হয়।</li>
+                                <li><strong>অসম চৌম্বক ক্ষেত্রে আচরণ:</strong> প্রবল ক্ষেত্র থেকে দুর্বল ক্ষেত্রের দিকে সরে যায়।</li>
+                                <li><strong>চুম্বক শলাকার অবস্থান:</strong> অবাধে ঝোলালে চৌম্বক ক্ষেত্রের সাথে লম্বভাবে স্থির হয়।</li>
+                                <li><strong>তাপমাত্রার প্রভাব:</strong> তাপমাত্রা পরিবর্তনে চুম্বকত্বের কোনো পরিবর্তন হয় না।</li>
+                                <li><strong>চুম্বক ডোমেইন:</strong> কোনো চুম্বক ডোমেইন থাকে না।</li>
+                                <li><strong>হিস্টেরেসিস ধর্ম:</strong> হিস্টেরেসিস ধর্ম প্রদর্শন করে না।</li>
+                                <li><strong>ভৌত অবস্থা:</strong> কঠিন, তরল ও গ্যাসীয়—তিন অবস্থাতেই থাকতে পারে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: হিস্টেরেসিস লুপ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">হিস্টেরেসিস লুপ ও এর ব্যাখ্যা (৪৪তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>হিস্টেরেসিস লুপ:</strong> কোনো ফেরোচুম্বক পদার্থকে একটি পরিবর্তনশীল চুম্বকায়ন ক্ষেত্রের (H) মধ্যে রেখে চুম্বকিত ও বিচুম্বকিত করার সময় পদার্থটির চুম্বকন মাত্রা (I) বা চৌম্বক আবেশ (B) প্রযুক্ত চুম্বকায়ন ক্ষেত্রের (H) চেয়ে সর্বদা পিছিয়ে থাকে; চুম্বকন মাত্রার এই পিছিয়ে থাকার ধর্মকে <strong>চৌম্বক হিস্টেরেসিস</strong> বলে। একটি পূর্ণ চুম্বকায়ন ও বিচুম্বকায়ন চক্রে চুম্বকায়ন ক্ষেত্র (H)-এর বিপরীতে চৌম্বক আবেশ (B) বা চুম্বকন মাত্রা (I) লেখচিত্রে স্থাপন করলে যে বদ্ধ লুপ বা আবদ্ধ বক্ররেখা পাওয়া যায়, তাকে <strong>হিস্টেরেসিস লুপ</strong> বলে। এই লুপ থেকে দেখা যায়, চুম্বকায়ন ক্ষেত্র শূন্য (H = 0) করে দিলেও পদার্থে কিছু চুম্বকত্ব অবশিষ্ট থেকে যায়, যাকে <strong>ধারণক্ষমতা (Retentivity)</strong> বলে। এই অবশিষ্ট চুম্বকত্ব পুরোপুরি নষ্ট করতে বিপরীত দিকে যে পরিমাণ চুম্বকায়ন ক্ষেত্র প্রয়োগ করতে হয়, তাকে <strong>নিগ্রহ বল (Coercivity)</strong> বলে। হিস্টেরেসিস লুপের ক্ষেত্রফল প্রতি একক আয়তনে তাপশক্তি হিসেবে অপচয় হওয়া শক্তির পরিমাণ নির্দেশ করে, যা দেখে স্থায়ী চুম্বক বা ট্রান্সফরমারের মজ্জা তৈরির উপযুক্ত পদার্থ নির্বাচন করা হয়।
+                        </div>
+
+                        <!-- Diagram 6.1: Hysteresis Loop -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: চৌম্বক হিস্টেরেসিস লুপ (B–H বক্ররেখা), ধারণক্ষমতা ও নিগ্রহ বল</div>
+                            <svg viewBox="0 0 760 225" class="w-full h-auto" role="img" aria-label="হিস্টেরেসিস লুপ লেখচিত্র">
+                                <!-- Axes -->
+                                <line x1="150" y1="115" x2="610" y2="115" stroke="#44403c" stroke-width="1.8"/>
+                                <polygon points="607,111 616,115 607,119" fill="#44403c"/>
+                                <line x1="380" y1="20" x2="380" y2="210" stroke="#44403c" stroke-width="1.8"/>
+                                <polygon points="376,24 380,15 384,24" fill="#44403c"/>
+
+                                <!-- Axis Labels -->
+                                <text x="622" y="119" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">+H (চুম্বকায়ন ক্ষেত্র)</text>
+                                <text x="30" y="119" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">-H (বিপরীত ক্ষেত্র)</text>
+                                <text x="390" y="25" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">+B (চৌম্বক আবেশ)</text>
+                                <text x="390" y="212" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">-B</text>
+
+                                <!-- Initial Magnetization Curve (O -> A) -->
+                                <path d="M 380 115 Q 430 105, 505 42" fill="none" stroke="#d97706" stroke-dasharray="4,3" stroke-width="2"/>
+
+                                <!-- Hysteresis Loop (A -> R -> C -> D -> E -> F -> A) -->
+                                <path d="M 505 42 C 445 42, 410 52, 380 62 C 335 78, 315 95, 300 115 C 282 140, 270 172, 255 188 C 315 188, 350 178, 380 168 C 425 152, 445 135, 460 115 C 478 90, 490 58, 505 42 Z" fill="#dcfce7" fill-opacity="0.35" stroke="#0f4c3a" stroke-width="2.6"/>
+
+                                <!-- Key Points -->
+                                <circle cx="505" cy="42" r="4.5" fill="#0f4c3a"/>
+                                <text x="514" y="42" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">সম্পৃক্ত অবস্থা (A)</text>
+
+                                <circle cx="380" cy="62" r="4.5" fill="#dc2626"/>
+                                <text x="390" y="64" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">ধারণক্ষমতা / Retentivity (OR)</text>
+
+                                <circle cx="300" cy="115" r="4.5" fill="#4338ca"/>
+                                <text x="155" y="102" font-size="11" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">নিগ্রহ বল / Coercivity (OC)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পঞ্চম অধ্যায়: ভূ-চুম্বকত্ব ও চুম্বকমান যন্ত্র</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সপ্তম অধ্যায়: তড়িৎ চুম্বক, সলিনয়েড ও শক্তির রূপান্তর →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: তড়িৎ চুম্বক, সলিনয়েড ও শক্তির রূপান্তর ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • চুম্বকত্ব</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সপ্তম অধ্যায়: তড়িৎ চুম্বক, সলিনয়েড ও শক্তির রূপান্তর</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: তড়িৎ চুম্বক ও উপাদান নির্বাচনের কারণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">তড়িৎ চুম্বক, ব্যবহার ও কাঁচা লোহা বনাম ইস্পাত নির্বাচনের কারণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>তড়িৎ চুম্বক ও তৈরির পদ্ধতি:</strong> কোনো কাঁচা লোহার দণ্ডের চারপাশে অন্তরিত তামার তার পেঁচিয়ে তার ভেতর দিয়ে একমুখী তড়িৎ প্রবাহ চালনা করলে কাঁচা লোহার দণ্ডটি শক্তিশালী চুম্বকে পরিণত হয় এবং তড়িৎ প্রবাহ বন্ধ করলে এর চুম্বকত্ব প্রায় লোপ পায়; এই অস্থায়ী চুম্বককেই <strong>তড়িৎ চুম্বক (Electromagnet)</strong> বলে। এটি তৈরির জন্য একটি নরম বা কাঁচা লোহার দণ্ড বা ইউ-আকৃতির (U-shaped) মজ্জার গায়ে অন্তরিত তামার তার ঘন করে অনেক পাক জড়িয়ে কুণ্ডলী তৈরি করা হয় এবং তারের দুই প্রান্ত একটি ব্যাটারি ও চাবির সাথে যুক্ত করা হয়। চাবি বন্ধ করে বর্তনীতে তড়িৎ প্রবাহ চালনা করলেই দণ্ডটি শক্তিশালী তড়িৎ চুম্বকে পরিণত হয়।</p>
+                            <div><strong>তড়িৎ চুম্বকের ব্যবহারসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>ভারী লোহার পাত, যন্ত্রাংশ বা স্ক্র্যাপ লোহা ওঠানো-নামানোর জন্য বৈদ্যুতিক ক্রেনে।</li>
+                                <li>বৈদ্যুতিক ঘণ্টা, টেলিগ্রাফ যন্ত্র ও বৈদ্যুতিক রিলে সুইচ পরিচালনায়।</li>
+                                <li>বৈদ্যুতিক মোটর, জেনারেটর এবং লাউডস্পিকারে চৌম্বক ক্ষেত্র সৃষ্টিতে।</li>
+                                <li>চিকিৎসা ক্ষেত্রে চোখের ভেতর ঢুকে পড়া লোহার সূক্ষ্ম কণা বের করতে এবং এমআরআই (MRI) মেশিনে।</li>
+                                <li>আকরিক বা আবর্জনা থেকে চৌম্বক পদার্থ (যেমন—লোহা) আলাদা করার কাজে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>১. তড়িৎ চুম্বক নির্মাণে ইস্পাতের পরিবর্তে কাঁচা লোহা ব্যবহারের কারণ:</strong> কাঁচা লোহার (Soft iron) চৌম্বক প্রবেশ্যতা (Permeability) ইস্পাতের তুলনায় অনেক বেশি হওয়ায় সামান্য তড়িৎ প্রবাহেই এটি দ্রুত ও প্রবলভাবে চুম্বকিত হয়। তড়িৎ প্রবাহ বন্ধ করলে কাঁচা লোহার চুম্বকত্ব প্রায় সঙ্গে সঙ্গেই লোপ পায়, অথচ ইস্পাত স্থায়ী চুম্বকের মতো চুম্বকত্ব ধরে রাখে। তাছাড়া চুম্বকায়ন ও বিচুম্বকায়ন চক্রে কাঁচা লোহার হিস্টেরেসিস লুপের ক্ষেত্রফল কম হওয়ায় তাপ আকারে শক্তির অপচয় কম হয়। এসব কারণেই তড়িৎ চুম্বকে ইস্পাতের বদলে কাঁচা লোহা ব্যবহার করা হয়।</p>
+                            <p><strong>২. বৈদ্যুতিক ঘণ্টায় স্থায়ী চুম্বক ব্যবহার না করার কারণ:</strong> বৈদ্যুতিক ঘণ্টায় হাতুড়িটি দ্রুত গং বা ঘণ্টায় আঘাত করে এবং পরক্ষণেই পেছনে ফিরে এসে আবার আঘাত করে, যার জন্য চুম্বকত্বের নিয়মিত চালু ও বন্ধ হওয়া জরুরি। স্থায়ী চুম্বক ব্যবহার করলে চুম্বকীয় আকর্ষণ সর্বদা অপরিবর্তিত থাকায় হাতুড়িটি গংয়ের গায়ে আটকে থাকত এবং বারবার কম্পন বা শব্দ সৃষ্টি করতে পারত না। তাই এখানে তড়িৎ চুম্বক ব্যবহার করা হয়, যাতে বর্তনী খুললে চুম্বকত্ব নষ্ট হয়ে হাতুড়ি ফিরে আসে।</p>
+                            <p><strong>৩. স্থায়ী চুম্বক নির্মাণে ইস্পাতের ব্যবহারের সুবিধা:</strong> ইস্পাতের ধারণক্ষমতা (Retentivity) এবং নিগ্রহ বল (Coercivity) উভয়ই উচ্চ মানের হওয়ায় একবার চুম্বকিত করলে এর চুম্বকত্ব দীর্ঘদিন স্থায়ী থাকে। এটি যান্ত্রিক আঘাত, কম্পন বা সাধারণ তাপমাত্রার পরিবর্তনে সহজে বিচুম্বকিত হয় না। পাশাপাশি ইস্পাত যথেষ্ট শক্ত ও টেকসই হওয়ায় স্থায়ী চুম্বক হিসেবে সহজে ভেঙে বা ক্ষয়ে যায় না।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: সলিনয়েড -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সলিনয়েড ও এর চৌম্বক ক্ষেত্রের প্রাবল্য বৃদ্ধির উপায় (৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>সলিনয়েড:</strong> কোনো অন্তরক পদার্থের চোঙাকৃতির কাঠামোর ওপর অন্তরিত তামার তার ঘন ও সমভাবে পেঁচিয়ে তৈরি স্প্রিংয়ের মতো লম্বা বেলনাকার কুণ্ডলীকে <strong>সলিনয়েড (Solenoid)</strong> বলে। এর দৈর্ঘ্য ব্যাসের তুলনায় অনেক বেশি হয় এবং এর ভেতর দিয়ে তড়িৎ প্রবাহ চালনা করলে এটি হুবহু একটি দণ্ড চুম্বকের মতো আচরণ করে। সলিনয়েডের ভেতরে প্রায় সুষম ও শক্তিশালী চৌম্বক ক্ষেত্র সৃষ্টি হয়, যার প্রাবল্য সমীকরণ <strong>B = μ₀ n I</strong> দ্বারা প্রকাশ করা হয় (এখানে n হলো প্রতি একক দৈর্ঘ্যে পাকসংখ্যা এবং I হলো তড়িৎ প্রবাহ)।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>সলিনয়েডে সৃষ্ট চৌম্বক ক্ষেত্রের প্রাবল্য বৃদ্ধির উপায়সমূহ:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>তড়িৎ প্রবাহ বৃদ্ধি করে:</strong> সলিনয়েডের তারের মধ্য দিয়ে তড়িৎ প্রবাহমাত্রার (I) মান বাড়ালে চৌম্বক ক্ষেত্রের প্রাবল্য সমানুপাতিক হারে বৃদ্ধি পায়।</li>
+                                <li><strong>পাকসংখ্যা বৃদ্ধি করে:</strong> সলিনয়েডের একক দৈর্ঘ্যে তারের পাকসংখ্যা (n) বাড়ালে ভেতরের চৌম্বক ক্ষেত্র আরও শক্তিশালী হয়।</li>
+                                <li><strong>কাঁচা লোহার মজ্জা ব্যবহার করে:</strong> সলিনয়েডের ফাঁপা অংশের ভেতরে উচ্চ চৌম্বক প্রবেশ্যতাসম্পন্ন নরম বা কাঁচা লোহার দণ্ড (Core) প্রবেশ করালে চৌম্বক ক্ষেত্রের প্রাবল্য বহুগুণ বেড়ে যায়।</li>
+                                <li><strong>পাকগুলোকে আরও ঘন করে পেঁচিয়ে:</strong> কুণ্ডলীর দৈর্ঘ্য কমিয়ে তারের পাকগুলোকে আরও কাছাকাছি বা ঘনসন্নিবিষ্ট করলে প্রতি একক দৈর্ঘ্যে পাকসংখ্যা বেড়ে প্রাবল্য বৃদ্ধি পায়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: চুম্বক শক্তিকে বিভিন্ন শক্তিতে রূপান্তর -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চুম্বক শক্তিকে বিভিন্ন শক্তিতে রূপান্তর</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চুম্বক শক্তির রূপান্তর:</strong> হ্যাঁ, চুম্বক শক্তিকে নিচের প্রক্রিয়াগুলোর মাধ্যমে অন্যান্য শক্তিতে রূপান্তর করা যায়:
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>শব্দ শক্তিতে রূপান্তর:</strong> লাউডস্পিকার বা ইয়ারফোনে স্থায়ী চুম্বকের চৌম্বক ক্ষেত্রে থাকা ভয়েস কয়েলে অডিও তড়িৎ প্রবাহ চালনা করলে চৌম্বক বলের প্রভাবে কয়েল ও ডায়াফ্রাম কেঁপে শব্দ শক্তি উৎপন্ন করে।</li>
+                                <li><strong>বিদ্যুৎ শক্তিতে রূপান্তর:</strong> জেনারেটর বা ডায়নামোতে শক্তিশালী চুম্বকের চৌম্বক ক্ষেত্রের ভেতর পরিবাহী কুণ্ডলী ঘোরানো হলে চুম্বক ফ্লাক্সের পরিবর্তনের মাধ্যমে তড়িৎ চুম্বক আবেশ ঘটে এবং বিদ্যুৎ শক্তি তৈরি হয়।</li>
+                                <li><strong>যান্ত্রিক শক্তিতে রূপান্তর:</strong> বৈদ্যুতিক মোটর বা চুম্বকীয় ক্রেনে তড়িৎবাহী কুণ্ডলী বা লোহার বস্তুর ওপর চৌম্বক বল ও টর্ক ক্রিয়া করে ঘূর্ণন বা গতি তৈরি করে, যা সরাসরি যান্ত্রিক শক্তি।</li>
+                                <li><strong>তাপ শক্তিতে রূপান্তর:</strong> কোনো ফেরোচুম্বক পদার্থকে দ্রুত পরিবর্তনশীল চৌম্বক ক্ষেত্রে রাখলে হিস্টেরেসিস লস এবং এডি কারেন্টের (ঘূর্ণি প্রবাহ) প্রভাবে পদার্থটি উত্তপ্ত হয়ে তাপ শক্তি উৎপন্ন করে।</li>
+                                <li><strong>রাসায়নিক শক্তিতে রূপান্তর:</strong> চুম্বকীয় জেনারেটরের মাধ্যমে উৎপন্ন বিদ্যুৎ তড়িৎ বিশ্লেষণ কোষে চালনা করলে রাসায়নিক বিক্রিয়া ঘটে এবং ব্যাটারি বা রাসায়নিক যৌগে রাসায়নিক শক্তি সঞ্চিত হয়।</li>
+                                <li><strong>ইলেকট্রনীয় সংকেত শক্তিতে রূপান্তর:</strong> হার্ডডিস্ক বা স্পিনট্রনিক্স ডিভাইসে চুম্বকীয় ডোমেইনের মেরুকরণ ও ইলেকট্রন স্পিন পরিবর্তন করে ডিজিটাল তথ্য বা ইলেকট্রনীয় সিগন্যাল শক্তিতে রূপান্তর করা হয়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ষষ্ঠ অধ্যায়: চৌম্বক পদার্থের শ্রেণিবিভাগ ও হিস্টেরেসিস</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">চুম্বকত্ব • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
