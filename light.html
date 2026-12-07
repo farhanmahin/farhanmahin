@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আলো | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Diagram container inside topics */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>আলো</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    আলো <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>আলো</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ক্রমানুসারে বিগত বিসিএস লিখিত প্রশ্নাবলি, আলোর মৌলিক ধারণা, আলোর ঘটনাবলি ও বর্ণালি, দর্পণ-লেন্স-বিম্ব ও মানবচক্ষু, তড়িৎচুম্বকীয় বর্ণালি ও লেজার এবং ফটোতড়িৎক্রিয়া ও আলোক কোষ চিত্রসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls (Preview option removed) -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (6 Chapters, No Sub-topics under chapter titles) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৬টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: আলোর মৌলিক ধারণা</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: আলোর ঘটনাবলি ও বর্ণালি</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: দর্পণ, লেন্স, বিম্ব</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: তড়িৎ চৌম্বকীয়, চৌম্বক বর্ণালি ও লেজার</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: ফটোতড়িৎ ক্রিয়া ও আলোক কোষ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত বছরের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আলো</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- 50তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৫০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. আলো কি কণা না তরঙ্গ দ্বারা গঠিত? আলো তরঙ্গ নাকি কণা তা কোনটি আইনস্টাইনের ফটোইলেকট্রিক তত্ত্ব দ্বারা প্রমাণ করা যায়? বিস্তারিত আলোচনা করুন।</p>
+                        <p>খ. সাধারণ আলো ও লেজার রশ্মির মধ্যে পার্থক্যগুলো আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- 47তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অপটিক্যাল ফাইবার কমিউনিকেশনের ক্ষেত্রে পূর্ণ অভ্যন্তরীণ কোণের গুরুত্ব কী?</p>
+                        <p>খ. কোন বৈশিষ্ট্যের কারণে লেজার সাধারণ আলো হতে আলাদা?</p>
+                    </div>
+                </article>
+
+                <!-- 45তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. আলোর প্রতিফলন কত প্রকার ও কী কী? ব্যাখ্যা করুন।</p>
+                        <p>খ. লেজার কী? এর বৈশিষ্ট্য ও ব্যবহার আলোচনা করুন।</p>
+                        <p>গ. তড়িৎচুম্বকীয় তরঙ্গের বিভিন্ন অংশের ব্যবহার লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- 44তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৪তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. শব্দের তরঙ্গদৈর্ঘ্য সাদা আলোর তরঙ্গদৈর্ঘ্যের সমান হলে কী কোনো সমস্যার উদ্ভব হবে?</p>
+                        <p>খ. কোনো যন্ত্র ছাড়া কীভাবে লেন্স শনাক্ত করা যাবে?</p>
+                        <p>গ. পূর্ণ অভ্যন্তরীণ প্রতিফলনের সংজ্ঞা দিন।</p>
+                        <p>ঘ. মরিচিকা সম্পর্কে সংক্ষিপ্ত টিকা লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- 43তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৩তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. আলো কী? আলোর তড়িৎচুম্বকীয় তত্ত্ব আলোচনা করুন।</p>
+                        <p>খ. শক্তি ও তরঙ্গদৈর্ঘ্যের ক্রমানুসারে বিভিন্ন তড়িৎচুম্বকীয় তরঙ্গের নাম লিখুন।</p>
+                        <p>গ. বর্ণান্ধতা কী? ব্যাখ্যা করুন। আলোর প্রতিসরণ কাকে বলে? আলোর প্রতিসরণের নিয়মগুলো লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- 41তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪১তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. অতিবেগুনি রশ্মি কী? এটি কী কী কাজে ব্যবহৃত হয়?</p>
+                        <p>খ. প্রভা কী? প্রভা কত প্রকার ও কী কী? চিকিৎসাক্ষেত্রে প্রভার ব্যবহার বর্ণনা করুন।</p>
+                        <p>গ. আলোর বিচ্ছুরণ কী? বর্ণালি সম্পর্কে আলোকপাত করুন।</p>
+                    </div>
+                </article>
+
+                <!-- 37তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. আলোক প্রদান (Luminescence) কী? সূর্য হতে পৃথিবী পৃষ্ঠে পতিত আলোক তরঙ্গসমূহের তরঙ্গদৈর্ঘ্য উল্লেখপূর্বক শ্রেণিবিন্যাস করুন।</p>
+                        <p>খ. সূর্য ও অতিবেগুনি রশ্মির প্রভাবে মানবদেহে কী কী ক্ষতি হয়?</p>
+                        <p>গ. সূর্যরশ্মি হতে বৈদ্যুতিক শক্তি উৎপাদনের দুটি পদ্ধতি বর্ণনা দিন।</p>
+                    </div>
+                </article>
+
+                <!-- 35তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. সাদা আলো বিশ্লেষণ করলে কয়টি বর্ণ পাওয়া যায়? বর্ণগুলো কী কী?</p>
+                        <p>খ. সড়কে বিপদ সংকেতে সবসময় লাল আলো ব্যবহার করা হয় কেন?</p>
+                        <p>গ. সূর্যোদয় ও সূর্যাস্তের সময় দিগন্ত রেখায় আকাশের রং লাল হয় কেন?</p>
+                        <p>ঘ. আলোর ধর্মের বিবরণ দাও।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: আলোর মৌলিক ধারণা →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: আলোর মৌলিক ধারণা ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আলো</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: আলোর মৌলিক ধারণা</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- আলো -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলো</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify mb-4">
+                        আলো হলো একপ্রকার তড়িৎচুম্বকীয় শক্তি বা বিকিরণ, যা আমাদের চোখে দর্শনের অনুভূতি জাগায়। সূর্য থেকে পৃথিবীতে আলো পৌঁছাতে গড়ে প্রায় ৮ মিনিট ২০ সেকেন্ড সময় লাগে (কক্ষপথের দূরত্বভেদে প্রায় ৮ মিনিট ১২ সেকেন্ডের কাছাকাছিও হতে পারে), এবং দৃশ্যমান আলো তড়িৎচুম্বকীয় বর্ণালির একটি ক্ষুদ্র অংশ মাত্র।
+                    </div>
+                    <!-- Diagram: Electromagnetic Transverse Wave -->
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.১: অনুপ্রস্থ তড়িৎচুম্বকীয় তরঙ্গরূপে আলোর সঞ্চালন</div>
+                        <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="তড়িৎ ও চৌম্বক ক্ষেত্রের লম্ব কম্পন">
+                            <line x1="30" y1="80" x2="720" y2="80" stroke="#44403c" stroke-width="1.5"/>
+                            <polygon points="720,76 732,80 720,84" fill="#44403c"/>
+                            <text x="615" y="100" font-size="12" font-weight="bold" fill="#44403c" font-family="Noto Serif Bengali, serif">তরঙ্গ গতির দিক (c)</text>
+                            <!-- Electric Field Wave -->
+                            <path d="M 40 80 Q 100 18 160 80 T 280 80 T 400 80 T 520 80 T 640 80" fill="none" stroke="#dc2626" stroke-width="3"/>
+                            <!-- Magnetic Field Wave (Perspective) -->
+                            <path d="M 40 80 Q 100 120 160 80 T 280 80 T 400 80 T 520 80 T 640 80" fill="none" stroke="#0f4c3a" stroke-width="2.5" stroke-dasharray="5,3"/>
+                            <!-- Wavelength bracket -->
+                            <line x1="100" y1="36" x2="340" y2="36" stroke="#d97706" stroke-width="2"/>
+                            <line x1="100" y1="30" x2="100" y2="44" stroke="#d97706" stroke-width="2"/>
+                            <line x1="340" y1="30" x2="340" y2="44" stroke="#d97706" stroke-width="2"/>
+                            <text x="185" y="26" font-size="12" font-weight="bold" fill="#b45309" font-family="Noto Serif Bengali, serif">তরঙ্গদৈর্ঘ্য (λ)</text>
+                            <text x="40" y="142" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">● তড়িৎ ক্ষেত্র (E)</text>
+                            <text x="180" y="142" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">--- চৌম্বক ক্ষেত্র (B)</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- আলোর ধর্ম বা বৈশিষ্ট্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর ধর্ম বা বৈশিষ্ট্য</h3>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li>শক্তি ও রূপান্তরযোগ্যতা</li>
+                            <li>অনুপ্রস্থ তড়িৎচুম্বকীয় তরঙ্গ</li>
+                            <li>জড় মাধ্যম ছাড়া চলাচল সক্ষমতা</li>
+                            <li>সমসত্ত্ব মাধ্যমে সরল পথে গমন</li>
+                            <li>মাধ্যমভেদে নির্দিষ্ট গতি</li>
+                            <li>শূন্যস্থানে সর্বোচ্চ বেগ (3 × 10⁸ m/s)</li>
+                            <li>প্রতিফলন ও প্রতিসরণ ঘটানো</li>
+                            <li>ব্যতিচার ও অপবর্তন সৃষ্টি</li>
+                            <li>বিচ্ছুরণ ও সমবর্তন প্রদর্শন</li>
+                            <li>তরঙ্গ ও কণার দ্বৈত আচরণ</li>
+                            <li>আলোক তড়িৎ ক্রিয়া ঘটানোর ক্ষমতা</li>
+                            <li>মাধ্যমের প্রতিসরাঙ্কের ওপর নির্ভরশীলতা</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- আলোর ঘটনাবলি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর ঘটনাবলি</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>প্রতিফলন:</strong> এক মাধ্যম দিয়ে চলতে চলতে অন্য মাধ্যমের তলে বাধা পেয়ে আলো আগের মাধ্যমে ফিরে এলে তাকে প্রতিফলন বলে। মসৃণ তলে নিয়মিত ও অমসৃণ তলে বিক্ষিপ্ত প্রতিফলন ঘটে, যেখানে আপতন কোণ ও প্রতিফলন কোণ সমান হয়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>প্রতিসরণ:</strong> তির্যকভাবে এক স্বচ্ছ মাধ্যম থেকে অন্য স্বচ্ছ মাধ্যমে প্রবেশ করলে আলোর বেগ পরিবর্তনের কারণে পথ বেঁকে যাওয়াকে প্রতিসরণ বলে। হালকা মাধ্যম থেকে ঘন মাধ্যমে গেলে আলো অভিলম্বের দিকে এবং ঘন থেকে হালকা মাধ্যমে গেলে অভিলম্ব থেকে দূরে সরে যায়।
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>ব্যতিচার:</strong> সমান বিস্তার ও কম্পাঙ্কের দুটি সুসংগত তরঙ্গের উপরিপাতনে কোনো স্থানে আলোর তীব্রতা বাড়া বা কমার ঘটনাকে ব্যতিচার বলে। দশা পার্থক্য অনুযায়ী গঠনমূলক (উজ্জ্বল) ও ধ্বংসাত্মক (অন্ধকার) ডোরা তৈরি হয়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>অপবর্তন:</strong> ক্ষুদ্র ছিদ্র বা তীক্ষ্ণ কিনারার পাশ দিয়ে যাওয়ার সময় আলোর জ্যামিতিক ছায়া অঞ্চলে কিছুটা বেঁকে প্রবেশ করার ঘটনাকে অপবর্তন বলে। বাধার আকার তরঙ্গদৈর্ঘ্যের কাছাকাছি হলে এটি স্পষ্টভাবে বোঝা যায়।
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>বিচ্ছুরণ:</strong> প্রিজম বা স্বচ্ছ মাধ্যমের ভেতর দিয়ে যাওয়ার সময় যৌগিক বা সাদা আলোর বিভিন্ন বর্ণে ভেঙে যাওয়াকে বিচ্ছুরণ বলে। ভিন্ন তরঙ্গদৈর্ঘ্যের কারণে লাল আলো কম ও বেগুনি আলো বেশি বেঁকে যায়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>সমবর্তন:</strong> স্বাভাবিক আলোক তরঙ্গের কম্পনকে বিশেষ ফিল্টার বা কেলাসের সাহায্যে একটি নির্দিষ্ট তলে সীমাবদ্ধ করার প্রক্রিয়াকে সমবর্তন বলে। এটি প্রমাণ করে যে আলো অনুপ্রস্থ তরঙ্গ।
+                        </div>
+
+                        <!-- Diagram for Interference, Diffraction & Polarization -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.২: ব্যতিচার, অপবর্তন ও সমবর্তনের রেখাচিত্র</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="ব্যতিচার, অপবর্তন ও সমবর্তন চিত্র">
+                                <!-- 1. Interference -->
+                                <rect x="10" y="10" width="235" height="135" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                                <text x="22" y="30" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ব্যতিচার (উপরিপাতন)</text>
+                                <path d="M 22 65 Q 45 40 68 65 T 114 65 T 160 65" fill="none" stroke="#0f4c3a" stroke-width="2"/>
+                                <path d="M 22 95 Q 45 70 68 95 T 114 95 T 160 95" fill="none" stroke="#15803d" stroke-width="2"/>
+                                <rect x="185" y="42" width="14" height="82" fill="#1c1917"/>
+                                <rect x="185" y="48" width="14" height="10" fill="#facc15"/>
+                                <rect x="185" y="72" width="14" height="10" fill="#facc15"/>
+                                <rect x="185" y="96" width="14" height="10" fill="#facc15"/>
+                                <text x="22" y="132" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">উজ্জ্বল ও অন্ধকার ডোরা</text>
+
+                                <!-- 2. Diffraction -->
+                                <rect x="262" y="10" width="235" height="135" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="275" y="30" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">অপবর্তন (কিনারায় বেঁকে যাওয়া)</text>
+                                <line x1="280" y1="55" x2="345" y2="55" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="280" y1="80" x2="345" y2="80" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="280" y1="105" x2="345" y2="105" stroke="#0f4c3a" stroke-width="2"/>
+                                <rect x="350" y="40" width="8" height="32" fill="#1c1917"/>
+                                <rect x="350" y="88" width="8" height="32" fill="#1c1917"/>
+                                <path d="M 366 66 Q 382 80 366 94" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                                <path d="M 378 55 Q 405 80 378 105" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                                <path d="M 392 44 Q 430 80 392 116" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                                <text x="275" y="132" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">ক্ষুদ্র ছিদ্রপথে তরঙ্গের বিস্তার</text>
+
+                                <!-- 3. Polarization -->
+                                <rect x="515" y="10" width="235" height="135" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/>
+                                <text x="528" y="30" font-size="12" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">সমবর্তন (এক তলে কম্পন)</text>
+                                <circle cx="555" cy="80" r="22" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                                <line x1="555" y1="56" x2="555" y2="104" stroke="#dc2626" stroke-width="2"/>
+                                <line x1="531" y1="80" x2="579" y2="80" stroke="#dc2626" stroke-width="2"/>
+                                <line x1="538" y1="63" x2="572" y2="97" stroke="#dc2626" stroke-width="2"/>
+                                <rect x="615" y="48" width="12" height="64" rx="3" fill="#4338ca"/>
+                                <line x1="621" y1="54" x2="621" y2="106" stroke="#ffffff" stroke-width="2.5"/>
+                                <line x1="685" y1="56" x2="685" y2="104" stroke="#0f4c3a" stroke-width="3"/>
+                                <polygon points="681,58 685,50 689,58" fill="#0f4c3a"/>
+                                <polygon points="681,102 685,110 689,102" fill="#0f4c3a"/>
+                                <text x="528" y="132" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">পোলারাইজার ফিল্টারের মধ্য দিয়ে</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- আলোর দ্বৈত প্রকৃতি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর দ্বৈত প্রকৃতি</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify mb-4">
+                        আধুনিক পদার্থবিজ্ঞানে আলোর দ্বৈত প্রকৃতি স্বীকৃত, অর্থাৎ আলো একই সাথে তরঙ্গ ও কণার ধর্ম ধারণ করে। ব্যতিচার, অপবর্তন ও সমবর্তন ব্যাখ্যা করতে আলোকে তরঙ্গ ধরতে হয়, কিন্তু আলোক তড়িৎ ক্রিয়া ও কম্পটন ক্রিয়া ব্যাখ্যা করতে একে কণা হিসেবে নিতে হয়। কোনো পরীক্ষায় আলোর কোন ধর্মটি ধরা পড়বে, তা মূলত পর্যবেক্ষণ ও পরীক্ষার ধরনের ওপর নির্ভর করে।
+                    </div>
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.৩: আলোর দ্বৈত প্রকৃতি — তরঙ্গ ও কণা</div>
+                        <svg viewBox="0 0 760 140" class="w-full h-auto" role="img" aria-label="আলোর দ্বৈত প্রকৃতি তরঙ্গ ও কণা">
+                            <rect x="15" y="12" width="350" height="116" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.5"/>
+                            <text x="30" y="34" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">তরঙ্গ ধর্ম: ব্যতিচার, অপবর্তন, সমবর্তন</text>
+                            <path d="M 35 78 Q 75 38 115 78 T 195 78 T 275 78 T 345 78" fill="none" stroke="#0f4c3a" stroke-width="3"/>
+                            <text x="115" y="114" font-size="12" fill="#166534" font-weight="bold" font-family="Noto Serif Bengali, serif">তরঙ্গদৈর্ঘ্য (λ) ও কম্পাঙ্ক (ν)</text>
+
+                            <rect x="395" y="12" width="350" height="116" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                            <text x="410" y="34" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">কণা ধর্ম: ফটোতড়িৎ ও কম্পটন ক্রিয়া</text>
+                            <circle cx="455" cy="76" r="16" fill="#f59e0b" stroke="#7f1d1d" stroke-width="2"/>
+                            <text x="443" y="81" font-size="11" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">hν</text>
+                            <circle cx="520" cy="76" r="16" fill="#f59e0b" stroke="#7f1d1d" stroke-width="2"/>
+                            <text x="508" y="81" font-size="11" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">hν</text>
+                            <circle cx="585" cy="76" r="16" fill="#f59e0b" stroke="#7f1d1d" stroke-width="2"/>
+                            <text x="573" y="81" font-size="11" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">hν</text>
+                            <text x="410" y="114" font-size="12" fill="#1c1917" font-weight="bold" font-family="Noto Serif Bengali, serif">ফোটন কণিকা (E = hν, p = h/λ)</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- ফোটন কণিকা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ফোটন কণিকা</h3>
+                    <p class="text-sm sm:text-base leading-relaxed prose-justify mb-4">
+                        আলোর মৌলিক উপাদান হলো ফোটন নামক শক্তি কণিকা। ম্যাক্স প্লাঙ্কের কোয়ান্টাম তত্ত্ব অনুযায়ী শক্তি অবিচ্ছিন্নভাবে না বেরিয়ে ক্ষুদ্র প্যাকেট বা কোয়ান্টা আকারে নির্গত ও শোষিত হয়, আর আলোর ক্ষেত্রে এই শক্তি-প্যাকেটই হলো ফোটন; আইনস্টাইন দেখান যে আলোকরশ্মি আসলে অসংখ্য ফোটনের স্রোত।
+                    </p>
+                    <div class="formula-box-indigo rounded-xl p-4 mb-4 text-sm sm:text-base leading-relaxed prose-justify space-y-1">
+                        <div><strong>শক্তির সূত্র:</strong> একটি ফোটনের শক্তি E = hν = hc / λ</div>
+                        <div><strong>ভরবেগের সূত্র:</strong> ফোটনের ভরবেগ p = h / λ = E / c</div>
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>স্থির ভর শূন্য:</strong> ফোটনের স্থির ভর শূন্য, তবে গতিশীল অবস্থায় এর ভরবেগ থাকে।</li>
+                            <li><strong>আধান নিরপেক্ষ:</strong> তড়িৎ আধান না থাকায় স্থির তড়িৎ বা চৌম্বক ক্ষেত্র একে সরাসরি বিক্ষিপ্ত করে না।</li>
+                            <li><strong>আলোর বেগে গমন:</strong> শূন্যস্থানে প্রতিটি ফোটন আলোর বেগে (c) ছোটে।</li>
+                            <li><strong>সম্পূর্ণ শোষণ বা সৃষ্টি:</strong> পরমাণু বা ইলেকট্রন ফোটনকে সম্পূর্ণ শুষে নিতে পারে, আবার শক্তি রূপান্তরে নতুন ফোটন সৃষ্টি বা বিলুপ্ত হতে পারে।</li>
+                            <li><strong>কণিকাবৎ সংঘর্ষ:</strong> ইলেকট্রনের সাথে সংঘর্ষে ফোটন কণার মতো শক্তি ও ভরবেগ বিনিময় করে।</li>
+                            <li><strong>কম্পাঙ্কের ওপর নির্ভরতা:</strong> ফোটনের শক্তি তরঙ্গদৈর্ঘ্য বাড়লে কমে এবং কম্পাঙ্ক বাড়লে বাড়ে।</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- আলোর বিভিন্ন তত্ত্ব -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর বিভিন্ন তত্ত্ব</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>কণা তত্ত্ব (আইজ্যাক নিউটন, ১৬৭৫ সালের দিকে):</strong> নিউটনের মতে, আলোক উৎস থেকে অতিক্ষুদ্র ও ভরযুক্ত কণা সরলরেখায় ছোটে এবং চোখে আঘাত করে দর্শনের অনুভূতি জাগায়। এই তত্ত্ব প্রতিফলন ও প্রতিসরণের প্রাথমিক ব্যাখ্যা দিতে পারলেও আলোর ব্যতিচার ও অপবর্তন ব্যাখ্যা করতে ব্যর্থ হয়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>তরঙ্গ তত্ত্ব (ক্রিশ্চিয়ান হাইগেনস, ১৬৭৮):</strong> হাইগেনস প্রস্তাব করেন যে আলো কোনো মাধ্যমের মধ্য দিয়ে তরঙ্গরূপে ছড়ায় এবং মাধ্যমের প্রতিটি বিন্দু নতুন গৌণ তরঙ্গমুখ তৈরি করে। এটি প্রতিফলন, প্রতিসরণ, ব্যতিচার ও অপবর্তন ভালোভাবে ব্যাখ্যা করলেও শূন্যস্থানে আলো চলাচলের জন্য 'ইথার' নামের কাল্পনিক মাধ্যমের ধারণা দিতে হয়েছিল।
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>তড়িৎচুম্বকীয় তত্ত্ব (জেমস ক্লার্ক ম্যাক্সওয়েল, ১৮৬৪–১৮৭৩):</strong> ম্যাক্সওয়েল দেখান যে পরিবর্তিত তড়িৎ ও চৌম্বক ক্ষেত্র মিলে তড়িৎচুম্বকীয় তরঙ্গ সৃষ্টি করে এবং আলোও একপ্রকার তড়িৎচুম্বকীয় তরঙ্গ। এই তত্ত্বে শূন্যস্থানে তরঙ্গের বেগ হিসাব করে আলোর বেগের প্রায় সমান পাওয়া যায় এবং কাল্পনিক ইথার মাধ্যমের প্রয়োজন ফুরায়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>কোয়ান্টাম তত্ত্ব (ম্যাক্স প্লাঙ্ক, ১৯০০ ও আলবার্ট আইনস্টাইন, ১৯০৫):</strong> প্লাঙ্কের কোয়ান্টাম ধারণার ওপর ভিত্তি করে আইনস্টাইন দেখান যে আলো বিচ্ছিন্ন শক্তির প্যাকেট বা ফোটনের সমন্বয়ে গঠিত। এই তত্ত্বের সাহায্যে আলোক তড়িৎ ক্রিয়ার সফল ব্যাখ্যা দেওয়া সম্ভব হয় এবং আধুনিক কোয়ান্টাম বলবিদ্যার ভিত্তি স্থাপিত হয়।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ইথার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ইথার</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        উনিশ শতকে পদার্থবিজ্ঞানীরা মনে করতেন, যান্ত্রিক তরঙ্গের মতো আলোক তরঙ্গের চলাচলের জন্যও মহাবিশ্বে সর্বব্যাপী ও ওজনহীন একটি কাল্পনিক মাধ্যম থাকা দরকার, যার নাম দেওয়া হয়েছিল লুমিনিফেরাস ইথার (Luminiferous ether)। পরবর্তীকালে মাইকেলসন-মর্লি পরীক্ষা এবং আইনস্টাইনের বিশেষ আপেক্ষিকতা তত্ত্ব প্রমাণ করে যে আলো চলার জন্য এমন কোনো ইথার মাধ্যমের অস্তিত্ব নেই।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: আলোর ঘটনাবলি ও বর্ণালি →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: আলোর ঘটনাবলি ও বর্ণালি ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আলো</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: আলোর ঘটনাবলি ও বর্ণালি</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- আলোর প্রতিফলন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর প্রতিফলন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>আলোর প্রতিফলন:</strong> আলোকরশ্মি কোনো স্বচ্ছ মাধ্যম দিয়ে চলতে চলতে অন্য কোনো মাধ্যমের তলে বাধা পেয়ে আগের মাধ্যমে ফিরে আসার ঘটনাকে আলোর প্রতিফলন বলে।
+                        </div>
+
+                        <!-- Diagram: Reflection (Regular & Diffused) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.১: আলোর নিয়মিত প্রতিফলন (∠i = ∠r) ও বিক্ষিপ্ত প্রতিফলন</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="নিয়মিত ও বিক্ষিপ্ত প্রতিফলনের চিত্র">
+                                <!-- Left: Regular Reflection -->
+                                <rect x="15" y="10" width="350" height="155" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="30" y="30" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">নিয়মিত প্রতিফলন (মসৃণ তল)</text>
+                                <line x1="45" y1="135" x2="335" y2="135" stroke="#1c1917" stroke-width="3"/>
+                                <line x1="190" y1="45" x2="190" y2="135" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.5"/>
+                                <text x="195" y="55" font-size="11" fill="#4b5563" font-family="Noto Serif Bengali, serif">অভিলম্ব</text>
+                                <line x1="95" y1="55" x2="190" y2="135" stroke="#d97706" stroke-width="3"/>
+                                <polygon points="145,92 152,103 139,100" fill="#d97706"/>
+                                <line x1="190" y1="135" x2="285" y2="55" stroke="#dc2626" stroke-width="3"/>
+                                <polygon points="242,96 249,85 236,88" fill="#dc2626"/>
+                                <text x="165" y="102" font-size="12" font-weight="bold" fill="#92400e">∠i</text>
+                                <text x="202" y="102" font-size="12" font-weight="bold" fill="#dc2626">∠r</text>
+                                <text x="145" y="155" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">∠i = ∠r</text>
+
+                                <!-- Right: Diffused Reflection -->
+                                <rect x="395" y="10" width="350" height="155" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                                <text x="410" y="30" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">বিক্ষিপ্ত প্রতিফলন (অমসৃণ তল)</text>
+                                <path d="M 425 135 Q 450 125 475 135 T 525 135 T 575 135 T 625 135 T 675 135 T 715 135" fill="none" stroke="#1c1917" stroke-width="3"/>
+                                <line x1="450" y1="50" x2="480" y2="130" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <line x1="510" y1="50" x2="540" y2="130" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <line x1="570" y1="50" x2="600" y2="130" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <line x1="480" y1="130" x2="445" y2="68" stroke="#dc2626" stroke-width="2.2"/>
+                                <line x1="540" y1="130" x2="615" y2="52" stroke="#dc2626" stroke-width="2.2"/>
+                                <line x1="600" y1="130" x2="705" y2="75" stroke="#dc2626" stroke-width="2.2"/>
+                                <text x="470" y="155" font-size="12" font-weight="bold" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">বিভিন্ন দিকে আলো ছড়িয়ে পড়ে</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>আলোর প্রতিফলনের সূত্র ২টি:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>১. প্রথম সূত্র:</strong> আপতিত রশ্মি, প্রতিফলিত রশ্মি এবং আপতন বিন্দুতে বিভেদ তলের ওপর অঙ্কিত অভিলম্ব একই সমতলে থাকে।</li>
+                                <li><strong>২. দ্বিতীয় সূত্র:</strong> প্রতিফলন কোণ সর্বদা আপতন কোণের সমান হয় (অর্থাৎ ∠i = ∠r)।</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <strong>প্রকারভেদ — আলোর প্রতিফলন মূলত ২ প্রকার:</strong>
+                            <p><strong>১. নিয়মিত প্রতিফলন:</strong> সমান্তরাল আলোকরশ্মি কোনো মসৃণ বা পালিশ করা তলে (যেমন—আয়না বা শান্ত পানির উপরিতল) আপতিত হয়ে প্রতিফলনের পরও যদি পরস্পর সমান্তরাল থাকে, তবে তাকে নিয়মিত প্রতিফলন বলে। এর ফলে স্পষ্ট ও পরিষ্কার প্রতিবিম্ব গঠিত হয়।</p>
+                            <p><strong>২. ব্যাপ্ত বা বিক্ষিপ্ত প্রতিফলন:</strong> সমান্তরাল আলোকরশ্মি কোনো অমসৃণ বা এবড়োখেবড়ো তলে আপতিত হয়ে প্রতিফলনের পর আর সমান্তরাল না থেকে বিভিন্ন দিকে ছড়িয়ে পড়লে তাকে ব্যাপ্ত প্রতিফলন বলে। এই প্রতিফলনের কারণেই জানালার পাশে না থাকলেও ঘরের ভেতরে আলো ছড়িয়ে পড়ে এবং চারপাশের বস্তু দেখা যায়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- আলোর প্রতিসরণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর প্রতিসরণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>আলোর প্রতিসরণ:</strong> আলোকরশ্মি এক স্বচ্ছ মাধ্যম থেকে তির্যকভাবে অন্য স্বচ্ছ মাধ্যমে প্রবেশ করার সময় মাধ্যমভেদে আলোর বেগ পরিবর্তনের কারণে এর গতির দিক বা পথ বেঁকে যাওয়ার ঘটনাকে আলোর প্রতিসরণ বলে।
+                        </div>
+
+                        <!-- Diagram: Refraction -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.২: আলোর প্রতিসরণ (হালকা থেকে ঘন ও ঘন থেকে হালকা মাধ্যম)</div>
+                            <svg viewBox="0 0 760 185" class="w-full h-auto" role="img" aria-label="আলোর প্রতিসরণের চিত্র">
+                                <!-- Left: Rarer to Denser -->
+                                <rect x="15" y="10" width="350" height="82" fill="#f0fdf4"/>
+                                <rect x="15" y="92" width="350" height="82" fill="#dcfce7"/>
+                                <line x1="15" y1="92" x2="365" y2="92" stroke="#1c1917" stroke-width="2"/>
+                                <line x1="190" y1="22" x2="190" y2="165" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.5"/>
+                                <line x1="105" y1="25" x2="190" y2="92" stroke="#d97706" stroke-width="3"/>
+                                <line x1="190" y1="92" x2="235" y2="162" stroke="#dc2626" stroke-width="3"/>
+                                <text x="25" y="32" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">হালকা মাধ্যম (বায়ু)</text>
+                                <text x="25" y="162" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ঘন মাধ্যম (অভিলম্বের দিকে বাঁকে, i &gt; r)</text>
+
+                                <!-- Right: Denser to Rarer -->
+                                <rect x="395" y="10" width="350" height="82" fill="#f0fdf4"/>
+                                <rect x="395" y="92" width="350" height="82" fill="#fef3c7"/>
+                                <line x1="395" y1="92" x2="745" y2="92" stroke="#1c1917" stroke-width="2"/>
+                                <line x1="570" y1="22" x2="570" y2="165" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.5"/>
+                                <line x1="520" y1="162" x2="570" y2="92" stroke="#7f1d1d" stroke-width="3"/>
+                                <line x1="570" y1="92" x2="665" y2="28" stroke="#15803d" stroke-width="3"/>
+                                <text x="408" y="32" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">হালকা মাধ্যম (অভিলম্ব থেকে দূরে সরে, r &gt; i)</text>
+                                <text x="408" y="162" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ঘন মাধ্যম (পানি/কাচ)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>আলোর প্রতিসরণের সূত্র ২টি:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li><strong>১. প্রথম সূত্র:</strong> আপতিত রশ্মি, প্রতিসৃত রশ্মি এবং আপতন বিন্দুতে দুই মাধ্যমের বিভেদ তলের ওপর অঙ্কিত অভিলম্ব একই সমতলে থাকে।</li>
+                                <li><strong>২. দ্বিতীয় সূত্র (স্নেলের সূত্র):</strong> দুটি নির্দিষ্ট মাধ্যমের জন্য এবং নির্দিষ্ট বর্ণের আলোর ক্ষেত্রে আপতন কোণের সাইন (sin i) ও প্রতিসরণ কোণের সাইনের (sin r) অনুপাত সর্বদা ধ্রুবক থাকে (অর্থাৎ sin i / sin r = ধ্রুবক = μ)।</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>পানিতে মাছ কিছুটা উপরে দেখা যাওয়ার কারণ:</strong> পানির ভেতরে থাকা মাছ থেকে আসা আলোকরশ্মি পানি (ঘন মাধ্যম) থেকে বায়ুতে (হালকা মাধ্যম) প্রবেশ করার সময় প্রতিসৃত হয়ে অভিলম্ব থেকে দূরে সরে যায়। আমাদের চোখ আলোকরশ্মির সরলরৈখিক পথ অনুসরণ করে বলে মনে করে আলোটি ওপরের কোনো বিন্দু থেকে আসছে, তাই মাছকে তার প্রকৃত অবস্থানের চেয়ে কিছুটা ওপরে দেখা যায়।</p>
+                            <p><strong>পানিতে পুঁতে রাখা বাঁশের খুঁটি বাঁকা দেখার কারণ:</strong> পানিতে ডুবানো বাঁশের অংশ থেকে আসা আলোকরশ্মি পানি থেকে বাতাসে বের হওয়ার সময় প্রতিসরণের কারণে বেঁকে যায়। ফলে চোখের কাছে বাঁশের ডুবন্ত অংশটি সোজা না থেকে বাঁকা বা ভেঙে যাওয়া অবস্থায় প্রতীয়মান হয়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- সংকট কোণ বা ক্রান্তি কোণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সংকট কোণ বা ক্রান্তি কোণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>সংকট কোণ:</strong> আলোকরশ্মি যখন ঘন মাধ্যম থেকে হালকা মাধ্যমে প্রবেশ করে, তখন প্রতিসৃত রশ্মি অভিলম্ব থেকে দূরে সরে যায়। আপতন কোণের যে নির্দিষ্ট মানের জন্য প্রতিসরণ কোণের মান 90° হয় (অর্থাৎ প্রতিসৃত রশ্মি দুই মাধ্যমের বিভেদ তল ঘেঁষে চলে যায়), ঘন মাধ্যমের সেই আপতন কোণকে সংকট কোণ বা ক্রান্তি কোণ (θc) বলে।
+                        </div>
+
+                        <!-- Diagram: Critical Angle -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.৩: সংকট কোণ বা ক্রান্তি কোণ (∠i = θc হলে ∠r = 90°)</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="সংকট কোণের চিত্র">
+                                <rect x="15" y="10" width="730" height="78" fill="#f0fdf4"/>
+                                <rect x="15" y="88" width="730" height="78" fill="#fef3c7"/>
+                                <line x1="15" y1="88" x2="745" y2="88" stroke="#1c1917" stroke-width="2.5"/>
+                                <line x1="360" y1="18" x2="360" y2="158" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.5"/>
+                                <text x="35" y="34" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">হালকা মাধ্যম (বায়ু)</text>
+                                <text x="35" y="152" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ঘন মাধ্যম (যেমন: হীরা, θc ≈ 24°)</text>
+                                <!-- Incident ray at critical angle -->
+                                <line x1="275" y1="155" x2="360" y2="88" stroke="#d97706" stroke-width="3.5"/>
+                                <polygon points="318,116 328,113 323,123" fill="#d97706"/>
+                                <!-- Refracted ray along boundary -->
+                                <line x1="360" y1="88" x2="550" y2="88" stroke="#dc2626" stroke-width="4"/>
+                                <polygon points="545,83 558,88 545,93" fill="#dc2626"/>
+                                <text x="322" y="132" font-size="12" font-weight="bold" fill="#92400e">θc</text>
+                                <text x="372" y="74" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">প্রতিসরণ কোণ r = 90° (বিভেদ তল ঘেঁষে)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>হীরার সংকট কোণ 24° বলতে কী বোঝায়?</strong> এর অর্থ হলো, আলো যখন হীরা থেকে বায়ুতে প্রবেশ করে, তখন আপতন কোণ 24° হলে প্রতিসরণ কোণ 90° হবে। আপতন কোণ 24°-এর চেয়ে সামান্য বেশি হলেই আলো বায়ুতে না গিয়ে সম্পূর্ণরূপে হীরার ভেতরেই ফিরে আসবে (পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটবে)।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>পূর্ণ অভ্যন্তরীণ প্রতিফলন:</strong> আলোকরশ্মি ঘন মাধ্যম থেকে হালকা মাধ্যমে যাওয়ার সময় আপতন কোণের মান সংকট কোণের চেয়ে বড় হলে আলো আর দ্বিতীয় মাধ্যমে প্রতিসৃত না হয়ে সম্পূর্ণরূপে প্রথম মাধ্যমেই ফিরে আসে। এই ঘটনাকে আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন বলে। এতে আলোর তীব্রতা প্রায় অপরিবর্তিত থাকে।
+                        </div>
+
+                        <!-- Diagram: Total Internal Reflection -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.৪: আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন (∠i &gt; θc)</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="পূর্ণ অভ্যন্তরীণ প্রতিফলনের চিত্র">
+                                <rect x="15" y="10" width="730" height="72" fill="#f0fdf4"/>
+                                <rect x="15" y="82" width="730" height="84" fill="#fef3c7"/>
+                                <line x1="15" y1="82" x2="745" y2="82" stroke="#1c1917" stroke-width="2.5"/>
+                                <line x1="380" y1="22" x2="380" y2="158" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.5"/>
+                                <text x="35" y="34" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">হালকা মাধ্যম (আলো প্রবেশ করে না)</text>
+                                <text x="35" y="152" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ঘন মাধ্যম (∠i &gt; θc)</text>
+                                <!-- Incident Ray -->
+                                <line x1="255" y1="155" x2="380" y2="82" stroke="#7f1d1d" stroke-width="3.5"/>
+                                <polygon points="315,114 326,113 320,123" fill="#7f1d1d"/>
+                                <!-- Internally Reflected Ray -->
+                                <line x1="380" y1="82" x2="505" y2="155" stroke="#dc2626" stroke-width="3.5"/>
+                                <polygon points="445,125 453,125 448,116" fill="#dc2626"/>
+                                <text x="335" y="128" font-size="12" font-weight="bold" fill="#7f1d1d">i &gt; θc</text>
+                                <text x="402" y="128" font-size="12" font-weight="bold" fill="#dc2626">r = i</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>পূর্ণ অভ্যন্তরীণ প্রতিফলনের শর্ত ২টি:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>১. আলোকরশ্মিকে অবশ্যই ঘন মাধ্যম থেকে হালকা মাধ্যমে যেতে হবে।</li>
+                                <li>২. আপতন কোণের মান অবশ্যই ওই মাধ্যমজোড়ের সংকট কোণের চেয়ে বড় (greater than সংকট কোণ) হতে হবে।</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>হীরা উজ্জ্বল দেখানোর কারণ:</strong> হীরার প্রতিসরাঙ্ক অনেক বেশি (প্রায় 2.42) হওয়ায় এর সংকট কোণ খুব কম (প্রায় 24°) হয়। হীরার ভেতরে আলো প্রবেশ করার পর এর বিশেষভাবে কাটা তলগুলোতে বারবার আপতিত হয় এবং প্রায় প্রতিবারই সংকট কোণের চেয়ে বড় কোণে পড়ে পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটায়। এভাবে আলো ভেতরে আটকে থেকে বিভিন্ন কোণে বের হওয়ায় হীরা অত্যন্ত উজ্জ্বল ও ঝকঝকে দেখায়।</p>
+                            <p><strong>মরিচিকা সৃষ্টির কারণ:</strong> মরুভূমি বা প্রচণ্ড গরমে পিচঢালা রাস্তার কাছাকাছি বাতাসের স্তর নিচে বেশি গরম ও হালকা এবং ওপরে তুলনামূলক ঠান্ডা ও ঘন থাকে। ওপরের ঘন স্তর থেকে নিচের হালকা স্তরের দিকে আলো নামার সময় ক্রমাগত প্রতিসৃত হতে হতে একপর্যায়ে সংকট কোণের চেয়ে বড় কোণে আপতিত হয়ে পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটায়। ফলে দর্শকের চোখে দূরবর্তী গাছ বা আকাশের উল্টো প্রতিবিম্ব পানির মতো চকচকে রূপে ধরা দেয়, যাকেই মরিচিকা বলে।</p>
+                            <p><strong>প্রখর রোদে পিচের রাস্তা জলসিক্ত মনে হওয়ার কারণ:</strong> প্রখর রোদে পিচের রাস্তা অতিরিক্ত গরম হয়ে যাওয়ায় রাস্তার ঠিক ওপরের বাতাসের স্তর অনেক বেশি উত্তপ্ত ও হালকা হয়ে যায়, जबकि তার ওপরের স্তর তুলনামূলকভাবে ঠান্ডা ও ঘন থাকে। আকাশ বা দূরের বস্তু থেকে আসা আলোকরশ্মি ঘন বাতাস থেকে হালকা বাতাসের স্তরে প্রবেশ করতে করতে একপর্যায়ে সংকট কোণের চেয়ে বড় কোণে আপতিত হয়ে পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটায়। ফলে চোখে আসা আলো বা চকচকে প্রতিবিম্ব দেখে রাস্তাটিকে পানিতে ভেজা বা জলসিক্ত মনে হয় (যা মরিচিকারই একটি রূপ)।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- বর্ণালী -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বর্ণালী</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2 mb-4">
+                        <p>বর্ণালী (Spectrum) হলো কোনো যৌগিক বা মিশ্র আলোকরশ্মি (যেমন—সূর্যের সাদা আলো) কোনো প্রতিসারক মাধ্যম যেমন প্রিজমের ভেতর দিয়ে যাওয়ার পর বিভিন্ন তরঙ্গদৈর্ঘ্যের যে ধারাবাহিক রঙিন পটি বা বিন্যাস তৈরি করে, তাকে বোঝায়। দৃশ্যমান আলোর ক্ষেত্রে এই বর্ণালিতে এক প্রান্তে লাল এবং অন্য প্রান্তে বেগুনি রং থাকে।</p>
+                        <p>VIBGYOR হলো দৃশ্যমান বর্ণালির সাতটি প্রধান রঙের ইংরেজি নামের আদ্যক্ষরের সংক্ষিপ্ত রূপ—Violet (বেগুনি), Indigo (নীলাভ বা ইন্ডিগো), Blue (নীল), Green (সবুজ), Yellow (হলুদ), Orange (কমলা) এবং Red (লাল)। বাংলায় একে আমরা সাধারণত বেনীআসহকলা (বেগুনি, নীল, আসমানি, সবুজ, হলুদ, কমলা, লাল) হিসেবে চিনি।</p>
+                        <p>সাদা আলোকে বিশ্লেষণ করলে মূলত এই সাতটি প্রধান রঙের ধারাবাহিক বিন্যাস পাওয়া যায়, কারণ সাদা আলো আসলে বিভিন্ন তরঙ্গদৈর্ঘ্যের আলোকরশ্মির সমষ্টি। প্রতিটি রঙের নিজস্ব তরঙ্গদৈর্ঘ্য ও কম্পাঙ্ক রয়েছে; এদের মধ্যে লাল আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি ও কম্পাঙ্ক কম, আর বেগুনি আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে কম ও কম্পাঙ্ক বেশি।</p>
+                        <p>সাদা আলো প্রিজমে প্রবেশ করলে মাধ্যমের প্রতিসরাঙ্ক ভিন্ন ভিন্ন তরঙ্গদৈর্ঘ্যের জন্য সামান্য আলাদা হওয়ায় আলোর বেগও ভিন্ন মাত্রায় কমে। ফলে প্রতিটি রঙ আলাদা কোণে বেঁকে যায়—বেগুনি সবচেয়ে বেশি ও লাল সবচেয়ে কম বেঁকে প্রিজম থেকে বের হয় এবং পর্দায় সাজানো রঙিন পটি বা বর্ণালী সৃষ্টি করে।</p>
+                    </div>
+
+                    <!-- Diagram: Spectrum (VIBGYOR) -->
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.৫: দৃশ্যমান আলোর বর্ণালী (VIBGYOR / বেনীআসহকলা)</div>
+                        <svg viewBox="0 0 760 135" class="w-full h-auto" role="img" aria-label="বর্ণালীর সাতটি রঙের বিন্যাস">
+                            <rect x="20" y="25" width="102" height="48" fill="#7c3aed"/>
+                            <rect x="122" y="25" width="102" height="48" fill="#4338ca"/>
+                            <rect x="224" y="25" width="102" height="48" fill="#0284c7"/>
+                            <rect x="326" y="25" width="102" height="48" fill="#16a34a"/>
+                            <rect x="428" y="25" width="102" height="48" fill="#eab308"/>
+                            <rect x="530" y="25" width="102" height="48" fill="#ea580c"/>
+                            <rect x="632" y="25" width="108" height="48" fill="#dc2626"/>
+                            <text x="48" y="54" font-size="12" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">বেগুনি</text>
+                            <text x="155" y="54" font-size="12" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">নীল</text>
+                            <text x="246" y="54" font-size="12" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">আসমানি</text>
+                            <text x="358" y="54" font-size="12" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">সবুজ</text>
+                            <text x="460" y="54" font-size="12" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">হলুদ</text>
+                            <text x="560" y="54" font-size="12" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">কমলা</text>
+                            <text x="672" y="54" font-size="12" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">লাল</text>
+
+                            <text x="22" y="98" font-size="12" font-weight="bold" fill="#7c3aed" font-family="Noto Serif Bengali, serif">← ক্ষুদ্র তরঙ্গদৈর্ঘ্য (~৩৮০ nm), বেশি বিচ্যুতি</text>
+                            <text x="470" y="98" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">দীর্ঘ তরঙ্গদৈর্ঘ্য (~৭৫০ nm), কম বিচ্যুতি →</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- আলোর বিচ্ছুরণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোর বিচ্ছুরণ</h3>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2 mb-4">
+                        <p>আলোর বিচ্ছুরণ (Dispersion) হলো যৌগিক বা সাদা আলোর কোনো স্বচ্ছ মাধ্যমের ভেতর দিয়ে যাওয়ার সময় বিভিন্ন বর্ণের আলোর ভিন্ন ভিন্ন প্রতিসরণের কারণে নিজ নিজ মৌলিক রঙে বিভক্ত হওয়ার ঘটনা। স্যার আইজ্যাক নিউটন ১৬৬৬ সালে প্রথম এই পরীক্ষা করেন।</p>
+                        <p>নিউটন একটি অন্ধকার ঘরের জানালার সরু ছিদ্র দিয়ে সূর্যের একচিলতে আলো একটি কাচের প্রিজমের ওপর ফেলেন এবং দেখেন বিপরীত দেয়ালে সাতটি রঙের বর্ণালী তৈরি হয়েছে। এরপর তিনি উল্টোভাবে আরেকটি প্রিজম বসিয়ে সেই রঙিন রশ্মিগুলো মিলিয়ে আবার সাদা আলো ফিরিয়ে এনে প্রমাণ করেন যে প্রিজম নতুন কোনো রঙ তৈরি করে না, বরং সাদা আলোর ভেতরে লুকিয়ে থাকা রঙগুলোকে আলাদা করে।</p>
+                        <p>রংধনু হলো আকাশে সৃষ্ট একটি প্রাকৃতিক আলোক-বর্ণালী, যা সাধারণত বৃষ্টির পর বা বাতাসে ভাসমান অসংখ্য ক্ষুদ্র জলকণার ওপর সূর্যের আলো পড়লে দেখা যায়। সূর্যের আলো বৃষ্টির ফোঁটার ভেতরে প্রবেশ করার সময় প্রতিসৃত ও বিচ্ছুরিত হয়, ফোঁটার ভেতরের পৃষ্ঠে অভ্যন্তরীণ প্রতিফলন ঘটে এবং বের হওয়ার সময় আবার প্রতিসৃত হয়ে আমাদের চোখে রঙিন ধনুকাকৃতি বর্ণালী রূপে ধরা দেয়।</p>
+                    </div>
+
+                    <!-- Diagram: Dispersion through Prism -->
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.৬: প্রিজমের মধ্য দিয়ে সাদা আলোর বিচ্ছুরণ</div>
+                        <svg viewBox="0 0 760 185" class="w-full h-auto" role="img" aria-label="প্রিজমের মাধ্যমে সাদা আলোর বিচ্ছুরণের চিত্র">
+                            <!-- Incoming White Light -->
+                            <line x1="40" y1="105" x2="235" y2="105" stroke="#d97706" stroke-width="6" stroke-linecap="round"/>
+                            <polygon points="232,98 248,105 232,112" fill="#d97706"/>
+                            <text x="50" y="86" font-size="13" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">সাদা আলোকরশ্মি</text>
+
+                            <!-- Prism -->
+                            <polygon points="240,162 340,28 440,162" fill="#dcfce7" stroke="#0f4c3a" stroke-width="3"/>
+                            <text x="315" y="178" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">কাচের প্রিজম</text>
+
+                            <!-- Internal dispersion & outgoing 7 rays -->
+                            <line x1="286" y1="105" x2="395" y2="75" stroke="#dc2626" stroke-width="2.5"/>
+                            <line x1="286" y1="105" x2="420" y2="128" stroke="#7c3aed" stroke-width="2.5"/>
+
+                            <line x1="395" y1="75" x2="625" y2="32" stroke="#dc2626" stroke-width="3.5"/>
+                            <line x1="399" y1="84" x2="625" y2="52" stroke="#ea580c" stroke-width="3"/>
+                            <line x1="403" y1="93" x2="625" y2="72" stroke="#eab308" stroke-width="3"/>
+                            <line x1="407" y1="102" x2="625" y2="92" stroke="#16a34a" stroke-width="3"/>
+                            <line x1="411" y1="111" x2="625" y2="112" stroke="#0284c7" stroke-width="3"/>
+                            <line x1="415" y1="120" x2="625" y2="132" stroke="#4338ca" stroke-width="3"/>
+                            <line x1="420" y1="128" x2="625" y2="152" stroke="#7c3aed" stroke-width="3.5"/>
+
+                            <!-- Screen -->
+                            <rect x="632" y="24" width="16" height="138" rx="3" fill="#1c1917"/>
+                            <text x="656" y="42" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">লাল (কম বেঁকে যায়)</text>
+                            <text x="656" y="152" font-size="12" font-weight="bold" fill="#7c3aed" font-family="Noto Serif Bengali, serif">বেগুনি (বেশি বেঁকে যায়)</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- প্রকৃতি ও দৈনন্দিন জীবনে আলোর নানা রহস্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রকৃতি ও দৈনন্দিন জীবনে আলোর নানা রহস্য</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>আকাশ নীল কেন?</strong> সূর্যের আলোয় থাকা বিভিন্ন রঙের মধ্যে নীল আলোর তরঙ্গদৈর্ঘ্য তুলনামূলকভাবে কম হওয়ায় এটি বায়ুমণ্ডলের গ্যাসীয় অণু ও ক্ষুদ্র কণার দ্বারা সবচেয়ে বেশি বিক্ষিপ্ত বা ছড়িয়ে পড়ে। চারদিকে ছড়িয়ে পড়া এই বিক্ষিপ্ত নীল আলোই আমাদের চোখে এসে আকাশকে নীল দেখায়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>মেঘ সাদা কেন?</strong> মেঘের ভেতরে থাকা জলকণা ও বরফকণার আকার আলোর তরঙ্গদৈর্ঘ্যের তুলনামূলকভাবে অনেক বড় হওয়ায় সব রঙের আলো প্রায় সমানভাবে বিক্ষিপ্ত হয়। সব রঙ মিলে একসাথে আমাদের চোখে পৌঁছালে মেঘকে সাদা দেখায়।
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>সূর্যোদয় ও সূর্যাস্তের সময় সূর্য লাল রং দেখায় কেন?</strong> সকাল ও সন্ধ্যায় সূর্য দিগন্তের কাছে থাকায় সূর্যের আলোকে বায়ুমণ্ডলের অনেক দীর্ঘ ও ঘন স্তর পাড়ি দিয়ে আসতে হয়। এই দীর্ঘ পথে ছোট তরঙ্গদৈর্ঘ্যের নীল ও বেগুনি আলো বেশিরভাগই ছড়িয়ে পড়ে, আর দীর্ঘ তরঙ্গদৈর্ঘ্যের লাল ও কমলা আলো আমাদের চোখে পৌঁছায় বলে সূর্যকে লালচে দেখায়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>মহাসড়কে বিপদ সংকেতে লাল রং ব্যবহার করা হয় কেন?</strong> দৃশ্যমান বর্ণালিতে লাল আলোর তরঙ্গদৈর্ঘ্য সবচেয়ে বেশি হওয়ায় কুয়াশা, ধোঁয়া বা ধূলিকণায় এর বিক্ষেপণ সবচেয়ে কম হয়। ফলে লাল সংকেত অনেক দূর থেকেও স্পষ্টভাবে চোখে পড়ে এবং চালকদের দ্রুত সতর্ক করতে পারে।
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>দিনের বেলায় চাঁদকে সাদা কিন্তু সূর্যাস্তের পর হলদে দেখায় কেন?</strong> চাঁদ মূলত সূর্যের আলো প্রতিফলিত করে, এবং সূর্যাস্তের পর চাঁদ তুলনামূলক নিচে বা দিগন্তের কাছাকাছি থাকলে এর আলোকে বায়ুমণ্ডলের ঘন স্তর পেরোতে হয়, যাতে নীল আলো ছড়িয়ে গিয়ে হলদে আভা প্রকট হতে পারে। অন্যদিকে দিনের আকাশের হালকা নীল বিক্ষিপ্ত আলো ও উজ্জ্বলতার পার্থক্যের কারণে চাঁদের প্রতিফলিত আলো অনেক সময় সাদা বা ম্লান সাদা হিসেবে চোখে ধরা দেয়।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>উড়ন্ত পাখির ছায়া মাটিতে পড়ে না কেন?</strong> উড়ন্ত পাখি মাটি থেকে অনেক ওপরে থাকায় পাখির আকার তুলনামূলকভাবে ছোট হয় এবং সূর্য একটি বিস্তৃত আলোক উৎস হিসেবে কাজ করে। ফলে পাখির চারপাশ থেকে আসা আলোকরশ্মি পাখির ছায়াকে (প্রচ্ছায়া বা Umbra) অনেকটা ঢেকে ফেলে বা মিলিয়ে দেয়, আর বাতাসে আলোর বিক্ষেপণ ও দূরত্বের কারণে মাটিতে কোনো স্পষ্ট ছায়া দেখা যায় না।
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>সমুদ্রের ফেনা কেন সাদা হয়?</strong> সমুদ্রের ফেনার ভেতরে অসংখ্য ক্ষুদ্র বায়বীয় বুদবুদ ও পানির পাতলা আবরণ থাকে, যাদের আকার দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্যের চেয়ে বড়। ফেনার ওপর সূর্যের আলো পড়লে অসংখ্য তল থেকে সব রঙের আলো সমানভাবে প্রতিফলিত ও বিক্ষিপ্ত হয়ে আমাদের চোখে ফিরে আসে, ফলে সব রঙ মিলে ফেনাকে সাদা দেখায়।
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: দ্বিতীয় অধ্যায়: আলোর মৌলিক ধারণা</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: দর্পণ, লেন্স, বিম্ব →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: দর্পণ, লেন্স, বিম্ব ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আলো</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: দর্পণ, লেন্স, বিম্ব</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- দর্পণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দর্পণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>দর্পণ:</strong> যে মসৃণ তলে আলোর নিয়মিত প্রতিফলন ঘটে, তাকে দর্পণ বলে। সাধারণ কাচের এক পৃষ্ঠে বিশেষ ধাতব প্রলেপ দিয়ে দর্পণ তৈরি করা হয়।
+                        </div>
+
+                        <!-- Diagram: Plane, Concave & Convex Mirrors -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.১: সমতল, অবতল ও উত্তল দর্পণের গঠন</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="সমতল, অবতল ও উত্তল দর্পণের চিত্র">
+                                <!-- Plane Mirror -->
+                                <rect x="15" y="10" width="230" height="135" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="75" y="32" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">সমতল দর্পণ</text>
+                                <line x1="125" y1="45" x2="125" y2="125" stroke="#0f4c3a" stroke-width="4"/>
+                                <line x1="125" y1="50" x2="136" y2="58" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="125" y1="68" x2="136" y2="76" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="125" y1="86" x2="136" y2="94" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="125" y1="104" x2="136" y2="112" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <text x="58" y="88" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">প্রতিফলক পৃষ্ঠ</text>
+
+                                <!-- Concave Mirror -->
+                                <rect x="265" y="10" width="230" height="135" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                                <text x="325" y="32" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">অবতল দর্পণ</text>
+                                <path d="M 385 44 Q 415 85 385 126" fill="none" stroke="#0f4c3a" stroke-width="4"/>
+                                <line x1="398" y1="55" x2="409" y2="62" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="402" y1="75" x2="413" y2="82" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="400" y1="95" x2="411" y2="102" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <text x="295" y="88" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">ভেতরের তল প্রতিফলক</text>
+
+                                <!-- Convex Mirror -->
+                                <rect x="515" y="10" width="230" height="135" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="1.2"/>
+                                <text x="580" y="32" font-size="13" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">উত্তল দর্পণ</text>
+                                <path d="M 625 44 Q 595 85 625 126" fill="none" stroke="#0f4c3a" stroke-width="4"/>
+                                <line x1="618" y1="55" x2="629" y2="62" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="612" y1="78" x2="623" y2="85" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <line x1="616" y1="102" x2="627" y2="109" stroke="#7f1d1d" stroke-width="1.5"/>
+                                <text x="635" y="88" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">বাইরের তল প্রতিফলক</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>দর্পণের প্রকারভেদ:</strong></div>
+                            <div><strong>সমতল দর্পণ:</strong> যার প্রতিফলক পৃষ্ঠ সম্পূর্ণ সমতল।</div>
+                            <div><strong>গোলীয় দর্পণ:</strong> যার প্রতিফলক পৃষ্ঠ কোনো ফাঁপা গোলকের অংশবিশেষ। এটি আবার ২ প্রকার:</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>অবতল দর্পণ:</strong> যার ভেতরের বা বাঁকানো গর্তের দিকের পৃষ্ঠ প্রতিফলক হিসেবে কাজ করে।</li>
+                                <li><strong>উত্তল দর্পণ:</strong> যার বাইরের বা উঁচু দিকের পৃষ্ঠ প্রতিফলক হিসেবে কাজ করে।</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>সিলভারিং কী?</strong> কাচের এক পৃষ্ঠে রুপা (Silver), অ্যালুমিনিয়াম বা পারদের মতো উজ্জ্বল ধাতুর পাতলা প্রলেপ লাগানো এবং তার ওপর সুরক্ষার জন্য রঙ বা বার্নিশের স্তর দেওয়ার প্রক্রিয়াকে সিলভারিং বলে। এর ফলে কাচ আলো ভেদ না করে প্রায় পুরো আলোই প্রতিফলিত করতে পারে।</p>
+                            <p><strong>নিরাপদ ড্রাইভিংয়ে আয়না ও দর্পণের ব্যবহার:</strong> গাড়ির ভেতরের রিয়ার-ভিউ মিররে সাধারণত সমতল দর্পণ এবং পাশের সাইড মিররে উত্তল দর্পণ ব্যবহার করা হয়। উত্তল দর্পণ বাইরের বস্তুর ছোট কিন্তু সোজা প্রতিবিম্ব তৈরি করে এবং বিস্তৃত অঞ্চল (Wide field of view) দেখাতে পারে, ফলে চালক পেছন ও পাশের যানবাহন সহজে দেখতে পান। এতে লেন পরিবর্তন বা পেছনে তাকানোর সময় অন্ধবিন্দু (Blind spot) কমে এবং নিরাপদ ড্রাইভিং সহজ হয়।</p>
+                            <p><strong>পাহাড়ি রাস্তায় অদৃশ্য বাঁকে দর্পণ ব্যবহারের কারণ:</strong> পাহাড়ি রাস্তায় তীক্ষ্ণ ও অদৃশ্য বাঁকের অপর প্রান্ত থেকে আসা গাড়ি সরাসরি দেখা যায় না। বাঁকের মুখে বড় উত্তল দর্পণ বসালে বিপরীত দিকের গাড়ির প্রতিবিম্ব দর্পণে দেখা যায়, ফলে চালকেরা আগে থেকেই সতর্ক হয়ে গতি নিয়ন্ত্রণ করতে পারেন এবং মুখোমুখি সংঘর্ষ এড়ানো যায়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- লেন্স -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">লেন্স</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>লেন্স:</strong> দুটি গোলীয় পৃষ্ঠ অথবা একটি গোলীয় ও একটি সমতল পৃষ্ঠ দ্বারা সীমাবদ্ধ কোনো স্বচ্ছ প্রতিসারক মাধ্যমকে লেন্স বলে। এটি আলোকরশ্মির প্রতিসরণের মাধ্যমে প্রতিবিম্ব গঠন করে। লেন্স প্রধানত ২ প্রকার: উত্তল লেন্স এবং অবতল লেন্স।
+                        </div>
+
+                        <!-- Diagram: All Types of Convex and Concave Lenses -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.২: সকল প্রকার লেন্সের গঠন (উত্তল ও অবতল লেন্সের শ্রেণিবিভাগ)</div>
+                            <svg viewBox="0 0 760 190" class="w-full h-auto" role="img" aria-label="উভোত্তল, সমতলোত্তল, অবতলোত্তল, উভাবতল, সমতলাবতল ও উত্তলাবতল লেন্সের চিত্র">
+                                <!-- Convex Group -->
+                                <rect x="12" y="10" width="360" height="170" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="95" y="30" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">উত্তল লেন্স (মাঝখান মোটা)</text>
+                                <!-- 1. Biconvex -->
+                                <path d="M 65 48 Q 88 98 65 148 Q 42 98 65 48 Z" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="42" y="168" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">উভোত্তল</text>
+                                <!-- 2. Plano-convex -->
+                                <path d="M 175 48 L 175 148 Q 202 98 175 48 Z" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="155" y="168" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">সমতলোত্তল</text>
+                                <!-- 3. Concavo-convex -->
+                                <path d="M 290 48 Q 320 98 290 148 Q 304 98 290 48 Z" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="272" y="168" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">অবতলোত্তল</text>
+
+                                <!-- Concave Group -->
+                                <rect x="388" y="10" width="360" height="170" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                                <text x="475" y="30" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">অবতল লেন্স (মাঝখান সরু)</text>
+                                <!-- 4. Biconcave -->
+                                <path d="M 432 48 Q 446 98 432 148 L 462 148 Q 448 98 462 48 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+                                <text x="425" y="168" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">উভাবতল</text>
+                                <!-- 5. Plano-concave -->
+                                <path d="M 555 48 L 580 48 Q 564 98 580 148 L 555 148 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+                                <text x="538" y="168" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">সমতলাবতল</text>
+                                <!-- 6. Convexo-concave -->
+                                <path d="M 672 48 Q 698 98 672 148 L 694 148 Q 710 98 694 48 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+                                <text x="660" y="168" font-size="11" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">উত্তলাবতল</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>উত্তল লেন্স (Convex Lens):</strong> যে লেন্সের মাঝের অংশ মোটা এবং দুই প্রান্ত বা কিনারা সরু, তাকে উত্তল লেন্স বলে।</div>
+                            <div><strong>বৈশিষ্ট্য:</strong> মাঝখান পুরু ও কিনারা পাতলা; সমান্তরাল আলোকরশ্মিকে এক বিন্দুতে মিলিত করে; বাস্তব ও অবাস্তব উভয় ধরনের প্রতিবিম্ব তৈরি করতে পারে; সাধারণত ফোকাস দূরত্ব ধনাত্মক হয়।</div>
+                            <div><strong>কেন অভিসারী লেন্স বলা হয়?</strong> উত্তল লেন্সের ওপর প্রধান অক্ষের সমান্তরাল আলোকরশ্মি পড়লে প্রতিসরণের পর রশ্মিগুলো প্রধান অক্ষের একটি নির্দিষ্ট বিন্দুতে (ফোকাসে) অভিসৃত হয় বা এসে মিলিত হয়। এ কারণে উত্তল লেন্সকে অভিসারী লেন্স বলা হয়।</div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div><strong>অবতল লেন্স (Concave Lens):</strong> যে লেন্সের মাঝের অংশ সরু এবং দুই প্রান্ত বা কিনারা মোটা, তাকে অবতল লেন্স বলে।</div>
+                            <div><strong>বৈশিষ্ট্য:</strong> মাঝখান সরু ও কিনারা পুরু; সমান্তরাল আলোকরশ্মিকে ছড়িয়ে দেয়; কেবল অবাস্তব, সোজা ও খর্বিত প্রতিবিম্ব গঠন করে; সাধারণত ফোকাস দূরত্ব ঋণাত্মক হয়।</div>
+                            <div><strong>কেন অপসারী লেন্স বলা হয়?</strong> অবতল লেন্সের ওপর প্রধান অক্ষের সমান্তরাল আলোকরশ্মি পড়লে প্রতিসরণের পর রশ্মিগুলো ছড়িয়ে পড়ে এবং পেছনে বর্ধিত করলে প্রধান অক্ষের একটি নির্দিষ্ট বিন্দু থেকে অপসৃত হচ্ছে বলে মনে হয়। এ কারণে অবতল লেন্সকে অপসারী লেন্স বলা হয়।</div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>লেন্স চেনার উপায়:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>স্পর্শ করে পুরুত্ব দেখা:</strong> মাঝখান মোটা ও কিনারা সরু হলে উত্তল; মাঝখান সরু ও কিনারা মোটা হলে অবতল।</li>
+                                <li><strong>কাছের বস্তু বা লেখা দেখা:</strong> লেন্সের ভেতর দিয়ে কাছের লেখা বড় ও সোজা দেখালে উত্তল; ছোট ও সোজা দেখালে অবতল।</li>
+                                <li><strong>প্রতিবিম্বের প্রকৃতি দেখা:</strong> দূরে রাখা বস্তুর উল্টো বা বাস্তব প্রতিবিম্ব পর্দায় ফেলা গেলে উত্তল; পর্দায় না পড়লে ও সর্বদা ছোট অবাস্তব প্রতিবিম্ব দিলে অবতল।</li>
+                                <li><strong>লেন্স নড়ালে প্রতিবিম্বের নড়াচড়া:</strong> লেন্স সামান্য নড়ালে প্রতিবিম্ব বিপরীত দিকে সরলে উত্তল; একই দিকে সরলে অবতল।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>উত্তল লেন্সের ব্যবহার:</strong> ম্যাগনিফাইং গ্লাস বা আতশ কাচ; ক্যামেরা ও প্রজেক্টর; দূরবীন ও অণুবীক্ষণ যন্ত্র; দীর্ঘদৃষ্টি বা দূরদৃষ্টির চশমা; ফোকাসিং ও আলোক ঘনীকরণ যন্ত্র।</p>
+                            <p><strong>অবতল লেন্সের ব্যবহার:</strong> হ্রস্বদৃষ্টি বা ক্ষীণদৃষ্টির চশমা; টর্চলাইট ও সার্চলাইটের আলো ছড়ানো অংশ; দরজার পিফ-হোল বা নিরাপত্তা ভিউয়ার; দূরবীনের আই-পিস বা সহায়ক অংশ; লেজার ও আলোক বিম বিস্তৃতকরণ যন্ত্র।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div><strong>লেন্সের ক্ষমতা:</strong> কোনো আলোকরশ্মিকে উত্তল লেন্স কতটা অভিসৃত করবে বা অবতল লেন্স কতটা অপসারী করবে, তার পরিমাপই হলো লেন্সের ক্ষমতা (P)। এটি লেন্সের ফোকাস দূরত্বের (f, মিটারে প্রকাশিত) ব্যস্তানুপাতিক।</div>
+                            <div><strong>সূত্র:</strong> P = 1 / f (যেখানে f মিটার এককে থাকে)</div>
+                            <div><strong>একক:</strong> লেন্সের ক্ষমতার এসআই (SI) একক হলো ডায়োপ্টার (Dioptre), যাকে D দিয়ে প্রকাশ করা হয় (m⁻¹)।</div>
+                            <div><strong>ডায়োপ্টার বলতে কী বোঝায়?</strong> যে লেন্সের ফোকাস দূরত্ব 1 m, তার ক্ষমতাকে ১ ডায়োপ্টার (1 D) বলে।</div>
+                            <div><strong>+2D বা -2D বলতে কী বোঝায়?</strong> +2D: এটি একটি উত্তল লেন্স যার ফোকাস দূরত্ব f = 1/2 = 0.5 m (50 cm), এবং এটি আলোকরশ্মিকে অভিসৃত করে। -2D: এটি একটি অবতল লেন্স যার ফোকাস দূরত্ব f = -1/2 = -0.5 m (-50 cm), এবং এটি আলোকরশ্মিকে অপসারী করে।</div>
+                            <div><strong>ফোকাস দূরত্ব 2 m হলে ক্ষমতা কত?</strong> সূত্র অনুযায়ী, P = 1 / f। এখানে f = 2 m ধরলে ক্ষমতা হবে: P = 1 / 2 = +0.5 D (যদি লেন্সটি অবতল হয় এবং ফোকাস দূরত্ব -2 m হয়, তবে ক্ষমতা হবে -0.5 D।)</div>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div><strong>স্পর্শ না করে লেন্স শনাক্ত করার উপায়:</strong> হাত দিয়ে স্পর্শ না করে কেবল চোখে দেখে বা এর ভেতর দিয়ে বস্তু/প্রতিবিম্ব পর্যবেক্ষণ করে লেন্স শনাক্ত করা যায়:</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>প্রতিবিম্বের প্রকৃতি দেখে:</strong> লেন্সের ভেতর দিয়ে দূরের বস্তু বা দৃশ্যের প্রতিবিম্ব যদি উল্টো ও বাস্তব দেখা যায়, তবে সেটি উত্তল লেন্স; আর যদি সর্বদা সোজা ও ছোট দেখায়, তবে সেটি অবতল লেন্স।</li>
+                                <li><strong>কাছের লেখা বা ছবির আকার দেখে:</strong> লেন্সের ভেতর দিয়ে কাছের ছাপানো লেখা বা ছবির দিকে তাকালে লেখাটি বড় দেখালে সেটি উত্তল লেন্স এবং ছোট দেখালে সেটি অবতল লেন্স।</li>
+                                <li><strong>লেন্স সামান্য নড়ালে প্রতিবিম্বের সরণ দেখে:</strong> লেন্সটি একটু ডানে-বাঁয়ে বা ওপরে-নিচে সরালে প্রতিবিম্ব যদি লেন্সের বিপরীত দিকে সরে, তবে উত্তল লেন্স; আর একই দিকে সরলে অবতল লেন্স।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- প্রধান ফোকাস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রধান ফোকাস</h3>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify mb-4">
+                        <strong>প্রধান ফোকাস:</strong> কোনো লেন্স বা গোলীয় দর্পণের প্রধান অক্ষের সমান্তরাল আলোকরশ্মিগুচ্ছ প্রতিসৃত বা প্রতিফলিত হওয়ার পর প্রধান অক্ষের ওপর যে নির্দিষ্ট বিন্দুতে প্রকৃতপক্ষে মিলিত হয় (উত্তল লেন্স ও অবতল দর্পণের ক্ষেত্রে) অথবা যে বিন্দু থেকে অপসৃত হচ্ছে বলে মনে হয় (অবতল লেন্স ও উত্তল দর্পণের ক্ষেত্রে), সেই বিন্দুকে ওই লেন্স বা দর্পণের প্রধান ফোকাস (F) বলে। প্রধান ফোকাস থেকে আলোককেন্দ্র বা মেরুর দূরত্বকে ফোকাস দূরত্ব (f) বলে।
+                    </div>
+
+                    <!-- Diagram: Principal Focus & Focal Length -->
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.৩: প্রধান ফোকাস (F) ও ফোকাস দূরত্ব (f)</div>
+                        <svg viewBox="0 0 760 165" class="w-full h-auto" role="img" aria-label="উত্তল ও অবতল লেন্সের প্রধান ফোকাস চিত্র">
+                            <!-- Convex Focus -->
+                            <rect x="15" y="10" width="350" height="145" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                            <text x="30" y="30" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">উত্তল লেন্সের প্রধান ফোকাস (বাস্তব মিলন)</text>
+                            <line x1="25" y1="85" x2="355" y2="85" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.2"/>
+                            <path d="M 145 42 Q 168 85 145 128 Q 122 85 145 42 Z" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                            <line x1="35" y1="58" x2="145" y2="58" stroke="#d97706" stroke-width="2.5"/>
+                            <line x1="35" y1="112" x2="145" y2="112" stroke="#d97706" stroke-width="2.5"/>
+                            <line x1="145" y1="58" x2="275" y2="85" stroke="#d97706" stroke-width="2.5"/>
+                            <line x1="145" y1="112" x2="275" y2="85" stroke="#d97706" stroke-width="2.5"/>
+                            <circle cx="275" cy="85" r="4.5" fill="#dc2626"/>
+                            <text x="271" y="105" font-size="13" font-weight="bold" fill="#dc2626">F</text>
+                            <line x1="145" y1="138" x2="275" y2="138" stroke="#0f4c3a" stroke-width="1.5"/>
+                            <text x="195" y="150" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ফোকাস দূরত্ব (f)</text>
+
+                            <!-- Concave Focus -->
+                            <rect x="395" y="10" width="350" height="145" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                            <text x="410" y="30" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">অবতল লেন্সের প্রধান ফোকাস (অপসৃত বিন্দু)</text>
+                            <line x1="405" y1="85" x2="735" y2="85" stroke="#6b7280" stroke-dasharray="4,4" stroke-width="1.2"/>
+                            <path d="M 555 42 Q 568 85 555 128 L 579 128 Q 566 85 579 42 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+                            <line x1="415" y1="58" x2="562" y2="58" stroke="#0f4c3a" stroke-width="2.5"/>
+                            <line x1="415" y1="112" x2="562" y2="112" stroke="#0f4c3a" stroke-width="2.5"/>
+                            <line x1="572" y1="58" x2="725" y2="34" stroke="#0f4c3a" stroke-width="2.5"/>
+                            <line x1="572" y1="112" x2="725" y2="136" stroke="#0f4c3a" stroke-width="2.5"/>
+                            <line x1="572" y1="58" x2="465" y2="85" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="2"/>
+                            <line x1="572" y1="112" x2="465" y2="85" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="2"/>
+                            <circle cx="465" cy="85" r="4.5" fill="#dc2626"/>
+                            <text x="460" y="105" font-size="13" font-weight="bold" fill="#dc2626">F</text>
+                            <line x1="465" y1="138" x2="567" y2="138" stroke="#92400e" stroke-width="1.5"/>
+                            <text x="492" y="150" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ফোকাস দূরত্ব (f)</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- বিম্ব বা প্রতিবিম্ব (Removed "ও এর প্রকারভেদ") -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বিম্ব বা প্রতিবিম্ব</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>বিম্ব বা প্রতিবিম্ব:</strong> কোনো আলোক উৎস থেকে আসা আলোকরশ্মি দর্পণ বা লেন্সে প্রতিফলিত বা প্রতিসৃত হয়ে দ্বিতীয় কোনো বিন্দুতে প্রকৃতপক্ষে মিলিত হলে অথবা দ্বিতীয় কোনো বিন্দু থেকে অপসৃত হচ্ছে বলে মনে হলে, ওই বিন্দুতে মূল বস্তুর যে আলোকচিত্র তৈরি হয়, তাকে বিম্ব বা প্রতিবিম্ব বলে। প্রতিবিম্ব প্রধানত ২ প্রকার: বাস্তব বিম্ব এবং অবাস্তব বিম্ব।
+                        </div>
+
+                        <!-- Diagram: Real Image vs Virtual Image -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.৪: বাস্তব বিম্ব (উল্টো ও পর্দায় গ্রহণযোগ্য) এবং অবাস্তব বিম্ব (সোজা)</div>
+                            <svg viewBox="0 0 760 185" class="w-full h-auto" role="img" aria-label="বাস্তব বিম্ব ও অবাস্তব বিম্ব গঠনের চিত্র">
+                                <!-- Left: Real Image -->
+                                <rect x="15" y="10" width="350" height="165" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="30" y="30" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বাস্তব বিম্ব (উত্তল লেন্সে প্রকৃত মিলন)</text>
+                                <line x1="25" y1="95" x2="355" y2="95" stroke="#6b7280" stroke-width="1.2"/>
+                                <path d="M 185 45 Q 204 95 185 145 Q 166 95 185 45 Z" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <!-- Object arrow -->
+                                <line x1="65" y1="95" x2="65" y2="62" stroke="#0f4c3a" stroke-width="3"/>
+                                <polygon points="61,65 65,56 69,65" fill="#0f4c3a"/>
+                                <text x="52" y="110" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বস্তু</text>
+                                <!-- Rays -->
+                                <line x1="65" y1="62" x2="185" y2="62" stroke="#d97706" stroke-width="2"/>
+                                <line x1="185" y1="62" x2="310" y2="128" stroke="#d97706" stroke-width="2"/>
+                                <line x1="65" y1="62" x2="310" y2="128" stroke="#d97706" stroke-width="2"/>
+                                <!-- Inverted Real Image -->
+                                <line x1="310" y1="95" x2="310" y2="128" stroke="#dc2626" stroke-width="3"/>
+                                <polygon points="306,125 310,134 314,125" fill="#dc2626"/>
+                                <text x="275" y="152" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">বাস্তব বিম্ব (উল্টো)</text>
+
+                                <!-- Right: Virtual Image -->
+                                <rect x="395" y="10" width="350" height="165" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+                                <text x="410" y="30" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">অবাস্তব বিম্ব (সমতল দর্পণে পেছনে বর্ধিত)</text>
+                                <line x1="570" y1="42" x2="570" y2="148" stroke="#1c1917" stroke-width="3.5"/>
+                                <!-- Object -->
+                                <line x1="485" y1="125" x2="485" y2="75" stroke="#0f4c3a" stroke-width="3"/>
+                                <polygon points="481,78 485,69 489,78" fill="#0f4c3a"/>
+                                <text x="472" y="142" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বস্তু</text>
+                                <!-- Rays -->
+                                <line x1="485" y1="75" x2="570" y2="75" stroke="#d97706" stroke-width="2"/>
+                                <line x1="485" y1="75" x2="570" y2="105" stroke="#d97706" stroke-width="2"/>
+                                <line x1="570" y1="105" x2="495" y2="132" stroke="#d97706" stroke-width="2"/>
+                                <!-- Dashed backward extensions -->
+                                <line x1="570" y1="75" x2="655" y2="75" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1.8"/>
+                                <line x1="570" y1="105" x2="655" y2="75" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="1.8"/>
+                                <!-- Erect Virtual Image -->
+                                <line x1="655" y1="125" x2="655" y2="75" stroke="#dc2626" stroke-dasharray="4,2" stroke-width="3"/>
+                                <polygon points="651,78 655,69 659,78" fill="#dc2626"/>
+                                <text x="615" y="142" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">অবাস্তব বিম্ব (সোজা)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div><strong>বাস্তব বিম্ব ও অবাস্তব বিম্বের সংজ্ঞা:</strong></div>
+                            <p><strong>বাস্তব বিম্ব:</strong> কোনো বিন্দু থেকে নিঃসৃত আলোকরশ্মিগুচ্ছ দর্পণ বা লেন্সে প্রতিফলিত বা প্রতিসৃত হওয়ার পর যদি অন্য কোনো বিন্দুতে প্রকৃতপক্ষে মিলিত হয়, তবে ওই মিলনবিন্দুতে যে প্রতিবিম্ব গঠিত হয়, তাকে বাস্তব বিম্ব বলে। এটি পর্দায় ফেলা যায় এবং সাধারণত উল্টো হয়।</p>
+                            <p><strong>অবাস্তব বিম্ব:</strong> কোনো বিন্দু থেকে নিঃসৃত আলোকরশ্মিগুচ্ছ দর্পণ বা লেন্সে প্রতিফলিত বা প্রতিসৃত হওয়ার পর যদি প্রকৃতপক্ষে মিলিত না হয়ে পেছনের দিকে বর্ধিত করলে কোনো বিন্দু থেকে অপসৃত হচ্ছে বলে মনে হয়, তবে তাকে অবাস্তব বিম্ব বলে। এটি পর্দায় ফেলা যায় না এবং সাধারণত সোজা হয়।</p>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div><strong>বাস্তব বিম্ব ও অবাস্তব বিম্বের পার্থক্য:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>রশ্মির মিলন:</strong> বাস্তব বিম্বে আলোকরশ্মি বাস্তবে মিলিত হয়; অবাস্তব বিম্বে বাস্তবে মিলিত না হয়ে পেছনে বর্ধিত করলে মিলিত হতে দেখা যায়।</li>
+                                <li><strong>পর্দায় গ্রহণযোগ্যতা:</strong> বাস্তব বিম্ব পর্দায় ধরা যায়; অবাস্তব বিম্ব পর্দায় ধরা যায় না।</li>
+                                <li><strong>অবস্থান ও প্রকৃতি:</strong> বাস্তব বিম্ব সাধারণত উল্টো হয় (দর্পণে দর্পণের সামনে এবং লেন্সে বস্তুর বিপরীত পাশে গঠিত হয়); অবাস্তব বিম্ব সাধারণত সোজা হয়।</li>
+                                <li><strong>গঠনের মাধ্যম:</strong> উত্তল লেন্স ও অবতল দর্পণ বাস্তব ও অবাস্তব উভয় বিম্ব তৈরি করতে পারে, কিন্তু সমতল দর্পণ ও অবতল লেন্স কেবল অবাস্তব বিম্ব গঠন করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- চোখের গঠন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চোখের গঠন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>চোখের অভ্যন্তরীণ গঠন ও কাজের প্রক্রিয়া:</strong> চোখের বাইরের স্বচ্ছ অংশ কর্নিয়া দিয়ে আলো প্রবেশ করে এবং আইরিস নিয়ন্ত্রিত তারারন্ধ্র (Pupil) আলোর পরিমাণ ঠিক রাখে। এরপর আলোকরশ্মি চোখের স্ফেটিক লেন্সের মধ্য দিয়ে প্রতিসৃত হয়ে পেছনের রেটিনায় (Retina) উল্টো ও বাস্তব প্রতিবিম্ব তৈরি করে। সিলিয়ারি পেশি লেন্সের পুরুত্ব বদলে কাছের ও দূরের বস্তুর স্পষ্ট ফোকাস নিশ্চিত করে। রেটিনার আলোকসংবেদী কোষ (রড ও কোন) এই আলোক সংকেতকে স্নায়বিক সংকেতে রূপান্তরিত করে অপটিক স্নায়ুর মাধ্যমে মস্তিষ্কে পাঠায়। মস্তিষ্ক সেই সংকেত বিশ্লেষণ করে বস্তুটিকে সোজা ও অর্থবহ রূপে দেখতে সাহায্য করে।
+                        </div>
+
+                        <!-- Diagram: Human Eye Structure -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.৫: মানবচক্ষুর অভ্যন্তরীণ গঠন</div>
+                            <svg viewBox="0 0 760 210" class="w-full h-auto" role="img" aria-label="মানবচক্ষুর কর্নিয়া, আইরিস, লেন্স, রেটিনা ও অপটিক স্নায়ুর চিত্র">
+                                <!-- Eyeball -->
+                                <circle cx="335" cy="105" r="78" fill="#fef3c7" stroke="#0f4c3a" stroke-width="3"/>
+                                <!-- Cornea bulge -->
+                                <path d="M 262 72 Q 232 105 262 138" fill="#dcfce7" stroke="#0f4c3a" stroke-width="3"/>
+                                <!-- Iris -->
+                                <line x1="268" y1="68" x2="268" y2="90" stroke="#7f1d1d" stroke-width="5"/>
+                                <line x1="268" y1="120" x2="268" y2="142" stroke="#7f1d1d" stroke-width="5"/>
+                                <!-- Eye Lens -->
+                                <ellipse cx="286" cy="105" rx="11" ry="26" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <!-- Retina inner arc -->
+                                <path d="M 355 32 A 74 74 0 0 1 355 178" fill="none" stroke="#dc2626" stroke-width="4"/>
+                                <!-- Optic Nerve -->
+                                <rect x="410" y="94" width="65" height="22" rx="4" fill="#fde68a" stroke="#0f4c3a" stroke-width="2"/>
+                                <!-- Light rays focusing on retina -->
+                                <line x1="175" y1="88" x2="286" y2="88" stroke="#d97706" stroke-width="2"/>
+                                <line x1="175" y1="122" x2="286" y2="122" stroke="#d97706" stroke-width="2"/>
+                                <line x1="286" y1="88" x2="408" y2="105" stroke="#d97706" stroke-width="2"/>
+                                <line x1="286" y1="122" x2="408" y2="105" stroke="#d97706" stroke-width="2"/>
+
+                                <!-- Labels -->
+                                <text x="155" y="62" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">কর্নিয়া →</text>
+                                <text x="150" y="152" font-size="12" font-weight="bold" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">আইরিস ও তারারন্ধ্র →</text>
+                                <text x="275" y="20" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">চক্ষু লেন্স ও সিলিয়ারি পেশি</text>
+                                <text x="315" y="108" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ভিট্রিয়াস হিউমার</text>
+                                <text x="435" y="55" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">← রেটিনা (প্রতিবিম্ব গঠন)</text>
+                                <text x="485" y="109" font-size="12" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">অপটিক স্নায়ু (মস্তিষ্কে সংকেত)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div><strong>অ্যাকুয়াস হিউমার ও ভিট্রিয়াস হিউমার:</strong></div>
+                            <p><strong>অ্যাকুয়াস হিউমার:</strong> কর্নিয়া ও চোখের লেন্সের মধ্যবর্তী প্রকোষ্ঠে থাকা জলীয় ও স্বচ্ছ তরলকে অ্যাকুয়াস হিউমার বলে। এটি চোখের ভেতরের চাপ বজায় রাখে, কর্নিয়া ও লেন্সকে পুষ্টি যোগায় এবং আলো প্রতিসরণে সহায়তা করে।</p>
+                            <p><strong>ভিট্রিয়াস হিউমার:</strong> চোখের লেন্স ও রেটিনার মধ্যবর্তী বড় অংশজুড়ে থাকা জেলির মতো স্বচ্ছ তরলকে ভিট্রিয়াস হিউমার বলে। এটি অক্ষিগোলকের গোলাকার আকৃতি ধরে রাখে এবং রেটিনাকে সঠিক অবস্থানে স্থির রাখতে সাহায্য করে।</p>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>দর্শনের নূন্যতম দূরত্ব:</strong> স্বাভাবিক চোখে শ্রান্তি ছাড়া কোনো বস্তুকে সবচেয়ে স্পষ্টভাবে দেখার ন্যূনতম দূরত্বকে দর্শনের নূন্যতম দূরত্ব বা স্পষ্ট দর্শনের ন্যূনতম দূরত্ব বলে, যা সুস্থ প্রাপ্তবয়স্ক মানুষের ক্ষেত্রে প্রায় 25 cm। এর চেয়ে কাছে বস্তু আনলে চোখের লেন্সের ওপর অতিরিক্ত চাপ পড়ে এবং প্রতিবিম্ব অস্পষ্ট দেখায়।</p>
+                            <p><strong>দূরবিন্দু:</strong> স্বাভাবিক চোখ যে সর্বোচ্চ দূরত্ব পর্যন্ত স্পষ্টভাবে দেখতে পায়, তাকে চোখের দূরবিন্দু বলে। সুস্থ স্বাভাবিক চোখের দূরবিন্দু অসীম দূরত্বে অবস্থান করে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- দর্শনানুভূতির স্থায়িত্বকাল (Separated as requested) -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দর্শনানুভূতির স্থায়িত্বকাল</h3>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <strong>দর্শনানুভূতির স্থায়িত্বকাল:</strong> চোখের সামনে থেকে আলোক উৎস সরিয়ে নেওয়ার পরও রেটিনায় এর অনুভূতি যে সামান্য সময় ধরে টিকে থাকে, তাকে দর্শনানুভূতির স্থায়িত্বকাল (Persistence of Vision) বলে। স্বাভাবিক মানুষের ক্ষেত্রে এটি প্রায় 1/10 সেকেন্ড (বা 0.1 s), যার কারণে চলচ্চিত্র, টেলিভিশন বা অ্যানিমেশনে প্রতি সেকেন্ডে অনেকগুলো স্থির ছবি পরপর দেখানো হলে সেগুলোকে নিরবচ্ছিন্ন গতিশীল বলে মনে হয়।
+                    </div>
+                </article>
+
+                <!-- দুটি চোখ থাকার সুবিধা (Separated as requested) -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দুটি চোখ থাকার সুবিধা</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <strong>দুটি চোখ থাকার সুবিধা:</strong> দুটি চোখ থাকায় আমরা এক চোখের তুলনায় অনেক বেশি বিস্তৃত দৃশ্যপট (Wide field of view, প্রায় ১৮০°) দেখতে পাই এবং দুটি ভিন্ন কোণ থেকে পাওয়া ছবিকে মস্তিষ্ক সমন্বয় করে বস্তুর ত্রিমাত্রিক গভীরতা ও দূরত্ব (Stereopsis / Depth perception) নিখুঁতভাবে অনুমান করতে পারে। পাশাপাশি একটি চোখে সামান্য সমস্যা বা আঘাত লাগলেও অন্য চোখ দিয়ে দেখার সুবিধা থাকে।
+                    </div>
+                </article>
+
+                <!-- চোখের ত্রুটি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চোখের ত্রুটি</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>চোখের প্রধান দৃষ্টিত্রুটি ২ প্রকার: হ্রস্বদৃষ্টি বা ক্ষীণদৃষ্টি (Myopia) এবং দীর্ঘদৃষ্টি বা দূরদৃষ্টি (Hypermetropia)।</p>
+
+                        <!-- Diagram 1: Myopia (Where light focuses & Correction) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.৬: হ্রস্বদৃষ্টি বা ক্ষীণদৃষ্টি (Myopia) — রেটিনার সামনে আলো পড়া ও অবতল লেন্সে প্রতিকার</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="হ্রস্বদৃষ্টি ত্রুটি ও অবতল লেন্স দিয়ে প্রতিকারের চিত্র">
+                                <!-- Left: Defect -->
+                                <rect x="15" y="10" width="350" height="155" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+                                <text x="28" y="30" font-size="12" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">ত্রুটিযুক্ত চোখ (আলো রেটিনার সামনে পড়ে)</text>
+                                <ellipse cx="245" cy="95" rx="75" ry="52" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
+                                <ellipse cx="182" cy="95" rx="8" ry="24" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="35" y1="78" x2="182" y2="78" stroke="#d97706" stroke-width="2"/>
+                                <line x1="35" y1="112" x2="182" y2="112" stroke="#d97706" stroke-width="2"/>
+                                <line x1="182" y1="78" x2="275" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+                                <line x1="182" y1="112" x2="275" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+                                <circle cx="275" cy="95" r="4" fill="#dc2626"/>
+                                <text x="235" y="132" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">রেটিনার সামনে ফোকাস</text>
+
+                                <!-- Right: Correction with Concave Lens -->
+                                <rect x="395" y="10" width="350" height="155" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="408" y="30" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">প্রতিকার: অবতল লেন্স (ঠিক রেটিনায় পড়ে)</text>
+                                <!-- Concave Spectacle Lens -->
+                                <path d="M 485 65 Q 493 95 485 125 L 501 125 Q 493 95 501 65 Z" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+                                <ellipse cx="625" cy="95" rx="75" ry="52" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
+                                <ellipse cx="562" cy="95" rx="8" ry="24" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="415" y1="78" x2="490" y2="78" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="415" y1="112" x2="490" y2="112" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="496" y1="78" x2="562" y2="70" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="496" y1="112" x2="562" y2="120" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="562" y1="70" x2="700" y2="95" stroke="#16a34a" stroke-width="2.5"/>
+                                <line x1="562" y1="120" x2="700" y2="95" stroke="#16a34a" stroke-width="2.5"/>
+                                <circle cx="700" cy="95" r="4" fill="#16a34a"/>
+                                <text x="615" y="132" font-size="11" font-weight="bold" fill="#16a34a" font-family="Noto Serif Bengali, serif">রেটিনায় স্পষ্ট ফোকাস</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>১. হ্রস্বদৃষ্টি বা ক্ষীণদৃষ্টি (Myopia):</strong></div>
+                            <p><strong>কী ও কী হয়?</strong> এই ত্রুটি থাকলে চোখ কাছের বস্তু স্পষ্ট দেখতে পায়, কিন্তু দূরের বস্তু ঝাপসা বা অস্পষ্ট দেখায়। দূরের বস্তুর আলো রেটিনায় না পড়ে রেটিনার সামনে ফোকাসিত হয়।</p>
+                            <p><strong>কারণ:</strong> অক্ষিগোলক স্বাভাবিকের চেয়ে সামান্য লম্বা হয়ে যাওয়া অথবা চোখের লেন্সের অভিসরণ ক্ষমতা বেশি হয়ে যাওয়া (ফোকাস দূরত্ব কমে যাওয়া)।</p>
+                            <p><strong>প্রতিকার ও লেন্স:</strong> উপযুক্ত ফোকাস দূরত্বের অবতল লেন্স (Concave lens) যুক্ত চশমা ব্যবহার করতে হয়। অবতল লেন্স আলোকরশ্মিকে সামান্য অপসারী করে এমনভাবে পাঠায় যাতে চোখের লেন্স তা ঠিক রেটিনার ওপর ফোকাস করতে পারে।</p>
+                        </div>
+
+                        <!-- Diagram 2: Hypermetropia (Where light focuses & Correction) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.৭: দীর্ঘদৃষ্টি বা দূরদৃষ্টি (Hypermetropia) — রেটিনার পেছনে আলো পড়া ও উত্তল লেন্সে প্রতিকার</div>
+                            <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="দীর্ঘদৃষ্টি ত্রুটি ও উত্তল লেন্স দিয়ে প্রতিকারের চিত্র">
+                                <!-- Left: Defect -->
+                                <rect x="15" y="10" width="350" height="155" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.2"/>
+                                <text x="28" y="30" font-size="12" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">ত্রুটিযুক্ত চোখ (আলো রেটিনার পেছনে পড়ে)</text>
+                                <ellipse cx="220" cy="95" rx="68" ry="50" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
+                                <ellipse cx="162" cy="95" rx="8" ry="24" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <circle cx="52" cy="95" r="4" fill="#0f4c3a"/>
+                                <text x="35" y="114" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">কাছের বস্তু</text>
+                                <line x1="52" y1="95" x2="162" y2="75" stroke="#d97706" stroke-width="2"/>
+                                <line x1="52" y1="95" x2="162" y2="115" stroke="#d97706" stroke-width="2"/>
+                                <line x1="162" y1="75" x2="325" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+                                <line x1="162" y1="115" x2="325" y2="95" stroke="#dc2626" stroke-width="2.5"/>
+                                <circle cx="325" cy="95" r="4" fill="#dc2626"/>
+                                <text x="242" y="134" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">রেটিনার পেছনে ফোকাস</text>
+
+                                <!-- Right: Correction with Convex Lens -->
+                                <rect x="395" y="10" width="350" height="155" rx="10" fill="#f0fdf4" stroke="#0f4c3a" stroke-width="1.2"/>
+                                <text x="408" y="30" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">প্রতিকার: উত্তল লেন্স (ঠিক রেটিনায় পড়ে)</text>
+                                <circle cx="422" cy="95" r="4" fill="#0f4c3a"/>
+                                <!-- Convex Spectacle Lens -->
+                                <path d="M 495 65 Q 508 95 495 125 Q 482 95 495 65 Z" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <ellipse cx="625" cy="95" rx="68" ry="50" fill="#ffffff" stroke="#1c1917" stroke-width="2"/>
+                                <ellipse cx="567" cy="95" rx="8" ry="24" fill="#bbf7d0" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="422" y1="95" x2="495" y2="75" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="422" y1="95" x2="495" y2="115" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="495" y1="75" x2="567" y2="78" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="495" y1="115" x2="567" y2="112" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="567" y1="78" x2="693" y2="95" stroke="#16a34a" stroke-width="2.5"/>
+                                <line x1="567" y1="112" x2="693" y2="95" stroke="#16a34a" stroke-width="2.5"/>
+                                <circle cx="693" cy="95" r="4" fill="#16a34a"/>
+                                <text x="605" y="134" font-size="11" font-weight="bold" fill="#16a34a" font-family="Noto Serif Bengali, serif">রেটিনায় স্পষ্ট ফোকাস</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div><strong>২. দীর্ঘদৃষ্টি বা দূরদৃষ্টি (Hypermetropia):</strong></div>
+                            <p><strong>কী ও কী হয়?</strong> এই ত্রুটি থাকলে চোখ দূরের বস্তু স্পষ্ট দেখতে পায়, কিন্তু কাছের বস্তু (যেমন—পড়ার বই বা লেখা) স্পষ্ট দেখতে অসুবিধা হয়। কাছের বস্তুর আলো রেটিনায় না পড়ে রেটিনার পেছনে ফোকাসিত হয়।</p>
+                            <p><strong>কারণ:</strong> অক্ষিগোলক স্বাভাবিকের চেয়ে সামান্য ছোট হয়ে যাওয়া অথবা চোখের লেন্সের অভিসরণ ক্ষমতা কমে যাওয়া (ফোকাস দূরত্ব বেড়ে যাওয়া)।</p>
+                            <p><strong>প্রতিকার ও লেন্স:</strong> উপযুক্ত ফোকাস দূরত্বের উত্তল লেন্স (Convex lens) যুক্ত চশমা ব্যবহার করতে হয়। উত্তল লেন্স আলোকরশ্মিকে আগে থেকেই কিছুটা অভিসৃত করে চোখের লেন্সকে সাহায্য করে, ফলে প্রতিবিম্ব ঠিক রেটিনার ওপর গঠিত হয়।</p>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>চোখ ভালো রাখার উপায়:</strong>
+                            <ul class="list-disc pl-5 mt-1.5 space-y-1">
+                                <li>পড়া বা কাজের সময় আলো যথেষ্ট ও চোখে সরাসরি ঝলকানিহীন রাখা।</li>
+                                <li>বই বা স্ক্রিন চোখ থেকে উপযুক্ত দূরত্বে (প্রায় 25–30 cm বা স্ক্রিনের ক্ষেত্রে আরও নিরাপদ দূরত্ব) রাখা এবং দীর্ঘ সময় স্ক্রিনে তাকিয়ে থাকলে মাঝে মাঝে চোখকে বিশ্রাম দেওয়া।</li>
+                                <li>ভিটামিন এ (Vitamin A), লুটেইন ও পুষ্টিকর খাবার (যেমন—গাজর, শাকসবজি, মাছ, ডিম) খাওয়া।</li>
+                                <li>ধুলাবালি, তীব্র রোদ বা রাসায়নিক থেকে চোখ বাঁচানো এবং চোখে ঘন ঘন হাত না দেওয়া।</li>
+                                <li>দৃষ্টিজনিত সমস্যা দেখা দিলে দ্রুত চক্ষু বিশেষজ্ঞের পরামর্শ নেওয়া।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- মানুষের চোখ ও ক্যামেরা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মানুষের চোখ ও ক্যামেরা</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2">
+                        <p><strong>আলোক গ্রাহক অংশ:</strong> ক্যামেরায় আলো পড়ে ফিল্ম বা ডিজিটাল সেন্সরে; মানুষের চোখে আলো পড়ে রেটিনায়।</p>
+                        <p><strong>ফোকাস নিয়ন্ত্রণ:</strong> ক্যামেরায় লেন্স সামনে-পেছনে সরিয়ে ফোকাস ঠিক করা হয়; চোখে সিলিয়ারি পেশি লেন্সের পুরুত্ব বদলে ফোকাস ঠিক করে।</p>
+                        <p><strong>আলোর পরিমাণ নিয়ন্ত্রণ:</strong> ক্যামেরায় অ্যাপারচার বা আইরিস ব্লেড দিয়ে আলো নিয়ন্ত্রণ করা হয়; চোখে আইরিস ও তারারন্ধ্র দিয়ে আলোর পরিমাণ নিয়ন্ত্রিত হয়।</p>
+                        <p><strong>প্রতিবিম্বের ধরন ও প্রক্রিয়াকরণ:</strong> উভয়েই ভেতরে উল্টো প্রতিবিম্ব গঠন করে; তবে চোখ স্নায়ুর মাধ্যমে মস্তিষ্কে সংকেত পাঠিয়ে সোজা ও জীবন্ত অনুভূতি দেয়, আর ক্যামেরা ছবি সংরক্ষণ করে।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: তৃতীয় অধ্যায়: আলোর ঘটনাবলি ও বর্ণালি</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: তড়িৎ চৌম্বকীয়, চৌম্বক বর্ণালি ও লেজার →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: তড়িৎ চৌম্বকীয়, চৌম্বক বর্ণালি ও লেজার ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আলো</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: তড়িৎ চৌম্বকীয়, চৌম্বক বর্ণালি ও লেজার</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- প্রিজম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রিজম</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify mb-4">
+                        <strong>প্রিজম:</strong> পরস্পরের সাথে কোণে আনত কমপক্ষে দুটি সমতল প্রতিসারক পৃষ্ঠ (সাধারণত ত্রিভুজাকার প্রস্থচ্ছেদবিশিষ্ট কাচ বা স্বচ্ছ মাধ্যম) দ্বারা সীমাবদ্ধ যেকোনো স্বচ্ছ প্রতিসারক মাধ্যমকে প্রিজম বলে। এর ভেতর দিয়ে আলো গেলে প্রতিসরণ ও বিচ্ছুরণ ঘটে।
+                    </div>
+
+                    <!-- Diagram: Prism Geometry & Deviation -->
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৫.১: প্রিজমের গঠন, প্রিজম কোণ (A) ও আলোকরশ্মির বিচ্যুতি (δ)</div>
+                        <svg viewBox="0 0 760 175" class="w-full h-auto" role="img" aria-label="প্রিজম কোণ ও আলোকরশ্মির প্রতিসরণের চিত্র">
+                            <!-- Prism Triangle -->
+                            <polygon points="260,155 370,25 480,155" fill="#dcfce7" stroke="#0f4c3a" stroke-width="3"/>
+                            <text x="365" y="55" font-size="13" font-weight="bold" fill="#0f4c3a">A</text>
+                            <text x="335" y="170" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">প্রিজমের ভূমি</text>
+                            <!-- Incident Ray -->
+                            <line x1="165" y1="125" x2="305" y2="102" stroke="#d97706" stroke-width="3"/>
+                            <!-- Extended Incident Ray -->
+                            <line x1="305" y1="102" x2="455" y2="77" stroke="#d97706" stroke-dasharray="4,4" stroke-width="1.5"/>
+                            <!-- Refracted Ray inside prism -->
+                            <line x1="305" y1="102" x2="435" y2="102" stroke="#0f4c3a" stroke-width="3"/>
+                            <!-- Emergent Ray -->
+                            <line x1="435" y1="102" x2="575" y2="132" stroke="#dc2626" stroke-width="3"/>
+                            <!-- Backward extension of emergent ray -->
+                            <line x1="370" y1="88" x2="435" y2="102" stroke="#dc2626" stroke-dasharray="4,4" stroke-width="1.5"/>
+                            <text x="415" y="76" font-size="12" font-weight="bold" fill="#dc2626">δ (বিচ্যুতি কোণ)</text>
+                            <text x="165" y="108" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">আপতিত রশ্মি</text>
+                            <text x="495" y="114" font-size="11" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">নির্গত রশ্মি</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- তড়িৎচুম্বকীয় তরঙ্গ ও বিকিরণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">তড়িৎচুম্বকীয় তরঙ্গ ও বিকিরণ</h3>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2">
+                        <p><strong>তড়িৎচুম্বকীয় তরঙ্গ (Electromagnetic Wave):</strong> পরস্পরের সাথে লম্বভাবে কম্পমান তড়িৎ ক্ষেত্র ও চৌম্বক ক্ষেত্রের সমন্বয়ে সৃষ্ট একপ্রকার অনুপ্রস্থ তরঙ্গ, যা শূন্যস্থানের মধ্য দিয়েও চলতে পারে। চলার সময় এর তড়িৎ ও চৌম্বক ক্ষেত্র উভয়ই তরঙ্গের গতির দিকের সাথে সমকোণে দোলে।</p>
+                        <p><strong>তড়িৎচুম্বকীয় বিকিরণ (Electromagnetic Radiation):</strong> তড়িৎচুম্বকীয় তরঙ্গের আকারে শক্তির বিস্তার বা ছড়িয়ে পড়াকে বোঝায়। রেডিও তরঙ্গ থেকে শুরু করে দৃশ্যমান আলো, এক্স-রে ও গামা রশ্মি পর্যন্ত সবই এই বিকিরণের বিভিন্ন রূপ।</p>
+                    </div>
+                </article>
+
+                <!-- তড়িৎচুম্বকীয় বর্ণালির অঞ্চল ও তরঙ্গদৈর্ঘ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">তড়িৎচুম্বকীয় বর্ণালির অঞ্চল ও তরঙ্গদৈর্ঘ্য</h3>
+
+                    <!-- Diagram: Electromagnetic Spectrum -->
+                    <div class="topic-diagram mb-4">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৫.২: তড়িৎচুম্বকীয় বর্ণালিতে তরঙ্গদৈর্ঘ্য (λ) ও শক্তি/কম্পাঙ্কের ক্রম</div>
+                        <svg viewBox="0 0 760 115" class="w-full h-auto" role="img" aria-label="তড়িৎচুম্বকীয় বর্ণালির তরঙ্গদৈর্ঘ্য ও শক্তির ক্রম">
+                            <defs>
+                                <linearGradient id="emGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#0f4c3a"/>
+                                    <stop offset="25%" stop-color="#15803d"/>
+                                    <stop offset="50%" stop-color="#eab308"/>
+                                    <stop offset="75%" stop-color="#ea580c"/>
+                                    <stop offset="100%" stop-color="#7f1d1d"/>
+                                </linearGradient>
+                            </defs>
+                            <text x="20" y="25" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">দীর্ঘ তরঙ্গদৈর্ঘ্য (λ) →</text>
+                            <text x="530" y="25" font-size="12" font-weight="bold" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">← উচ্চ শক্তি (E = hc/λ) ও কম্পাঙ্ক</text>
+                            <rect x="20" y="38" width="720" height="38" rx="8" fill="url(#emGrad)"/>
+                            <text x="32" y="62" font-size="11" font-weight="bold" fill="#ffffff">Radio</text>
+                            <text x="125" y="62" font-size="11" font-weight="bold" fill="#ffffff">Micro</text>
+                            <text x="225" y="62" font-size="11" font-weight="bold" fill="#ffffff">IR</text>
+                            <text x="310" y="62" font-size="11" font-weight="bold" fill="#1c1917">Visible</text>
+                            <text x="420" y="62" font-size="11" font-weight="bold" fill="#1c1917">UV</text>
+                            <text x="515" y="62" font-size="11" font-weight="bold" fill="#ffffff">X-ray</text>
+                            <text x="610" y="62" font-size="11" font-weight="bold" fill="#ffffff">Gamma</text>
+                            <text x="685" y="62" font-size="11" font-weight="bold" fill="#ffffff">Cosmic</text>
+                            <text x="20" y="98" font-size="11" font-weight="bold" fill="#44403c" font-family="Noto Serif Bengali, serif">রেডিও তরঙ্গ থেকে গামা/মহাজাগতিক রশ্মির দিকে গেলে তরঙ্গদৈর্ঘ্য কমে এবং কম্পাঙ্ক ও ফোটনের শক্তি বাড়ে।</text>
+                        </svg>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-stone-200 mb-4">
+                        <table class="w-full text-left border-collapse text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-3 px-4 font-bold">অঞ্চল</th>
+                                    <th class="py-3 px-4 font-bold">তরঙ্গদৈর্ঘ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-4">বেতার তরঙ্গ (Radio)</td><td class="py-2.5 px-4">&gt; 1 mm (কয়েক কিমি পর্যন্ত)</td></tr>
+                                <tr><td class="py-2.5 px-4">মাইক্রোওয়েভ (Microwave)</td><td class="py-2.5 px-4">1 mm – 1 m</td></tr>
+                                <tr><td class="py-2.5 px-4">অবলোহিত / IR</td><td class="py-2.5 px-4">700 nm – 1 mm</td></tr>
+                                <tr><td class="py-2.5 px-4">দৃশ্যমান আলো</td><td class="py-2.5 px-4">380 nm – 750 nm</td></tr>
+                                <tr><td class="py-2.5 px-4">অতিবেগুনি / UV</td><td class="py-2.5 px-4">10 nm – 400 nm</td></tr>
+                                <tr><td class="py-2.5 px-4">এক্স-রে (X-ray)</td><td class="py-2.5 px-4">0.01 nm – 10 nm</td></tr>
+                                <tr><td class="py-2.5 px-4">গামা রশ্মি (Gamma)</td><td class="py-2.5 px-4">&lt; 0.01 nm</td></tr>
+                                <tr><td class="py-2.5 px-4">মহাজাগতিক রশ্মি</td><td class="py-2.5 px-4">&lt; 0.001 nm (অত্যন্ত ক্ষুদ্র)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <strong>শক্তি ও তরঙ্গদৈর্ঘ্যের সম্পর্ক:</strong> একটি ফোটনের শক্তি E = hc / λ হওয়ায় তরঙ্গদৈর্ঘ্য (λ) বাড়লে শক্তি কমে এবং তরঙ্গদৈর্ঘ্য কমলে শক্তি বাড়ে। ওপরের ছকে বেতার তরঙ্গ থেকে নিচের দিকে গামা রশ্মি ও মহাজাগতিক রশ্মির দিকে গেলে তরঙ্গদৈর্ঘ্য ক্রমশ কমে, আর শক্তি ও কম্পাঙ্ক উপর থেকে নিচের দিকে বৃদ্ধি পায় (বা উল্টোভাবে নিচ থেকে ওপরে গেলে শক্তি হ্রাস পায়)।
+                    </div>
+                </article>
+
+                <!-- বিভিন্ন তড়িৎচুম্বকীয় তরঙ্গের ব্যবহার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বিভিন্ন তড়িৎচুম্বকীয় তরঙ্গের ব্যবহার</h3>
+                    <div class="overflow-x-auto rounded-xl border border-stone-200">
+                        <table class="w-full text-left border-collapse text-sm sm:text-base">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-3 px-4 font-bold">তরঙ্গ বা রশ্মি</th>
+                                    <th class="py-3 px-4 font-bold">প্রধান ব্যবহার</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-4">বেতার তরঙ্গ</td><td class="py-2.5 px-4">রেডিও, টিভি, মোবাইল যোগাযোগ</td></tr>
+                                <tr><td class="py-2.5 px-4">মাইক্রোওয়েভ</td><td class="py-2.5 px-4">ওভেন, রাডার, স্যাটেলাইট যোগাযোগ</td></tr>
+                                <tr><td class="py-2.5 px-4">অবলোহিত (IR)</td><td class="py-2.5 px-4">রিমোট, থার্মাল ক্যামেরা, নাইট ভিশন</td></tr>
+                                <tr><td class="py-2.5 px-4">দৃশ্যমান আলো</td><td class="py-2.5 px-4">দর্শন, ফটোগ্রাফি, অপটিক্যাল ফাইবার</td></tr>
+                                <tr><td class="py-2.5 px-4">অতিবেগুনি (UV)</td><td class="py-2.5 px-4">জীবাণুমুক্তকরণ, জাল নোট ও পাসপোর্ট যাচাই</td></tr>
+                                <tr><td class="py-2.5 px-4">এক্স-রে</td><td class="py-2.5 px-4">হাড়ের ছবি, চিকিৎসা স্ক্যান, নিরাপত্তা যাচাই</td></tr>
+                                <tr><td class="py-2.5 px-4">গামা রশ্মি</td><td class="py-2.5 px-4">ক্যান্সার চিকিৎসা, জীবাণু ধ্বংস, শিল্প পরীক্ষা</td></tr>
+                                <tr><td class="py-2.5 px-4">মহাজাগতিক রশ্মি</td><td class="py-2.5 px-4">মহাকাশ ও কণা পদার্থবিজ্ঞান গবেষণা</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য (Corrected spelling of আসমানি & accurate standard wavelengths for all 7 colors) -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দৃশ্যমান আলোর তরঙ্গদৈর্ঘ্য</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2">
+                        <p>দৃশ্যমান আলোর সামগ্রিক তরঙ্গদৈর্ঘ্যের সীমা সাধারণত ৩৮০ থেকে ৭৫০ ন্যানোমিটার (nm) (অনেক পাঠ্যবইয়ে ৪০০ থেকে ৭০০ nm হিসেবেও উল্লেখ থাকে)। বেগুনি থেকে লালের দিকে গেলে তরঙ্গদৈর্ঘ্য ক্রমশ বাড়ে:</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>বেগুনি (Violet):</strong> প্রায় ৩৮০–৪৫০ nm</li>
+                            <li><strong>নীল (Indigo):</strong> প্রায় ৪২০–৪৫০ nm (বা ৪২৫–৪৫০ nm)</li>
+                            <li><strong>আসমানি (Blue):</strong> প্রায় ৪৫০–৪৯৫ nm</li>
+                            <li><strong>সবুজ (Green):</strong> প্রায় ৪৯৫–৫৭০ nm</li>
+                            <li><strong>হলুদ (Yellow):</strong> প্রায় ৫৭০–৫৯০ nm</li>
+                            <li><strong>কমলা (Orange):</strong> প্রায় ৫৯০–৬২০ nm</li>
+                            <li><strong>লাল (Red):</strong> প্রায় ৬২০–৭৫০ nm</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- অতিবেগুনি (UV) রশ্মি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অতিবেগুনি (UV) রশ্মি</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>অতিবেগুনি রশ্মির তরঙ্গদৈর্ঘ্য সাধারণত ১০ থেকে ৪০০ ন্যানোমিটার (nm) (UV-A, UV-B ও UV-C অঞ্চল মিলিয়ে)।</p>
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>উপকারী দিক:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>ত্বকে ভিটামিন ডি উৎপাদনে সহায়তা করে।</li>
+                                <li>ফ্লুরোসেন্ট কালি ব্যবহার করে জাল টাকা শনাক্ত করতে ব্যবহৃত হয়।</li>
+                                <li>গোপন নিরাপত্তা চিহ্ন দেখে জাল পাসপোর্ট ও নথি ধরতে সাহায্য করে।</li>
+                                <li>পানি, যন্ত্রপাতি ও পৃষ্ঠতল জীবাণুমুক্ত করতে কাজে লাগে।</li>
+                            </ul>
+                        </div>
+                        <div class="feature-box-crimson rounded-xl p-4">
+                            <strong>অপকারী দিক:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>দীর্ঘক্ষণ সংস্পর্শে থাকলে ত্বকে ক্যান্সার ও সানবার্নের ঝুঁকি বাড়ায়।</li>
+                                <li>শরীরের রোগ প্রতিরোধ ক্ষমতা কমিয়ে দিতে পারে।</li>
+                                <li>চোখে ছানি পড়া ও কর্নিয়ার ক্ষতির কারণ হতে পারে।</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>কীভাবে UV রশ্মি জাল টাকা বা পাসপোর্ট শনাক্ত করে?</strong> আসল ব্যাংক নোট ও পাসপোর্টের কাগজে বা কালিতে বিশেষ ফ্লুরোসেন্ট (UV-সংবেদনশীল) পদার্থ ও লুকানো নিরাপত্তা সূতা ব্যবহার করা হয়, যা সাধারণ আলোয় দেখা যায় না। যখন UV রশ্মি এসব উপাদানের ওপর পড়ে, তখন তারা UV আলো শুষে নিয়ে দৃশ্যমান আলো (যেমন নীল, সবুজ বা লাল আভা) বিকিরণ করে। জাল নোট বা পাসপোর্টে এই বিশেষ পদার্থ না থাকায় বা সঠিক রঙে জ্বলে না ওঠায় UV লাইটের নিচেই নকল বিষয়টি সহজে ধরা পড়ে।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- অবলোহিত (IR) রশ্মির ব্যবহার ও গামা রশ্মির ক্ষতিকর প্রভাব -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অবলোহিত (IR) রশ্মির ব্যবহার ও গামা রশ্মির ক্ষতিকর প্রভাব</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>অবলোহিত (IR) রশ্মির ব্যবহার:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>টিভি ও এসি রিমোট কন্ট্রোল</li>
+                                <li>থার্মাল ইমেজিং ও তাপমাত্রা পরিমাপ</li>
+                                <li>নাইট ভিশন ও সিসিটিভি নজরদারি</li>
+                                <li>ফিজিওথেরাপি ও তাপীয় চিকিৎসা</li>
+                                <li>অপটিক্যাল ফাইবার যোগাযোগ</li>
+                                <li>শিল্পক্ষেত্রে শুকানো ও হিটিং প্রক্রিয়া</li>
+                            </ul>
+                        </div>
+                        <div class="feature-box-crimson rounded-xl p-4">
+                            <strong>গামা রশ্মির ক্ষতিকর প্রভাব:</strong> গামা রশ্মি অত্যন্ত উচ্চ শক্তির আয়নীয় বিকিরণ হওয়ায় এটি জীবকোষ ও ডিএনএ (DNA) ক্ষতিগ্রস্ত করতে পারে। এর ফলে ক্যান্সার সৃষ্টি, জিনগত মিউটেশন, ত্বক ও টিস্যুর দাহ বা বিকিরণজনিত অসুস্থতা এবং উচ্চ মাত্রায় সংস্পর্শে এলে প্রাণহানির মতো মারাত্মক ক্ষতি হতে পারে।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- আলোক উৎস, দীপ্তিমিতি, আলোকবর্ষ ও প্রভা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোক উৎস, দীপ্তিমিতি, আলোকবর্ষ ও প্রভা</h3>
+                    <div class="space-y-3 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>আলোক উৎস:</strong> যে বস্তু বা ব্যবস্থা থেকে আলো নিঃসৃত হয়, তাকে আলোক উৎস বলে। এটি প্রাকৃতিক (যেমন—সূর্য, তারা, জোনাকি) বা কৃত্রিম (যেমন—বৈদ্যুতিক বাতি, লেজার, মোমবাতি) হতে পারে।</p>
+                            <p><strong>আলো কীভাবে উৎপন্ন হয়?</strong> পরমাণু বা অণুর ভেতরের ইলেকট্রন উচ্চ শক্তিস্তর থেকে নিম্ন শক্তিস্তরে নেমে এলে অতিরিক্ত শক্তি ফোটন বা তড়িৎচুম্বকীয় বিকিরণ আকারে নির্গত হয়—এভাবেই আলো উৎপন্ন হয়। এছাড়া উত্তপ্ত বস্তুর তাপীয় বিকিরণ (Incandescence), বৈদ্যুতিক ডিসচার্জ, রাসায়নিক বিক্রিয়া (Chemiluminescence) বা ফটোতড়িৎ ও কোয়ান্টাম প্রক্রিয়ার মাধ্যমেও আলো তৈরি হতে পারে।</p>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <p><strong>আলোক ফ্লাক্স বা দীপ্তি:</strong> কোনো আলোক উৎস থেকে প্রতি সেকেন্ডে চারদিকে যে পরিমাণ দৃশ্যমান আলোকশক্তি নির্গত হয় (চোখের সংবেদনশীলতা অনুযায়ী ওজনকৃত), তাকে আলোক ফ্লাক্স বা দীপ্তি বলে। এর এসআই (SI) একক হলো লুমেন (lm)।</p>
+                            <p><strong>লুমেনের সংজ্ঞা:</strong> যে আলোক উৎসের দীপন ক্ষমতা 1 ক্যান্ডেলা (cd), তা থেকে 1 স্টেরেডিয়ান (1 sr) ঘনকোণের মধ্যে প্রতি সেকেন্ডে যে পরিমাণ আলোক ফ্লাক্স নির্গত হয়, তাকে ১ লুমেন (1 lm) বলে।</p>
+                            <p><strong>দীপ্তিমিতি:</strong> আলোর তীব্রতা, আলোক ফ্লাক্স, দীপন ক্ষমতা এবং কোনো তলের আলোকন বা উজ্জ্বলতা পরিমাপ করার বিজ্ঞানসম্মত পদ্ধতিকে দীপ্তিমিতি (Photometry) বলে।</p>
+                            <p><strong>দীপন ক্ষমতা:</strong> কোনো নির্দিষ্ট দিকে প্রতি একক ঘনকোণে আলোক উৎসের নির্গত আলোক ফ্লাক্সকে ওই দিকের দীপন ক্ষমতা বা আলোক তীব্রতা (Luminous intensity) বলে। এর এসআই একক হলো ক্যান্ডেলা (cd)।</p>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>সপ্রভ বস্তু:</strong> যেসব বস্তুর নিজস্ব আলো আছে এবং যারা নিজেরাই আলো বিকিরণ করে, তাদের সপ্রভ বস্তু বলে (যেমন—সূর্য, নক্ষত্র, জ্বলন্ত মোমবাতি)।</p>
+                            <p><strong>নিষ্প্রভ বস্তু:</strong> যেসব বস্তুর নিজস্ব আলো নেই, কিন্তু সপ্রভ বস্তু থেকে আসা আলো প্রতিফলিত করে দৃশ্যমান হয়, তাদের নিষ্প্রভ বস্তু বলে (যেমন—চাঁদ, বই, পাহাড়)।</p>
+                            <p><strong>আলোকবর্ষ:</strong> আলো শূন্যস্থানে এক বছরে (সাধারণত এক জুলিয়ান বছর বা 365.25 দিনে) যে দূরত্ব অতিক্রম করে, তাকে ১ আলোকবর্ষ (Light-year, ly) বলে। এটি সময়ের একক নয়, বরং মহাজাগতিক দূরত্ব মাপার একক। আলোকবর্ষ সমান কত কিলোমিটার? ১ আলোকবর্ষ প্রায় 9.4607 × 10¹² কিলোমিটার (বা প্রায় 9.46 ট্রিলিয়ন কিলোমিটার)।</p>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <p><strong>প্রভা:</strong> কোনো বস্তু বাইরে থেকে শক্তি (যেমন—আলো, তাপ, বিকিরণ বা রাসায়নিক বিক্রিয়া) শোষণ করে দৃশ্যমান আলো বিকিরণ করলে তাকে প্রভা বলে। প্রধান প্রকারগুলো নিচে দেওয়া হলো:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>প্রতিপ্রভা:</strong> উত্তেজক শক্তি বা আলোক উৎস যতক্ষণ সক্রিয় থাকে, ততক্ষণ আলো বিকিরণ চলার ঘটনাকে প্রতিপ্রভা বলে; উৎস সরিয়ে নিলে আলো প্রায় সঙ্গে সঙ্গে বন্ধ হয়ে যায়।</li>
+                                <li><strong>অনুপ্রভা:</strong> উত্তেজক আলোক উৎস সরিয়ে নেওয়ার পরও কোনো পদার্থ দীর্ঘ সময় ধরে (কয়েক সেকেন্ড থেকে ঘণ্টা বা তার বেশি সময়) মৃদু আলো বিকিরণ করতে থাকলে তাকে অনুপ্রভা বলে।</li>
+                                <li><strong>তাপাপ্রভ:</strong> কোনো পদার্থকে উত্তপ্ত করার ফলে তা থেকে আলো নির্গত হওয়ার ঘটনাকে তাপাপ্রভ (Incandescence) বলে (যেমন—ফিলামেন্ট বাতির তার গরম হয়ে আলো দেওয়া)।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- লেজার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">লেজার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p>LASER এর পূর্ণরূপ হলো Light Amplification by Stimulated Emission of Radiation (উদ্দীপিত বিকিরণের মাধ্যমে আলোর বিবর্ধন)।</p>
+                            <p><strong>লেজার কীভাবে কাজ করে?</strong> লেজারের ভেতরে থাকা সক্রিয় মাধ্যমের (কঠিন, তরল বা গ্যাস) পরমাণুগুলোকে বাইরের উৎস থেকে শক্তি দিয়ে উচ্চ শক্তিস্তরে (পাম্পিং) তোলা হয়। এরপর একটি ফোটনের প্রভাবে উত্তেজিত পরমাণু নিচের শক্তিস্তরে নেমে আসার সময় আরেকটি অভিন্ন ফোটন নির্গত করে—একেই উদ্দীপিত বিকিরণ বলে। আয়নার মাঝে বারবার প্রতিফলনের ফলে এই ফোটনগুলোর সংখ্যা ও তীব্রতা বহুগুণ বেড়ে গিয়ে একটি তীব্র, সুসঙ্গত লেজার রশ্মি তৈরি হয়।</p>
+                        </div>
+
+                        <!-- Diagram: Laser Stimulated Emission -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৫.৩: লেজার রশ্মি উৎপাদন (উদ্দীপিত বিকিরণ ও সুসঙ্গত রশ্মি)</div>
+                            <svg viewBox="0 0 760 140" class="w-full h-auto" role="img" aria-label="লেজার ক্রিয়া ও সুসঙ্গত রশ্মির চিত্র">
+                                <!-- Optical Cavity -->
+                                <rect x="135" y="25" width="12" height="90" fill="#0f4c3a"/>
+                                <text x="45" y="75" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">পূর্ণ প্রতিফলক আয়না</text>
+                                <rect x="155" y="32" width="290" height="76" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="225" y="54" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">সক্রিয় মাধ্যম (উদ্দীপিত বিকিরণ)</text>
+                                <line x1="165" y1="72" x2="435" y2="72" stroke="#dc2626" stroke-width="3"/>
+                                <line x1="165" y1="86" x2="435" y2="86" stroke="#dc2626" stroke-width="3"/>
+                                <rect x="453" y="25" width="12" height="90" fill="#b91c1c"/>
+                                <text x="385" y="130" font-size="11" font-weight="bold" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">আংশিক প্রতিফলক আয়না</text>
+                                <!-- Laser Beam Output -->
+                                <line x1="465" y1="70" x2="725" y2="70" stroke="#dc2626" stroke-width="5"/>
+                                <polygon points="722,63 738,70 722,77" fill="#dc2626"/>
+                                <text x="515" y="54" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">একবর্ণী ও সুসঙ্গত লেজার রশ্মি</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>লেজারের বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>একবর্ণী আলো (একক তরঙ্গদৈর্ঘ্য)</li>
+                                <li>উচ্চ সুসংগততা (দশা ও কম্পাঙ্কের সামঞ্জস্য)</li>
+                                <li>অত্যন্ত সরু ও কম বিচ্ছুরণশীল রশ্মি</li>
+                                <li>অত্যধিক তীব্রতা ও ঘনীভূত শক্তি</li>
+                                <li>দীর্ঘ দূরত্ব অতিক্রমের ক্ষমতা</li>
+                                <li>নিখুঁতভাবে দিক নিয়ন্ত্রণযোগ্যতা</li>
+                                <li>দ্রুত ও সুনির্দিষ্ট সাড়া দেওয়ার ক্ষমতা</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>লেজারের ব্যবহার:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>চোখের ছানি ও রেটিনার অস্ত্রোপচার</li>
+                                <li>ধাতু কাটা, ঝালাই ও ড্রিলিং</li>
+                                <li>বারকোড স্ক্যানার ও খুচরা বিক্রয় ব্যবস্থা</li>
+                                <li>অপটিক্যাল ফাইবার ডেটা আদান-প্রদান</li>
+                                <li>লেজার প্রিন্টার ও ডিসপ্লে প্রযুক্তি</li>
+                                <li>হলোগ্রাফি ও থ্রি-ডি পরিমাপ</li>
+                                <li>বৈজ্ঞানিক গবেষণা ও স্পেকট্রোস্কোপি</li>
+                                <li>সামরিক লক্ষ্যবস্তু নির্ণয় ও দূরত্ব মাপা</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: চতুর্থ অধ্যায়: দর্পণ, লেন্স, বিম্ব</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: ফটোতড়িৎ ক্রিয়া ও আলোক কোষ →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: ফটোতড়িৎ ক্রিয়া ও আলোক কোষ ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • আলো</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: ফটোতড়িৎ ক্রিয়া ও আলোক কোষ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- ফটোতড়িৎক্রিয়া -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ফটোতড়িৎক্রিয়া</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div><strong>ফটোতড়িৎক্রিয়া বা আলোকতড়িৎক্রিয়া:</strong></div>
+                            <p>উপযুক্ত উচ্চ কম্পাঙ্কের (বা কম তরঙ্গদৈর্ঘ্যের) আলো কোনো ধাতব পৃষ্ঠে আপতিত হলে ওই ধাতু থেকে ইলেকট্রন নির্গত হওয়ার ঘটনাকে ফটোতড়িৎক্রিয়া বা আলোকতড়িৎক্রিয়া বলে, এবং নির্গত ইলেকট্রনগুলোকে ফটোইলেকট্রন বলা হয়। প্রতিটি ধাতুর একটি নির্দিষ্ট সূচন কম্পাঙ্ক (ν₀) থাকে; আলোর কম্পাঙ্ক এর চেয়ে কম হলে কোনো ইলেকট্রন নির্গত হয় না, তা আলোর তীব্রতা যতই বেশি হোক না কেন। কম্পাঙ্ক সূচন কম্পাঙ্কের বেশি হলে তাৎক্ষণিকভাবে ইলেকট্রন নিঃসরণ শুরু হয়।</p>
+                            <p><strong>আলোক তড়িৎ ক্রিয়া:</strong> উপযুক্ত উচ্চ কম্পাঙ্কের আলো কোনো ধাতব পৃষ্ঠে আপতিত হলে ওই ধাতু থেকে ইলেকট্রন নিঃসৃত হওয়ার ঘটনাকে আলোক তড়িৎ ক্রিয়া বলে, এবং নির্গত ইলেকট্রনগুলোকে ফটোইলেকট্রন বলা হয়।</p>
+                        </div>
+
+                        <!-- Diagram: Photoelectric Effect -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: ফটোতড়িৎক্রিয়া (ধাতব পৃষ্ঠ থেকে ফটোইলেকট্রন নিঃসরণ)</div>
+                            <svg viewBox="0 0 760 160" class="w-full h-auto" role="img" aria-label="ফটোতড়িৎক্রিয়ার চিত্র">
+                                <!-- Metal Plate -->
+                                <rect x="330" y="35" width="22" height="100" rx="4" fill="#0f4c3a"/>
+                                <text x="305" y="150" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ধাতব পৃষ্ঠ</text>
+                                <!-- Incoming Photons -->
+                                <line x1="160" y1="30" x2="325" y2="65" stroke="#d97706" stroke-width="3"/>
+                                <polygon points="320,59 330,66 318,68" fill="#d97706"/>
+                                <line x1="160" y1="65" x2="325" y2="100" stroke="#d97706" stroke-width="3"/>
+                                <polygon points="320,94 330,101 318,103" fill="#d97706"/>
+                                <text x="120" y="24" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">আপতিত ফোটন (E = hν &gt; φ₀)</text>
+                                <!-- Emitted Photoelectrons -->
+                                <line x1="355" y1="65" x2="520" y2="40" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+                                <circle cx="530" cy="38" r="10" fill="#dc2626"/>
+                                <text x="525" y="42" font-size="11" font-weight="bold" fill="#ffffff">e⁻</text>
+
+                                <line x1="355" y1="100" x2="520" y2="115" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+                                <circle cx="530" cy="116" r="10" fill="#dc2626"/>
+                                <text x="525" y="120" font-size="11" font-weight="bold" fill="#ffffff">e⁻</text>
+                                <text x="552" y="82" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">নির্গত ফটোইলেকট্রন (K_max = hν − φ₀)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>আলোক তড়িৎ ক্রিয়ার বৈশিষ্ট্য:</strong>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>প্রতিটি ধাতুর একটি নির্দিষ্ট সূচন কম্পাঙ্ক (ν₀) থাকে; আলোর কম্পাঙ্ক এর চেয়ে কম হলে কোনো ইলেকট্রন বের হয় না।</li>
+                                <li>কম্পাঙ্ক সূচন কম্পাঙ্কের বেশি হলে আলো পড়ার সাথে সাথেই (প্রায় তাৎক্ষণিকভাবে) ইলেকট্রন নির্গত হয়।</li>
+                                <li>নির্গত ফটোইলেকট্রনের হার আপতিত আলোর তীব্রতার সমানুপাতিক।</li>
+                                <li>ফটোইলেকট্রনের সর্বোচ্চ গতিশক্তি আলোর তীব্রতার ওপর নয়, বরং আলোর কম্পাঙ্কের ওপর নির্ভর করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div><strong>আইনস্টাইনের ফটোতড়িৎ সমীকরণ ও ব্যাখ্যা:</strong> ১৯০৫ সালে আলবার্ট আইনস্টাইন কোয়ান্টাম তত্ত্ব প্রয়োগ করে ফটোতড়িৎক্রিয়ার সফল ব্যাখ্যা দেন এবং নিচের সমীকরণটি উপস্থাপন করেন:</div>
+                            <div class="font-bold">hν = φ₀ + K_max</div>
+                            <div>(অথবা K_max = hν − hν₀, যেখানে h হলো প্লাঙ্কের ধ্রুবক, ν আপতিত ফোটনের কম্পাঙ্ক, φ₀ = hν₀ ধাতুর কার্যপেক্ষক বা Work function এবং K_max নির্গত ফটোইলেকট্রনের সর্বোচ্চ গতিশক্তি।)</div>
+                            <p>আইনস্টাইনের মতে, আপতিত আলো আসলে অসংখ্য ফোটনের স্রোত এবং একটি ইলেকট্রন কেবল একটিমাত্র ফোটনের সম্পূর্ণ শক্তি (hν) শোষণ করতে পারে। ওই শক্তির একটি অংশ (φ₀) ধাতুর পৃষ্ঠ থেকে ইলেকট্রনকে মুক্ত করতে ব্যয় হয়, আর অবশিষ্ট শক্তি নির্গত ইলেকট্রনের গতিশক্তি (K_max) হিসেবে প্রকাশ পায়। আপতিত আলোর তীব্রতা বাড়ালে ফোটনের সংখ্যা বাড়ে, ফলে নির্গত ইলেকট্রনের হার বাড়ে; কিন্তু প্রতিটি ইলেকট্রনের সর্বোচ্চ গতিশক্তি নির্ভর করে কেবল আলোর কম্পাঙ্কের ওপর, তীব্রতার ওপর নয়।</p>
+                            <p><strong>নোবেল পুরস্কার:</strong> আলবার্ট আইনস্টাইন ১৯২১ সালে পদার্থবিজ্ঞানে নোবেল পুরস্কার লাভ করেন—মূলত আলোক তড়িৎ ক্রিয়ার সূত্র আবিষ্কার এবং তাত্ত্বিক পদার্থবিজ্ঞানে তাঁর অবদানের স্বীকৃতিস্বরূপ।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- আলোক কোষ ও সৌর কোষ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলোক কোষ ও সৌর কোষ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>আলোকতড়িৎকোষ কী?</strong> যে যন্ত্র আলোকশক্তিকে সরাসরি বৈদ্যুতিক শক্তিতে রূপান্তরিত করে, তাকে আলোকতড়িৎকোষ (Photoelectric cell বা Solar/Photovoltaic cell) বলে।</p>
+                            <p><strong>আলোক কোষ:</strong> একটি সাধারণ আলোক কোষ (Photoelectric / Photocell)-এ বায়ুশূন্য বা স্বল্পচাপের কাচের বাল্বের ভেতর একটি ক্যাথোড (আলোকসংবেদনশীল ধাতব পাত, যেমন—সিজিয়াম বা পটাশিয়াম) এবং একটি অ্যানোড (সংগ্রাহক তার বা প্লেট) থাকে। ক্যাথোডের ওপর উপযুক্ত কম্পাঙ্কের আলো পড়লে আলোক তড়িৎ ক্রিয়ায় ইলেকট্রন নির্গত হয়; অ্যানোড ধনাত্মক বিভবে থাকলে সেই ইলেকট্রনগুলো আকৃষ্ট হয়ে বহিঃবর্তনীতে বৈদ্যুতিক প্রবাহ সৃষ্টি করে।</p>
+                            <div><strong>আলোক কোষের ব্যবহার:</strong> স্বয়ংক্রিয় স্ট্রিটলাইট ও অ্যালার্ম সিস্টেম; ফটোমিটার ও আলোর তীব্রতা মাপার যন্ত্র; টেলিভিশন ও চলচ্চিত্রের সাউন্ড/অপটিক্যাল রিডার; লিফট বা দরজার নিরাপত্তা সেন্সর।</div>
+                        </div>
+
+                        <!-- Diagram: Solar Cell (p-n junction) -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.২: সৌর কোষের (Photovoltaic Cell) কার্যপ্রণালি</div>
+                            <svg viewBox="0 0 760 160" class="w-full h-auto" role="img" aria-label="সৌর কোষে সূর্যের আলো থেকে বিদ্যুৎ উৎপাদনের চিত্র">
+                                <!-- Sunlight rays -->
+                                <line x1="190" y1="15" x2="230" y2="55" stroke="#d97706" stroke-width="3"/>
+                                <line x1="260" y1="15" x2="300" y2="55" stroke="#d97706" stroke-width="3"/>
+                                <line x1="330" y1="15" x2="370" y2="55" stroke="#d97706" stroke-width="3"/>
+                                <text x="65" y="34" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">সূর্যের আলো (ফোটন)</text>
+                                <!-- n-type & p-type layers -->
+                                <rect x="180" y="58" width="230" height="32" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="255" y="79" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">n-টাইপ স্তর (e⁻)</text>
+                                <rect x="180" y="90" width="230" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="255" y="113" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">p-টাইপ স্তর (Hole)</text>
+                                <!-- External circuit -->
+                                <polyline points="410,74 530,74 530,108 410,108" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                                <rect x="500" y="81" width="60" height="22" rx="4" fill="#0f4c3a"/>
+                                <text x="512" y="96" font-size="11" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">লোড (DC)</text>
+                                <text x="572" y="95" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">সরাসরি বিদ্যুৎ প্রবাহ</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>সূর্যশক্তি থেকে বিদ্যুৎশক্তিতে রূপান্তরের দুটি প্রধান প্রক্রিয়া:</strong></p>
+                            <p><strong>১. ফটোভোল্টাইক (Photovoltaic - PV) পদ্ধতি:</strong> সিলিকনের মতো অর্ধপরিবাহী দিয়ে তৈরি সোলার প্যানেলে সূর্যের আলো পড়লে ফোটনের প্রভাবে ইলেকট্রন-হোল জোড় সৃষ্টি হয় এবং অভ্যন্তরীণ বৈদ্যুতিক ক্ষেত্রের কারণে সরাসরি বিদ্যুৎপ্রবাহ (DC) তৈরি হয়। বাড়ির ছাদ, সোলার হোম সিস্টেম ও সোলার পার্কে এই পদ্ধতি সবচেয়ে বেশি ব্যবহৃত হয়।</p>
+                            <p><strong>২. সৌর তাপীয় বিদ্যুৎ (Concentrated Solar Thermal Power - CSP) পদ্ধতি:</strong> আয়না বা লেন্সের সাহায্যে সূর্যের তাপ একত্রিত করে তরল বা বাষ্পকে অত্যন্ত উচ্চ তাপমাত্রায় উত্তপ্ত করা হয়। সেই উচ্চচাপের বাষ্প দিয়ে টারবাইন ঘুরিয়ে জেনারেটরের মাধ্যমে বিদ্যুৎ উৎপাদন করা হয়।</p>
+                            <p><strong>সৌর কোষ:</strong> সৌর কোষ (Solar Cell বা Photovoltaic Cell) হলো একধরনের অর্ধপরিবাহী আলোক কোষ, যা সূর্যের আলোকে সরাসরি বৈদ্যুতিক শক্তিতে রূপান্তরিত করে। সাধারণত একটি p-n জংশন ডায়োড (যেমন—সিলিকনের p-টাইপ ও n-টাইপ স্তর) দিয়ে এটি গঠিত হয়; ওপরের দিকে স্বচ্ছ পরিবাহী স্তর বা ধাতব গ্রিড এবং নিচে ধাতব ব্যাক-কন্ট্যাক্ট থাকে। যখন সৌর কোষের ওপর সূর্যের আলো পড়ে, তখন ফোটন শক্তি শোষিত হয়ে জংশনের কাছাকাছি ইলেকট্রন-হোল জোড় তৈরি করে। জংশনের অভ্যন্তরীণ বৈদ্যুতিক ক্ষেত্র ইলেকট্রনকে n-অঞ্চলের দিকে এবং হোলকে p-অঞ্চলের দিকে ঠেলে দেয়, ফলে বহিঃবর্তনীতে লোড যুক্ত করলে সরাসরি বিদ্যুৎপ্রবাহ (DC) প্রবাহিত হতে থাকে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- অপটিক্যাল ফাইবার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অপটিক্যাল ফাইবার</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2 mb-4">
+                        <p><strong>অপটিক্যাল ফাইবার:</strong> এটি কাচ বা স্বচ্ছ প্লাস্টিকের তৈরি চুলের মতো অত্যন্ত সরু ও নমনীয় তন্তু, যার ভেতর দিয়ে আলোক সংকেত হিসেবে তথ্য পাঠানো হয়। এর মূল অংশকে কোর (উচ্চ প্রতিসরাঙ্কের) এবং বাইরের আবরণকে ক্ল্যাডিং (নিম্ন প্রতিসরাঙ্কের) বলে।</p>
+                        <p><strong>কীভাবে কাজ করে?</strong> অপটিক্যাল ফাইবারের এক প্রান্তে লেজার বা LED-এর সাহায্যে বৈদ্যুতিক সংকেতকে আলোক সংকেতে রূপান্তর করে পাঠানো হয়। আলো উচ্চ প্রতিসরাঙ্কের কোর থেকে নিম্ন প্রতিসরাঙ্কের ক্ল্যাডিং-এর সীমানায় সংকট কোণের চেয়ে বড় কোণে আপতিত হলে পূর্ণ অভ্যন্তরীণ প্রতিফলন ঘটে। এভাবে বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে আলো সামান্য শক্তি ক্ষয় ছাড়াই আঁকাবাঁকা বা দীর্ঘ পথ পেরিয়ে অন্য প্রান্তে পৌঁছে যায়।</p>
+                        <p><strong>স্বাস্থ্যক্ষেত্রে ব্যবহার:</strong> এন্ডোস্কোপি (শরীরের ভেতরের অঙ্গপ্রত্যঙ্গ যেমন—পাকস্থলী, অন্ত্র বা শ্বাসনালি আলো পৌঁছে দিয়ে সরাসরি পর্যবেক্ষণে ব্যবহৃত হয়); ল্যাপারোস্কোপি ও ন্যূনতম আক্রমণাত্মক সার্জারি (ক্ষুদ্র ছিদ্রের মাধ্যমে ভেতরের দৃশ্য দেখে অস্ত্রোপচার করতে সাহায্য করে); চিকিৎসা যন্ত্র ও লেজার থেরাপি (নির্দিষ্ট স্থানে আলো বা লেজার শক্তি পৌঁছে দিতে কাজে লাগে)।</p>
+                        <p><strong>টেলিকমিউনিকেশনে ব্যবহার:</strong> হাই-স্পিড ইন্টারনেট ও সাবমেরিন কেবল (মহাদেশ থেকে মহাদেশে ও শহরে অত্যন্ত দ্রুতগতিতে বিপুল ডেটা পাঠাতে ব্যবহৃত হয়); টেলিফোন, ক্যাবল টিভি ও ডেটা সেন্টার (কম ক্ষয়ে দীর্ঘ দূরত্বে নির্ভুল ও পরিষ্কার যোগাযোগ নেটওয়ার্ক গড়ে তোলে)।</p>
+                    </div>
+
+                    <!-- Diagram: Optical Fiber -->
+                    <div class="topic-diagram">
+                        <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.৩: অপটিক্যাল ফাইবারে পূর্ণ অভ্যন্তরীণ প্রতিফলনের মাধ্যমে আলোক সংকেত প্রেরণ</div>
+                        <svg viewBox="0 0 760 140" class="w-full h-auto" role="img" aria-label="অপটিক্যাল ফাইবারের কোর ও ক্ল্যাডিংয়ে পূর্ণ অভ্যন্তরীণ প্রতিফলন">
+                            <rect x="30" y="25" width="700" height="86" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <rect x="40" y="43" width="680" height="50" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="1.5"/>
+                            <polyline points="50,68 145,44 265,92 385,44 505,92 625,44 710,68" fill="none" stroke="#dc2626" stroke-width="3"/>
+                            <text x="45" y="18" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ক্ল্যাডিং (নিম্ন প্রতিসরাঙ্ক)</text>
+                            <text x="530" y="18" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">কোর (উচ্চ প্রতিসরাঙ্ক)</text>
+                            <text x="215" y="128" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বারবার পূর্ণ অভ্যন্তরীণ প্রতিফলন (i &gt; θc)</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- আলফা, বিটা ও গামা রশ্মি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আলফা, বিটা ও গামা রশ্মি</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>অস্থির তেজস্ক্রিয় পরমাণুর নিউক্লিয়াস স্বতঃস্ফূর্তভাবে ভেঙে গিয়ে স্থিতিশীল অবস্থায় পৌঁছানোর সময় এই তিন ধরনের বিকিরণ নির্গত হয়।</p>
+
+                        <!-- Diagram: Penetrating Power of Alpha, Beta, Gamma -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.৪: আলফা (α), বিটা (β) ও গামা (γ) রশ্মির ভেদন ক্ষমতার তুলনা</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="আলফা, বিটা ও গামা রশ্মির ভেদন ক্ষমতার চিত্র">
+                                <!-- Barriers -->
+                                <rect x="275" y="20" width="8" height="115" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
+                                <text x="255" y="148" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">কাগজ</text>
+
+                                <rect x="425" y="20" width="14" height="115" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                                <text x="395" y="148" font-size="11" font-weight="bold" fill="#334155" font-family="Noto Serif Bengali, serif">অ্যালুমিনিয়াম</text>
+
+                                <rect x="585" y="20" width="28" height="115" fill="#475569" stroke="#1e293b" stroke-width="1.5"/>
+                                <text x="570" y="148" font-size="11" font-weight="bold" fill="#1e293b" font-family="Noto Serif Bengali, serif">পুরু সীসা</text>
+
+                                <!-- Alpha Ray -->
+                                <text x="35" y="46" font-size="12" font-weight="bold" fill="#dc2626" font-family="Noto Serif Bengali, serif">আলফা (α) রশ্মি</text>
+                                <line x1="145" y1="42" x2="275" y2="42" stroke="#dc2626" stroke-width="4"/>
+
+                                <!-- Beta Ray -->
+                                <text x="35" y="82" font-size="12" font-weight="bold" fill="#0284c7" font-family="Noto Serif Bengali, serif">বিটা (β) রশ্মি</text>
+                                <line x1="145" y1="78" x2="425" y2="78" stroke="#0284c7" stroke-width="3"/>
+
+                                <!-- Gamma Ray -->
+                                <text x="35" y="118" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">গামা (γ) রশ্মি</text>
+                                <path d="M 145 114 Q 160 104 175 114 T 205 114 T 235 114 T 265 114 T 295 114 T 325 114 T 355 114 T 385 114 T 415 114 T 445 114 T 475 114 T 505 114 T 535 114 T 565 114 T 595 114" fill="none" stroke="#0f4c3a" stroke-width="2.5"/>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>১. আলফা (α) রশ্মি ও এর ৭টি ধর্ম:</strong>
+                            <p class="mt-1">ভারী তেজস্ক্রিয় নিউক্লিয়াস (যেমন—ইউরেনিয়াম, রেডিয়াম) থেকে দুটি প্রোটন ও দুটি নিউট্রনযুক্ত হিলিয়াম নিউক্লিয়াস (⁴₂He²⁺) বের হলে আলফা কণা বা রশ্মি উৎপন্ন হয়।</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>ধনাত্মক তড়িৎ আধানযুক্ত (+2e) কণার স্রোত।</li>
+                                <li>ভর তুলনামূলকভাবে অনেক বেশি (প্রায় 4 amu)।</li>
+                                <li>তড়িৎ ও চৌম্বক ক্ষেত্র দ্বারা বিক্ষিপ্ত হয়।</li>
+                                <li>ভেদন ক্ষমতা সবচেয়ে কম (কাগজ বা চামড়ার পাতলা স্তরেই থেমে যায়)।</li>
+                                <li>গ্যাসকে তীব্রভাবে আয়নিত করার ক্ষমতা রাখে।</li>
+                                <li>বেগ আলোর বেগের চেয়ে কম (সাধারণত প্রায় 0.05c থেকে 0.1c)।</li>
+                                <li>ফটোগ্রাফিক প্লেট ও জিংক সালফাইড পর্দায় ফ্লুরোসেন্স সৃষ্টি করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>২. বিটা (β) রশ্মি ও এর ৭টি ধর্ম:</strong>
+                            <p class="mt-1">নিউক্লিয়াসের ভেতরে কোনো নিউট্রন রূপান্তরিত হয়ে প্রোটন, ইলেকট্রন ও অ্যান্টিনিউট্রিনো সৃষ্টি করলে উচ্চগতির ইলেকট্রনের স্রোত হিসেবে বিটা (β⁻) রশ্মি উৎপন্ন হয় (পাশাপাশি β⁺ বা পজিট্রন নিঃসরণও ঘটে)।</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>ঋণাত্মক আধানযুক্ত (-1e) দ্রুতগতির ইলেকট্রনের স্রোত।</li>
+                                <li>ভর আলফা কণার চেয়ে অনেক কম (ইলেকট্রনের ভরের সমান)।</li>
+                                <li>তড়িৎ ও চৌম্বক ক্ষেত্র দ্বারা সহজেই বিক্ষিপ্ত হয় (আলফার চেয়ে বেশি ও বিপরীত দিকে)।</li>
+                                <li>ভেদন ক্ষমতা আলফার চেয়ে বেশি (কয়েক মিলিমিটার অ্যালুমিনিয়াম পাত ভেদ করতে পারে)।</li>
+                                <li>গ্যাসকে আয়নিত করার ক্ষমতা আলফার চেয়ে কম কিন্তু গামার চেয়ে বেশি।</li>
+                                <li>বেগ আলোর বেগের কাছাকাছি পৌঁছাতে পারে (প্রায় 0.9c পর্যন্ত)।</li>
+                                <li>ফটোগ্রাফিক প্লেটে প্রভাব ফেলে ও নির্দিষ্ট পদার্থে আলো সৃষ্টি করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>৩. গামা (γ) রশ্মি ও এর ৭টি ধর্ম:</strong>
+                            <p class="mt-1">আলফা বা বিটা ক্ষয়ের পর উত্তেজিত নিউক্লিয়াস অতিরিক্ত শক্তি ছেড়ে নিম্ন শক্তিস্তরে এলে উচ্চ কম্পাঙ্কের তড়িৎচুম্বকীয় তরঙ্গ হিসেবে গামা রশ্মি নির্গত হয়।</p>
+                            <ul class="list-disc pl-5 mt-1 space-y-1">
+                                <li>সম্পূর্ণ আধানহীন ও ভরহীন তড়িৎচুম্বকীয় বিকিরণ।</li>
+                                <li>তরঙ্গদৈর্ঘ্য অত্যন্ত ক্ষুদ্র এবং শক্তি ও কম্পাঙ্ক খুব বেশি।</li>
+                                <li>তড়িৎ বা চৌম্বক ক্ষেত্র দ্বারা বিক্ষিপ্ত হয় না।</li>
+                                <li>ভেদন ক্ষমতা সবচেয়ে বেশি (পুরু সীসা বা কংক্রিটের দেয়াল ভেদ করতে পারে)।</li>
+                                <li>গ্যাসকে সরাসরি আয়নিত করার ক্ষমতা কম, তবে পরোক্ষভাবে জীবকোষ ও ডিএনএ-এর ক্ষতি করতে পারে।</li>
+                                <li>শূন্যস্থানে আলোর বেগে (3 × 10⁸ m/s) চলাচল করে।</li>
+                                <li>ফটোগ্রাফিক প্লেটকে প্রভাবিত করে এবং উচ্চ শক্তিতে জোড় উৎপাদন (Pair production) ঘটাতে পারে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- এক্স-রে ও ক্যাথোড রশ্মি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">এক্স-রে ও ক্যাথোড রশ্মি</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>এক্স-রে:</strong> উচ্চ বেগে ধাবমান ইলেকট্রন যখন কোনো ভারী ধাতব লক্ষ্যবস্তুতে (যেমন—টাংস্টেন) বাধা পেয়ে হঠাৎ থেমে যায় বা মন্দীভূত হয়, তখন অত্যন্ত ক্ষুদ্র তরঙ্গদৈর্ঘ্যের যে ভেদনক্ষম তড়িৎচুম্বকীয় রশ্মি উৎপন্ন হয়, তাকে এক্স-রে বলে (১৮৯৫ সালে উইলহেল্ম রন্টজেন আবিষ্কার করেন)।</div>
+                            <p><strong>বৈশিষ্ট্য:</strong> এটি আধানহীন তড়িৎচুম্বকীয় তরঙ্গ, আলোর বেগে চলে, তড়িৎ ও চৌম্বক ক্ষেত্রে বিক্ষিপ্ত হয় না এবং নরম টিস্যু ভেদ করলেও হাড় বা ধাতুর মতো ঘন বস্তুতে শোষিত হয়।</p>
+                            <p><strong>ব্যবহার:</strong> হাড়ের ভাঙা বা ফাটল নির্ণয়, দাঁত ও বক্ষের রোগ নির্ণয়, বিমানবন্দর বা কার্গোর নিরাপত্তা স্ক্যানিং এবং কেলাসের গঠন বিশ্লেষণে ব্যবহৃত হয়।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div><strong>ক্যাথোড রশ্মি:</strong> নিম্নচাপের গ্যাসপূর্ণ ডিসচার্জ টিউবে ক্যাথোড (ঋণাত্মক তড়িৎদ্বার) থেকে অ্যানোডের (ধনাত্মক তড়িৎদ্বার) দিকে সরলরেখায় ধাবমান ঋণাত্মক আধানযুক্ত ইলেকট্রনের স্রোতকে ক্যাথোড রশ্মি বলে।</div>
+                            <p><strong>ধর্ম:</strong> এগুলো ঋণাত্মক আধানযুক্ত ইলেকট্রন দিয়ে গঠিত, সরলরেখায় চলে, তড়িৎ ও চৌম্বক ক্ষেত্র দ্বারা বিক্ষিপ্ত হয়, পাতলা ধাতব পাত ভেদ করতে পারে, আঘাতে তাপ ও ফ্লুরোসেন্স সৃষ্টি করে এবং চলমান অবস্থায় গতিশক্তি ও ভরবেগ বহন করে।</p>
+                            <p><strong>ব্যবহার:</strong> পুরোনো ক্যাথোড-রে টিউব (CRT) মনিটর বা টিভি, অসিলোস্কোপ, ইলেকট্রন মাইক্রোস্কোপ এবং এক্স-রে উৎপাদনের প্রাথমিক ধাপে ইলেকট্রন বিম তৈরিতে ব্যবহৃত হয়।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পঞ্চম অধ্যায়: তড়িৎ চৌম্বকীয়, চৌম্বক বর্ণালি ও লেজার</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">আলো • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
