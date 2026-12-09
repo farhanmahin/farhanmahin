@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পলিমার | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Chemical Reaction Box */
+        .reaction-box {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .chem {
+            font-family: 'Noto Serif Bengali', 'Times New Roman', serif;
+            font-weight: 600;
+        }
+
+        /* Diagram container inside topics */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>পলিমার</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    পলিমার <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>পলিমার</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ক্রমানুসারে বিগত বিসিএস লিখিত প্রশ্নাবলি, পলিমার ও পলিমারকরণ বিক্রিয়ার শ্রেণিবিভাগ, প্রাকৃতিক-কৃত্রিম-জৈব ও অজৈব পলিমার এবং পলিমার সেমিকন্ডাক্টর, তন্তু ও সুতা তৈরির প্রক্রিয়া, রাবার ও প্লাস্টিকের ধর্ম ও শ্রেণিবিভাগ এবং পলিথিন-প্লাস্টিকজনিত পরিবেশ দূষণ ও প্রতিকার চিত্র ও রাসায়নিক বিক্রিয়াসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (7 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৭টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: পলিমার ও পলিমারকরণ প্রক্রিয়া</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: প্রাকৃতিক, কৃত্রিম, জৈব, অজৈব ও পরিবাহী পলিমার</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: তন্তু ও তন্তুর শ্রেণিবিভাগ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: রেশম, পশম, নাইলন, রেয়ন ও সুতা তৈরি</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: রাবার ও প্লাস্টিকের ধর্ম ও শ্রেণিবিভাগ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সপ্তম অধ্যায়: পলিথিন-প্লাস্টিক দূষণ ও ব্যবহারে সতর্কতা</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত বছরের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- ৪৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পলিমার ও সিন্থেটিক পলিমার কী? উদাহরণসহ সংক্ষেপে আলোচনা করুন।</p>
+                        <p>খ. অত্যাধিক প্লাস্টিক ব্যবহারের ফলে সৃষ্টি প্রধান দুটি পরিবেশগত বিপর্যয় সম্পর্কে সংক্ষেপে লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৬তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. মনোমার কী? মনোমার থেকে কীভাবে পলিমার পাওয়া যায় উদাহরণসহ লিখুন।</p>
+                        <p>খ. রাবার ও প্লাস্টিক কীভাবে পরিবেশের ক্ষতি করে?</p>
+                    </div>
+                </article>
+
+                <!-- ৪৫তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পলিমারকরণ কী? মনোমার থেকে কীভাবে পলিমার তৈরি করা যায় লিখুন।</p>
+                        <p>খ. সেলুলোজিক ও নন-সেলুলোজিক তন্তুর মধ্যে পার্থক্য উল্লেখ করুন।</p>
+                        <p>গ. পলিথিন কী? পলিথিন ও প্লাস্টিক কীভাবে কৃষি জমিকে দূষিত করে আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৪তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৪তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. জৈব পলিমারের বৈশিষ্ট্যসমূহ উল্লেখ করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪০তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পলিমার সেমিকন্ডাক্টর কী? এর বৈশিষ্ট্যসমূহ আলোচনা করুন।</p>
+                        <p>খ. টেফলন ও পলিস্টারের সংশ্লেষণ পদ্ধতি বর্ণনা করুন। পরিবেশ দূষণে রাবার এবং প্লাস্টিকের ভূমিকা সম্পর্কে সংক্ষেপে আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৮তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৮তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পলিথিন কৃষি জমিকে কীভাবে দূষিত করে?</p>
+                    </div>
+                </article>
+
+                <!-- ৩৭তম বিসিএস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পলিথিন ব্যাগ ব্যবহারের ফলে পরিবেশের কী কী ক্ষতি হয় আলোচনা করুন।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: পলিমার ও পলিমারকরণ প্রক্রিয়া →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: পলিমার ও পলিমারকরণ প্রক্রিয়া ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: পলিমার ও পলিমারকরণ প্রক্রিয়া</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- পলিমার ও মনোমার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পলিমার, মনোমার ও পলিমারকরণ প্রক্রিয়া (৪৭, ৪৬ ও ৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>পলিমার (Polymer):</strong> যেসব বৃহৎ আণবিক ভরবিশিষ্ট যৌগ অসংখ্য ক্ষুদ্র ও সরল অণুর পারস্পরিক যুক্ত হওয়ার মাধ্যমে গঠিত হয়, তাদের পলিমার বলে। পলিমার অণুগুলো একই প্রকার বা ভিন্ন প্রকার ক্ষুদ্র একক দ্বারা গঠিত হতে পারে। সাধারণত উচ্চ চাপ, তাপ ও প্রভাবকের উপস্থিতিতে এই যুক্ত হওয়ার ঘটনা ঘটে। উদাহরণস্বরূপ, অসংখ্য ইথিলিন অণু যুক্ত হয়ে পলিথিন নামক পলিমার গঠন করে।</p>
+                            <p><strong>মনোমার (Monomer):</strong> মনোমার হলো সেই ক্ষুদ্র, সরল ও একক অণু, যা বারবার যুক্ত হয়ে বৃহৎ পলিমার অণু তৈরি করে। যেমন—ইথিলিন (<span class="chem">CH<sub>2</sub>=CH<sub>2</sub></span>) হলো মনোমার এবং তা থেকে তৈরি পলিথিন হলো পলিমার।</p>
+                            <p><strong>পলিমারকরণ প্রক্রিয়া (Polymerization):</strong> যে ভৌত-রাসায়নিক পদ্ধতিতে অসংখ্য ক্ষুদ্র মনোমার অণু পরস্পরের সাথে যুক্ত হয়ে দীর্ঘ শৃঙ্খলবিশিষ্ট বৃহৎ অণু বা পলিমার তৈরি করে, তাকে পলিমারকরণ প্রক্রিয়া বলে। এই প্রক্রিয়ায় সাধারণত উচ্চ তাপমাত্রা, উচ্চ চাপ এবং উপযুক্ত প্রভাবক (যেমন—অক্সিজেন বা জৈব পারক্সাইড) ব্যবহৃত হয়। অসম্পৃক্ত মনোমারগুলোর দ্বিবন্ধন বা ত্রিবন্ধন ভেঙে গিয়ে নতুন একক বন্ধন সৃষ্টির মাধ্যমে শৃঙ্খল দীর্ঘায়িত হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>মনোমার থেকে কীভাবে পলিমার তৈরি হয়?</strong> মনোমার থেকে পলিমার তৈরির সময় প্রথমে মনোমার অণুগুলো সক্রিয় বা উত্তেজিত অবস্থায় আসে। প্রভাবক, তাপ বা চাপের প্রভাবে মনোমারের বন্ধন (যেমন—দ্বিবন্ধন) ভেঙে গিয়ে মুক্ত যোজ্যতা সৃষ্টি হয়। এরপর একটি সক্রিয় মনোমার অন্য মনোমারের সাথে যুক্ত হয়ে ডাইমার, ট্রাইমার এবং ক্রমে দীর্ঘ শৃঙ্খল গঠন করে। শৃঙ্খল বৃদ্ধির এই ধারা চলতে থাকে যতক্ষণ না শৃঙ্খল সমাপ্তি ঘটে এবং স্থিতিশীল পলিমার তৈরি হয়।</p>
+                            <p><strong>উদাহরণ:</strong> ইথিলিন গ্যাসকে উচ্চ চাপ (1000–2000 atm), তাপ (200°C) ও প্রভাবকের উপস্থিতিতে উত্তপ্ত করলে ইথিলিনের <span class="chem">C=C</span> দ্বিবন্ধন ভেঙে <span class="chem">n</span> সংখ্যক ইথিলিন মনোমার পরস্পর যুক্ত হয়ে পলিথিনের দীর্ঘ শৃঙ্খল গঠন করে।</p>
+                        </div>
+
+                        <div class="reaction-box space-y-3">
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-800">রাসায়নিক বিক্রিয়া: ইথিলিন থেকে পলিথিন উৎপাদন</div>
+
+                            <!-- SVG Chemical Reaction Diagram: Ethylene to Polythene -->
+                            <div class="bg-white rounded-xl border border-indigo-200 p-2.5 sm:p-3">
+                                <svg viewBox="0 0 760 165" class="w-full h-auto" role="img" aria-label="ইথিলিন থেকে পলিথিন উৎপাদনের রাসায়নিক বিক্রিয়ার চিত্র">
+                                    <!-- Left: Reactant Card -->
+                                    <rect x="12" y="24" width="215" height="116" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                    <text x="119.5" y="72" text-anchor="middle" font-size="20" font-weight="bold" fill="#1c1917" font-family="Noto Serif Bengali, serif">
+                                        n CH<tspan dy="5" font-size="14">2</tspan><tspan dy="-5">=CH</tspan><tspan dy="5" font-size="14">2</tspan>
+                                    </text>
+                                    <line x1="34" y1="92" x2="205" y2="92" stroke="#d97706" stroke-width="1" stroke-dasharray="3,2"/>
+                                    <text x="119.5" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ইথিলিন (মনোমার)</text>
+
+                                    <!-- Center: Reaction Arrow & Conditions -->
+                                    <!-- Above arrow -->
+                                    <text x="380" y="34" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">প্রভাবক, উচ্চ চাপ (1000–2000 atm)</text>
+
+                                    <!-- Prominent Right Arrow -->
+                                    <line x1="248" y1="82" x2="492" y2="82" stroke="#4338ca" stroke-width="4" stroke-linecap="round"/>
+                                    <polygon points="488,72 512,82 488,92" fill="#4338ca"/>
+
+                                    <!-- Below arrow -->
+                                    <text x="380" y="116" text-anchor="middle" font-size="13" font-weight="bold" fill="#4338ca" font-family="Noto Serif Bengali, serif">উচ্চ তাপ (200°C)</text>
+
+                                    <!-- Right: Product Card -->
+                                    <rect x="533" y="24" width="215" height="116" rx="12" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                    <text x="640.5" y="72" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">
+                                        −(−CH<tspan dy="5" font-size="13.5">2</tspan><tspan dy="-5">−CH</tspan><tspan dy="5" font-size="13.5">2</tspan><tspan dy="-5">−)−</tspan><tspan dy="5" font-size="13.5">n</tspan>
+                                    </text>
+                                    <line x1="555" y1="92" x2="726" y2="92" stroke="#0f4c3a" stroke-width="1" stroke-dasharray="3,2"/>
+                                    <text x="640.5" y="114" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">পলিথিন (পলিমার)</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Diagram 2.1: Monomer to Polymer Chain Formation -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.১: অসংখ্য মনোমার একক যুক্ত হয়ে পলিমার শৃঙ্খল গঠনের প্রক্রিয়া</div>
+                            <svg viewBox="0 0 760 125" class="w-full h-auto" role="img" aria-label="মনোমার থেকে পলিমার গঠনের চিত্র">
+                                <!-- Monomer units -->
+                                <circle cx="55" cy="55" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="48" y="60" font-size="12" font-weight="bold" fill="#92400e">M</text>
+                                <text x="83" y="60" font-size="16" font-weight="bold" fill="#0f4c3a">+</text>
+
+                                <circle cx="115" cy="55" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="108" y="60" font-size="12" font-weight="bold" fill="#92400e">M</text>
+                                <text x="143" y="60" font-size="16" font-weight="bold" fill="#0f4c3a">+</text>
+
+                                <circle cx="175" cy="55" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="168" y="60" font-size="12" font-weight="bold" fill="#92400e">M</text>
+                                <text x="203" y="60" font-size="16" font-weight="bold" fill="#0f4c3a">+</text>
+
+                                <circle cx="235" cy="55" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="228" y="60" font-size="12" font-weight="bold" fill="#92400e">M</text>
+
+                                <text x="65" y="102" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ক্ষুদ্র মনোমার অণুসমূহ (n সংখ্যক)</text>
+
+                                <!-- Arrow -->
+                                <line x1="275" y1="55" x2="395" y2="55" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="392,50 404,55 392,60" fill="#0f4c3a"/>
+                                <text x="285" y="38" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">তাপ, চাপ, প্রভাবক</text>
+                                <text x="292" y="75" font-size="11" font-weight="bold" fill="#15803d" font-family="Noto Serif Bengali, serif">(পলিমারকরণ)</text>
+
+                                <!-- Polymer Chain -->
+                                <line x1="420" y1="55" x2="735" y2="55" stroke="#0f4c3a" stroke-width="3"/>
+                                <circle cx="450" cy="55" r="18" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="443" y="60" font-size="12" font-weight="bold" fill="#0f4c3a">M</text>
+                                <circle cx="505" cy="55" r="18" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="498" y="60" font-size="12" font-weight="bold" fill="#0f4c3a">M</text>
+                                <circle cx="560" cy="55" r="18" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="553" y="60" font-size="12" font-weight="bold" fill="#0f4c3a">M</text>
+                                <circle cx="615" cy="55" r="18" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="608" y="60" font-size="12" font-weight="bold" fill="#0f4c3a">M</text>
+                                <circle cx="670" cy="55" r="18" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="663" y="60" font-size="12" font-weight="bold" fill="#0f4c3a">M</text>
+                                <text x="702" y="60" font-size="14" font-weight="bold" fill="#0f4c3a">...n</text>
+
+                                <text x="465" y="102" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">দীর্ঘ শৃঙ্খলবিশিষ্ট বৃহৎ পলিমার অণু</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- পলিমারকরণ বিক্রিয়ার শ্রেণিবিভাগ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পলিমারকরণ বিক্রিয়ার শ্রেণিবিভাগ (বিক্রিয়াসহ)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>পলিমারকরণ বিক্রিয়া প্রধানত <strong>দুই প্রকার</strong>: (১) সংযোজন পলিমারকরণ এবং (২) ঘনীভবন পলিমারকরণ।</p>
+                            <p><strong>১. সংযোজন পলিমারকরণ (Addition Polymerization):</strong> যে পলিমারকরণ বিক্রিয়ায় একই বা ভিন্ন প্রকার অসম্পৃক্ত মনোমার অণুগুলো কোনো ক্ষুদ্র অণু (যেমন—<span class="chem">H<sub>2</sub>O</span>, <span class="chem">HCl</span>, <span class="chem">NH<sub>3</sub></span>) অপসারণ ছাড়াই সরাসরি পরস্পরের সাথে যুক্ত হয়ে পলিমার গঠন করে, তাকে সংযোজন পলিমারকরণ বলে। এতে পলিমারের আণবিক ভর মনোমারগুলোর আণবিক ভরের সমষ্টির সমান হয়।</p>
+                        </div>
+
+                        <div class="reaction-box space-y-2.5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-800">সংযোজন পলিমারকরণের উদাহরণ ও বিক্রিয়াসমূহ</div>
+                            <div>
+                                <strong>ক) পলিথিন:</strong> ইথিলিন মনোমার থেকে পলিথিন তৈরি হয়।<br>
+                                <span class="chem">n CH<sub>2</sub>=CH<sub>2</sub> &nbsp;—[ তাপ, চাপ, প্রভাবক ]→&nbsp; &minus;(&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;)&minus;<sub>n</sub></span>
+                            </div>
+                            <div>
+                                <strong>খ) পলিপ্রোপিন (Polypropene / Polypropylene):</strong> প্রোপিন মনোমারের সংযোজনে পলিপ্রোপিন গঠিত হয়।<br>
+                                <span class="chem">n CH<sub>2</sub>=CH&minus;CH<sub>3</sub> &nbsp;—[ প্রভাবক, তাপ, চাপ ]→&nbsp; [&minus;CH<sub>2</sub>&minus;CH(CH<sub>3</sub>)&minus;]<sub>n</sub></span>
+                            </div>
+                            <div>
+                                <strong>গ) পলিভিনাইল ক্লোরাইড (PVC):</strong> ভিনাইল ক্লোরাইড মনোমার থেকে PVC তৈরি হয়।<br>
+                                <span class="chem">n CH<sub>2</sub>=CH&minus;Cl &nbsp;—[ প্রভাবক, তাপ, চাপ ]→&nbsp; [&minus;CH<sub>2</sub>&minus;CH(Cl)&minus;]<sub>n</sub></span>
+                            </div>
+                            <div>
+                                <strong>ঘ) টেফলন (Teflon / PTFE):</strong> টেট্রাফ্লুরোইথিলিন মনোমার থেকে টেফলন গঠিত হয়।<br>
+                                <span class="chem">n CF<sub>2</sub>=CF<sub>2</sub> &nbsp;—[ প্রভাবক, উচ্চ চাপ ]→&nbsp; &minus;(&minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;)&minus;<sub>n</sub></span>
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>২. ঘনীভবন পলিমারকরণ (Condensation Polymerization):</strong> যে পলিমারকরণ বিক্রিয়ায় দুটি ভিন্ন কার্যকরী মূলকবিশিষ্ট মনোমার পরস্পরের সাথে যুক্ত হওয়ার সময় জল (<span class="chem">H<sub>2</sub>O</span>), অ্যামোনিয়া (<span class="chem">NH<sub>3</sub></span>) বা <span class="chem">HCl</span>-এর মতো ক্ষুদ্র অণু অপসারিত হয়ে পলিমার গঠন করে, তাকে ঘনীভবন পলিমারকরণ বলে।</p>
+                        </div>
+
+                        <div class="reaction-box space-y-2.5">
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-800">ঘনীভবন পলিমারকরণের উদাহরণ ও বিক্রিয়াসমূহ</div>
+                            <div>
+                                <strong>ক) নাইলন-৬,৬ (Nylon-6,6):</strong> হেক্সামিথিলিন ডাইঅ্যামিন এবং অ্যাডিপিক অ্যাসিডের ঘনীভবনে নাইলন-৬,৬ ও জল উৎপন্ন হয়।<br>
+                                <span class="chem">n H<sub>2</sub>N&minus;(CH<sub>2</sub>)<sub>6</sub>&minus;NH<sub>2</sub> + n HOOC&minus;(CH<sub>2</sub>)<sub>4</sub>&minus;COOH &nbsp;→&nbsp; [&minus;NH&minus;(CH<sub>2</sub>)<sub>6</sub>&minus;NH&minus;CO&minus;(CH<sub>2</sub>)<sub>4</sub>&minus;CO&minus;]<sub>n</sub> + 2n H<sub>2</sub>O</span>
+                            </div>
+                            <div>
+                                <strong>খ) পলিস্টার (টেরিলিন / PET):</strong> ইথিলিন গ্লাইকল এবং টেরেফথ্যালিক অ্যাসিডের ঘনীভবন বিক্রিয়ায় পলিস্টার গঠিত হয়।<br>
+                                <span class="chem">n HO&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;OH + n HOOC&minus;C<sub>6</sub>H<sub>4</sub>&minus;COOH &nbsp;→&nbsp; [&minus;O&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;O&minus;CO&minus;C<sub>6</sub>H<sub>4</sub>&minus;CO&minus;]<sub>n</sub> + 2n H<sub>2</sub>O</span>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- গঠনগত দিক থেকে পলিমার ও গুরুত্বপূর্ণ মনোমার ছক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গঠনগত দিক থেকে পলিমারের প্রকারভেদ ও মনোমার তালিকা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">১. হোমোপলিমার (Homopolymer)</div>
+                                <p class="text-sm">যে পলিমার কেবল এক প্রকার মনোমার অণুর পুনরাবৃত্তির মাধ্যমে গঠিত হয়, তাকে হোমোপলিমার বলে।</p>
+                                <p class="text-sm"><strong>উদাহরণ:</strong> পলিথিন (ইথিলিন মনোমার থেকে), পিভিসি (ভিনাইল ক্লোরাইড মনোমার থেকে), পলিপ্রোপিন।</p>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">২. কো-পলিমার (Copolymer)</div>
+                                <p class="text-sm">যে পলিমার দুই বা ততোধিক ভিন্ন প্রকার মনোমার অণুর সংযোজন বা ঘনীভবনের মাধ্যমে গঠিত হয়, তাকে কো-পলিমার বলে।</p>
+                                <p class="text-sm"><strong>উদাহরণ:</strong> নাইলন-৬,৬ (হেক্সামিথিলিন ডাইঅ্যামিন ও অ্যাডিপিক অ্যাসিড), বুনা-এস (১,৩-বিউটাডাইন ও স্টাইরিন), পলিস্টার।</p>
+                            </div>
+                        </div>
+
+                        <!-- Responsive Mobile-Fitted Table (table-fixed, w-[34%], w-[31%], w-[35%]) -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="w-full table-fixed text-left border-collapse text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[34%]">মনোমারের নাম</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[31%]">মনোমারের সংকেত</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[35%]">সংশ্লিষ্ট পলিমারের নাম</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">ইথিন (ইথিলিন)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3 chem">CH<sub>2</sub>=CH<sub>2</sub></td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পলিথিন (Polythene)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">ক্লোরোইথিন (ভিনাইল ক্লোরাইড)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3 chem">CH<sub>2</sub>=CHCl</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পলিভিনাইল ক্লোরাইড (PVC)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">প্রোপিন (প্রোপিলিন)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3 chem">CH<sub>2</sub>=CH&minus;CH<sub>3</sub></td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পলিপ্রোপিন (Polypropene)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">স্টাইরিন</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3 chem">C<sub>6</sub>H<sub>5</sub>&minus;CH=CH<sub>2</sub></td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পলিস্টাইরিন (Polystyrene)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">অ্যাক্রিলোনাইট্রাইল (ভিনাইল সায়ানাইড)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3 chem">CH<sub>2</sub>=CH&minus;CN</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পলিঅ্যাক্রিলোনাইট্রাইল (PAN / Orlon)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিনাইল অ্যাসিটেট</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3 chem">CH<sub>2</sub>=CH&minus;OCOCH<sub>3</sub></td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পলিভিনাইল অ্যাসিটেট (PVA)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- পলিথিন, টেফলন ও পলিস্টারের সংশ্লেষণ ও ব্যবহার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পলিথিন, টেফলন ও পলিস্টারের সংশ্লেষণ ও ব্যবহার (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>১. পলিথিনের সংশ্লেষণ ও ব্যবহার:</strong> ইথিন বা ইথিলিন (<span class="chem">CH<sub>2</sub>=CH<sub>2</sub></span>) গ্যাসকে উচ্চ চাপ (1000–2000 atm), উচ্চ তাপমাত্রা (200°C বা জিগলার-নাটা প্রভাবকে কম তাপ-চাপ) ও উপযুক্ত প্রভাবকের উপস্থিতিতে সংযোজন পলিমারকরণ প্রক্রিয়ায় উত্তপ্ত করলে পলিথিন (<span class="chem">&minus;(&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;)&minus;<sub>n</sub></span>) উৎপন্ন হয়।<br>
+                            <strong>ব্যবহার:</strong> প্যাকেজিং ব্যাগ, ফিল্ম ও খাদ্য মোড়ানোর আস্তরণ তৈরিতে; পানির বোতল, জার, বালতি ও গৃহস্থালি কনটেইনার তৈরিতে; এবং বৈদ্যুতিক তারের অন্তরক আবরণ ও কৃষি কাজে মাটির মালচিং শিট তৈরিতে পলিথিন ব্যবহৃত হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>২. টেফলন (Teflon) ও এর সংশ্লেষণ ও ব্যবহার:</strong> টেফলন হলো টেট্রাফ্লুরোইথিলিন (<span class="chem">CF<sub>2</sub>=CF<sub>2</sub></span>) মনোমারের সংযোজন পলিমারকরণে তৈরি একটি রাসায়নিকভাবে অত্যন্ত নিষ্ক্রিয় ও তাপ-সহনশীল কৃত্রিম পলিমার। এর রাসায়নিক সংকেত: <span class="chem">&minus;(&minus;CF<sub>2</sub>&minus;CF<sub>2</sub>&minus;)&minus;<sub>n</sub></span> (Polytetrafluoroethylene / PTFE)।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>নন-স্টিক রান্নার পাত্র:</strong> ফ্রাইপ্যান ও কড়াইয়ের ভেতরে নন-স্টিক প্রলেপ হিসেবে ব্যবহৃত হয়, যাতে খাবার লেগে না যায়।</li>
+                                <li><strong>বৈদ্যুতিক অন্তরক (Insulator):</strong> উচ্চ তাপ ও ভোল্টেজে কাজ করা তার ও কেবলের অন্তরক আবরণ তৈরিতে।</li>
+                                <li><strong>রাসায়নিক শিল্পের যন্ত্রপাতি:</strong> ক্ষয়কারক অ্যাসিড বা রাসায়নিক পরিবহনকারী পাইপ, ভালভ ও গ্যাসকেট তৈরিতে।</li>
+                                <li><strong>নিম্ন-ঘর্ষণ যন্ত্রাংশ:</strong> বিয়ারিং, স্লাইডিং প্লেট ও যন্ত্রের এমন অংশে, যেখানে ঘর্ষণ কমানো প্রয়োজন।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>৩. পলিস্টার (Polyester), সংশ্লেষণ ও ব্যবহার:</strong> পলিস্টার হলো এমন একটি কৃত্রিম পলিমার, যার প্রধান শৃঙ্খলে পুনরাবৃত্তিমূলক <strong>এস্টার (<span class="chem">&minus;COO&minus;</span>) মূলক</strong> উপস্থিত থাকে। ইথিলিন গ্লাইকল (<span class="chem">HO&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;OH</span>) এবং টেরেফথ্যালিক অ্যাসিড (<span class="chem">HOOC&minus;C<sub>6</sub>H<sub>4</sub>&minus;COOH</span>)-এর ঘনীভবন পলিমারকরণ বিক্রিয়ায় জল অপসারিত হয়ে পলিস্টার (যেমন—টেরিলিন/PET) তৈরি হয়।<br>
+                            <strong>ব্যবহার:</strong> শার্ট, প্যান্ট ও বিভিন্ন পোশাকের কাপড় তৈরিতে; পানীয়ের বোতল, খাদ্য প্যাকেজিং ফিল্ম, দড়ি, পর্দা ও অডিও-ভিডিও টেপের ভিত্তি তৈরিতে পলিস্টার ব্যবহৃত হয়।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: প্রাকৃতিক, কৃত্রিম, জৈব, অজৈব ও পরিবাহী পলিমার →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: প্রাকৃতিক, কৃত্রিম, জৈব, অজৈব ও পরিবাহী পলিমার ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: প্রাকৃতিক, কৃত্রিম, জৈব, অজৈব ও পরিবাহী পলিমার</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- প্রাকৃতিক পলিমার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রাকৃতিক পলিমার (Natural Polymer)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>সংজ্ঞা ও উদাহরণ:</strong> প্রকৃতিতে জীবজন্তু বা উদ্ভিদের দেহে স্বাভাবিকভাবে যেসব পলিমার উৎপন্ন হয়, তাদের প্রাকৃতিক পলিমার বলে। <strong>উদাহরণ:</strong> সেলুলোজ, স্টার্চ, প্রোটিন, প্রাকৃতিক রাবার, ডিএনএ (DNA) ও আরএনএ (RNA)।</p>
+                            <div><strong>প্রধান উৎসসমূহ:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>উদ্ভিদের কোষপ্রাচীর, কাঠ ও তুলা (সেলুলোজ)</li>
+                                <li>ধান, গম, আলু ও ভুট্টা (স্টার্চ)</li>
+                                <li>প্রাণী ও উদ্ভিদের খাদ্য উপাদান, মাংস, ডিম ও দুধ (প্রোটিন)</li>
+                                <li>রাবার গাছের তরুক্ষীর বা ল্যাটেক্স (প্রাকৃতিক রাবার)</li>
+                                <li>জীবকোষের নিউক্লিয়াস (নিউক্লিক অ্যাসিড—DNA ও RNA)</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div><strong>বৈশিষ্ট্য:</strong></div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>এগুলো প্রকৃতিতে স্বাভাবিকভাবে সৃষ্ট এবং জৈব-অবক্ষয়যোগ্য (Biodegradable)।</li>
+                                <li>সাধারণত পরিবেশবান্ধব এবং সহজে মাটির জীবাণু দ্বারা বিয়োজিত হয়।</li>
+                                <li>এদের আণবিক গঠন অনেক ক্ষেত্রে জটিল ও নির্দিষ্ট জৈবিক কার্যাবলি সম্পন্ন করে।</li>
+                                <li>রাসায়নিকভাবে এগুলো পলিস্যাকারাইড, পলিপেপটাইড বা পলিআইসোপ্রিন প্রকৃতির হতে পারে।</li>
+                                <li>কৃত্রিম পলিমারের তুলনায় এদের তাপ ও রাসায়নিক স্থায়িত্ব অনেক সময় কম হয়।</li>
+                                <li>জীবদেহের গঠন ও শক্তি সঞ্চয়ে গুরুত্বপূর্ণ ভূমিকা রাখে।</li>
+                                <li>জল শোষণ বা জল-বিকর্ষণ ধর্ম মনোমারের প্রকৃতির ওপর নির্ভরশীল।</li>
+                            </ol>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div><strong>ব্যবহার:</strong></div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সেলুলোজ:</strong> বস্ত্রশিল্প (সুতা), কাগজ ও কাঠের পণ্য তৈরিতে ব্যবহৃত হয়।</li>
+                                <li><strong>স্টার্চ:</strong> খাদ্যশস্য হিসেবে শক্তি সরবরাহে এবং শিল্পে আঠা ও বস্ত্র সাইজিংয়ে ব্যবহৃত হয়।</li>
+                                <li><strong>প্রোটিন:</strong> জীবদেহের বৃদ্ধি, কোষ গঠন ও এনজাইম/হরমোন গঠনে অপরিহার্য।</li>
+                                <li><strong>প্রাকৃতিক রাবার:</strong> টায়ার, টিউব, জুতার সোল ও বিভিন্ন রাবার সামগ্রী তৈরিতে ব্যবহৃত হয়।</li>
+                                <li><strong>DNA/RNA:</strong> বংশগতির তথ্য সংরক্ষণ ও প্রোটিন সংশ্লেষণে কাজ করে।</li>
+                                <li><strong>কাইটিন/পেকটিন:</strong> জৈব উপাদান, খাদ্য প্রক্রিয়াজাতকরণ ও চিকিৎসা সামগ্রীতে ব্যবহৃত হয়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- কৃত্রিম বা সিন্থেটিক পলিমার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">কৃত্রিম বা সিন্থেটিক পলিমার (৪৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>সংজ্ঞা ও উদাহরণ:</strong> পরীক্ষাগারে বা শিল্পকারখানায় কৃত্রিম উপায়ে রাসায়নিক বিক্রিয়ার মাধ্যমে যেসব পলিমার তৈরি করা হয়, তাদের কৃত্রিম বা সিন্থেটিক পলিমার বলে। <strong>উদাহরণ:</strong> পলিথিন, পিভিসি (PVC), টেফলন, নাইলন, পলিস্টার, ব্যাকেলাইট।</p>
+                            <p><strong>উৎস:</strong> কৃত্রিম পলিমারের মূল কাঁচামাল আসে <strong>পেট্রোলিয়াম, প্রাকৃতিক গ্যাস ও কয়লা</strong> থেকে প্রাপ্ত হাইড্রোকার্বন এবং বিভিন্ন রাসায়নিক মধ্যবর্তী যৌগ (যেমন—ইথিলিন, প্রোপিন, ভিনাইল ক্লোরাইড, ফেনল, ফরম্যালডিহাইড) থেকে।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">বৈশিষ্ট্যসমূহ</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>মানুষের চাহিদা অনুযায়ী নির্দিষ্ট ধর্ম (নমনীয়তা, দৃঢ়তা, তাপসহনশীলতা) দিয়ে তৈরি করা যায়।</li>
+                                    <li>সাধারণত জৈব-অবক্ষয়যোগ্য নয়, ফলে পরিবেশে দীর্ঘদিন টিকে থাকে।</li>
+                                    <li>জল, অ্যাসিড, ক্ষার ও অনেক রাসায়নিকের প্রতি বেশ প্রতিরোধী।</li>
+                                    <li>হালকা ওজন, সহজে ছাঁচে ফেলার যোগ্যতা এবং তুলনামূলক কম উৎপাদন খরচ এদের বিশেষ গুণ।</li>
+                                    <li>কিছু কৃত্রিম পলিমার তাপে গলে যায় (থার্মোপ্লাস্টিক), আবার কিছু তাপে শক্ত থাকে (থার্মোসেটিং)।</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">ব্যবহারসমূহ</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>প্যাকেজিং ব্যাগ, ফিল্ম ও কনটেইনার তৈরিতে পলিথিন ব্যবহৃত হয়।</li>
+                                    <li>পানির পাইপ, বৈদ্যুতিক তারের আবরণ ও দরজা-জানালার ফ্রেমে PVC ব্যবহৃত হয়।</li>
+                                    <li>নন-স্টিক রান্নার পাত্র ও বৈদ্যুতিক অন্তরক হিসেবে টেফলন ব্যবহৃত হয়।</li>
+                                    <li>পোশাক, দড়ি, মাছ ধরার জাল ও ব্রাশের আঁশ তৈরিতে নাইলন ও পলিস্টার ব্যবহৃত হয়।</li>
+                                    <li>বৈদ্যুতিক সুইচ, প্লাগ ও হ্যান্ডেল তৈরিতে ব্যাকেলাইট ব্যবহৃত হয়।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- জৈব পলিমার ও অজৈব পলিমার -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জৈব ও অজৈব পলিমার এবং জৈব পলিমারের বৈশিষ্ট্য (৪৪তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>জৈব পলিমার (Biopolymer / Organic Polymer):</strong> (১) জৈবিক উৎসের বিচারে যেসব পলিমার জীবন্ত প্রাণীর কোষে উৎপন্ন হয় অথবা জৈব উৎস (উদ্ভিদ, প্রাণী বা অণুজীব) থেকে সংশ্লেষিত হয় এবং সাধারণত জৈব-অবক্ষয়যোগ্য, তাদের জৈব পলিমার বলে (যেমন—সেলুলোজ, স্টার্চ, প্রোটিন, DNA, পলিল্যাকটিক অ্যাসিড বা PLA)। (২) রাসায়নিক গঠনের বিচারে যেসব পলিমারের মূল শৃঙ্খল প্রধানত <strong>কার্বন (C)</strong> পরমাণু দ্বারা গঠিত (কার্বনের ক্যাটেনেশন ধর্মের কারণে), তাদেরও জৈব পলিমার বলা হয় (যেমন—পলিথিন, পিভিসি, নাইলন)।</p>
+                            <p><strong>অজৈব পলিমার (Inorganic Polymer):</strong> যেসব পলিমারের মূল শৃঙ্খলে কার্বনের পরিবর্তে <strong>সিলিকন (Si), ফসফরাস (P), সালফার (S) বা বোরন (B)</strong>-এর মতো অজৈব মৌল থাকে এবং শৃঙ্খলে কার্বন অনুপস্থিত থাকে, তাদের অজৈব পলিমার বলে। <strong>উদাহরণ:</strong> সিলিকন পলিমার (পলিসিলোক্সেন), পলিফসফাজিন, পলিসালফাইড।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>জৈব পলিমারের বৈশিষ্ট্যসমূহ (৪৪তম বিসিএস):</strong></div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>এগুলো জীবজ উৎস থেকে প্রাপ্ত বা জৈবিক প্রক্রিয়ায় গঠিত হয়।</li>
+                                <li>অধিকাংশ জৈব পলিমার জৈব-অবক্ষয়যোগ্য, তাই পরিবেশ দূষণ কমায়।</li>
+                                <li>এদের গঠনে সুনির্দিষ্ট পুনরাবৃত্তিমূলক একক (যেমন—গ্লুকোজ, অ্যামিনো অ্যাসিড বা নিউক্লিওটাইড) থাকে।</li>
+                                <li>জৈব সামঞ্জস্যপূর্ণ হওয়ায় চিকিৎসা ও ওষুধশিল্পে নিরাপদে ব্যবহারযোগ্য।</li>
+                                <li>প্রাকৃতিক পরিবেশে ব্যাকটেরিয়া বা ছত্রাকের এনজাইমের মাধ্যমে ভেঙে যায়।</li>
+                                <li>অনেক জৈব পলিমার জলে দ্রবণীয় বা জল শোষণ করতে সক্ষম।</li>
+                                <li>জীবদেহের গঠনগত কাঠামো ও বিপাকীয় ক্রিয়ায় গুরুত্বপূর্ণ ভূমিকা রাখে।</li>
+                            </ol>
+                        </div>
+
+                        <!-- Responsive Comparison Cards (Fits screen cleanly) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">জৈব পলিমার</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li><strong>মূল কাঠামো:</strong> মূল শৃঙ্খলে কার্বন (C) পরমাণু থাকে।</li>
+                                    <li><strong>তাপসহনশীলতা:</strong> সাধারণত উচ্চ তাপমাত্রায় সহজে বিয়োজিত বা গলে যায়।</li>
+                                    <li><strong>নমনীয়তা ও ভঙ্গুরতা:</strong> ধরনভেদে নমনীয়, শক্ত বা স্থিতিস্থাপক হতে পারে।</li>
+                                    <li><strong>পরিবেশগত ধর্ম:</strong> প্রাকৃতিক জৈব পলিমার জৈব-অবক্ষয়যোগ্য হলেও কৃত্রিমগুলো তা নয়।</li>
+                                    <li><strong>উদাহরণ:</strong> পলিথিন, পিভিসি, প্রোটিন, নাইলন।</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">অজৈব পলিমার</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li><strong>মূল কাঠামো:</strong> মূল শৃঙ্খলে সিলিকন (Si), ফসফরাস (P) বা সালফারের মতো মৌল থাকে।</li>
+                                    <li><strong>তাপসহনশীলতা:</strong> সাধারণত অনেক বেশি তাপসহনশীল ও তাপস্থায়ী হয়।</li>
+                                    <li><strong>নমনীয়তা ও ভঙ্গুরতা:</strong> উচ্চ তাপেও স্থিতিস্থাপকতা বা নমনীয়তা বজায় রাখতে পারে (যেমন—সিলিকন)।</li>
+                                    <li><strong>পরিবেশগত ধর্ম:</strong> অধিকাংশই রাসায়নিকভাবে স্থিতিশীল ও অজৈব প্রকৃতির।</li>
+                                    <li><strong>উদাহরণ:</strong> সিলিকন রাবার, পলিফসফাজিন।</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- পলিমার সেমিকন্ডাক্টর -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পলিমার সেমিকন্ডাক্টর (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>সংজ্ঞা:</strong> যেসব বিশেষ ধরনের পলিমারের অণুতে সংযুক্ত π-ইলেকট্রন ব্যবস্থা (π-conjugated system) থাকায় এগুলো পরিবাহী ও অন্তরকের মাঝামাঝি বৈদ্যুতিক পরিবাহিতা প্রদর্শন করে, তাদের পলিমার সেমিকন্ডাক্টর (বা পরিবাহী পলিমার) বলে। ডোপিং বা আলোক/বৈদ্যুতিক উদ্দীপনার মাধ্যমে এদের পরিবাহিতা নিয়ন্ত্রণ করা যায়।</p>
+                            <p><strong>উদাহরণ:</strong> পলিঅ্যাসিটিলিন (Polyacetylene), পলিপাইরল (Polypyrrole), পলিঅ্যানিলিন (Polyaniline), পলিথিওফিন (Polythiophene) ও PEDOT:PSS।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div><strong>পলিমার সেমিকন্ডাক্টরের বৈশিষ্ট্য:</strong></div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li>এদের শৃঙ্খলে একান্তর একক ও দ্বিবন্ধন (π-কনজুগেটেড কাঠামো) থাকে, যা চার্জ বাহক চলাচলে সহায়তা করে।</li>
+                                <li>এদের বৈদ্যুতিক পরিবাহিতা সাধারণ অন্তরক পলিমারের চেয়ে বেশি কিন্তু ধাতুর চেয়ে কম (অর্থাৎ সেমিকন্ডাক্টর পর্যায়ে থাকে)।</li>
+                                <li>রাসায়নিক ডোপিংয়ের মাধ্যমে এদের পরিবাহিতা ব্যাপকভাবে পরিবর্তন করা যায়।</li>
+                                <li>এগুলো নমনীয়, হালকা ও পাতলা ফিল্ম হিসেবে তৈরি করা সম্ভব।</li>
+                                <li>দ্রবণ-ভিত্তিক প্রক্রিয়ায় (যেমন—প্রিন্টিং বা স্পিন-কোটিং) কম খরচে প্রলেপ দেওয়া যায়।</li>
+                                <li>আলো শোষণ ও আলো নিঃসরণের ক্ষমতা থাকায় অপটোইলেকট্রনিক যন্ত্রে (OLED, সোলার সেল) উপযোগী।</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: দ্বিতীয় অধ্যায়: পলিমার ও পলিমারকরণ প্রক্রিয়া</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: তন্তু ও তন্তুর শ্রেণিবিভাগ →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: তন্তু ও তন্তুর শ্রেণিবিভাগ ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: তন্তু ও তন্তুর শ্রেণিবিভাগ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- তন্তু ও উৎস অনুযায়ী শ্রেণিবিভাগ ডায়াগ্রাম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">তন্তু কী এবং উৎস অনুযায়ী তন্তুর শ্রেণিবিভাগ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>তন্তু (Fiber):</strong> যেসব সরু, নমনীয়, দীর্ঘ ও আঁশজাতীয় পদার্থ যা বুনন বা পাকানোর মাধ্যমে সুতা ও বস্ত্র তৈরিতে ব্যবহৃত হয়, তাদের তন্তু বলে। উৎস অনুযায়ী তন্তু প্রধানত <strong>দুই প্রকার</strong>: (১) প্রাকৃতিক তন্তু এবং (২) কৃত্রিম তন্তু।
+                        </div>
+
+                        <!-- Diagram 4.1: Proper Tree Hierarchy Diagram of Fibers -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৪.১: উৎস অনুযায়ী তন্তুর শ্রেণিবিভাগের ডায়াগ্রাম</div>
+                            <svg viewBox="0 0 760 285" class="w-full h-auto" role="img" aria-label="তন্তুর শ্রেণিবিভাগের ডায়াগ্রাম">
+                                <!-- Root Node: তন্তু -->
+                                <rect x="300" y="12" width="160" height="38" rx="10" fill="#0f4c3a"/>
+                                <text x="380" y="36" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">তন্তু (Fiber)</text>
+
+                                <!-- Main Branch Lines -->
+                                <line x1="380" y1="50" x2="380" y2="72" stroke="#0f4c3a" stroke-width="2.2"/>
+                                <line x1="210" y1="72" x2="570" y2="72" stroke="#0f4c3a" stroke-width="2.2"/>
+                                <line x1="210" y1="72" x2="210" y2="92" stroke="#0f4c3a" stroke-width="2.2"/>
+                                <line x1="570" y1="72" x2="570" y2="92" stroke="#d97706" stroke-width="2.2"/>
+
+                                <!-- Level 1 Left: প্রাকৃতিক তন্তু -->
+                                <rect x="120" y="92" width="180" height="36" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="210" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">১. প্রাকৃতিক তন্তু</text>
+
+                                <!-- Level 1 Right: কৃত্রিম তন্তু -->
+                                <rect x="480" y="92" width="180" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="570" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">২. কৃত্রিম তন্তু</text>
+
+                                <!-- Sub-branches under প্রাকৃতিক তন্তু (3 branches) -->
+                                <line x1="210" y1="128" x2="210" y2="152" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <line x1="75" y1="152" x2="345" y2="152" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <line x1="75" y1="152" x2="75" y2="174" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <line x1="210" y1="152" x2="210" y2="174" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <line x1="345" y1="152" x2="345" y2="174" stroke="#0f4c3a" stroke-width="1.8"/>
+
+                                <!-- Box 1.1: উদ্ভিজ্জ -->
+                                <rect x="15" y="174" width="120" height="92" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="75" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ক) উদ্ভিজ্জ তন্তু</text>
+                                <text x="75" y="218" text-anchor="middle" font-size="11" fill="#44403c" font-family="Noto Serif Bengali, serif">উদাহরণ:</text>
+                                <text x="75" y="236" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">তুলা, পাট,</text>
+                                <text x="75" y="253" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">শণ, লিনেন</text>
+
+                                <!-- Box 1.2: প্রাণিজ -->
+                                <rect x="150" y="174" width="120" height="92" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="210" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">খ) প্রাণিজ তন্তু</text>
+                                <text x="210" y="218" text-anchor="middle" font-size="11" fill="#44403c" font-family="Noto Serif Bengali, serif">উদাহরণ:</text>
+                                <text x="210" y="236" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">রেশম (সিল্ক),</text>
+                                <text x="210" y="253" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">পশম (উল)</text>
+
+                                <!-- Box 1.3: খনিজ -->
+                                <rect x="285" y="174" width="120" height="92" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="345" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">গ) খনিজ তন্তু</text>
+                                <text x="345" y="218" text-anchor="middle" font-size="11" fill="#44403c" font-family="Noto Serif Bengali, serif">উদাহরণ:</text>
+                                <text x="345" y="242" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">অ্যাসবেস্টস</text>
+
+                                <!-- Sub-branches under কৃত্রিম তন্তু (2 branches) -->
+                                <line x1="570" y1="128" x2="570" y2="152" stroke="#d97706" stroke-width="1.8"/>
+                                <line x1="490" y1="152" x2="655" y2="152" stroke="#d97706" stroke-width="1.8"/>
+                                <line x1="490" y1="152" x2="490" y2="174" stroke="#d97706" stroke-width="1.8"/>
+                                <line x1="655" y1="152" x2="655" y2="174" stroke="#d97706" stroke-width="1.8"/>
+
+                                <!-- Box 2.1: সেলুলোজিক -->
+                                <rect x="422" y="174" width="138" height="92" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="491" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">ক) সেলুলোজিক তন্তু</text>
+                                <text x="491" y="218" text-anchor="middle" font-size="11" fill="#44403c" font-family="Noto Serif Bengali, serif">উদাহরণ:</text>
+                                <text x="491" y="236" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">রেয়ন,</text>
+                                <text x="491" y="253" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">অ্যাসিটেট</text>
+
+                                <!-- Box 2.2: নন-সেলুলোজিক -->
+                                <rect x="576" y="174" width="168" height="92" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="660" y="196" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">খ) নন-সেলুলোজিক তন্তু</text>
+                                <text x="660" y="218" text-anchor="middle" font-size="11" fill="#44403c" font-family="Noto Serif Bengali, serif">উদাহরণ:</text>
+                                <text x="660" y="236" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">নাইলন, পলিস্টার,</text>
+                                <text x="660" y="253" text-anchor="middle" font-size="11" fill="#1c1917" font-family="Noto Serif Bengali, serif">অ্যাক্রিলিক, স্প্যান্ডেক্স</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>১. প্রাকৃতিক তন্তু (Natural Fiber):</strong> প্রকৃতিতে উদ্ভিদ, প্রাণী বা খনিজ উৎস থেকে সরাসরি যেসব তন্তু পাওয়া যায়, তাদের প্রাকৃতিক তন্তু বলে। উৎস অনুযায়ী এটি তিন প্রকার:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>উদ্ভিজ্জ তন্তু (Plant Fiber):</strong> উদ্ভিদের বীজ, কাণ্ড বা পাতা থেকে প্রাপ্ত তন্তু (মূলত সেলুলোজ দ্বারা গঠিত)। <strong>উদাহরণ:</strong> তুলা, পাট, শণ, লিনেন।</li>
+                                <li><strong>প্রাণিজ তন্তু (Animal Fiber):</strong> প্রাণীর লোম বা নিঃসৃত রস থেকে প্রাপ্ত তন্তু (প্রোটিন জাতীয়)। <strong>উদাহরণ:</strong> রেশম (সিল্ক), পশম (উল)।</li>
+                                <li><strong>খনিজ তন্তু (Mineral Fiber):</strong> ভূগর্ভস্থ খনিজ শিলা থেকে প্রাপ্ত অজৈব তন্তু। <strong>উদাহরণ:</strong> অ্যাসবেস্টস (Asbestos)।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>২. কৃত্রিম তন্তু (Artificial / Synthetic Fiber):</strong> প্রাকৃতিক কাঁচামাল রাসায়নিকভাবে পরিবর্তন করে অথবা সম্পূর্ণ রাসায়নিক সংশ্লেষণের মাধ্যমে শিল্পকারখানায় যেসব তন্তু তৈরি করা হয়, তাদের কৃত্রিম তন্তু বলে। <strong>উদাহরণ:</strong> রেয়ন, নাইলন, পলিস্টার, ড্যাক্রন। এটি দুই প্রকার:</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সেলুলোজিক তন্তু (Cellulosic Fiber):</strong> উদ্ভিদজাত প্রাকৃতিক সেলুলোজকে (যেমন—কাঠের মণ্ড বা তুলার আঁশ) রাসায়নিক দ্রবণে প্রক্রিয়াজাত করে যে কৃত্রিম তন্তু তৈরি করা হয়, তাকে সেলুলোজিক তন্তু বলে। <strong>উদাহরণ:</strong> রেয়ন (ভিসকস রেয়ন), অ্যাসিটেট রেয়ন।</li>
+                                <li><strong>নন-সেলুলোজিক তন্তু (Non-cellulosic Fiber):</strong> সেলুলোজ ব্যবহার না করে পেট্রোলিয়াম, কয়লা বা প্রাকৃতিক গ্যাস থেকে প্রাপ্ত রাসায়নিক যৌগের পলিমারকরণ বিক্রিয়ার মাধ্যমে যে তন্তু তৈরি হয়, তাকে নন-সেলুলোজিক তন্তু বলে। <strong>উদাহরণ:</strong> নাইলন, পলিস্টার, অ্যাক্রিলিক, স্প্যান্ডেক্স।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- সেলুলোজিক ও নন-সেলুলোজিক তন্তুর মধ্যে পার্থক্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সেলুলোজিক ও নন-সেলুলোজিক তন্তুর মধ্যে পার্থক্য (৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <!-- Fit-screen responsive comparison table -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/4">পার্থক্যের বিষয়</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[37.5%]">সেলুলোজিক তন্তু</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[37.5%]">নন-সেলুলোজিক তন্তু</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">১. মূল কাঁচামাল</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">উদ্ভিজ্জ সেলুলোজ (কাঠের মণ্ড, বাঁশ বা তুলার লিণ্টার) থেকে তৈরি হয়।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">পেট্রোলিয়াম, প্রাকৃতিক গ্যাস ও কয়লাজাত রাসায়নিক যৌগ থেকে তৈরি হয়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">২. উৎপাদন প্রক্রিয়া</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রাকৃতিক পলিমারকে রাসায়নিকভাবে পুনর্গঠন (Regeneration) করে তৈরি করা হয়।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সম্পূর্ণ কৃত্রিম উপায়ে মনোমারের পলিমারকরণ বিক্রিয়ার মাধ্যমে তৈরি হয়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৩. জল শোষণ ক্ষমতা</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">জল শোষণ ক্ষমতা বেশি এবং পরতে বেশ আরামদায়ক।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">জল শোষণ ক্ষমতা খুবই কম (জল-বিকর্ষী প্রকৃতির)।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৪. দৃঢ়তা ও স্থায়িত্ব</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">ভেজা অবস্থায় এর শক্তি ও দৃঢ়তা তুলনামূলকভাবে কমে যায়।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">শুকনো ও ভেজা উভয় অবস্থাতেই অত্যন্ত মজবুত ও টেকসই।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৫. ভাঁজ পড়া (Wrinkle)</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সহজেই ভাঁজ পড়ে যায়, তাই ইস্ত্রি করার প্রয়োজন হয়।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সহজে ভাঁজ পড়ে না (Wrinkle-resistant)।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৬. তাপ সহনশীলতা</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">উচ্চ তাপ সহ্য করতে পারে, সহজে গলে যায় না।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">থার্মোপ্লাস্টিক প্রকৃতির হওয়ায় বেশি তাপে গলে যায়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৭. উদাহরণ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">রেয়ন, অ্যাসিটেট, ট্রাইঅ্যাসিটেট।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">নাইলন, পলিস্টার, অ্যাক্রিলিক।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: তৃতীয় অধ্যায়: প্রাকৃতিক, কৃত্রিম, জৈব, অজৈব ও পরিবাহী পলিমার</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: রেশম, পশম, নাইলন, রেয়ন ও সুতা তৈরি →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: রেশম, পশম, নাইলন, রেয়ন ও সুতা তৈরি ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: রেশম, পশম, নাইলন, রেয়ন ও সুতা তৈরি</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- রেশম বা সিল্ক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">রেশম বা সিল্ক (Silk): প্রস্তুত প্রণালী, বৈশিষ্ট্য ও ব্যবহার</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>সংজ্ঞা:</strong> রেশম পোকা বা গুটিপোকার (Silkworm) লালাগ্রন্থি থেকে নিঃসৃত প্রোটিনজাতীয় রস জমে যে সূক্ষ্ম, মসৃণ ও উজ্জ্বল প্রাকৃতিক তন্তু তৈরি হয়, তাকে রেশম বা সিল্ক বলে।</p>
+                            <p><strong>প্রস্তুত প্রণালী:</strong> রেশম মথের লার্ভা বা গুটিপোকা তুঁত পাতা খেয়ে বড় হওয়ার পর নিজেদের মুখের লালাগ্রন্থি থেকে ফাইব্রোইন নামক প্রোটিন রস নিঃসরণ করে চারপাশে গুটি বা <strong>কোকুন (Cocoon)</strong> তৈরি করে। কোকুন পূর্ণতা পেলে সেগুলোকে গরম পানিতে বা ভাপে সিদ্ধ করা হয়, ফলে ভেতরের পোকা মারা যায় এবং আঁশগুলো আলগা হয়। এরপর কোকুন থেকে সাবধানে সুতার প্রান্ত খুঁজে বের করে একসাথে পাকিয়ে কাঁচা রেশম সুতা বা রিলিং (Reeling) করা হয়। পরিশেষে পরিশোধন ও রং করার মাধ্যমে ব্যবহারযোগ্য রেশম তন্তু প্রস্তুত করা হয়।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">রেশমের বৈশিষ্ট্য</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li>এটি প্রাকৃতিক তন্তুগুলোর মধ্যে সবচেয়ে মসৃণ, নরম ও উজ্জ্বল।</li>
+                                    <li>এর টান সহ্য করার ক্ষমতা বা স্থিতিস্থাপকতা বেশ ভালো।</li>
+                                    <li>রেশম তাপের কুপরিবাহী হওয়ায় শীতকালে শরীর উষ্ণ রাখতে সাহায্য করে।</li>
+                                    <li>এতে খুব সহজেই উজ্জ্বল রং ধরানো যায়।</li>
+                                    <li>এটি ওজনে বেশ হালকা এবং পরতে অত্যন্ত আরামদায়ক।</li>
+                                </ol>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">রেশমের ব্যবহার</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li>দামি শাড়ি, পাঞ্জাবি ও অভিজাত পোশাক তৈরিতে।</li>
+                                    <li>টাই, স্কার্ফ ও রুমাল তৈরিতে।</li>
+                                    <li>প্যারাসুট ও হালকা প্রতিরক্ষামূলক বস্ত্র তৈরিতে।</li>
+                                    <li>শল্যচিকিৎসায় সেলাইয়ের সুতা (Surgical suture) হিসেবে।</li>
+                                    <li>গৃহসজ্জার পর্দা ও কুশন কভার তৈরিতে।</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- পশম (Wool) ও রেশম-পশমের পার্থক্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পশম (Wool) এবং রেশম ও পশমের মধ্যে পার্থক্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>পশম (Wool):</strong> ভেড়া, ছাগল, উট বা খরগোশের মতো প্রাণীর দেহের লোম থেকে প্রাপ্ত প্রোটিনজাতীয় (কেরাটিন) প্রাকৃতিক তন্তুকে পশম বা উল বলে।</p>
+                            <p><strong>প্রস্তুত প্রণালী:</strong> প্রথমে নির্দিষ্ট মৌসুমে বিশেষ যন্ত্রের সাহায্যে ভেড়া বা প্রাণীর শরীর থেকে লোম কেটে (Shearing) সংগ্রহ করা হয়। সংগৃহীত পশমে ধুলাবালি ও প্রাকৃতিক চর্বি বা ল্যানোলিন লেগে থাকায় ক্ষারীয় সাবান ও গরম পানি দিয়ে তা ভালোভাবে পরিষ্কার (Scouring) করা হয়। এরপর পশমগুলো শুকিয়ে মান ও দৈর্ঘ্য অনুযায়ী বাছাই (Sorting) করা হয়। বাছাইকৃত তন্তুগুলোকে আঁচড়ে সমান্তরাল করে (Carding) পাতলা ফিতার মতো করা হয় এবং সবশেষে মাকু বা যন্ত্রের সাহায্যে পাকিয়ে ব্যবহারযোগ্য পশমি সুতা প্রস্তুত করা হয়।</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">পশমের বৈশিষ্ট্য</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li>এটি তাপের কুপরিবাহী, তাই দেহের তাপ বাইরে যেতে দেয় না।</li>
+                                    <li>পশম তন্তু প্রাকৃতিকভাবেই কোঁকড়ানো ও স্থিতিস্থাপক হয়।</li>
+                                    <li>এর ভেতরে প্রচুর বায়ু আটকে থাকতে পারে, যা উষ্ণতা ধরে রাখে।</li>
+                                    <li>এটি সহজে কুঁচকে যায় না বা ভাঁজ পড়ে না।</li>
+                                    <li>এটি জলীয় বাষ্প শোষণ করতে পারলেও সহজে ভিজে ভারী হয় না।</li>
+                                    <li>আগুনে সহজে জ্বলে ওঠে না, বরং ধীরে ধীরে পুড়ে ছাই হয়।</li>
+                                    <li>ক্ষারের প্রতি সংবেদনশীল হওয়ায় তীব্র ক্ষারে ক্ষতিগ্রস্ত হয়।</li>
+                                </ol>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">পশমের ব্যবহার</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li>সোয়েটার, শাল, মাফলার ও শীতবস্ত্র তৈরিতে।</li>
+                                    <li>কম্বল ও লেপের আস্তরণ তৈরিতে।</li>
+                                    <li>কোট, ব্লেজার ও স্যুটের কাপড় তৈরিতে।</li>
+                                    <li>কার্পেট ও মেঝের ম্যাট তৈরিতে।</li>
+                                    <li>হাতমোজা ও পশমি টুপি তৈরিতে।</li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Responsive Table: Silk vs Wool -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/4">পার্থক্যের বিষয়</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[37.5%]">রেশম (Silk)</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[37.5%]">পশম (Wool)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">১. উৎস ও প্রকৃতি</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">গুটিপোকার লালাগ্রন্থি থেকে নিঃসৃত রস থেকে প্রাপ্ত তন্তু।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">ভেড়া, ছাগল বা অন্যান্য প্রাণীর দেহের লোম থেকে প্রাপ্ত তন্তু।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">২. গঠন ও আকৃতি</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">অত্যন্ত সূক্ষ্ম, মসৃণ, সোজা ও চকচকে আঁশ।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রাকৃতিকভাবে কোঁকড়ানো (Crimped) ও অপেক্ষাকৃত মোটা আঁশ।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৩. উজ্জ্বলতা ও স্পর্শ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রাকৃতিকভাবে খুব উজ্জ্বল, পিচ্ছিল ও কোমল।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">কম উজ্জ্বল, কিছুটা খসখসে কিন্তু বেশ উষ্ণ ও নরম।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৪. স্থিতিস্থাপকতা ও ভাঁজ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">মসৃণ হলেও সহজে ভাঁজ পড়তে পারে; স্থিতিস্থাপকতা মাঝারি।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">উচ্চ স্থিতিস্থাপকতা সম্পন্ন এবং সহজে কুঁচকে যায় না।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৫. প্রধান ব্যবহার</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">শাড়ি, পাঞ্জাবি, টাই, স্কার্ফ ও বিলাসবহুল পোশাক।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সোয়েটার, শাল, কম্বল, কোট ও শীতের বস্ত্র।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- নাইলন, রেয়ন ও কৃত্রিম তন্তুর সুবিধা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">নাইলন, রেয়ন এবং রেশমের চেয়ে কৃত্রিম তন্তুর সুবিধা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>১. নাইলন (Nylon):</strong> ডাইঅ্যামিন ও ডাইকার্বক্সিলিক অ্যাসিডের ঘনীভবন পলিমারকরণ বিক্রিয়ার মাধ্যমে তৈরি সম্পূর্ণ কৃত্রিম পলিঅ্যামাইড তন্তুকে নাইলন বলে।<br>
+                            <strong>প্রস্তুত প্রণালী:</strong> হেক্সামিথিলিন ডাইঅ্যামিন এবং অ্যাডিপিক অ্যাসিডকে উচ্চ তাপ ও চাপে বিক্রিয়া ঘটিয়ে গলিত নাইলন-৬,৬ পলিমার তৈরি করা হয় এবং তা স্পিনারেট (Spinneret)-এর সূক্ষ্ম ছিদ্র দিয়ে প্রবাহিত করে ঠান্ডা বাতাসে জমাট বাঁধিয়ে দীর্ঘ নাইলন তন্তু তৈরি করা হয়।<br>
+                            <strong>বৈশিষ্ট্য:</strong> অত্যন্ত শক্তিশালী ও টেকসই, হালকা, উচ্চ স্থিতিস্থাপকতাসম্পন্ন, জল শোষণ ক্ষমতা খুবই কম, দ্রুত শুকায়, ছত্রাক বা পোকামাকড়ে নষ্ট হয় না এবং ঘর্ষণ-প্রতিরোধী।<br>
+                            <strong>ব্যবহার:</strong> দড়ি, মাছ ধরার জাল, প্যারাসুটের কাপড়, মোজা, স্পোর্টসওয়্যার, রেইনকোট, টুথব্রাশের আঁশ, কার্পেট ও টায়ারের কর্ড তৈরিতে।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>২. রেয়ন (Rayon):</strong> উদ্ভিদজাত প্রাকৃতিক সেলুলোজকে রাসায়নিক প্রক্রিয়ায় দ্রবীভূত করে পুনর্গঠনের মাধ্যমে যে কৃত্রিম সেলুলোজিক তন্তু তৈরি করা হয়, তাকে রেয়ন বা কৃত্রিম সিল্ক বলে।<br>
+                            <strong>প্রস্তুত প্রণালী:</strong> কাঠের মণ্ড বা তুলার আঁশ থেকে বিশুদ্ধ সেলুলোজ সংগ্রহ করে সোডিয়াম হাইড্রক্সাইড ও কার্বন ডাইসালফাইডের সাথে বিক্রিয়া ঘটিয়ে ভিসকস তরল তৈরি করা হয়; এরপর সালফিউরিক অ্যাসিডযুক্ত দ্রবণে স্পিনারেটের ছিদ্র দিয়ে প্রবাহিত করলে দীর্ঘ ও উজ্জ্বল রেয়ন তন্তু উৎপন্ন হয়।<br>
+                            <strong>বৈশিষ্ট্য:</strong> রেশমের মতো উজ্জ্বল ও মসৃণ, নরম ও আরামদায়ক, জল ও ঘাম শোষণ ক্ষমতা ভালো, ত্বকের জন্য সহনীয়, তবে ভেজা অবস্থায় দৃঢ়তা কিছুটা কমে যায়।<br>
+                            <strong>ব্যবহার:</strong> শাড়ি, কামিজ, শার্ট, গ্রীষ্মকালীন পোশাক, পর্দা, বিছানার চাদর, ব্যান্ডেজ-গজ ও জ্যাকেটের আস্তরণ তৈরিতে।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4">
+                            <strong>রেশমের চেয়ে কৃত্রিম তন্তু ব্যবহারের সুবিধা:</strong> রেশমের তুলনায় কৃত্রিম তন্তু (যেমন—নাইলন, পলিস্টার) দামে অনেক সস্তা এবং সহজেই বিপুল পরিমাণে উৎপাদন করা যায়। এগুলো রেশমের চেয়ে সাধারণত বেশি মজবুত, টেকসই ও ঘর্ষণ-প্রতিরোধী হয়। কৃত্রিম তন্তুতে সহজে পোকামাকড় বা ছত্রাক ধরে না এবং এটি দ্রুত শুকিয়ে যায়। রেশমের মতো অতিরিক্ত যত্ন বা সংবেদনশীলতার ঝামেলা এতে কম থাকায় দৈনন্দিন পোশাক, দড়ি, জাল ও শিল্পক্ষেত্রে কৃত্রিম তন্তু ব্যবহার বেশি সাশ্রয়ী ও সুবিধাজনক।
+                        </div>
+                    </div>
+                </article>
+
+                <!-- তন্তু থেকে সুতা তৈরি ও সুতার কাউন্ট -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">তন্তু থেকে সুতা তৈরির পদ্ধতি (স্পিনিং) ও সুতার কাউন্ট</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <div><strong>তন্তু থেকে সুতা তৈরির ধাপসমূহ (Spinning):</strong></div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>তন্তু সংগ্রহ:</strong> উদ্ভিদ, প্রাণী বা কৃত্রিম উৎস থেকে কাঁচা তন্তু আহরণ করা।</li>
+                                <li><strong>বাছাই ও শ্রেণিবিন্যাস (Sorting):</strong> তন্তুর দৈর্ঘ্য, রঙ ও মান অনুযায়ী আলাদা করা।</li>
+                                <li><strong>পরিষ্কারকরণ (Scouring/Cleaning):</strong> তন্তুতে লেগে থাকা ধুলাবালি, বীজ, চর্বি বা অপদ্রব্য দূর করা।</li>
+                                <li><strong>কার্ডিং ও কম্বিং (Carding &amp; Combing):</strong> জট পাকানো তন্তুগুলো আঁচড়ে সমান্তরাল করা ও ছোট আঁশ বাদ দেওয়া।</li>
+                                <li><strong>স্লাইভার তৈরি (Sliver Making):</strong> সমান্তরাল তন্তুগুলোকে একত্রিত করে মোটা, নরম ও পাকহীন ফিতায় রূপান্তর করা।</li>
+                                <li><strong>টানা ও সরুকরণ (Drawing &amp; Roving):</strong> স্লাইভারকে টেনে ধীরে ধীরে চিকন করা এবং হালকা পাক দেওয়া।</li>
+                                <li><strong>সুতা কাটা ও পাকানো (Spinning &amp; Twisting):</strong> মাকু বা স্পিনিং মেশিনের সাহায্যে চিকন আঁশগুলোকে শক্তভাবে পাকিয়ে সুতায় পরিণত করা।</li>
+                                <li><strong>সুতা গুটানো (Winding):</strong> তৈরি হওয়া সুতা ববিন বা কোণে জড়িয়ে বুননের উপযোগী করা।</li>
+                            </ol>
+                        </div>
+
+                        <!-- Diagram 5.1: Spinning Flow Diagram -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৫.১: তন্তু থেকে সুতা তৈরির (স্পিনিং) ধারাবাহিক প্রবাহচিত্র</div>
+                            <svg viewBox="0 0 760 110" class="w-full h-auto" role="img" aria-label="তন্তু থেকে সুতা তৈরির প্রবাহচিত্র">
+                                <rect x="10" y="30" width="95" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="57" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">তন্তু সংগ্রহ</text>
+
+                                <line x1="105" y1="52" x2="128" y2="52" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="125,48 133,52 125,56" fill="#0f4c3a"/>
+
+                                <rect x="135" y="30" width="110" height="44" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="190" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বাছাই ও পরিষ্কার</text>
+
+                                <line x1="245" y1="52" x2="268" y2="52" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="265,48 273,52 265,56" fill="#0f4c3a"/>
+
+                                <rect x="275" y="30" width="115" height="44" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+                                <text x="332" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">কার্ডিং ও কম্বিং</text>
+
+                                <line x1="390" y1="52" x2="413" y2="52" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="410,48 418,52 410,56" fill="#0f4c3a"/>
+
+                                <rect x="420" y="30" width="105" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="472" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">স্লাইভার ও রোভিং</text>
+
+                                <line x1="525" y1="52" x2="548" y2="52" stroke="#0f4c3a" stroke-width="2"/>
+                                <polygon points="545,48 553,52 545,56" fill="#0f4c3a"/>
+
+                                <rect x="555" y="30" width="95" height="44" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="602" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">স্পিনিং (পাকানো)</text>
+
+                                <line x1="650" y1="52" x2="670" y2="52" stroke="#dc2626" stroke-width="2"/>
+                                <polygon points="667,48 675,52 667,56" fill="#dc2626"/>
+
+                                <rect x="677" y="30" width="75" height="44" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+                                <text x="714" y="56" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">সুতা গুটানো</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">রেশম তন্তু থেকে রেশম সুতা তৈরি</div>
+                                <p class="text-sm">গুটিপোকার তৈরি কোকুনগুলো গরম পানি বা ভাপে সিদ্ধ করে ভেতরের পোকা নিষ্ক্রিয় করা হয় এবং আঁশের আঠা বা সেরিসিন নরম করা হয়। এরপর কোকুনের উপরের এলোমেলো আঁশ ছাড়িয়ে মূল একক তন্তুর প্রান্ত খুঁজে বের করা হয়। একাধিক কোকুনের সূক্ষ্ম তন্তু একসাথে মিলিয়ে হালকা পাক দিয়ে অবিচ্ছিন্ন রেশম সুতায় রূপান্তর করা হয়, যাকে <strong>রিলিং (Reeling)</strong> বলে। রিলিংয়ের পর সুতাগুলো ববিনে গুটিয়ে অতিরিক্ত পাক (Twisting) দিয়ে মজবুত করা হয় এবং ধুয়ে, শুকিয়ে ও রং করে বুননের উপযোগী সুতা প্রস্তুত করা হয়।</p>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">কৃত্রিম তন্তু থেকে সুতা কাটার বর্ণনা</div>
+                                <p class="text-sm">কৃত্রিম তন্তু তৈরির ক্ষেত্রে পলিমারকে উচ্চ তাপমাত্রায় গলিয়ে (Melt spinning) অথবা দ্রাবকে গুলে (Wet বা Dry spinning) ঘন তরল তৈরি করা হয়। এই তরল পলিমারকে <strong>স্পিনারেট (Spinneret)</strong> নামক অতি সূক্ষ্ম ছিদ্রযুক্ত ধাতব পাতের ভেতর দিয়ে চাপের মাধ্যমে বের করা হয়। সূক্ষ্ম ছিদ্র থেকে বের হওয়ার সাথে সাথে তরল ধারাগুলো বাতাসে বা জমাটবদ্ধকারী দ্রবণে শীতল হয়ে শক্ত তন্তুতে পরিণত হয়। তৈরি হওয়া দীর্ঘ তন্তুগুলোকে (Filament) একসাথে জুড়ে হালকা পাক দিয়ে সরাসরি সুতা হিসেবে গুটানো হয় অথবা ছোট টুকরোয় (Staple fiber) কেটে স্পিনিং মেশিনে পাকিয়ে সুতা তৈরি করা হয়।</p>
+                            </div>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4">
+                            <strong>সুতার কাউন্ট (Yarn Count):</strong> সুতার কাউন্ট হলো সুতার সূক্ষ্মতা বা সরু-মোটা হওয়ার মাত্রা নির্দেশক একটি গাণিতিক মান। নির্দিষ্ট দৈর্ঘ্যের সুতার ওজন বা নির্দিষ্ট ওজনের সুতার দৈর্ঘ্য দিয়ে সুতার কাউন্ট নির্ণয় করা হয়। কাউন্টের মান যত বেশি হয় (ইনডাইরেক্ট সিস্টেমে, যেমন—কটন কাউন্ট), সুতা সাধারণত তত সূক্ষ্ম বা চিকন হয়। বস্ত্রশিল্পে কাপড়ের পুরুত্ব, ঘনত্ব ও মান নির্ধারণে সুতার কাউন্ট অত্যন্ত গুরুত্বপূর্ণ ভূমিকা রাখে।
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: চতুর্থ অধ্যায়: তন্তু ও তন্তুর শ্রেণিবিভাগ</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: রাবার ও প্লাস্টিকের ধর্ম ও শ্রেণিবিভাগ →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: রাবার ও প্লাস্টিকের ধর্ম ও শ্রেণিবিভাগ ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: রাবার ও প্লাস্টিকের ধর্ম ও শ্রেণিবিভাগ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- রাবার: সংজ্ঞা, স্থিতিস্থাপকতার কারণ, ভৌত ও রাসায়নিক ধর্ম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">রাবার: সংজ্ঞা, স্থিতিস্থাপকতার কারণ এবং ভৌত ও রাসায়নিক ধর্ম</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>সংজ্ঞা:</strong> রাবার গাছের তরুক্ষীর বা ল্যাটেক্স থেকে প্রাপ্ত অথবা কৃত্রিমভাবে সংশ্লেষিত এমন এক ধরনের স্থিতিস্থাপক পলিমার পদার্থ, যা টানলে প্রসারিত হয় এবং টান ছেড়ে দিলে দ্রুত পূর্বের আকার ও আয়তনে ফিরে আসে, তাকে রাবার বলে।</p>
+                            <p><strong>রাবার স্থিতিস্থাপক কেন?</strong> রাবারের অণুগুলো দীর্ঘ, নমনীয় ও আঁকাবাঁকা বা কুণ্ডলীকৃত (Coiled) শৃঙ্খল হিসেবে থাকে এবং এদের মধ্যে দুর্বল আন্তঃআণবিক আকর্ষণ বল কাজ করে। টান প্রয়োগ করলে শৃঙ্খলগুলো সোজা হয়ে প্রসারিত হয় এবং সঞ্চিত স্থিতিস্থাপক বিভব শক্তি তৈরি হয়; টান ছেড়ে দিলে তাপীয় গতির প্রভাবে অণুগুলো পুনরায় নিজেদের স্বাভাবিক কুণ্ডলীকৃত অবস্থায় ফিরে আসে। ভলকানাইজেশনের মাধ্যমে সৃষ্ট সালফার ক্রস-লিংক শৃঙ্খলগুলোকে অতিরিক্ত সরে যেতে না দিয়ে আগের আকারে ফেরাতে সাহায্য করে।</p>
+                        </div>
+
+                        <!-- Diagram 6.1: Rubber Coiled Chain Elasticity -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: রাবারের কুণ্ডলীকৃত পলিমার শৃঙ্খল ও স্থিতিস্থাপকতার কৌশল</div>
+                            <svg viewBox="0 0 760 125" class="w-full h-auto" role="img" aria-label="রাবারের স্থিতিস্থাপকতার আণবিক চিত্র">
+                                <!-- Unstretched Coiled State -->
+                                <rect x="15" y="15" width="335" height="95" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="30" y="36" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">স্বাভাবিক অবস্থা (কুণ্ডলীকৃত শৃঙ্খল)</text>
+                                <path d="M 45 75 Q 65 45 85 75 T 125 75 T 165 75 T 205 75 T 245 75 T 285 75" fill="none" stroke="#0f4c3a" stroke-width="3"/>
+                                <circle cx="125" cy="75" r="4" fill="#dc2626"/>
+                                <circle cx="205" cy="75" r="4" fill="#dc2626"/>
+                                <text x="30" y="100" font-size="11" fill="#44403c" font-family="Noto Serif Bengali, serif">সালফার ক্রস-লিংকযুক্ত এলোমেলো কুণ্ডলী</text>
+
+                                <!-- Arrow -->
+                                <line x1="358" y1="62" x2="395" y2="62" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="392,57 402,62 392,67" fill="#0f4c3a"/>
+                                <text x="362" y="48" font-size="10" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">টান</text>
+
+                                <!-- Stretched State -->
+                                <rect x="408" y="15" width="335" height="95" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="1.5"/>
+                                <text x="423" y="36" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">টানা অবস্থা (প্রসারিত সোজা শৃঙ্খল)</text>
+                                <line x1="435" y1="70" x2="715" y2="70" stroke="#0f4c3a" stroke-width="3"/>
+                                <circle cx="520" cy="70" r="4" fill="#dc2626"/>
+                                <circle cx="620" cy="70" r="4" fill="#dc2626"/>
+                                <text x="423" y="100" font-size="11" fill="#15803d" font-family="Noto Serif Bengali, serif">টান ছেড়ে দিলে পুনরায় কুণ্ডলীকৃত অবস্থায় ফেরে</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">রাবারের ভৌত ধর্ম</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li><strong>উচ্চ স্থিতিস্থাপকতা:</strong> বাহ্যিক বল প্রয়োগে প্রসারিত হয় এবং বল সরিয়ে নিলে আগের অবস্থায় ফিরে আসে।</li>
+                                    <li><strong>নমনীয়তা:</strong> এটি সহজেই বাঁকানো ও মোচড়ানো যায়।</li>
+                                    <li><strong>জল-অদ্রবণীয়তা:</strong> রাবার পানিতে দ্রবীভূত হয় না।</li>
+                                    <li><strong>তাপ ও বিদ্যুৎ অপরিবাহীতা:</strong> এটি তাপ ও তড়িতের কুপরিবাহী বা অন্তরক হিসেবে কাজ করে।</li>
+                                    <li><strong>ঘর্ষণ প্রতিরোধ ক্ষমতা:</strong> টায়ার বা সোল হিসেবে ব্যবহার করলে ঘর্ষণ ভালোভাবে সহ্য করতে পারে।</li>
+                                    <li><strong>আঘাত শোষণ ক্ষমতা:</strong> কম্পন ও আঘাত শুষে নেওয়ার ক্ষমতা রয়েছে।</li>
+                                    <li><strong>তাপমাত্রার প্রভাব:</strong> সাধারণ তাপে নরম ও স্থিতিস্থাপক থাকলেও অতি ঠান্ডায় ভঙ্গুর ও অতি গরমে আঠালো হয়ে যায় (ভলকানাইজেশন ছাড়া)।</li>
+                                </ol>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">রাবারের রাসায়নিক ধর্ম</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li><strong>অসম্পৃক্ততা:</strong> প্রাকৃতিক রাবারে (<span class="chem">C<sub>5</sub>H<sub>8</sub></span>) দ্বিবন্ধন থাকায় এটি রাসায়নিকভাবে বেশ সক্রিয়।</li>
+                                    <li><strong>সালফারের সাথে বিক্রিয়া (ভলকানাইজেশন):</strong> তাপসহ সালফারের সাথে যুক্ত হয়ে ক্রস-লিংক তৈরি করে এবং অধিক শক্ত ও স্থিতিস্থাপক হয়।</li>
+                                    <li><strong>জারণ প্রবণতা:</strong> বাতাসের অক্সিজেন বা ওজোনের সংস্পর্শে ধীরে ধীরে জারিত হয়ে ক্ষয়প্রাপ্ত হতে পারে।</li>
+                                    <li><strong>জৈব দ্রাবকে দ্রবণীয়তা:</strong> বেনজিন, ক্লোরোফর্ম বা কার্বন টেট্রাক্লোরাইডের মতো জৈব দ্রাবকে ফুলে ওঠে বা দ্রবীভূত হয়।</li>
+                                    <li><strong>অ্যাসিড ও ক্ষারের প্রভাব:</strong> লঘু অ্যাসিড ও ক্ষারে মোটামুটি স্থিতিশীল থাকলেও গাঢ় জারক অ্যাসিডে সহজেই আক্রান্ত হয়।</li>
+                                    <li><strong>হ্যালোজেনের সাথে বিক্রিয়া:</strong> ক্লোরিন বা ব্রোমিনের সাথে যুক্ত হয়ে হ্যালোজেনজাত যৌগ গঠন করে।</li>
+                                    <li><strong>দহন ধর্ম:</strong> উচ্চ তাপে পুড়ে কার্বন ডাইঅক্সাইড, জলীয় বাষ্প ও ধোঁয়া উৎপন্ন করে।</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- প্লাস্টিকের ভৌত ও রাসায়নিক ধর্ম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্লাস্টিকের ভৌত ও রাসায়নিক ধর্ম</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">প্লাস্টিকের ভৌত ধর্ম</div>
+                            <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                <li><strong>হালকা ওজন:</strong> ধাতু বা কাচের তুলনায় অনেক হালকা।</li>
+                                <li><strong>সহজে ছাঁচে ফেলার যোগ্যতা (Moldability):</strong> তাপ ও চাপে সহজেই যেকোনো আকার বা আকৃতি দেওয়া যায়।</li>
+                                <li><strong>তাপ ও বিদ্যুৎ অন্তরক:</strong> অধিকাংশ প্লাস্টিক তাপ ও বিদ্যুতের কুপরিবাহী।</li>
+                                <li><strong>স্বচ্ছতা বা রঞ্জনের সুবিধা:</strong> স্বচ্ছ, অস্বচ্ছ বা যেকোনো রঙে তৈরি করা যায়।</li>
+                                <li><strong>জল-প্রতিরোধী:</strong> পানি শোষণ করে না এবং পানিতে নষ্ট হয় না।</li>
+                                <li><strong>আকার ও আয়তনের স্থায়িত্ব:</strong> সাধারণ পরিবেশে দ্রুত আকার পরিবর্তন করে না।</li>
+                                <li><strong>ভঙ্গুরতা বা নমনীয়তার তারতম্য:</strong> ধরনভেদে কিছু প্লাস্টিক শক্ত ও ভঙ্গুর, আবার কিছু নরম ও নমনীয় হয়।</li>
+                            </ol>
+                        </div>
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-amber-600/20 pb-1">প্লাস্টিকের রাসায়নিক ধর্ম</div>
+                            <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                <li><strong>উচ্চ রাসায়নিক নিষ্ক্রিয়তা:</strong> অধিকাংশ সাধারণ অ্যাসিড, ক্ষার ও লবণের সাথে সহজে বিক্রিয়া করে না।</li>
+                                <li><strong>ক্ষয় ও মরিচা প্রতিরোধী:</strong> লোহার মতো মরিচা পড়ে না বা সহজে ক্ষয় হয় না।</li>
+                                <li><strong>জৈব-অবক্ষয়যোগ্য নয়:</strong> প্রাকৃতিক অণুজীব সহজে প্লাস্টিক ভাঙতে পারে না।</li>
+                                <li><strong>জৈব দ্রাবকের প্রভাব:</strong> কিছু নির্দিষ্ট প্লাস্টিক বিশেষ জৈব দ্রাবকে নরম বা দ্রবীভূত হতে পারে।</li>
+                                <li><strong>দহনযোগ্যতা:</strong> অধিকাংশ প্লাস্টিক পোড়ালে ধোঁয়া ও বিভিন্ন গ্যাসীয় যৌগ নির্গত করে।</li>
+                                <li><strong>তাপীয় বিয়োজন:</strong> অতিরিক্ত উচ্চ তাপমাত্রায় রাসায়নিক বন্ধন ভেঙে বিয়োজিত হয়।</li>
+                                <li><strong>আলোক-রাসায়নিক প্রভাব:</strong> দীর্ঘদিন অতিবেগুনি (UV) রশ্মির সংস্পর্শে থাকলে আণবিক গঠন দুর্বল হয়ে ফিকে বা ভঙ্গুর হতে পারে।</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- প্লাস্টিকের প্রকারভেদ, পার্থক্য ও ব্যাকেলাইট -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্লাস্টিকের প্রকারভেদ, পার্থক্য ও ব্যাকেলাইট</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>প্লাস্টিক প্রধানত <strong>দুই প্রকার</strong>:</p>
+                            <p><strong>১. থার্মোপ্লাস্টিক (Thermoplastic):</strong> যে প্লাস্টিককে উত্তপ্ত করলে নরম হয় ও গলে যায় এবং ঠান্ডা করলে পুনরায় শক্ত হয়, এমনকি বারবার গলিয়ে নতুন আকার দেওয়া যায়, তাকে থার্মোপ্লাস্টিক বলে। <strong>উদাহরণ:</strong> পলিথিন, পিভিসি (PVC), পলিপ্রোপিন।</p>
+                            <p><strong>২. থার্মোসেটিং প্লাস্টিক (Thermosetting Plastic):</strong> যে প্লাস্টিককে একবার তাপ দিয়ে ছাঁচে ফেলে শক্ত করলে পুনরায় উত্তপ্ত করলেও গলে না বা নরম হয় না, তাকে থার্মোসেটিং প্লাস্টিক বলে। <strong>উদাহরণ:</strong> ব্যাকেলাইট, মেলামাইন।</p>
+                        </div>
+
+                        <!-- Responsive Table: Thermoplastic vs Thermosetting -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/4">পার্থক্যের বিষয়</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[37.5%]">থার্মোপ্লাস্টিক</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[37.5%]">থার্মোসেটিং প্লাস্টিক</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">১. তাপে আচরণ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">তাপ দিলে নরম হয় ও গলে যায়; ঠান্ডায় শক্ত হয় (যেমন—পলিথিন)।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">একবার শক্ত হলে তাপে গলে না বা নরম হয় না (যেমন—ব্যাকেলাইট, মেলামাইন)।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">২. পুনর্ব্যবহারযোগ্যতা</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">বারবার গলিয়ে পুনর্ব্যবহার (Recycle) করা যায়।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">পুনর্গঠন বা গলিয়ে নতুন রূপ দেওয়া যায় না।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৩. আণবিক গঠন</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">মূলত সরল বা সামান্য শাখাযুক্ত শৃঙ্খল থাকে।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">অণুগুলোর মধ্যে শক্তিশালী ত্রিমাত্রিক ক্রস-লিংক থাকে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৪. নমনীয়তা ও দৃঢ়তা</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সাধারণত বেশি নমনীয় এবং কম ভঙ্গুর হয়।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সাধারণত খুব শক্ত, অনমনীয় ও ভঙ্গুর প্রকৃতির হয়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">৫. উদাহরণ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">পলিথিন, পলিপ্রোপিন, PVC।</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">ব্যাকেলাইট, মেলামাইন।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <p><strong>ব্যাকেলাইট (Bakelite) ও এর ব্যবহার:</strong> ব্যাকেলাইট হলো ফেনল ও ফরম্যালডিহাইডের ঘনীভবন পলিমারকরণে তৈরি একটি শক্ত ও তাপ-সহনশীল <strong>থার্মোসেটিং প্লাস্টিক</strong>। এটিকে একবার ছাঁচে ফেলে শক্ত করলে পুনরায় উত্তপ্ত করলেও গলে না বা আকার পরিবর্তন করে না।<br>
+                            <strong>ব্যবহার:</strong> বৈদ্যুতিক সুইচ, প্লাগ, সকেট ও বৈদ্যুতিক যন্ত্রপাতির যন্ত্রাংশ তৈরিতে; এবং রান্নার পাত্রের হাতল, টেলিফোন বডি, রেডিও/যন্ত্রের কেসিং ও বিভিন্ন শিল্প-যন্ত্রাংশ তৈরিতে ব্যাকেলাইট ব্যবহৃত হয়।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পঞ্চম অধ্যায়: রেশম, পশম, নাইলন, রেয়ন ও সুতা তৈরি</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সপ্তম অধ্যায়: পলিথিন-প্লাস্টিক দূষণ ও ব্যবহারে সতর্কতা →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: পলিথিন-প্লাস্টিক দূষণ ও ব্যবহারে সতর্কতা ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • পলিমার</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সপ্তম অধ্যায়: পলিথিন-প্লাস্টিক দূষণ ও ব্যবহারে সতর্কতা</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- পলিথিন ও প্লাস্টিকজনিত দূষণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পলিথিন কী এবং পলিথিন ও প্লাস্টিকজনিত পরিবেশ ও কৃষি দূষণ (৪৭, ৪৬, ৪৫, ৪০, ৩৮ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>পলিথিন:</strong> ইথিলিন (<span class="chem">CH<sub>2</sub>=CH<sub>2</sub></span>) নামক মনোমার অণুর সংযোজন পলিমারকরণ প্রক্রিয়ায় উচ্চ চাপ, তাপ ও প্রভাবকের উপস্থিতিতে যে দীর্ঘ শৃঙ্খলবিশিষ্ট পলিমার (<span class="chem">&minus;(&minus;CH<sub>2</sub>&minus;CH<sub>2</sub>&minus;)&minus;<sub>n</sub></span>) তৈরি হয়, তাকে পলিথিন বলে। এটি অপচনশীল (Non-biodegradable) হওয়ায় মাটি, পানি, কৃষি জমি ও জীববৈচিত্র্যের মারাত্মক ক্ষতি সাধন করে।
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div><strong>পলিথিন ও প্লাস্টিকজনিত পরিবেশ ও কৃষি দূষণ:</strong></div>
+                            <ol class="list-decimal pl-5 space-y-1.5">
+                                <li><strong>মাটির উর্বরতা হ্রাস:</strong> মাটিতে পলিথিন ও প্লাস্টিক জমে থাকলে মাটির স্বাভাবিক গঠন, বায়ু চলাচল ও জৈব গুণ নষ্ট হয়।</li>
+                                <li><strong>কৃষি জমিতে শিকড়ের বৃদ্ধি ব্যাহত করা:</strong> মাটির নিচে পলিথিনের অভেদ্য স্তর তৈরি হলে উদ্ভিদের শিকড় গভীরে যেতে এবং জল ও পুষ্টি উপাদান শোষণ করতে বাধা পায়।</li>
+                                <li><strong>জল নিষ্কাশন ও জলাবদ্ধতা সৃষ্টি:</strong> ড্রেন, নালা ও খাল-বিলে পলিথিন জমে জলপ্রবাহ বন্ধ করে শহরে ও কৃষি জমিতে জলাবদ্ধতা তৈরি করে।</li>
+                                <li><strong>নদী ও জলাশয় দূষণ:</strong> নদী, খাল ও জলাশয়ে জমে থাকা প্লাস্টিক বর্জ্য জলকে দূষিত করে এবং জলজ বাস্তুতন্ত্র নষ্ট করে।</li>
+                                <li><strong>জলজ প্রাণী ও সামুদ্রিক জীবের মৃত্যু:</strong> মাছ, কচ্ছপ বা অন্যান্য জলজ প্রাণী প্লাস্টিককে খাবার ভেবে গিলে ফেলে বা এতে জড়িয়ে মারা যায়।</li>
+                                <li><strong>স্থলজ প্রাণী ও গবাদি পশুর ক্ষতি:</strong> গরু, ছাগল বা অন্যান্য প্রাণী খাদ্যের সাথে পলিথিন খেয়ে পরিপাকতন্ত্রে বাধা পেয়ে অসুস্থ হয় বা মারা যায়।</li>
+                                <li><strong>মাইক্রোপ্লাস্টিক দূষণ:</strong> ভেঙে যাওয়া ক্ষুদ্র প্লাস্টিক কণা (Microplastics) জল, মাটি ও খাদ্যশৃঙ্খলে প্রবেশ করে।</li>
+                                <li><strong>বায়ু দূষণ:</strong> খোলা জায়গায় প্লাস্টিক ও রাবার পোড়ালে বিষাক্ত গ্যাস (ডাইঅক্সিন, কার্বন মনোক্সাইড) ও কালো ধোঁয়া বাতাসে মিশে বায়ু দূষিত করে।</li>
+                                <li><strong>মানবস্বাস্থ্যের ঝুঁকি:</strong> দূষিত জল, খাদ্য বা ধোঁয়ার মাধ্যমে বিষাক্ত রাসায়নিক শরীরে ঢুকে শ্বাসকষ্ট, চর্মরোগ, হরমোনের ভারসাম্যহীনতা ও দীর্ঘমেয়াদি স্বাস্থ্যঝুঁকি বাড়ায়।</li>
+                                <li><strong>সৌন্দর্যহানি ও বর্জ্য ব্যবস্থাপনার চাপ:</strong> রাস্তাঘাট, পর্যটনকেন্দ্র ও শহরে যত্রতত্র প্লাস্টিক জমে পরিবেশের সৌন্দর্য নষ্ট করে এবং বর্জ্য ব্যবস্থাপনাকে জটিল করে তোলে।</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- রাবার ও প্লাস্টিক ব্যবহারে সতর্কতা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">রাবার ও প্লাস্টিক ব্যবহারে সতর্কতা বা সাবধানতা</h3>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <ol class="list-decimal pl-5 space-y-1.5">
+                            <li>যত্রতত্র ফেলে না দিয়ে নির্ধারিত ডাস্টবিন বা পুনর্ব্যবহারযোগ্য (Recycle) বর্জ্য পাত্রে ফেলতে হবে।</li>
+                            <li>পাতলা বা এককালীন ব্যবহার্য পলিথিন ব্যাগের ব্যবহার কমিয়ে কাপড় বা পাটের ব্যাগ ব্যবহার করতে হবে।</li>
+                            <li>গরম খাবার বা গরম তরল রাখার ক্ষেত্রে নিম্নমানের প্লাস্টিকের পাত্র এড়িয়ে চলতে হবে।</li>
+                            <li>সরাসরি আগুনে বা খোলা স্থানে প্লাস্টিক ও রাবার পোড়ানো থেকে বিরত থাকতে হবে।</li>
+                            <li>খাদ্য ও পানীয় সংরক্ষণে ফুড-গ্রেড (Food-grade) মানসম্মত পাত্র ব্যবহার করা উচিত।</li>
+                            <li>দীর্ঘদিন রোদে বা অতিরিক্ত তাপে রাখা প্লাস্টিক পাত্রে খাবার রাখা এড়িয়ে চলতে হবে।</li>
+                            <li>বৈদ্যুতিক কাজে ব্যবহৃত রাবার বা প্লাস্টিকের আবরণ ফাটা বা ক্ষতিগ্রস্ত কি না তা নিয়মিত পরীক্ষা করতে হবে।</li>
+                            <li>রাবার ও প্লাস্টিক পণ্য অতিরিক্ত তেল, চর্বি বা ক্ষতিকর রাসায়নিকের সংস্পর্শে দীর্ঘক্ষণ না রাখাই ভালো।</li>
+                            <li>শিশুদের নাগালের বাইরে ছোট প্লাস্টিক বা রাবারের অংশ রাখতে হবে, যাতে গিলে ফেলার ঝুঁকি না থাকে।</li>
+                            <li>সম্ভব হলে টেকসই ও পুনর্ব্যবহারযোগ্য রাবার-প্লাস্টিক সামগ্রী বেছে নিয়ে পরিবেশবান্ধব অভ্যাস গড়ে তুলতে হবে।</li>
+                        </ol>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ষষ্ঠ অধ্যায়: রাবার ও প্লাস্টিকের ধর্ম ও শ্রেণিবিভাগ</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">পলিমার • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
