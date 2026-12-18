@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ব্যাংক অফিসার জেনারেল লিখিত</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-bn-heading {
+            font-family: 'Noto Serif Bengali', serif;
+        }
+        p, span, div, h1, h2, h3, h4, a, button, td, th {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Section Container Card matching reference style */
+        .part-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+        }
+
+        /* Chapter Rounded Pill/Rectangle Card */
+        .chapter-pill {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .chapter-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -6px rgba(15, 76, 58, 0.16);
+        }
+        .chapter-pill:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2.5">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>সম্মানিত ব্যাংক অফিসার জেনারেল</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    ব্যাংক অফিসার জেনারেল লিখিত
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    ব্যাংক অফিসার জেনারেল লিখিত পরীক্ষার পূর্ণমান ২০০ এবং মোট সময় ২ ঘণ্টা (১২০ মিনিট)। এই পরীক্ষায় ভালো ফলাফল অর্জনের জন্য প্রতিটি বিষয়ের মান বন্টন সম্পর্কে সুস্পষ্ট ধারণা এবং দুইটি ১ ঘণ্টার পর্বে বিভক্ত কঠোর সময় ব্যবস্থাপনা অত্যন্ত গুরুত্বপূর্ণ। নিচে মান বন্টন, আদর্শ সময়সূচী এবং বিষয়ভিত্তিক ও বিগত সালের প্রশ্ন সমাধানের নির্দেশিকা সাজিয়ে দেওয়া হলো।
+                </p>
+                <!-- Quick Highlight Badges -->
+                <div class="flex flex-wrap gap-2 pt-1">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-400 text-[#0f4c3a] px-3 py-1 rounded-xl text-xs font-bold shadow-sm">
+                        পূর্ণমান: ২০০ মার্ক
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/20 text-white px-3 py-1 rounded-xl text-xs font-semibold">
+                        সময়: ২ ঘণ্টা (১২০ মিনিট)
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-6 sm:py-8 space-y-7">
+
+        <!-- ========== মান বন্টন ও সময়সূচী গ্রিড ========== -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <!-- Box 1: মান বন্টন (Marks Distribution Table) -->
+            <section class="part-card rounded-2xl p-4 sm:p-5 space-y-3.5 flex flex-col">
+                <div class="w-full rounded-xl bg-gradient-to-r from-[#0f4c3a] to-[#166534] text-white px-4 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+                    <h2 class="font-bn-heading text-base sm:text-lg font-bold text-white">মান বন্টন</h2>
+                    <span class="text-xs font-semibold text-amber-200">মোট ২০০ মার্ক</span>
+                </div>
+
+                <div class="overflow-hidden rounded-xl border border-[#e7e5e4] flex-grow">
+                    <table class="w-full text-sm text-left border-collapse">
+                        <thead>
+                            <tr class="bg-[#f0fdf4] text-[#0f4c3a] border-b border-[#bbf7d0]">
+                                <th class="py-2 px-3 font-bold">বিষয়</th>
+                                <th class="py-2 px-3 font-bold text-right">মার্ক</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-[#e7e5e4]">
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">ফোকাস বাংলা</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">৩০</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">ফোকাস ইংলিশ</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">৩৫</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">কম্প্রিহেনশন</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">২০</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">গণিত</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">২৫</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">অনুবাদ (বাংলা থেকে ইংরেজি)</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">২০</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">অনুবাদ (ইংরেজি থেকে বাংলা)</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">২০</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">সাধারণ জ্ঞান</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">৩০</td>
+                            </tr>
+                            <tr class="hover:bg-[#fdfbf7]">
+                                <td class="py-1.5 px-3 text-[#1c1917]">প্রিসি রাইটিং</td>
+                                <td class="py-1.5 px-3 text-right font-semibold text-[#0f4c3a]">২০</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="bg-[#0f4c3a] text-white font-bold">
+                                <td class="py-2 px-3">মোট পূর্ণমান</td>
+                                <td class="py-2 px-3 text-right text-amber-300">২০০ মার্ক</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Box 2: সময়সূচী ও টাইম টেবিল -->
+            <section class="part-card rounded-2xl p-4 sm:p-5 space-y-3.5 flex flex-col">
+                <div class="w-full rounded-xl bg-gradient-to-r from-[#0f4c3a] to-[#166534] text-white px-4 py-2.5 flex items-center justify-between gap-2 shadow-sm">
+                    <h2 class="font-bn-heading text-base sm:text-lg font-bold text-white">সময়সূচী ও টাইম টেবিল</h2>
+                    <span class="text-xs font-semibold text-amber-200">মোট ২ ঘণ্টা</span>
+                </div>
+
+                <div class="space-y-3 flex-grow flex flex-col justify-between">
+                    <!-- প্রথম ১ ঘণ্টা -->
+                    <div class="rounded-xl bg-[#f0fdf4] border border-[#bbf7d0] p-3.5 space-y-2">
+                        <div class="flex items-center justify-between border-b border-[#bbf7d0] pb-1.5">
+                            <span class="text-xs sm:text-sm font-bold text-[#0f4c3a]">প্রথম ১ ঘণ্টা</span>
+                            <span class="text-xs font-bold bg-amber-400 text-[#0f4c3a] px-2.5 py-0.5 rounded-lg">৬০ মিনিট</span>
+                        </div>
+                        <ul class="space-y-1.5 text-sm">
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">ফোকাস বাংলা</span>
+                                <span class="font-bold text-[#15803d]">২৩ মিনিট</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">ফোকাস ইংরেজি</span>
+                                <span class="font-bold text-[#15803d]">২২ মিনিট</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">কম্প্রিহেনশন</span>
+                                <span class="font-bold text-[#15803d]">১৫ মিনিট</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- দ্বিতীয় ১ ঘণ্টা -->
+                    <div class="rounded-xl bg-[#f0fdf4] border border-[#bbf7d0] p-3.5 space-y-2">
+                        <div class="flex items-center justify-between border-b border-[#bbf7d0] pb-1.5">
+                            <span class="text-xs sm:text-sm font-bold text-[#0f4c3a]">দ্বিতীয় ১ ঘণ্টা</span>
+                            <span class="text-xs font-bold bg-amber-400 text-[#0f4c3a] px-2.5 py-0.5 rounded-lg">৬০ মিনিট</span>
+                        </div>
+                        <ul class="space-y-1.5 text-sm">
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">গণিত</span>
+                                <span class="font-bold text-[#15803d]">২৫ মিনিট</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">অনুবাদ (উভয় অংশ মিলে)</span>
+                                <span class="font-bold text-[#15803d]">১৫ মিনিট</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">সাধারণ জ্ঞান</span>
+                                <span class="font-bold text-[#15803d]">৫ মিনিট</span>
+                            </li>
+                            <li class="flex items-center justify-between">
+                                <span class="text-[#1c1917]">প্রিসি রাইটিং</span>
+                                <span class="font-bold text-[#15803d]">১৫ মিনিট</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- মোট সময় ফুটার -->
+                    <div class="rounded-xl bg-[#0f4c3a] text-white px-3.5 py-2 flex items-center justify-between text-sm font-bold">
+                        <span>মোট সময়</span>
+                        <span class="text-amber-300">২ ঘণ্টা (১২০ মিনিট)</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========== প্রথম ১ ঘণ্টা ========== -->
+        <section class="part-card rounded-2xl p-4 sm:p-6 space-y-4">
+            <!-- Green Rounded Rectangle Header -->
+            <div class="w-full rounded-2xl bg-gradient-to-r from-[#0f4c3a] to-[#166534] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-3 py-1 rounded-xl bg-amber-400 text-[#0f4c3a] font-bold text-xs sm:text-sm shrink-0">প্রথম ১ ঘণ্টা</span>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-amber-200 shrink-0">৩টি বিষয় • ৬০ মিনিট</span>
+            </div>
+
+            <!-- Topics Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <!-- বিষয় ১ -->
+                <a href="FocusBangla.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">১</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">৩০ মার্ক • ২৩ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">ফোকাস বাংলা</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- বিষয় ২ -->
+                <a href="FocusEnglish.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">২</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">৩৫ মার্ক • ২২ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">ফোকাস ইংরেজি</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- বিষয় ৩ -->
+                <a href="Comprehension.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group sm:col-span-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">৩</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">২০ মার্ক • ১৫ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">কম্প্রিহেনশন</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় ১ ঘণ্টা ========== -->
+        <section class="part-card rounded-2xl p-4 sm:p-6 space-y-4">
+            <!-- Green Rounded Rectangle Header -->
+            <div class="w-full rounded-2xl bg-gradient-to-r from-[#0f4c3a] to-[#166534] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-3 py-1 rounded-xl bg-amber-400 text-[#0f4c3a] font-bold text-xs sm:text-sm shrink-0">দ্বিতীয় ১ ঘণ্টা</span>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-amber-200 shrink-0">৫টি বিষয় • ৬০ মিনিট</span>
+            </div>
+
+            <!-- Topics Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <!-- বিষয় ১ -->
+                <a href="MathBank.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">১</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">২৫ মার্ক • ২৫ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">গণিত</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- বিষয় ২ -->
+                <a href="TranslationBangla.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">২</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">২০ মার্ক • ৭.৫ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">অনুবাদ (বাংলা থেকে ইংরেজি)</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- বিষয় ৩ -->
+                <a href="TranslationEnglish.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">৩</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">২০ মার্ক • ৭.৫ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">অনুবাদ (ইংরেজি থেকে বাংলা)</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- বিষয় ৪ -->
+                <a href="GKBank.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">৪</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">৩০ মার্ক • ৫ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">সাধারণ জ্ঞান</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- বিষয় ৫ -->
+                <a href="PrecisWriting.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group sm:col-span-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">৫</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">২০ মার্ক • ১৫ মিনিট</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">প্রিসি রাইটিং</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ========== বিগত সালের প্রশ্ন সমাধান ========== -->
+        <section class="part-card rounded-2xl p-4 sm:p-6 space-y-4">
+            <!-- Green Rounded Rectangle Header -->
+            <div class="w-full rounded-2xl bg-gradient-to-r from-[#0f4c3a] to-[#166534] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-2 shadow-sm">
+                <div class="flex items-center gap-3 min-w-0">
+                    <span class="px-3 py-1 rounded-xl bg-amber-400 text-[#0f4c3a] font-bold text-xs sm:text-sm shrink-0">প্রশ্ন ব্যাংক</span>
+                    <h2 class="font-bn-heading text-lg sm:text-xl font-bold leading-snug text-white">বিগত সালের প্রশ্ন সমাধান</h2>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-amber-200 shrink-0">৩টি পার্ট</span>
+            </div>
+
+            <!-- Question Bank Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <!-- পার্ট ১ -->
+                <a href="OGWrittenQ1.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">১</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">জব আইডি</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">২০২১ থেকে ২০২৩</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- পার্ট ২ -->
+                <a href="OGWrittenQ2.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">২</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">জব আইডি</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">২০২৩ থেকে ২০২৫</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+
+                <!-- পার্ট ৩ -->
+                <a href="OGWrittenQ3.html" class="chapter-pill rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#bbf7d0] hover:border-[#15803d] px-4 py-3.5 flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-9 h-9 rounded-xl bg-amber-400 group-hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0 shadow-sm transition-colors">৩</span>
+                        <div class="min-w-0">
+                            <div class="text-[11px] font-bold text-[#15803d]">জব আইডি</div>
+                            <div class="font-bold text-sm sm:text-base text-[#0f4c3a] leading-snug">২০২৬</div>
+                        </div>
+                    </div>
+                    <span class="text-sm font-bold text-[#15803d] group-hover:translate-x-0.5 transition-transform shrink-0">→</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">ব্যাংক অফিসার জেনারেল লিখিত • প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">পূর্ণমান ২০০ • সময় ২ ঘণ্টা • বিষয় ও সালভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+</body>
+</html>
