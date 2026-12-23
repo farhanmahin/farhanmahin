@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>বায়ুমণ্ডল | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Formula / Equation Pill */
+        .chem-rxn {
+            background-color: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(15, 76, 58, 0.2);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.9rem;
+            margin-top: 0.45rem;
+            margin-bottom: 0.45rem;
+            font-weight: 600;
+            color: #1c1917;
+            line-height: 1.75;
+        }
+
+        /* Diagram container strictly placed below topic text */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>বায়ুমণ্ডল</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    বায়ুমণ্ডল <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>বায়ুমণ্ডল</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ক্রমানুসারে বিগত বিসিএস লিখিত প্রশ্নাবলি, জীবমণ্ডল-বারিমণ্ডল-আয়নমণ্ডল ও বায়ুমণ্ডলের ৫টি স্তরের বিস্তারিত বৈশিষ্ট্য, বায়ুমণ্ডলের গুরুত্ব ও গ্যাসীয় উপাদান, আর্দ্রতা-কৃত্রিম বৃষ্টি-মৌসুমি বায়ু ও জলবায়ু, সুনামি-জোয়ার ভাটা-বজ্রপাত-সাইক্লোন ও টর্নেডো, গ্রিনহাউস প্রভাব ও গ্লোবাল ওয়ার্মিং, ওজোন স্তর-সিএফসি ও নাইট্রোজেন চক্র এবং পানি দূষণ, আর্সেনিক ও প্যাস্টুরাইজেশন প্রাসঙ্গিক SVG চিত্র, পাই চার্ট ও তুলনামূলক ছকসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (8 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৮টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: বায়ুমণ্ডল ও এর স্তরবিন্যাস</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: বায়ুমণ্ডলের গুরুত্ব, উপাদান ও গ্যাসসমূহ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: আর্দ্রতা, বৃষ্টিপাত, মৌসুমি বায়ু ও জলবায়ু</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: প্রাকৃতিক দুর্যোগ, জোয়ার-ভাটা ও বায়ুপ্রবাহ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: গ্রিনহাউস প্রভাব, গ্লোবাল ওয়ার্মিং ও কার্বন নিঃসরণ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সপ্তম অধ্যায়: ওজোন স্তর, সিএফসি (CFC) ও জৈব-রাসায়নিক চক্র</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(8)" data-tab="8" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৮</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">অষ্টম অধ্যায়: পানি দূষণ, আর্সেনিক ও প্যাস্টুরাইজেশন</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত বছরের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</h2>
+            </div>
+
+            <div class="space-y-5">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৫০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বায়ু দূষণের মূল কারণগুলো কী কী? বাতাসে বিদ্যমান কার্বন ডাই অক্সাইডের কোনো উপকারিতা আছে কী? ব্যাখ্যা করুন।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বায়ুমণ্ডলে উপস্থিত বিভিন্ন গ্যাসসমূহ ও এদের ভূমিকা সম্পর্কে লিখুন।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বায়ুমণ্ডল কাকে বলে? বায়ুমণ্ডলের বিভিন্ন স্তরের নামগুলো লিখুন।</p>
+                        <p>খ. আর্দ্রতা ও আপেক্ষিক আর্দ্রতা কী? সাইক্লোন ও টর্নেডোর মধ্যে পার্থক্য লিখুন।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. গ্লোবাল ওয়ার্মিং-এর কারণ ও প্রভাব আলোচনা করুন।</p>
+                        <p>খ. ওজোন স্তরের গুরুত্ব কী? এটিকে কীভাবে আমরা রক্ষা করতে পারি?</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৪তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. পুরো বায়ুমণ্ডলের ভর কত?</p>
+                        <p>খ. শতাংশ পরিমাণ উল্লেখপূর্বক বায়ুমণ্ডলের উপাদানগুলোর নাম লিখুন।</p>
+                        <p>গ. পরিবেশের জন্য ট্রপোমণ্ডলের গুরুত্ব আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৩তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বায়ুর উপাদানসমূহ কী কী? বায়ুমণ্ডলের স্তরবিন্যাস উল্লেখ করুন।</p>
+                        <p>খ. ওজোন গ্যাস কী? এই গ্যাস মানবদেহের কী ক্ষতি করে?</p>
+                        <p>গ. কার্বন নিঃসরণ কী? বায়ুমণ্ডলে এর ক্ষতিকর প্রভাব ও তা নিয়ন্ত্রণের উপায় কী?</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বায়ুমণ্ডলের স্তর কয়টি ও কী কী? যেকোনো দুটি স্তরের বৈশিষ্ট্য উল্লেখ করুন।</p>
+                        <p>খ. বায়ুমণ্ডলে O<sub>2</sub>, CO<sub>2</sub> ও N<sub>2</sub>-এর ভূমিকা কী? বায়ুমণ্ডলে CO<sub>2</sub>-এর পরিমাণ বৃদ্ধি পেলে সমুদ্রের উচ্চতা বৃদ্ধি পায় কেন?</p>
+                        <p>গ. জোয়ার-ভাটা কী? দিনে দুইবার জোয়ার-ভাটা হয় কেন?</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৮তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. গ্লোবাল ওয়ার্মিং-এর কারণ ও প্রভাব আলোচনা করুন।</p>
+                        <p>খ. বাংলাদেশের ধান চাষি পরোক্ষভাবে গ্লোবাল ওয়ার্মিং-এর জন্য দায়ী—আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. বায়ুমণ্ডলের ওজোন স্তর ধ্বংসের কারণসমূহের বর্ণনা দিন।</p>
+                        <p>খ. বৈশ্বিক উষ্ণায়নের কারণ ব্যাখ্যা করুন।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>ক. গ্লোবাল ওয়ার্মিং-এর কারণ ও প্রভাব আলোচনা করুন।</p>
+                        <p>খ. বিশেষ কোনো ধরনের ধান চাষ পদ্ধতি গ্লোবাল ওয়ার্মিং-এর জন্য দায়ী কি না তা উল্লেখ করুন।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: বায়ুমণ্ডল ও এর স্তরবিন্যাস →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: বায়ুমণ্ডল ও এর স্তরবিন্যাস ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: বায়ুমণ্ডল ও এর স্তরবিন্যাস</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Card 1: জীবমণ্ডল, বারিমণ্ডল, আয়নমণ্ডল -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জীবমণ্ডল, বারিমণ্ডল ও আয়নমণ্ডল</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. জীবমণ্ডল বা বায়োস্ফিয়ার</div>
+                            <p>পৃথিবীর যে অংশে সকল জীবের অস্তিত্ব ও জীবনক্রিয়া বিদ্যমান, তাকে জীবমণ্ডল বলে। সহজভাবে বললে, এটি স্থলমণ্ডল, বারিমণ্ডল ও বায়ুমণ্ডলের মিলনস্থল যেখানে উদ্ভিদ, প্রাণী ও অণুজীব একে অপরের সাথে মিথস্ক্রিয়া করে।</p>
+                            <p><strong>বিস্তৃতি:</strong> গভীর সমুদ্রের তলদেশ থেকে প্রায় <strong>১০–১২ কিমি</strong> (১০,০০০–১২,০০০ মিটার) নিচ থেকে ভূপৃষ্ঠের ওপর প্রায় <strong>৮–১০ কিমি</strong> (৮,০০০–১০,০০০ মিটার) পর্যন্ত (মোট কার্যকর পরিসর প্রায় ২০ কিমি)।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. বারিমণ্ডল বা হাইড্রোস্ফিয়ার</div>
+                            <p>ভূপৃষ্ঠের ওপর ও নিচে অবস্থিত সকল তরল, কঠিন ও বায়বীয় পানির সমষ্টিকে বারিমণ্ডল বা হাইড্রোস্ফিয়ার বলে। সহজভাবে বললে, সমুদ্র, মহাসাগর, নদী, হ্রদ, ভূগর্ভস্থ পানি, হিমবাহ ও বায়ুমণ্ডলের জলীয় বাষ্প—সব মিলিয়েই এটি গঠিত।</p>
+                            <p><strong>বিস্তৃতি:</strong> গভীরতম মহাসাগরীয় খাদ (যেমন মারিয়ানা ট্রেঞ্চ) প্রায় <strong>১১ কিমি</strong> (১১,০০০ মিটার) গভীরতা থেকে শুরু করে বায়ুমণ্ডলের নিম্নস্তরের জলীয় বাষ্প পর্যন্ত বিস্তৃত।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. আয়নমণ্ডল বা আয়নোস্ফিয়ার</div>
+                            <p>বায়ুমণ্ডলের যে উচ্চস্তরে সৌর বিকিরণের প্রভাবে গ্যাসীয় অণু ও পরমাণু আয়নিত হয়ে মুক্ত ইলেকট্রন ও আয়ন তৈরি করে, তাকে আয়নমণ্ডল বলে। সহজভাবে বললে, এটি তাপমণ্ডলের ভেতরে ও আংশিকভাবে মেসোমণ্ডল/এক্সোমণ্ডলের সীমান্তে থাকা একটি তড়িৎ-পরিবাহী অঞ্চল, যা বেতার তরঙ্গ প্রতিফলিত করে।</p>
+                            <p><strong>বিস্তৃতি:</strong> প্রায় <strong>৬০ কিমি</strong> (৬০,০০০ মিটার) থেকে <strong>১,০০০ কিমি</strong> (১০,০০,০০০ মিটার) উচ্চতা পর্যন্ত (বিশেষত তাপমণ্ডল অংশে সর্বাধিক সক্রিয়)।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: বায়ুমণ্ডল ও ৫টি স্তর -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বায়ুমণ্ডল: সংজ্ঞা, বিস্তৃতি, ভর ও স্তরসমূহ (৪৬, ৪৪, ৪৩ ও ৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <p><strong>সংজ্ঞা:</strong> মাধ্যাকর্ষণ শক্তির প্রভাবে পৃথিবীকে ঘিরে থাকা বিভিন্ন গ্যাস, জলীয় বাষ্প ও ভাসমান কণার হালকা ও অদৃশ্য আবরণকে বায়ুমণ্ডল বলে।</p>
+                            <p><strong>সম্পূর্ণ বিস্তৃতি:</strong> ভূপৃষ্ঠ থেকে প্রায় <strong>১০,০০০ কিমি</strong> (১০,০০০,০০০ মিটার) উচ্চতা পর্যন্ত এর অস্তিত্ব ধরা হয় (যদিও ঘনত্ব উচ্চতার সাথে দ্রুত কমে যায়)।</p>
+                            <p><strong>সম্পূর্ণ ভর:</strong> বায়ুমণ্ডলের মোট ভর প্রায় <strong>5.15 &times; 10<sup>18</sup> কেজি</strong> (প্রায় ৫.১৫ কুইন্টিলিয়ন কেজি)।</p>
+                            <p><strong>স্তর সংখ্যা:</strong> প্রধানত ৫টি স্তর—</p>
+                            <ol class="list-decimal pl-5 font-semibold space-y-0.5">
+                                <li>ট্রপোমণ্ডল (Troposphere)</li>
+                                <li>স্ট্রাটোমণ্ডল (Stratosphere)</li>
+                                <li>মেসোমণ্ডল (Mesosphere)</li>
+                                <li>তাপমণ্ডল বা থার্মোস্ফিয়ার (Thermosphere)</li>
+                                <li>এক্সোমণ্ডল (Exosphere)</li>
+                            </ol>
+                        </div>
+
+                        <!-- Diagram 2.1: Vertical Diagram of 5 Atmosphere Layers -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ২.১: বায়ুমণ্ডলের ৫টি প্রধান স্তর (উল্লম্ব প্রস্থচ্ছেদ)</div>
+                            <svg viewBox="0 0 760 330" class="w-full h-auto" role="img" aria-label="বায়ুমণ্ডলের ৫টি স্তরের চিত্র">
+                                <!-- Exosphere -->
+                                <rect x="30" y="15" width="700" height="52" rx="8" fill="#1e1b4b" stroke="#312e81" stroke-width="1.5"/>
+                                <text x="50" y="38" font-size="13" font-weight="bold" fill="#fef3c7" font-family="Noto Serif Bengali, serif">৫. এক্সোমণ্ডল (Exosphere): ৬০০ – ১০,০০০ কিমি</text>
+                                <text x="50" y="56" font-size="11" fill="#e0e7ff" font-family="Noto Serif Bengali, serif">হাইড্রোজেন (H) ও হিলিয়াম (He) প্রধান • মহাকাশ সীমানা • কৃত্রিম উপগ্রহের কক্ষপথ</text>
+                                <circle cx="670" cy="40" r="10" fill="#fbbf24" opacity="0.9"/>
+                                <rect x="645" y="37" width="14" height="6" fill="#93c5fd"/>
+                                <rect x="681" y="37" width="14" height="6" fill="#93c5fd"/>
+
+                                <!-- Thermosphere -->
+                                <rect x="30" y="71" width="700" height="56" rx="6" fill="#312e81" stroke="#4338ca" stroke-width="1.5"/>
+                                <text x="50" y="95" font-size="13" font-weight="bold" fill="#fde68a" font-family="Noto Serif Bengali, serif">৪. তাপমণ্ডল / থার্মোস্ফিয়ার (Thermosphere): ৮৫ – ৬০০ কিমি</text>
+                                <text x="50" y="114" font-size="11" fill="#e0e7ff" font-family="Noto Serif Bengali, serif">আয়নোস্ফিয়ার (বেতার তরঙ্গ প্রতিফলন) • অরোরা (মেরুজ্যোতি) • X-ray ও EUV শোষণ • ISS</text>
+                                <path d="M 620 112 Q 645 78 670 105 T 710 82" fill="none" stroke="#34d399" stroke-width="3" opacity="0.85"/>
+
+                                <!-- Mesosphere -->
+                                <rect x="30" y="131" width="700" height="54" rx="6" fill="#1e3a8a" stroke="#1d4ed8" stroke-width="1.5"/>
+                                <text x="50" y="154" font-size="13" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">৩. মেসোমণ্ডল (Mesosphere): ৫০ – ৮৫ কিমি</text>
+                                <text x="50" y="172" font-size="11" fill="#dbeafe" font-family="Noto Serif Bengali, serif">শীতলতম স্তর (-90°C) • অধিকাংশ উল্কাপাত ও জ্বলে ওঠা • নক্টিলুসেন্ট বরফ মেঘ</text>
+                                <line x1="635" y1="145" x2="680" y2="170" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="682" cy="171" r="4" fill="#fef08a"/>
+
+                                <!-- Stratosphere -->
+                                <rect x="30" y="189" width="700" height="58" rx="6" fill="#0f4c3a" stroke="#15803d" stroke-width="1.5"/>
+                                <rect x="32" y="205" width="696" height="12" fill="#22c55e" opacity="0.3"/>
+                                <text x="50" y="212" font-size="13" font-weight="bold" fill="#fef3c7" font-family="Noto Serif Bengali, serif">২. স্ট্রাটোমণ্ডল (Stratosphere): ১২ – ৫০ কিমি</text>
+                                <text x="50" y="233" font-size="11" fill="#dcfce7" font-family="Noto Serif Bengali, serif">ঘন ওজন স্তর (O₃ — ২০–৩৫ কিমি) দ্বারা UV সুরক্ষা • শান্ত আবহাওয়া • জেট বিমান চলাচল</text>
+                                <path d="M 650 218 L 690 214 L 680 222 Z" fill="#fef3c7"/>
+
+                                <!-- Troposphere -->
+                                <rect x="30" y="251" width="700" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="50" y="276" font-size="13" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">১. ট্রপোমণ্ডল (Troposphere): ০ – ১২ কিমি (গড়; বিষুবে ১৬–১৮, মেরুতে ৮–৯ কিমি)</text>
+                                <text x="50" y="297" font-size="11" fill="#78350f" font-family="Noto Serif Bengali, serif">মোট ভরের প্রায় ৭৫% • ঝড়, বৃষ্টি, মেঘ ও বজ্রপাত • প্রতি কিমিতে তাপমাত্রা ≈ 6.5°C কমে</text>
+                                <ellipse cx="660" cy="276" rx="22" ry="10" fill="#94a3b8"/>
+                                <ellipse cx="678" cy="273" rx="18" ry="10" fill="#cbd5e1"/>
+                                <line x1="658" y1="289" x2="653" y2="302" stroke="#2563eb" stroke-width="2"/>
+                                <line x1="670" y1="289" x2="665" y2="302" stroke="#2563eb" stroke-width="2"/>
+                                <line x1="682" y1="289" x2="677" y2="302" stroke="#2563eb" stroke-width="2"/>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: ৫টি স্তরের বিস্তারিত বৈশিষ্ট্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বায়ুমণ্ডলের ৫টি স্তরের বিস্তারিত বৈশিষ্ট্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. ট্রপোমণ্ডল (Troposphere)</div>
+                            <p>ভূপৃষ্ঠ সংলগ্ন বায়ুমণ্ডলের সর্বনিম্ন ও সবচেয়ে ঘন স্তরকে ট্রপোমণ্ডল বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>বিস্তৃতি:</strong> বিষুবীয় অঞ্চলে প্রায় ১৬–১৮ কিমি এবং মেরু অঞ্চলে প্রায় ৮–৯ কিমি (গড়ে প্রায় ১২ কিমি)।</li>
+                                <li><strong>ভর ও গ্যাস:</strong> বায়ুমণ্ডলের মোট ভরের প্রায় ৭৫% (৭৫ ভাগ) এই স্তরে থাকে; এখানে নাইট্রোজেন, অক্সিজেন, কার্বন ডাইঅক্সাইড ও প্রায় সব জলীয় বাষ্প উপস্থিত।</li>
+                                <li><strong>আবহাওয়া ও মেঘ:</strong> ঝড়, বৃষ্টি, বজ্রপাত, কুয়াশা ও ঘন মেঘ (কিউমুলাস, নিম্বাস ইত্যাদি) এখানেই সৃষ্টি হয়।</li>
+                                <li><strong>তাপমাত্রা:</strong> উচ্চতা বাড়ার সাথে তাপমাত্রা কমে (প্রতি ১ কিমি উচ্চতায় গড়ে প্রায় 6.5°C হারে কমে)।</li>
+                                <li><strong>সেরা বৈশিষ্ট্য ও বিকিরণ:</strong> এটি জীবজগতের জন্য সরাসরি অপরিহার্য; সাধারণত এখানে তীব্র X-ray বা আয়নিত কণা থাকে না, তবে নিচের অংশে সামান্য UV-A ভূপৃষ্ঠে পৌঁছায়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. স্ট্রাটোমণ্ডল (Stratosphere)</div>
+                            <p>ট্রপোপজের ওপর থেকে বিস্তৃত অপেক্ষাকৃত শান্ত ও ওজনসমৃদ্ধ স্তরকে স্ট্রাটোমণ্ডল বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>বিস্তৃতি:</strong> প্রায় ১২–৫০ কিমি (১২,০০০–৫০,০০০ মিটার) উচ্চতা পর্যন্ত।</li>
+                                <li><strong>ওজন গ্যাস ও UV রশ্মি:</strong> এর ২০–৩৫ কিমি অংশে ঘন ওজন স্তর (O<sub>3</sub>) থাকে, যা সূর্যের ক্ষতিকর অতিবেগুনি (UV-B ও UV-C) রশ্মি শোষণ করে।</li>
+                                <li><strong>মেঘ ও আবহাওয়া:</strong> ঝড়-বৃষ্টি নেই বললেই চলে; খুব বিরল ক্ষেত্রে পাতলা ন্যাক্রিয়াস বা শুক্তি মেঘ দেখা যায়।</li>
+                                <li><strong>তাপমাত্রা:</strong> ওজন গ্যাস UV শোষণে তাপ উৎপন্ন হওয়ায় উচ্চতা বাড়ার সাথে তাপমাত্রা বাড়ে (প্রায় -56°C থেকে 0°C এর কাছাকাছি)।</li>
+                                <li><strong>সেরা বৈশিষ্ট্য ও কণা:</strong> জেট বিমান চলাচলের জন্য আদর্শ; এখানে উল্কাপাত সাধারণত ঘটে না এবং আয়নিত কণার ঘনত্ব নগণ্য।</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. মেসোমণ্ডল (Mesosphere)</div>
+                            <p>স্ট্রাটোপজের ওপরে অবস্থিত বায়ুমণ্ডলের শীতলতম স্তরকে মেসোমণ্ডল বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>বিস্তৃতি:</strong> প্রায় ৫০–৮৫ কিমি (৫০,০০০–৮৫,০০০ মিটার) উচ্চতা পর্যন্ত।</li>
+                                <li><strong>উল্কাপাত:</strong> মহাকাশ থেকে আসা অধিকাংশ উল্কা এই স্তরের ঘর্ষণে জ্বলে পুড়ে ছাই হয় (উল্কাপাতের প্রধান অঞ্চল)।</li>
+                                <li><strong>তাপমাত্রা:</strong> উচ্চতা বাড়ার সাথে তাপমাত্রা দ্রুত কমে এবং মেসোপজে প্রায় -90°C পর্যন্ত নেমে আসে।</li>
+                                <li><strong>গ্যাস ও মেঘ:</strong> বায়ু অত্যন্ত পাতলা; এখানে সাধারণ বৃষ্টি বা ঝড় নেই, তবে উচ্চ অক্ষাংশে বরফকণার নক্টিলুসেন্ট মেঘ দেখা যায়।</li>
+                                <li><strong>সেরা বৈশিষ্ট্য ও বিকিরণ:</strong> এটি পৃথিবীর সবচেয়ে শীতল স্তর; এখানে শক্তিশালী X-ray শোষিত হয় না, আর নিচের দিকে সামান্য D-region আয়ন/ইলেকট্রন থাকে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৪. তাপমণ্ডল বা থার্মোস্ফিয়ার (Thermosphere)</div>
+                            <p>মেসোপজের ওপরে অবস্থিত উচ্চ তাপমাত্রা ও আয়নিত কণাসমৃদ্ধ স্তরকে তাপমণ্ডল বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>বিস্তৃতি:</strong> প্রায় ৮৫–৬০০ কিমি (৮৫,০০০–৬,০০,০০০ মিটার) উচ্চতা পর্যন্ত।</li>
+                                <li><strong>বিকিরণ ও কণা:</strong> সৌর X-ray ও চরম অতিবেগুনি (EUV) রশ্মি এখানে শোষিত হয়; ফলে প্রচুর আয়ন, মুক্ত ইলেকট্রন ও সৌরকণা তৈরি হয়।</li>
+                                <li><strong>তাপমাত্রা:</strong> সৌর কার্যকলাপ অনুযায়ী তাপমাত্রা অত্যন্ত বেশি হতে পারে (প্রায় ৫০০°C থেকে ২,০০০°C+), যদিও বায়ুর ঘনত্ব কম হওয়ায় তাপীয় অনুভূতি ভিন্ন।</li>
+                                <li><strong>মেঘ ও আবহাওয়া:</strong> প্রচলিত জলীয় বাষ্পের মেঘ ও বৃষ্টিপাত নেই; উল্কাপাতের প্রাথমিক ঘর্ষণ শুরু হতে পারে।</li>
+                                <li><strong>সেরা বৈশিষ্ট্য:</strong> অরোরা (মেরুজ্যোতি) সৃষ্টি হয় এবং আন্তর্জাতিক মহাকাশ স্টেশন (ISS) ও অনেক কৃত্রিম উপগ্রহ এই স্তরে প্রদক্ষিণ করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৫. এক্সোমণ্ডল (Exosphere)</div>
+                            <p>তাপমণ্ডলের ওপরে অবস্থিত বায়ুমণ্ডলের সর্ববহিঃস্থ ও ক্রমশ মহাকাশে মিশে যাওয়া স্তরকে এক্সোমণ্ডল বলে।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>বিস্তৃতি:</strong> প্রায় ৬০০ কিমি থেকে ১০,০০০ কিমি (৬,০০,০০০–১০,০০০,০০০ মিটার) পর্যন্ত।</li>
+                                <li><strong>গ্যাস ও কণা:</strong> অতি হালকা গ্যাস যেমন হাইড্রোজেন ও হিলিয়াম প্রধান; কণাগুলোর মধ্যে দূরত্ব এত বেশি যে সংঘর্ষ খুব কম হয়।</li>
+                                <li><strong>তাপমাত্রা:</strong> কণাগুলোর গতিশক্তি বেশি হলেও ভর/ঘনত্ব নগণ্য হওয়ায় প্রচলিত অর্থে তাপমাত্রা নির্ণয় জটিল (মডেলভেদে উচ্চ মান দেখানো হয়)।</li>
+                                <li><strong>মেঘ ও আবহাওয়া:</strong> কোনো মেঘ, ওজন গ্যাস বা আবহাওয়াগত ঘটনা নেই; উল্কাপাতও এখানে দৃশ্যমান নয়।</li>
+                                <li><strong>সেরা বৈশিষ্ট্য:</strong> এটি মহাকাশের সাথে সেতুবন্ধন তৈরি করে এবং বহু আবহাওয়া ও যোগাযোগ উপগ্রহের কক্ষপথ হিসেবে কাজ করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: ৩টি তুলনামূলক ছক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বায়ুমণ্ডলের স্তরসমূহের তুলনামূলক ছক</h3>
+                    <div class="space-y-5 text-sm sm:text-base">
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">ছক ১: বিস্তৃতির ছক</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[32%]">স্তর</th>
+                                        <th class="p-2 border border-stone-300 w-[68%]">বিস্তৃতি (কিলোমিটার)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">ট্রপোমণ্ডল</td><td class="p-2 border border-stone-200">০ – ১২ কিমি (গড়; মেরু ৮–৯, বিষুব ১৬–১৮)</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">স্ট্রাটোমণ্ডল</td><td class="p-2 border border-stone-200">১২ – ৫০ কিমি</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">মেসোমণ্ডল</td><td class="p-2 border border-stone-200">৫০ – ৮৫ কিমি</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">তাপমণ্ডল</td><td class="p-2 border border-stone-200">৮৫ – ৬০০ কিমি</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">এক্সোমণ্ডল</td><td class="p-2 border border-stone-200">৬০০ – ১০,০০০ কিমি</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">ছক ২: উপাদানের ছক (গ্যাস, কণা ও বিকিরণ)</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[24%]">স্তর</th>
+                                        <th class="p-2 border border-stone-300 w-[38%]">প্রধান গ্যাস / উপাদান</th>
+                                        <th class="p-2 border border-stone-300 w-[38%]">কণা / বিকিরণের উপস্থিতি</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">ট্রপোমণ্ডল</td><td class="p-2 border border-stone-200">N<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub>, জলীয় বাষ্প, ধূলিকণা</td><td class="p-2 border border-stone-200">ঘন মেঘ, ভূপৃষ্ঠে সামান্য UV-A</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">স্ট্রাটোমণ্ডল</td><td class="p-2 border border-stone-200">N<sub>2</sub>, O<sub>2</sub>, ঘন ওজন (O<sub>3</sub>)</td><td class="p-2 border border-stone-200">UV-B ও UV-C শোষণ; সামান্য ন্যাক্রিয়াস মেঘ</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">মেসোমণ্ডল</td><td class="p-2 border border-stone-200">হালকা N<sub>2</sub>, O<sub>2</sub>, সূক্ষ্ম ধূলিকণা</td><td class="p-2 border border-stone-200">উল্কার ছাই, নক্টিলুসেন্ট বরফকণা</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">তাপমণ্ডল</td><td class="p-2 border border-stone-200">পারমাণবিক O, N<sub>2</sub>, O<sub>2</sub></td><td class="p-2 border border-stone-200">আয়ন, ইলেকট্রন, X-ray ও EUV শোষণ</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">এক্সোমণ্ডল</td><td class="p-2 border border-stone-200">হাইড্রোজেন (H), হিলিয়াম (He)</td><td class="p-2 border border-stone-200">বিচ্ছিন্ন আয়ন/প্রোটন, মহাকাশ-সংলগ্ন কণা</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">ছক ৩: মূল বৈশিষ্ট্যের ছক</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[26%]">স্তর</th>
+                                        <th class="p-2 border border-stone-300 w-[74%]">মূল বৈশিষ্ট্য</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">ট্রপোমণ্ডল</td><td class="p-2 border border-stone-200">মোট ভরের প্রায় ৭৫%; ঝড়, বৃষ্টি ও মেঘের স্তর; উচ্চতায় তাপমাত্রা কমে</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">স্ট্রাটোমণ্ডল</td><td class="p-2 border border-stone-200">ওজন স্তর দ্বারা UV সুরক্ষা; শান্ত আবহাওয়া; উচ্চতায় তাপমাত্রা বাড়ে</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">মেসোমণ্ডল</td><td class="p-2 border border-stone-200">অধিকাংশ উল্কাপাত ও জ্বলে ওঠা; সর্বনিম্ন তাপমাত্রা (প্রায় -90°C)</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">তাপমণ্ডল</td><td class="p-2 border border-stone-200">আয়নমণ্ডলীয় সক্রিয়তা; অরোরা সৃষ্টি; X-ray ও EUV শোষণ</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">এক্সোমণ্ডল</td><td class="p-2 border border-stone-200">সর্ববহিঃস্থ স্তর; H ও He প্রাধান্য; উপগ্রহ কক্ষপথ ও মহাকাশ সীমানা</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: প্রথম অধ্যায়: বিগত বছরের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: বায়ুমণ্ডলের গুরুত্ব, উপাদান ও গ্যাসসমূহ →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: বায়ুমণ্ডলের গুরুত্ব, উপাদান ও গ্যাসসমূহ ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: বায়ুমণ্ডলের গুরুত্ব, উপাদান ও গ্যাসসমূহ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পরিবেশের জন্য ট্রপোমণ্ডলের গুরুত্ব ও বায়ুমণ্ডলের গুরুত্ব (৪৪তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. পরিবেশের জন্য ট্রপোমণ্ডলের গুরুত্ব</div>
+                            <p>পরিবেশ ও জীবজগতের টিকে থাকার জন্য ট্রপোমণ্ডল সবচেয়ে গুরুত্বপূর্ণ স্তর, কারণ পৃথিবীর প্রায় সব জৈবিক ও আবহাওয়াগত ঘটনা এখানেই ঘটে। এই স্তরে থাকা অক্সিজেন (O<sub>2</sub>) প্রাণী ও উদ্ভিদের শ্বসনের জন্য অপরিহার্য এবং কার্বন ডাইঅক্সাইড (CO<sub>2</sub>) উদ্ভিদের সালোকসংশ্লেষণ প্রক্রিয়ায় খাদ্য তৈরিতে ব্যবহৃত হয়। বায়ুমণ্ডলের মোট ভরের প্রায় ৭৫% এবং প্রায় সম্পূর্ণ জলীয় বাষ্প এই স্তরে অবস্থান করে, যা পানিচক্র সচল রাখে। মেঘ, বৃষ্টি, ঝড়, কুয়াশা ও তুষারপাত ট্রপোমণ্ডলেই সৃষ্টি হয়, ফলে ভূপৃষ্ঠে সুপেয় পানির জোগান নিশ্চিত হয়। এছাড়া এই স্তরে থাকা গ্রিনহাউস গ্যাসগুলো দিনের বেলা সূর্যের তাপ শোষণ করে এবং রাতে পৃথিবীকে অতিরিক্ত ঠান্ডা হওয়া থেকে রক্ষা করে বসবাসযোগ্য তাপমাত্রা বজায় রাখে। বায়ুপ্রবাহের মাধ্যমে তাপের সমতা রক্ষা এবং বীজ ও পরাগরেণুর বিস্তারও ট্রপোমণ্ডলের অন্যতম অবদান। সহজ কথায়, ট্রপোমণ্ডল ছাড়া পৃথিবীতে স্বাভাবিক জলবায়ু, পানিচক্র ও প্রাণের অস্তিত্ব কল্পনাই করা যায় না।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. বায়ুমণ্ডলের গুরুত্ব (১০টি পয়েন্ট)</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>শ্বসন ও জীবনধারণ:</strong> বায়ুমণ্ডলের অক্সিজেন সকল প্রাণীর শ্বসনক্রিয়া এবং নাইট্রোজেন প্রোটিন গঠনের মাধ্যমে জীবনধারণ নিশ্চিত করে।</li>
+                                <li><strong>সালোকসংশ্লেষণ:</strong> কার্বন ডাইঅক্সাইড (CO<sub>2</sub>) গ্রহণ করে সবুজ উদ্ভিদ খাদ্য উৎপাদন করে, যা সমগ্র খাদ্যশৃঙ্খলের ভিত্তি।</li>
+                                <li><strong>তাপমাত্রার ভারসাম্য রক্ষা:</strong> গ্রিনহাউস প্রভাবের মাধ্যমে বায়ুমণ্ডল পৃথিবীকে দিনে অতিরিক্ত গরম এবং রাতে হিমশীতল হওয়া থেকে বাঁচায়।</li>
+                                <li><strong>ক্ষতিকর রশ্মি থেকে সুরক্ষা:</strong> স্ট্রাটোমণ্ডলের ওজন স্তর (O<sub>3</sub>) সূর্যের ক্ষতিকর অতিবেগুনি (UV) রশ্মি শোষণ করে ক্যান্সার ও জিনগত ক্ষতি থেকে জীবজগৎকে রক্ষা করে।</li>
+                                <li><strong>উল্কাপাত প্রতিরোধ:</strong> মহাকাশ থেকে ধেয়ে আসা অধিকাংশ উল্কা বায়ুমণ্ডলের মেসোমণ্ডলের সাথে ঘর্ষণে জ্বলে পুড়ে ছাই হয়ে যায়, ফলে ভূপৃষ্ঠ সুরক্ষিত থাকে।</li>
+                                <li><strong>পানিচক্র ও বৃষ্টিপাত:</strong> জলীয় বাষ্প ধারণ ও ঘনীভবনের মাধ্যমে মেঘ ও বৃষ্টি সৃষ্টি করে পৃথিবীতে মিঠা পানির সরবরাহ সচল রাখে।</li>
+                                <li><strong>বেতার যোগাযোগ:</strong> আয়নমণ্ডল বা আয়নোস্ফিয়ার বেতার তরঙ্গ (Radio wave) প্রতিফলিত করে দূরপাল্লার যোগাযোগ ও সম্প্রচার সম্ভব করে।</li>
+                                <li><strong>শব্দ সঞ্চালন:</strong> শব্দ চলাচলের জন্য মাধ্যম হিসেবে কাজ করে; বায়ুমণ্ডল না থাকলে পৃথিবী সম্পূর্ণ নিঃশব্দ থাকত।</li>
+                                <li><strong>উড্ডয়ন ও বায়ুশক্তি:</strong> বিমান ও পাখি ওড়ার জন্য প্রয়োজনীয় প্লবতা ও ঘর্ষণ জোগায় এবং বায়ুপ্রবাহ থেকে নবায়নযোগ্য বায়ুশক্তি উৎপাদনে সাহায্য করে।</li>
+                                <li><strong>আবহাওয়া ও জলবায়ু নিয়ন্ত্রণ:</strong> বায়ুচাপ, তাপমাত্রা ও আর্দ্রতার পার্থক্যের মাধ্যমে ঋতুপরিবর্তন এবং পৃথিবীর সামগ্রিক জলবায়ু নিয়ন্ত্রণ করে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. আয়নোস্ফিয়ার-এর বৈশিষ্ট্য ও ব্যবহার</div>
+                            <p>বায়ুমণ্ডলের প্রায় ৬০ কিমি থেকে ১,০০০ কিমি উচ্চতা পর্যন্ত বিস্তৃত যে অঞ্চলে সৌর বিকিরণের প্রভাবে গ্যাসীয় অণু ও পরমাণুগুলো আয়নিত হয়ে মুক্ত ইলেকট্রন ও ধনাত্মক আয়নে পরিণত হয়, তাকে আয়নোস্ফিয়ার বা আয়নমণ্ডল বলে। এই স্তরটি মূলত তাপমণ্ডলের ভেতরে এবং আংশিকভাবে মেসোমণ্ডলের ওপরে অবস্থান করে। এর প্রধান বৈশিষ্ট্য হলো এটি তড়িৎ-পরিবাহী এবং উচ্চতা ও সূর্যালোকের উপস্থিতি অনুযায়ী এর ঘনত্ব পরিবর্তিত হয় (এতে D, E, F স্তর দেখা যায়)। আয়নোস্ফিয়ারের সবচেয়ে বড় ব্যবহার হলো এটি ভূপৃষ্ঠ থেকে পাঠানো উচ্চ-কম্পাঙ্কের বেতার তরঙ্গ (Radio waves) প্রতিফলিত করে পুনরায় পৃথিবীতে ফিরিয়ে পাঠায়, ফলে বক্রাকার পৃথিবীতে দীর্ঘ দূরত্বে রেডিও ও টেলিযোগাযোগ সম্ভব হয়। এছাড়া সূর্যের ক্ষতিকর এক্স-রে (X-ray) ও চরম অতিবেগুনি রশ্মি এই স্তরে শোষিত হয়ে জীবজগৎকে রক্ষা করে। মেরু অঞ্চলে সৌরকণার সাথে এই স্তরের গ্যাসের সংঘর্ষে মনোরম অরোরা বা মেরুজ্যোতি সৃষ্টি হয়। বর্তমান যুগে স্যাটেলাইট সিগন্যাল ও জিপিএস (GPS) ব্যবস্থার সঠিক হিসাব-নিকাশেও আয়নোস্ফিয়ারের অবস্থান বিবেচনা করা হয়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বায়ুমণ্ডলের উপাদানসমূহ ও শতকরা হার (৪৪ ও ৪৩তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[52%]">উপাদান</th>
+                                        <th class="p-2 border border-stone-300 w-[48%]">শতকরা হার (প্রায়)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">নাইট্রোজেন (N<sub>2</sub>)</td><td class="p-2 border border-stone-200">৭৮.০৮%</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">অক্সিজেন (O<sub>2</sub>)</td><td class="p-2 border border-stone-200">২০.৯৫%</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">আর্গন (Ar)</td><td class="p-2 border border-stone-200">০.৯৩%</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">জলীয় বাষ্প (H<sub>2</sub>O)</td><td class="p-2 border border-stone-200">০.০০% – ৪.০০% (স্থান ও আবহাওয়াভেদে পরিবর্তনশীল)</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">কার্বন ডাইঅক্সাইড (CO<sub>2</sub>)</td><td class="p-2 border border-stone-200">০.০৪% (প্রায় ০.০৩৮%–০.০৪২%)</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">অন্যান্য গ্যাস (নিয়ন, হিলিয়াম, মিথেন, ওজন ইত্যাদি)</td><td class="p-2 border border-stone-200">অতি সামান্য (~০.০১% এর কম)</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">ধূলিকণা ও কণিকা (লবণকণা, ছাই, পরাগরেণু ইত্যাদি)</td><td class="p-2 border border-stone-200">অতি সামান্য ও পরিবর্তনশীল</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Diagram 3.1: Donut / Pie Chart for Atmospheric Composition -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-3">চিত্র ৩.১: শুষ্ক বায়ুমণ্ডলের প্রধান গ্যাসগুলোর শতকরা হারের পাই চার্ট</div>
+                            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                                <svg viewBox="0 0 220 220" class="w-48 h-48 sm:w-52 sm:h-52 shrink-0" role="img" aria-label="বায়ুমণ্ডলের উপাদানের পাই চার্ট">
+                                    <circle cx="110" cy="110" r="78" fill="none" stroke="#e7e5e4" stroke-width="32"/>
+                                    <!-- N2: 78.08% (circumference = 2 * pi * 78 ≈ 490.09) -> 382.66 -->
+                                    <circle cx="110" cy="110" r="78" fill="none" stroke="#0f4c3a" stroke-width="32"
+                                        stroke-dasharray="382.66 490.09" transform="rotate(-90 110 110)"/>
+                                    <!-- O2: 20.95% -> 102.67 -->
+                                    <circle cx="110" cy="110" r="78" fill="none" stroke="#d97706" stroke-width="32"
+                                        stroke-dasharray="102.67 490.09" stroke-dashoffset="-382.66" transform="rotate(-90 110 110)"/>
+                                    <!-- Ar + CO2 + Others: ~0.97% -> 4.76 -->
+                                    <circle cx="110" cy="110" r="78" fill="none" stroke="#4338ca" stroke-width="32"
+                                        stroke-dasharray="4.76 490.09" stroke-dashoffset="-485.33" transform="rotate(-90 110 110)"/>
+                                    <text x="110" y="106" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বায়ুমণ্ডল</text>
+                                    <text x="110" y="125" text-anchor="middle" font-size="12" fill="#78350f" font-family="Noto Serif Bengali, serif">১০০% (শুষ্ক বায়ু)</text>
+                                </svg>
+                                <div class="space-y-2.5 text-xs sm:text-sm w-full max-w-xs">
+                                    <div class="flex items-center justify-between bg-forest-50 px-3 py-2 rounded-lg border border-forest-200">
+                                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#0f4c3a] inline-block"></span> নাইট্রোজেন (N<sub>2</sub>)</span>
+                                        <span class="font-bold text-[#0f4c3a]">৭৮.০৮%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-amber-50 px-3 py-2 rounded-lg border border-amber-200">
+                                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#d97706] inline-block"></span> অক্সিজেন (O<sub>2</sub>)</span>
+                                        <span class="font-bold text-amber-800">২০.৯৫%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-indigo-50 px-3 py-2 rounded-lg border border-indigo-200">
+                                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#4338ca] inline-block"></span> আর্গন (Ar)</span>
+                                        <span class="font-bold text-indigo-900">০.৯৩%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between bg-red-50 px-3 py-2 rounded-lg border border-red-200">
+                                        <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-[#b91c1c] inline-block"></span> কার্বন ডাইঅক্সাইড (CO<sub>2</sub>) ও অন্যান্য</span>
+                                        <span class="font-bold text-red-900">~০.০৪%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বায়ুমণ্ডলীয় গ্যাসের উপাদানসমূহ ও তাদের কাজ (৪৭তম বিসিএস)</h3>
+                    <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4">
+                        <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="p-2 border border-stone-300 w-[28%]">গ্যাসের নাম</th>
+                                    <th class="p-2 border border-stone-300 w-[72%]">প্রকৃতি ও ভূমিকা / কী কাজে আসে</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="p-2 border border-stone-200 font-semibold">নাইট্রোজেন (N<sub>2</sub>)</td>
+                                    <td class="p-2 border border-stone-200">এটি একটি ধ্রুব ও নিষ্ক্রিয় গ্যাস। এটি উদ্ভিদ ও প্রাণীর প্রোটিন ও অ্যামিনো অ্যাসিড গঠনে অপরিহার্য; মাটির উর্বরতা বাড়ায় (নাইট্রোজেন চক্রের মাধ্যমে) এবং বাতাসের অক্সিজেনকে লঘু করে দ্রুত দহন ও অগ্নিকাণ্ড নিয়ন্ত্রণ করে।</td>
+                                </tr>
+                                <tr class="bg-cream-50/70">
+                                    <td class="p-2 border border-stone-200 font-semibold">অক্সিজেন (O<sub>2</sub>)</td>
+                                    <td class="p-2 border border-stone-200">এটি একটি সক্রিয় ও দহন সহায়ক (জ্বালক) গ্যাস। সকল উদ্ভিদ ও প্রাণীর শ্বসনক্রিয়া, কোষে শক্তি উৎপাদন এবং যেকোনো পদার্থের দহন প্রক্রিয়ার জন্য এটি অপরিহার্য।</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border border-stone-200 font-semibold">কার্বন ডাইঅক্সাইড (CO<sub>2</sub>)</td>
+                                    <td class="p-2 border border-stone-200">এটি একটি পরিবর্তনশীল ও ভারী গ্রিনহাউস গ্যাস। সবুজ উদ্ভিদ সালোকসংশ্লেষণ প্রক্রিয়ায় এটি ব্যবহার করে খাদ্য তৈরি করে; এছাড়া পৃথিবীর তাপমাত্রা ধরে রেখে বসবাসযোগ্য পরিবেশ বজায় রাখে এবং অগ্নিনির্বাপক যন্ত্রে ব্যবহৃত হয়।</td>
+                                </tr>
+                                <tr class="bg-cream-50/70">
+                                    <td class="p-2 border border-stone-200 font-semibold">ওজন (O<sub>3</sub>)</td>
+                                    <td class="p-2 border border-stone-200">এটি প্রধানত স্ট্রাটোমণ্ডলে থাকে। সূর্যের ক্ষতিকর অতিবেগুনি (UV-B ও UV-C) রশ্মি শোষণ করে পৃথিবীর জীবজগৎকে ত্বকের ক্যান্সার, চোখের ছানি ও উদ্ভিদের ক্ষতি থেকে রক্ষা করে।</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2 border border-stone-200 font-semibold">অন্যান্য গ্যাস (আর্গন, হিলিয়াম, জলীয় বাষ্প ইত্যাদি)</td>
+                                    <td class="p-2 border border-stone-200">আর্গন নিষ্ক্রিয় হওয়ায় বৈদ্যুতিক বাল্ব ও ওয়েল্ডিংয়ে ব্যবহৃত হয়। জলীয় বাষ্প মেঘ ও বৃষ্টি সৃষ্টি করে এবং তাপ পরিবহন করে। এছাড়া হিলিয়াম ও নিয়ন আলোকসজ্জা ও গবেষণায় কাজে লাগে।</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: দ্বিতীয় অধ্যায়: বায়ুমণ্ডল ও এর স্তরবিন্যাস</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: আর্দ্রতা, বৃষ্টিপাত, মৌসুমি বায়ু ও জলবায়ু →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: আর্দ্রতা, বৃষ্টিপাত, মৌসুমি বায়ু ও জলবায়ু ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: আর্দ্রতা, বৃষ্টিপাত, মৌসুমি বায়ু ও জলবায়ু</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বাতাসের আপেক্ষিক আর্দ্রতা ও কৃত্রিম বৃষ্টিপাত (৪৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. বাতাসের আপেক্ষিক আর্দ্রতা (Relative Humidity)</div>
+                            <p>কোনো নির্দিষ্ট তাপমাত্রায় নির্দিষ্ট আয়তনের বায়ুতে যে পরিমাণ জলীয় বাষ্প উপস্থিত থাকে এবং ওই একই তাপমাত্রায় ওই বায়ুকে সম্পৃক্ত করতে সর্বোচ্চ যে পরিমাণ জলীয় বাষ্পের প্রয়োজন হয়, তার অনুপাতকে শতকরায় প্রকাশ করলে তাকে আপেক্ষিক আর্দ্রতা (Relative Humidity) বলে। সহজ ভাষায়, বাতাস তার ধারণক্ষমতার কত শতাংশ জলীয় বাষ্প ধরে রেখেছে তা-ই হলো আপেক্ষিক আর্দ্রতা।</p>
+                            <div class="chem-rxn text-center">
+                                উদাহরণ: ৩০°C তাপমাত্রায় ধারণক্ষমতা ৩০ গ্রাম, উপস্থিত ১৫ গ্রাম হলে — আপেক্ষিক আর্দ্রতা = (15 / 30) &times; 100% = 50%
+                            </div>
+                            <p>আপেক্ষিক আর্দ্রতা ১০০% হলে বাতাস সম্পূর্ণ সম্পৃক্ত হয়ে যায় এবং তখনই শিশির বা বৃষ্টিপাত ঘটার সম্ভাবনা তৈরি হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. কৃত্রিম উপায়ে বৃষ্টিপাত ঘটানো (Cloud Seeding)</div>
+                            <p>স্বাভাবিকভাবে সূর্যের তাপে ভূপৃষ্ঠের পানি বাষ্পীভূত হয়ে হালকা হওয়ায় ওপরে উঠে যায়। উচ্চতা বাড়ার সাথে সাথে তাপমাত্রা কমতে থাকায় এই জলীয় বাষ্প ঘনীভূত হয়ে বাতাসের সূক্ষ্ম ধূলিকণা বা লবণকণাকে কেন্দ্র করে ক্ষুদ্র পানিকণায় পরিণত হয় এবং মেঘ সৃষ্টি করে। এই ক্ষুদ্র পানিকণাগুলো একে অপরের সাথে যুক্ত হয়ে যখন বড় ও ভারী হয়ে যায় এবং বাতাস আর সেগুলোকে ভাসিয়ে রাখতে পারে না, তখন মাধ্যাকর্ষণ শক্তির টানে তা বৃষ্টি আকারে ভূপৃষ্ঠে ঝরে পড়ে।</p>
+                            <p>কিন্তু অনেক সময় মেঘ থাকা সত্ত্বেও পর্যাপ্ত ঘনীভবন কেন্দ্রের (কণা) অভাবে বৃষ্টি হয় না; তখন <strong>ক্লাউড সিডিং (Cloud Seeding)</strong> বা কৃত্রিম উপায়ে বৃষ্টি ঘটানো হয়। এই পদ্ধতিতে বিমান, রকেট বা বিশেষ কামানের সাহায্যে মেঘের মধ্যে <strong>সিলভার আয়োডাইড (AgI), সিলভার ক্লোরাইড (AgCl), পটাশিয়াম লবণের কণা বা শুষ্ক বরফ (কঠিন CO<sub>2</sub>)</strong> ছড়িয়ে দেওয়া হয়। এই কণাগুলো মেঘের মধ্যে কৃত্রিম ঘনীভবন কেন্দ্র হিসেবে কাজ করে এবং চারপাশের অতিক্ষুদ্র জলীয় কণাগুলোকে দ্রুত আকর্ষণ করে জমাট বাঁধিয়ে বড় পানিকণা বা বরফকণায় পরিণত করে। ফলে কণাগুলো ভারী হয়ে যায় এবং মাধ্যাকর্ষণের টানে কিছুক্ষণের মধ্যেই কৃত্রিম বৃষ্টি হিসেবে ভূপৃষ্ঠে ঝরে পড়ে। খরা মোকাবিলা, কৃষি উৎপাদন বৃদ্ধি এবং বায়ুদূষণ কমাতে এই প্রযুক্তি বিশ্বজুড়ে ব্যবহৃত হচ্ছে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মৌসুমি বায়ু, আবহাওয়া ও জলবায়ু এবং সমুদ্রের গুরুত্ব</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. মৌসুমি বায়ু (Monsoon wind)</div>
+                            <p>ঋতু পরিবর্তনের সাথে সাথে যে বায়ু প্রবাহের দিক সম্পূর্ণ বিপরীতমুখী হয়ে যায়, তাকে মৌসুমি বায়ু (Monsoon wind) বলে; শব্দটি এসেছে আরবি ‘মওসিম’ থেকে, যার অর্থ ঋতু। গ্রীষ্মকালে স্থলভাগ দ্রুত উত্তপ্ত হয়ে নিম্নচাপ সৃষ্টি করে এবং সাগর থেকে আর্দ্র বায়ু স্থলের দিকে প্রবাহিত হয়ে প্রচুর বৃষ্টিপাত ঘটায় (দক্ষিণ-পশ্চিম মৌসুমি বায়ু)। শীতকালে এর ঠিক উল্টো ঘটে—স্থলভাগ দ্রুত ঠান্ডা হয়ে উচ্চচাপ তৈরি করে এবং শুষ্ক বায়ু স্থল থেকে সাগরের দিকে বয়ে যায় (উত্তর-পূর্ব মৌসুমি বায়ু)। বাংলাদেশ ও দক্ষিণ এশিয়ার কৃষি, অর্থনীতি ও জলবায়ু এই বায়ুর ওপর ব্যাপকভাবে নির্ভরশীল। তবে এর অনিয়মিত আগমন বা অতিরিক্ত শক্তি অনেক সময় বন্যা ও খরার কারণও হয়।</p>
+                        </div>
+
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <p><strong>আবহাওয়া (Weather):</strong> কোনো নির্দিষ্ট স্থানের স্বল্পকালীন (কয়েক ঘণ্টা, দিন বা সপ্তাহের) বায়ুমণ্ডলীয় অবস্থার সমষ্টিকে আবহাওয়া বলে—যেমন তাপমাত্রা, বায়ুচাপ, আর্দ্রতা, বৃষ্টিপাত ও বায়ুপ্রবাহ।</p>
+                            <p><strong>জলবায়ু (Climate):</strong> কোনো বিস্তীর্ণ অঞ্চলের সাধারণত ৩০ বছর বা তারও বেশি সময়ের গড় আবহাওয়াগত অবস্থাকে জলবায়ু বলে।</p>
+                            <div class="font-bold text-[#0f4c3a] pt-1">আবহাওয়া ও জলবায়ুর মধ্যে পার্থক্য:</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[24%]">পার্থক্যের ভিত্তি</th>
+                                        <th class="p-2 border border-stone-300 w-[38%]">আবহাওয়া</th>
+                                        <th class="p-2 border border-stone-300 w-[38%]">জলবায়ু</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">সময়কাল</td><td class="p-2 border border-stone-200">স্বল্পকালীন (প্রতিদিন বা প্রতি মুহূর্তে বদলায়)।</td><td class="p-2 border border-stone-200">দীর্ঘকালীন (সাধারণত ৩০ বছরের বেশি সময়ের গড়)।</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">ভৌগোলিক পরিসর</td><td class="p-2 border border-stone-200">তুলনামূলকভাবে ছোট বা নির্দিষ্ট এলাকার সাথে যুক্ত।</td><td class="p-2 border border-stone-200">বিস্তৃত অঞ্চল, দেশ বা মহাদেশজুড়ে বিবেচিত হয়।</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">পরিবর্তনশীলতা</td><td class="p-2 border border-stone-200">দ্রুত ও ঘনঘন পরিবর্তিত হয়।</td><td class="p-2 border border-stone-200">অত্যন্ত ধীরগতিতে পরিবর্তিত হয়।</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">উপাদানের ব্যবহার</td><td class="p-2 border border-stone-200">তাৎক্ষণিক তাপমাত্রা, মেঘ, ঝড় ও বৃষ্টি দিয়ে বোঝা যায়।</td><td class="p-2 border border-stone-200">দীর্ঘমেয়াদি গড় তাপমাত্রা, বৃষ্টিপাত ও ঋতুচক্র দিয়ে নির্ধারিত হয়।</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">পূর্বাভাস ও অধ্যয়ন</td><td class="p-2 border border-stone-200">আবহাওয়া পূর্বাভাস (Weather forecast) হিসেবে অধ্যয়ন করা হয়।</td><td class="p-2 border border-stone-200">জলবায়ুবিদ্যা (Climatology) ও পরিবর্তনের প্রবণতা হিসেবে বিশ্লেষণ করা হয়।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. সমুদ্রের গুরুত্ব</div>
+                            <p>সুস্থ পৃথিবী ও জীববৈচিত্র্য টিকিয়ে রাখার জন্য সমুদ্রের গুরুত্ব অপরিসীম, কারণ এটি গ্রহের প্রায় ৭১% অংশ জুড়ে বিস্তৃত এবং মোট অক্সিজেনের বড় একটি অংশ (ফাইটোপ্ল্যাংকটনের মাধ্যমে) সরবরাহ করে। সমুদ্র বায়ুমণ্ডল থেকে বিপুল পরিমাণ কার্বন ডাইঅক্সাইড (CO<sub>2</sub>) ও অতিরিক্ত তাপ শোষণ করে বৈশ্বিক উষ্ণায়নের মাত্রা কমাতে সাহায্য করে। বিষুবীয় অঞ্চলের তাপ স্রোতের মাধ্যমে মেরুর দিকে ছড়িয়ে দিয়ে এটি পৃথিবীর তাপমাত্রার ভারসাম্য রক্ষা করে। জলচক্রের প্রধান উৎস হিসেবে সমুদ্রের বাষ্পীভবন থেকেই মেঘ ও বৃষ্টিপাত সৃষ্টি হয়, যা স্থলভাগের কৃষি ও মিঠা পানির জোগান সচল রাখে। কোটি কোটি মানুষের প্রোটিন ও জীবিকার ভিত্তি হলো সামুদ্রিক মৎস্যসম্পদ ও উপকূলীয় সম্পদ। এছাড়া আন্তর্জাতিক বাণিজ্য, নৌপরিবহন ও অসংখ্য সামুদ্রিক প্রজাতির আবাসস্থল হিসেবে সমুদ্র সুস্থ পরিবেশের অন্যতম প্রধান স্তম্ভ।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: তৃতীয় অধ্যায়: বায়ুমণ্ডলের গুরুত্ব, উপাদান ও গ্যাসসমূহ</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: প্রাকৃতিক দুর্যোগ, জোয়ার-ভাটা ও বায়ুপ্রবাহ →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: প্রাকৃতিক দুর্যোগ, জোয়ার-ভাটা ও বায়ুপ্রবাহ ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: প্রাকৃতিক দুর্যোগ, জোয়ার-ভাটা ও বায়ুপ্রবাহ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সুনামি ও জোয়ার-ভাটা (৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. সুনামি (Tsunami)</div>
+                            <p>সমুদ্রের তলদেশে সংঘটিত আকস্মিক ও প্রবল ভূমিকম্প, আগ্নেয়গিরির অগ্ন্যুৎপাত, ভূমিধস বা উল্কাপাতের কারণে সৃষ্ট বিশাল ও দীর্ঘ তরঙ্গদৈর্ঘ্যের সামুদ্রিক জলোচ্ছ্বাসকে সুনামি (Tsunami) বলে; জাপানি ভাষায় এর অর্থ ‘বন্দর-তরঙ্গ’। গভীর সমুদ্রে এর উচ্চতা খুব কম হলেও গতি ঘণ্টায় শত শত কিলোমিটার হতে পারে, ফলে জাহাজগুলো প্রায়ই টের পায় না। কিন্তু উপকূলের অগভীর পানিতে পৌঁছালে তরঙ্গের গতি কমে এবং জলরাশি স্তূপীকৃত হয়ে কয়েক মিটার থেকে কয়েক ডজন মিটার উঁচু দেয়ালের মতো আছড়ে পড়ে। এটি সাধারণ জোয়ার বা ঘূর্ণিঝড়ের জলোচ্ছ্বাসের মতো একক ঢেউ নয়, বরং পরপর একাধিক ধ্বংসাত্মক ঢেউয়ের সমষ্টি।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>সমুদ্রতলের ভূমিকম্প:</strong> টেকটনিক প্লেটের আকস্মিক উল্লম্ব স্থানচ্যুতি (সবচেয়ে সাধারণ কারণ)।</li>
+                                <li><strong>আগ্নেয়গিরির অগ্ন্যুৎপাত:</strong> সমুদ্রের নিচে বা উপকূলীয় আগ্নেয়গিরির বিস্ফোরণে বিপুল জলরাশি সরে যাওয়া।</li>
+                                <li><strong>সমুদ্রতলের ভূমিধস:</strong> ঢালু তলদেশ থেকে বিশাল মাটি বা পাথর ধসে পড়া।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. জোয়ার ও ভাটা: কারণ ও ফলাফল</div>
+                            <p>চাঁদ ও সূর্যের আকর্ষণ এবং পৃথিবীর আবর্তনের প্রভাবে সমুদ্রের জলরাশি নিয়মিতভাবে ফুলে ওঠাকে জোয়ার (Tide) এবং নেমে যাওয়াকে ভাটা (Ebb) বলে।</p>
+                            <p><strong>মূল কারণ (২টি):</strong> (১) চাঁদ ও সূর্যের মহাকর্ষ শক্তির প্রভাব এবং (২) পৃথিবীর আবর্তনের ফলে উৎপন্ন কেন্দ্রাতিগ গতির প্রভাব।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>নদী ও বন্দর সচল রাখা:</strong> জোয়ারের পানিতে নদীর নাব্যতা বাড়ে এবং বড় জাহাজ সহজে বন্দরে প্রবেশ ও বের হতে পারে।</li>
+                                <li><strong>পানি পরিষ্কার ও দূষণ নিয়ন্ত্রণ:</strong> জোয়ার-ভাটার স্রোত মোহনার বর্জ্য ও পলি ভাসিয়ে নিয়ে গিয়ে পরিবেশগত ভারসাম্য বজায় রাখে।</li>
+                                <li><strong>মৎস্য আহরণ ও জীববৈচিত্র্য:</strong> জোয়ারের সাথে মাছ মোহনায় আসে এবং ম্যানগ্রোভ ও আন্তঃজোয়ার অঞ্চলের বাস্তুতন্ত্র সমৃদ্ধ হয়।</li>
+                                <li><strong>জোয়ারশক্তি উৎপাদন:</strong> উপকূলীয় বাঁধ ও টারবাইনের মাধ্যমে নবায়নযোগ্য বিদ্যুৎ উৎপাদন করা সম্ভব হয়।</li>
+                                <li><strong>লবণাক্ততা ও কৃষি প্রভাব:</strong> কিছু এলাকায় অতিরিক্ত জোয়ারের লোনাপানি ফসলি জমিতে ঢুকে মাটির লবণাক্ততা বাড়াতে পারে, আবার সেচ ও পলি সঞ্চয়েও ভূমিকা রাখে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জোয়ার-ভাটার শ্রেণিবিভাগ ও দিনে দুইবার জোয়ার-ভাটা কেন হয়?</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="def-box-bn rounded-xl p-4 space-y-1">
+                                <div class="font-bold text-base">১. মুখ্য জোয়ার (Direct Tide)</div>
+                                <p>পৃথিবী নিজ অক্ষের ওপর আবর্তন করার সময় যে অংশটি ঠিক চাঁদের মুখোমুখি এসে দাঁড়ায়, সেই অংশের ওপর চাঁদের মহাকর্ষীয় আকর্ষণ সবচেয়ে বেশি হওয়ায় চারদিক থেকে জলরাশি ছুটে এসে ফুলে ওঠে। একেই মুখ্য জোয়ার বলে।</p>
+                            </div>
+                            <div class="formula-box-indigo rounded-xl p-4 space-y-1">
+                                <div class="font-bold text-base">২. গৌণ জোয়ার (Indirect Tide)</div>
+                                <p>চাঁদের বিপরীত পাশে চাঁদের আকর্ষণ কম থাকে এবং পৃথিবীর ঘূর্ণনের ফলে সৃষ্ট কেন্দ্রাতিগ বল জলরাশিকে বাইরের দিকে ঠেলে দেয়; এর ফলে বিপরীত পাশে যে জোয়ার হয় তাকে গৌণ জোয়ার বলে।</p>
+                            </div>
+                            <div class="def-box-en rounded-xl p-4 space-y-1">
+                                <div class="font-bold text-base">৩. ভরা কোটাল বা তেজী কোটাল (Spring Tide)</div>
+                                <p>অমাবস্যা ও পূর্ণিমা তিথিতে সূর্য, চন্দ্র ও পৃথিবী একই সরলরেখায় অবস্থান করে। দুজনের মিলিত আকর্ষণে প্রবল জোয়ারের সৃষ্টি হয়; একেই ভরা কোটাল বলে।</p>
+                            </div>
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1">
+                                <div class="font-bold text-base">৪. মরা কোটাল (Neap Tide)</div>
+                                <p>কৃষ্ণপক্ষ ও শুক্লপক্ষের অষ্টমী তিথিতে সূর্য, পৃথিবী ও চন্দ্র পরস্পর সমকোণে (90°) থাকে। ফলে আকর্ষণ বল আংশিক প্রশমিত হয় এবং জোয়ার দুর্বল হয়।</p>
+                            </div>
+                        </div>
+
+                        <!-- Diagram 5.1: 4 Panels for Tides -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৫.১: মুখ্য জোয়ার, গৌণ জোয়ার, ভরা কোটাল ও মরা কোটাল</div>
+                            <svg viewBox="0 0 760 220" class="w-full h-auto" role="img" aria-label="জোয়ার-ভাটার চারটি শ্রেণিবিভাগের চিত্র">
+                                <!-- Panel 1: Direct & Indirect Tide -->
+                                <rect x="12" y="10" width="236" height="200" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
+                                <text x="130" y="32" font-size="12" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">মুখ্য ও গৌণ জোয়ার</text>
+                                <ellipse cx="115" cy="112" rx="68" ry="44" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.5"/>
+                                <circle cx="115" cy="112" r="34" fill="#0f4c3a"/>
+                                <text x="115" y="116" font-size="11" fill="#ffffff" text-anchor="middle" font-family="Noto Serif Bengali, serif">পৃথিবী</text>
+                                <circle cx="215" cy="112" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                                <text x="215" y="138" font-size="10" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">চাঁদ</text>
+                                <text x="165" y="106" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle" font-family="Noto Serif Bengali, serif">মুখ্য</text>
+                                <text x="64" y="106" font-size="9.5" font-weight="bold" fill="#1e3a8a" text-anchor="middle" font-family="Noto Serif Bengali, serif">গৌণ</text>
+                                <text x="130" y="185" font-size="10" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">চাঁদমুখী পাশে মুখ্য, বিপরীত পাশে গৌণ</text>
+
+                                <!-- Panel 2: Spring Tide -->
+                                <rect x="262" y="10" width="236" height="200" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
+                                <text x="380" y="32" font-size="12" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">ভরা কোটাল (Spring Tide)</text>
+                                <ellipse cx="385" cy="112" rx="64" ry="38" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
+                                <circle cx="385" cy="112" r="28" fill="#0f4c3a"/>
+                                <text x="385" y="116" font-size="10" fill="#ffffff" text-anchor="middle" font-family="Noto Serif Bengali, serif">পৃথিবী</text>
+                                <circle cx="290" cy="112" r="20" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="290" y="145" font-size="10" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">সূর্য</text>
+                                <circle cx="470" cy="112" r="11" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                                <text x="470" y="138" font-size="10" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">চাঁদ</text>
+                                <text x="380" y="185" font-size="10" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">সূর্য, পৃথিবী ও চাঁদ একই সরলরেখায়</text>
+
+                                <!-- Panel 3: Neap Tide -->
+                                <rect x="512" y="10" width="236" height="200" rx="10" fill="#ffffff" stroke="#e7e5e4" stroke-width="1.5"/>
+                                <text x="630" y="32" font-size="12" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">মরা কোটাল (Neap Tide)</text>
+                                <circle cx="635" cy="122" r="42" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+                                <circle cx="635" cy="122" r="28" fill="#0f4c3a"/>
+                                <text x="635" y="126" font-size="10" fill="#ffffff" text-anchor="middle" font-family="Noto Serif Bengali, serif">পৃথিবী</text>
+                                <circle cx="545" cy="122" r="19" fill="#fbbf24" stroke="#d97706" stroke-width="1.5"/>
+                                <text x="545" y="154" font-size="10" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">সূর্য</text>
+                                <circle cx="635" cy="60" r="11" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+                                <text x="662" y="64" font-size="10" fill="#1c1917" font-family="Noto Serif Bengali, serif">চাঁদ</text>
+                                <text x="630" y="185" font-size="10" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">সূর্য, পৃথিবী ও চাঁদ সমকোণে (90°)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">জোয়ার-ভাটা দিনে দুইবার কেন হয়? (৪০তম বিসিএস)</div>
+                            <p>পৃথিবী নিজ অক্ষের ওপর পশ্চিম থেকে পূর্বে ২৪ ঘণ্টায় একবার পূর্ণ আবর্তন করে। এই আবর্তনের সময় পৃথিবীর যেকোনো স্থান এক দিনে একবার চাঁদের ঠিক মুখোমুখি আসে (তখন মুখ্য জোয়ার হয়) এবং ঠিক ১২ ঘণ্টা পর চাঁদের ঠিক বিপরীত পাশে পৌঁছায় (তখন কেন্দ্রাতিগ বলের কারণে গৌণ জোয়ার হয়)। মূলত <strong>২৪ ঘণ্টা ৫২ মিনিট (এক চান্দ্র দিন)</strong> পর পর কোনো স্থান পুনরায় চাঁদের একই অবস্থানে ফিরে আসে। এজন্য প্রতিটি স্থানে প্রায় <strong>১২ ঘণ্টা ২৬ মিনিট</strong> পরপর জোয়ার এবং <strong>৬ ঘণ্টা ১৩ মিনিট</strong> পরপর ভাটা হয়। অর্থাৎ গড়ে প্রতিটি দিনে দুইবার জোয়ার এবং দুইবার ভাটা সংঘটিত হয়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বজ্রপাত, সাইক্লোন ও টর্নেডো এবং গর্জনশীল চল্লিশা (৪৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. বজ্রপাতের কারণ</div>
+                            <p>ভূপৃষ্ঠ থেকে জলীয় বাষ্পপূর্ণ গরম বাতাস দ্রুত ওপরে উঠে শীতল হয়ে ঘন <strong>কিউমুলোনিম্বাস (Cumulonimbus)</strong> বা বজ্রমেঘ তৈরি করে। এই মেঘের ভেতরে প্রবল ঊর্ধ্বমুখী ও নিম্নমুখী বায়ুপ্রবাহের কারণে পানিকণা ও বরফকণাগুলোর মধ্যে অনবরত সংঘর্ষ ও ঘর্ষণ ঘটে। এই ঘর্ষণের ফলে মেঘের ভেতরে স্থির তড়িৎ (Static electricity) সৃষ্টি হয়—হালকা ধনাত্মক আধান ওপরে এবং ভারী ঋণাত্মক আধান নিচে জমা হয়। মেঘ ও ভূপৃষ্ঠের মধ্যে বিপরীত আধানের বিভব পার্থক্য অত্যন্ত বেড়ে গেলে বাতাসের অন্তরক ক্ষমতা ভেঙে পড়ে এবং মুহূর্তে বিপুল বিদ্যুৎ প্রবাহিত হয়, যাকে <strong>বজ্রপাত (Lightning)</strong> বলে। প্রবল তড়িৎ প্রবাহে বাতাস হঠাৎ অতিরিক্ত উত্তপ্ত ও প্রসারিত হওয়ায় যে বিকট শব্দ হয়, তাকে <strong>বজ্রধ্বনি (Thunder)</strong> বলে।</p>
+                        </div>
+
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <p><strong>সাইক্লোন (Cyclone):</strong> উষ্ণ সমুদ্রপৃষ্ঠে (তাপমাত্রা 26.5°C বা তার বেশি) সৃষ্ট বিশাল নিম্নচাপ কেন্দ্রকে ঘিরে প্রবল ঘূর্ণায়মান বায়ুপ্রবাহকে সাইক্লোন বলে।</p>
+                            <p><strong>টর্নেডো (Tornado):</strong> সাধারণত স্থলভাগের ওপর বজ্রমেঘ (Supercell) থেকে সৃষ্ট অত্যন্ত বিধ্বংসী, সংকীর্ণ ও ফানেল আকৃতির ঘূর্ণিবায়ুকে টর্নেডো বলে।</p>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left mt-2">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[24%]">পার্থক্যের ভিত্তি</th>
+                                        <th class="p-2 border border-stone-300 w-[38%]">সাইক্লোন (Cyclone)</th>
+                                        <th class="p-2 border border-stone-300 w-[38%]">টর্নেডো (Tornado)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">উৎপত্তিস্থল</td><td class="p-2 border border-stone-200">প্রধানত উষ্ণ সমুদ্রপৃষ্ঠে সৃষ্টি হয়।</td><td class="p-2 border border-stone-200">প্রধানত স্থলভাগে (বজ্রমেঘ বা সুপারসেল থেকে) সৃষ্টি হয়।</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">আকার ও বিস্তৃতি</td><td class="p-2 border border-stone-200">বিশাল আকৃতির (ব্যাস কয়েকশ থেকে ১,০০০ কিমি)।</td><td class="p-2 border border-stone-200">অত্যন্ত সংকীর্ণ (ব্যাস কয়েক মিটার থেকে ১–২ কিমি)।</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">স্থায়িত্বকাল</td><td class="p-2 border border-stone-200">দীর্ঘস্থায়ী (কয়েক দিন থেকে কয়েক সপ্তাহ)।</td><td class="p-2 border border-stone-200">অত্যন্ত ক্ষণস্থায়ী (কয়েক মিনিট থেকে এক ঘণ্টা)।</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">বাতাসের গতিবেগ</td><td class="p-2 border border-stone-200">ঘণ্টায় সাধারণত ১০০ থেকে ২৫০+ কিমি।</td><td class="p-2 border border-stone-200">অত্যন্ত প্রবল; ঘণ্টায় ৩০০ থেকে ৫০০ কিমি।</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">পূর্বাভাস</td><td class="p-2 border border-stone-200">কয়েক দিন আগেই পূর্বাভাস দেওয়া যায়।</td><td class="p-2 border border-stone-200">হঠাৎ সৃষ্টি হওয়ায় সঠিক পূর্বাভাস দেওয়া কঠিন।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. গর্জনশীল চল্লিশা (Roaring Forties)</div>
+                            <p>দক্ষিণ গোলার্ধে <strong>40° থেকে 50° দক্ষিণ অক্ষাংশের</strong> মধ্যবর্তী অঞ্চলে প্রবাহিত অত্যন্ত প্রবল ও দ্রুতগামী পশ্চিমা বায়ুকে গর্জনশীল চল্লিশা বলে। এই অংশে স্থলভাগ অত্যন্ত কম এবং চারদিকে বিস্তীর্ণ মহাসাগর থাকায় বায়ুপ্রবাহ কোনো বাধার সম্মুখীন হয় না, ফলে প্রচণ্ড গর্জন করতে করতে পশ্চিম থেকে পূর্ব দিকে প্রবাহিত হয়।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: চতুর্থ অধ্যায়: আর্দ্রতা, বৃষ্টিপাত, মৌসুমি বায়ু ও জলবায়ু</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: গ্রিনহাউস প্রভাব, গ্লোবাল ওয়ার্মিং ও কার্বন নিঃসরণ →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: গ্রিনহাউস প্রভাব, গ্লোবাল ওয়ার্মিং ও কার্বন নিঃসরণ ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: গ্রিনহাউস প্রভাব, গ্লোবাল ওয়ার্মিং ও কার্বন নিঃসরণ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গ্রিনহাউস গ্যাস ও গ্রিনহাউস ইফেক্ট</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>গ্রিনহাউস গ্যাস:</strong> যেসব গ্যাস সূর্যের ক্ষুদ্র তরঙ্গদৈর্ঘ্যের আলোকে ভূপৃষ্ঠে আসতে দেয়, কিন্তু ভূপৃষ্ঠ থেকে বিকিরিত দীর্ঘ তরঙ্গদৈর্ঘ্যের অবলোহিত (Infrared) তাপশক্তিকে শোষণ করে পুনরায় পৃথিবীর দিকে ফিরিয়ে দেয়, তাদের গ্রিনহাউস গ্যাস বলে। প্রধান উদাহরণ: CO<sub>2</sub>, CH<sub>4</sub>, N<sub>2</sub>O, H<sub>2</sub>O ও CFC।</p>
+                            <p><strong>গ্রিনহাউস ইফেক্ট:</strong> বায়ুমণ্ডলে গ্রিনহাউস গ্যাসের উপস্থিতির কারণে ভূপৃষ্ঠের তাপ আটকে গিয়ে পৃথিবীর গড় তাপমাত্রা স্বাভাবিকের চেয়ে উষ্ণ থাকার প্রক্রিয়াকে গ্রিনহাউস ইফেক্ট বলে।</p>
+                            <p><strong>প্রভাব:</strong> স্বাভাবিক মাত্রায় পৃথিবীর গড় তাপমাত্রা প্রায় 15°C থাকে; এটি না থাকলে পৃথিবী হিমশীতল হয়ে যেত। অতিরিক্ত মাত্রায় বৈশ্বিক উষ্ণায়ন, মেরু ও হিমবাহের বরফ গলা, সমুদ্রপৃষ্ঠের উচ্চতা বৃদ্ধি, চরম আবহাওয়া ও কৃষি উৎপাদনে ব্যাঘাত ঘটে।</p>
+                        </div>
+
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4 space-y-2">
+                            <div class="font-bold text-[#0f4c3a]">বায়ুতে N<sub>2</sub>, O<sub>2</sub> ও CO<sub>2</sub>-এর পরিমাণ:</div>
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[50%]">গ্যাসের নাম</th>
+                                        <th class="p-2 border border-stone-300 w-[50%]">শতকরা পরিমাণ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">নাইট্রোজেন (N<sub>2</sub>)</td><td class="p-2 border border-stone-200">প্রায় ৭৮.০৮%</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">অক্সিজেন (O<sub>2</sub>)</td><td class="p-2 border border-stone-200">প্রায় ২০.৯৫%</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">কার্বন ডাইঅক্সাইড (CO<sub>2</sub>)</td><td class="p-2 border border-stone-200">প্রায় ০.০৪% (≈ ৪৩০ ppm)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Diagram 6.1: Bar chart comparing N2, O2, CO2 -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: বায়ুতে N<sub>2</sub>, O<sub>2</sub> ও CO<sub>2</sub>-এর তুলনামূলক স্তম্ভচিত্র</div>
+                            <svg viewBox="0 0 600 135" class="w-full h-auto" role="img" aria-label="নাইট্রোজেন, অক্সিজেন ও কার্বন ডাইঅক্সাইডের তুলনামূলক চিত্র">
+                                <text x="20" y="34" font-size="12" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">নাইট্রোজেন (N₂)</text>
+                                <rect x="145" y="18" width="375" height="24" rx="5" fill="#0f4c3a"/>
+                                <text x="530" y="35" font-size="12" font-weight="bold" fill="#0f4c3a">৭৮.০৮%</text>
+
+                                <text x="20" y="72" font-size="12" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">অক্সিজেন (O₂)</text>
+                                <rect x="145" y="56" width="101" height="24" rx="5" fill="#d97706"/>
+                                <text x="256" y="73" font-size="12" font-weight="bold" fill="#92400e">২০.৯৫%</text>
+
+                                <text x="20" y="110" font-size="12" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">CO₂ (০.০৪%)</text>
+                                <rect x="145" y="94" width="6" height="24" rx="3" fill="#b91c1c"/>
+                                <text x="160" y="111" font-size="11.5" font-weight="bold" fill="#991b1b">০.০৪% (≈ ৪৩০ ppm)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">CO<sub>2</sub> বৃদ্ধি, সমুদ্রপৃষ্ঠের উচ্চতা, গ্লোবাল ওয়ার্মিং ও কার্বন নিঃসরণ (৪৫, ৪৩, ৪০, ৩৮, ৩৭ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. CO<sub>2</sub> বৃদ্ধির কারণ ও সমুদ্রের উচ্চতা বৃদ্ধির কারণ (৪০তম বিসিএস)</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>কারণ:</strong> জীবাশ্ম জ্বালানি পোড়ানো, বন উজাড়, সিমেন্ট উৎপাদন এবং দাবানল ও বর্জ্য দহন।</li>
+                                <li><strong>সমুদ্রের উচ্চতা বৃদ্ধির ২টি প্রক্রিয়া:</strong> (ক) <strong>তাপীয় প্রসারণ (Thermal Expansion)</strong>—পানির তাপমাত্রা বাড়লে আয়তন প্রসারিত হয়; (খ) <strong>বরফ গলে যাওয়া</strong>—গ্রিনল্যান্ড, অ্যান্টার্কটিকা ও হিমবাহের বরফ গলে সাগরে মিঠা পানি যুক্ত হয়।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">২. গ্লোবাল ওয়ার্মিং ও ধান চাষ পদ্ধতি (৩৮ ও ৩৬তম বিসিএস)</div>
+                            <p>দীর্ঘমেয়াদে গ্রিনহাউস গ্যাসের ঘনত্ব বৃদ্ধির কারণে পৃথিবীর গড় পৃষ্ঠের তাপমাত্রা ক্রমাগত বেড়ে যাওয়াকে <strong>গ্লোবাল ওয়ার্মিং বা বৈশ্বিক উষ্ণায়ন</strong> বলে। এর প্রধান কারণ জীবাশ্ম জ্বালানি দহন, বন উজাড়, শিল্পায়ন, পশুপালন ও ধানক্ষেত থেকে মিথেন নিঃসরণ এবং CFC/HFC-এর ব্যবহার।</p>
+                            <p><strong>ধান চাষ পদ্ধতি:</strong> দীর্ঘ সময় জলাবদ্ধ বা নিমজ্জিত মাটিতে (Flooded paddy) ধান চাষ করলে অক্সিজেনের অভাবে মিথানোজেনিক ব্যাকটেরিয়া জৈব পদার্থ পচিয়ে শক্তিশালী গ্রিনহাউস গ্যাস <strong>মিথেন (CH<sub>4</sub>)</strong> তৈরি করে, যা বৈশ্বিক উষ্ণায়নের জন্য পরোক্ষভাবে দায়ী।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. বাংলাদেশের ওপর গ্লোবাল ওয়ার্মিং ও জলবায়ু পরিবর্তনের প্রভাব</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>উপকূল ও ভূমি হারানো:</strong> সমুদ্রপৃষ্ঠের উচ্চতা বাড়লে নিচু উপকূলীয় এলাকা প্লাবিত হতে পারে।</li>
+                                <li><strong>লবণাক্ততা বৃদ্ধি:</strong> দক্ষিণাঞ্চলের মাটি ও ভূগর্ভস্থ পানিতে লবণাক্ততা বেড়ে কৃষি ও সুপেয় পানির সংকট সৃষ্টি করে।</li>
+                                <li><strong>দুর্যোগের তীব্রতা:</strong> ঘূর্ণিঝড়, জলোচ্ছ্বাস, নদীভাঙন ও আকস্মিক বন্যার ঝুঁকি বাড়ে।</li>
+                                <li><strong>সুন্দরবন ও জীববৈচিত্র্য:</strong> লবণাক্ততা ও জলাবদ্ধতায় বৃক্ষরাজি ও বন্যপ্রাণীর আবাস ক্ষতিগ্রস্ত হয়।</li>
+                                <li><strong>অভ্যন্তরীণ বাস্তুচ্যুতি:</strong> জীবিকা হারিয়ে উপকূল থেকে শহরমুখী জলবায়ু উদ্বাস্তুর চাপ বাড়ে।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৪. কার্বন নিঃসরণ: ক্ষতিকর প্রভাব ও নিয়ন্ত্রণের উপায় (৪৩তম বিসিএস)</div>
+                            <p>মানুষের কর্মকাণ্ড বা প্রাকৃতিক উৎস থেকে বায়ুমণ্ডলে কার্বন যৌগ (CO<sub>2</sub> ও CH<sub>4</sub>) নির্গত হওয়াকে <strong>কার্বন নিঃসরণ</strong> বলে। এর ফলে বৈশ্বিক উষ্ণায়ন ত্বরান্বিত হয়, মহাসাগরের অম্লত্ব (Ocean Acidification) বাড়ে এবং বায়ুদূষণজনিত রোগ বৃদ্ধি পায়।</p>
+                            <p><strong>নিয়ন্ত্রণের উপায়:</strong> নবায়নযোগ্য জ্বালানির ব্যবহার বাড়ানো, গণপরিবহন ও বৈদ্যুতিক যানবাহন, ব্যাপক বনায়ন ও ম্যানগ্রোভ সংরক্ষণ এবং শিল্পে কার্বন ক্যাপচার ও স্টোরেজ (CCS) ও শক্তি-দক্ষতা জোরদার করা।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পঞ্চম অধ্যায়: প্রাকৃতিক দুর্যোগ, জোয়ার-ভাটা ও বায়ুপ্রবাহ</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সপ্তম অধ্যায়: ওজোন স্তর, সিএফসি (CFC) ও জৈব-রাসায়নিক চক্র →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: ওজোন স্তর, সিএফসি (CFC) ও জৈব-রাসায়নিক চক্র ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সপ্তম অধ্যায়: ওজোন স্তর, সিএফসি (CFC) ও জৈব-রাসায়নিক চক্র</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ওজোন গ্যাস (O<sub>3</sub>), ওজোন স্তর ও সিএফসি (CFC) (৪৫, ৪৩ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>ওজোন গ্যাস (O<sub>3</sub>):</strong> তিনটি অক্সিজেন পরমাণু দিয়ে গঠিত হালকা নীল রঙের ও তীব্র গন্ধযুক্ত গ্যাসকে ওজোন (O<sub>3</sub>) বলে। স্ট্রাটোমণ্ডলে এটি ভালো ওজোন (UV সুরক্ষা দেয়) এবং ভূপৃষ্ঠে এটি ক্ষতিকর বায়ুদূষক (শ্বাসকষ্ট, হাঁপানি ও ফসলের ক্ষতি করে)।</p>
+                            <div class="chem-rxn text-center">ওজোন গঠন: O<sub>2</sub> + UV &rarr; O + O &nbsp;|&nbsp; O + O<sub>2</sub> &rarr; O<sub>3</sub></div>
+                            <p><strong>গুরুত্ব ও রক্ষা করার উপায়:</strong> এটি সূর্যের ক্ষতিকর UV-B ও UV-C রশ্মি শোষণ করে জীবজগৎকে ত্বকের ক্যান্সার ও চোখের ছানি থেকে বাঁচায়। মন্ট্রিল প্রোটোকল মেনে CFC ও হ্যালন বন্ধ করা এবং পরিবেশবান্ধব বিকল্প গ্যাস ব্যবহারের মাধ্যমে একে রক্ষা করা যায়।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">সিএফসি (CFC) গ্যাস ও ওজোন ধ্বংসের চেইন বিক্রিয়া</div>
+                            <p>কার্বন, ফ্লোরিন ও ক্লোরিন পরমাণুর সমন্বয়ে তৈরি কৃত্রিম, অদাহ্য ও অবিষাক্ত যৌগকে CFC বলে (যেমন: ফ্রেয়ন-১১ CCl<sub>3</sub>F, ফ্রেয়ন-১২ CCl<sub>2</sub>F<sub>2</sub>)। এটি ফ্রিজ, এসি, অ্যারোসল ও ফোম তৈরিতে ব্যবহৃত হয়। স্ট্রাটোমণ্ডলে একটি মুক্ত ক্লোরিন পরমাণু হাজার হাজার ওজোন অণুকে ভেঙে অক্সিজেনে পরিণত করে:</p>
+                            <div class="chem-rxn text-center">
+                                CF<sub>2</sub>Cl<sub>2</sub> + UV &rarr; CF<sub>2</sub>Cl + Cl<sup>&bull;</sup> &nbsp;|&nbsp; Cl<sup>&bull;</sup> + O<sub>3</sub> &rarr; ClO<sup>&bull;</sup> + O<sub>2</sub> &nbsp;|&nbsp; ClO<sup>&bull;</sup> + O &rarr; Cl<sup>&bull;</sup> + O<sub>2</sub>
+                            </div>
+                        </div>
+
+                        <!-- Diagram 7.1: Ozone Formation & CFC Destruction -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৭.১: ওজোন স্তর গঠন ও CFC দ্বারা ওজোন ধ্বংস প্রক্রিয়া</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="ওজোন স্তর গঠন ও ধ্বংসের চিত্র">
+                                <rect x="18" y="22" width="160" height="52" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="98" y="45" font-size="11.5" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">O₂ + UV রশ্মি</text>
+                                <text x="98" y="63" font-size="10.5" fill="#166534" text-anchor="middle" font-family="Noto Serif Bengali, serif">→ O + O (বিয়োজন)</text>
+
+                                <line x1="178" y1="48" x2="210" y2="48" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <polygon points="205,43 216,48 205,53" fill="#0f4c3a"/>
+
+                                <rect x="218" y="22" width="160" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="298" y="45" font-size="11.5" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Noto Serif Bengali, serif">O + O₂ → O₃</text>
+                                <text x="298" y="63" font-size="10.5" fill="#78350f" text-anchor="middle" font-family="Noto Serif Bengali, serif">(সুরক্ষাকারী ওজোন স্তর)</text>
+
+                                <line x1="378" y1="48" x2="410" y2="48" stroke="#b91c1c" stroke-width="2.5"/>
+                                <polygon points="405,43 416,48 405,53" fill="#b91c1c"/>
+
+                                <rect x="418" y="22" width="160" height="52" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                                <text x="498" y="45" font-size="11.5" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">CFC থেকে মুক্ত Cl•</text>
+                                <text x="498" y="63" font-size="10.5" fill="#7f1d1d" text-anchor="middle" font-family="Noto Serif Bengali, serif">Cl• + O₃ → ClO• + O₂</text>
+
+                                <line x1="578" y1="48" x2="610" y2="48" stroke="#b91c1c" stroke-width="2.5"/>
+                                <polygon points="605,43 616,48 605,53" fill="#b91c1c"/>
+
+                                <rect x="618" y="22" width="125" height="52" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="680" y="45" font-size="11" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">ওজোন ক্ষয়</text>
+                                <text x="680" y="63" font-size="10" fill="#312e81" text-anchor="middle" font-family="Noto Serif Bengali, serif">UV বৃদ্ধি পায়</text>
+
+                                <text x="380" y="118" font-size="11" font-weight="bold" fill="#7f1d1d" text-anchor="middle" font-family="Noto Serif Bengali, serif">একটি মুক্ত ক্লোরিন (Cl•) পরমাণু চেইন বিক্রিয়ার মাধ্যমে পুনরায় মুক্ত হয়ে হাজার হাজার ওজোন (O₃) অণু ধ্বংস করে।</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">নাইট্রোজেন চক্র ও বায়ুমণ্ডলে অক্সিজেনের বিক্রিয়া</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base">১. নাইট্রোজেন চক্র (Nitrogen Cycle) — ৫টি প্রধান ধাপ</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>নাইট্রোজেন সংবদ্ধকরণ (Fixation):</strong> রাইজোবিয়াম ব্যাকটেরিয়া, বজ্রপাত বা শিল্পপদ্ধতিতে বায়ুর N<sub>2</sub> অ্যামোনিয়া বা নাইট্রেটে পরিণত হয়।</li>
+                                <li><strong>নাইট্রিফিকেশন (Nitrification):</strong> নাইট্রোসোমোনাস ও নাইট্রোব্যাক্টর ব্যাকটেরিয়া অ্যামোনিয়াকে নাইট্রাইট (NO<sub>2</sub><sup>-</sup>) এবং পরে নাইট্রেটে (NO<sub>3</sub><sup>-</sup>) রূপান্তরিত করে।</li>
+                                <li><strong>আত্তীকরণ (Assimilation):</strong> উদ্ভিদ নাইট্রেট গ্রহণ করে প্রোটিন তৈরি করে এবং প্রাণী উদ্ভিদ খেয়ে তা নিজের দেহে নেয়।</li>
+                                <li><strong>অ্যামোনিফিকেশন (Ammonification):</strong> উদ্ভিদ ও প্রাণীর মৃতদেহ ও বর্জ্য পচে পুনরায় অ্যামোনিয়া (NH<sub>3</sub>) তৈরি হয়।</li>
+                                <li><strong>ডিনাইট্রিফিকেশন (Denitrification):</strong> সিউডোমোনাস ব্যাকটেরিয়া মাটির নাইট্রেটকে ভেঙে পুনরায় N<sub>2</sub> গ্যাস হিসেবে বায়ুমণ্ডলে ফিরিয়ে দেয়।</li>
+                            </ol>
+                        </div>
+
+                        <!-- Diagram 7.2: Nitrogen Cycle -->
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৭.২: নাইট্রোজেন চক্রের চক্রাকার ডায়াগ্রাম</div>
+                            <svg viewBox="0 0 760 155" class="w-full h-auto" role="img" aria-label="নাইট্রোজেন চক্রের চিত্র">
+                                <rect x="20" y="20" width="128" height="48" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="84" y="42" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">১. সংবদ্ধকরণ</text>
+                                <text x="84" y="58" font-size="9.5" fill="#166534" text-anchor="middle" font-family="Noto Serif Bengali, serif">(N₂ → NH₃)</text>
+
+                                <line x1="148" y1="44" x2="170" y2="44" stroke="#0f4c3a" stroke-width="2"/>
+                                <rect x="172" y="20" width="128" height="48" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="236" y="42" font-size="11" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="Noto Serif Bengali, serif">২. নাইট্রিফিকেশন</text>
+                                <text x="236" y="58" font-size="9.5" fill="#78350f" text-anchor="middle" font-family="Noto Serif Bengali, serif">(NH₃ → NO₃⁻)</text>
+
+                                <line x1="300" y1="44" x2="322" y2="44" stroke="#0f4c3a" stroke-width="2"/>
+                                <rect x="324" y="20" width="120" height="48" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="384" y="42" font-size="11" font-weight="bold" fill="#1e1b4b" text-anchor="middle" font-family="Noto Serif Bengali, serif">৩. আত্তীকরণ</text>
+                                <text x="384" y="58" font-size="9.5" fill="#312e81" text-anchor="middle" font-family="Noto Serif Bengali, serif">(উদ্ভিদ ও প্রাণী)</text>
+
+                                <line x1="444" y1="44" x2="466" y2="44" stroke="#0f4c3a" stroke-width="2"/>
+                                <rect x="468" y="20" width="128" height="48" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                                <text x="532" y="42" font-size="11" font-weight="bold" fill="#991b1b" text-anchor="middle" font-family="Noto Serif Bengali, serif">৪. অ্যামোনিফিকেশন</text>
+                                <text x="532" y="58" font-size="9.5" fill="#7f1d1d" text-anchor="middle" font-family="Noto Serif Bengali, serif">(মৃতদেহ → NH₃)</text>
+
+                                <line x1="596" y1="44" x2="618" y2="44" stroke="#0f4c3a" stroke-width="2"/>
+                                <rect x="620" y="20" width="124" height="48" rx="8" fill="#f3ece0" stroke="#78350f" stroke-width="2"/>
+                                <text x="682" y="42" font-size="11" font-weight="bold" fill="#1c1917" text-anchor="middle" font-family="Noto Serif Bengali, serif">৫. ডিনাইট্রিফিকেশন</text>
+                                <text x="682" y="58" font-size="9.5" fill="#44403c" text-anchor="middle" font-family="Noto Serif Bengali, serif">(NO₃⁻ → N₂)</text>
+
+                                <path d="M 682 68 L 682 115 L 84 115 L 84 74" fill="none" stroke="#0f4c3a" stroke-width="2" stroke-dasharray="5,3"/>
+                                <polygon points="79,78 84,68 89,78" fill="#0f4c3a"/>
+                                <text x="383" y="135" font-size="11" font-weight="bold" fill="#0f4c3a" text-anchor="middle" font-family="Noto Serif Bengali, serif">বায়ুমণ্ডলে নাইট্রোজেন (N₂) প্রত্যাবর্তন ও চক্রের পুনরাবৃত্তি</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. বায়ুমণ্ডলে অক্সিজেনের বিক্রিয়া</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>দহন বিক্রিয়া:</strong> জ্বালানি অক্সিজেনের উপস্থিতিতে পুড়ে তাপ, আলো ও CO<sub>2</sub> উৎপন্ন করে (C + O<sub>2</sub> &rarr; CO<sub>2</sub>)।</li>
+                                <li><strong>শ্বসন বিক্রিয়া:</strong> জীবকোষে গ্লুকোজ অক্সিজেনের সাথে বিক্রিয়া করে শক্তি (ATP), পানি ও CO<sub>2</sub> তৈরি করে।</li>
+                                <li><strong>মরিচা পড়া (জারণ):</strong> আর্দ্র বাতাসে লোহা অক্সিজেনের সাথে বিক্রিয়া করে আয়রন অক্সাইড গঠন করে।</li>
+                                <li><strong>ওজোন গঠন:</strong> স্ট্রাটোমণ্ডলে UV রশ্মির প্রভাবে অক্সিজেন ভেঙে ওজোন (O<sub>3</sub>) তৈরি করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ষষ্ঠ অধ্যায়: গ্রিনহাউস প্রভাব, গ্লোবাল ওয়ার্মিং ও কার্বন নিঃসরণ</button>
+                <button onclick="switchTab(8)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: অষ্টম অধ্যায়: পানি দূষণ, আর্সেনিক ও প্যাস্টুরাইজেশন →</button>
+            </div>
+        </section>
+
+        <!-- ========== অষ্টম অধ্যায়: পানি দূষণ, আর্সেনিক ও প্যাস্টুরাইজেশন ========== -->
+        <section id="tab-8" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">অষ্টম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • বায়ুমণ্ডল</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">অষ্টম অধ্যায়: পানি দূষণ, আর্সেনিক ও প্যাস্টুরাইজেশন</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">দূষিত ও পানযোগ্য পানির বৈশিষ্ট্য ও পানিবাহিত রোগ</h3>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <div class="bg-cream-50 border border-stone-200 rounded-xl p-3 sm:p-4">
+                            <table class="w-full table-fixed border-collapse text-[11px] sm:text-sm text-left">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="p-2 border border-stone-300 w-[26%]">বৈশিষ্ট্য</th>
+                                        <th class="p-2 border border-stone-300 w-[37%]">পানযোগ্য পানি</th>
+                                        <th class="p-2 border border-stone-300 w-[37%]">দূষিত পানি</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">রঙ ও স্বচ্ছতা</td><td class="p-2 border border-stone-200">সম্পূর্ণ বর্ণহীন ও স্বচ্ছ।</td><td class="p-2 border border-stone-200">ঘোলাটে, হলদে, সবুজাভ বা রঙিন।</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">গন্ধ ও স্বাদ</td><td class="p-2 border border-stone-200">গন্ধহীন ও স্বাভাবিক স্বাদযুক্ত।</td><td class="p-2 border border-stone-200">দুর্গন্ধযুক্ত ও বিস্বাদ।</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">pH মান</td><td class="p-2 border border-stone-200">প্রায় ৬.৫ – ৮.৫ (নিরপেক্ষের কাছাকাছি)।</td><td class="p-2 border border-stone-200">অতিরিক্ত অম্লীয় বা ক্ষারীয়।</td></tr>
+                                    <tr class="bg-cream-50/70"><td class="p-2 border border-stone-200 font-semibold">দ্রবীভূত অক্সিজেন (DO)</td><td class="p-2 border border-stone-200">পর্যাপ্ত (সাধারণত ৫–৮ mg/L)।</td><td class="p-2 border border-stone-200">অত্যন্ত কম।</td></tr>
+                                    <tr><td class="p-2 border border-stone-200 font-semibold">জীবাণু ও বিষাক্ত পদার্থ</td><td class="p-2 border border-stone-200">ক্ষতিকর ব্যাকটেরিয়া, আর্সেনিক বা সিসামুক্ত।</td><td class="p-2 border border-stone-200">কলিফর্ম ব্যাকটেরিয়া, ভারী ধাতু ও রাসায়নিক যুক্ত।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="feature-box-crimson rounded-xl p-4">
+                            <strong>কয়েকটি পানিবাহিত রোগ:</strong> কলেরা, টাইফয়েড, আমাশয় (রক্ত আমাশয় ও অ্যামিবিক আমাশয়), হেপাটাইটিস-এ ও ই (জন্ডিস), ডায়রিয়া এবং পোলিও।
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আর্সেনিক দূষণ, উপকূলে লবণাক্ততা ও প্যাস্টুরাইজেশন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">১. আর্সেনিক দূষণ ও আর্সেনিকোসিস</div>
+                            <p>আর্সেনিক একটি বিষাক্ত উপধাতু (প্রতীক <strong>As</strong>)। <strong>WHO</strong> অনুযায়ী সর্বোচ্চ গ্রহণযোগ্য মাত্রা <strong>০.০১ mg/L (১০ ppb)</strong> এবং <strong>বাংলাদেশে</strong> সর্বোচ্চ গ্রহণযোগ্য মাত্রা <strong>০.০৫ mg/L (৫০ ppb)</strong>। বাংলাদেশের ভূগর্ভস্থ পাললিক শিলার স্তরে প্রাকৃতিকভাবে জমা থাকা আর্সেনিক অগভীর নলকূপে অতিরিক্ত পানি উত্তোলন ও রাসায়নিক পরিবর্তনে পানিতে দ্রবীভূত হয়ে ওপরে উঠে আসে।</p>
+                            <p><strong>আর্সেনিকোসিস ও লক্ষণ:</strong> দীর্ঘদিন আর্সেনিকযুক্ত পানি পান করলে শরীরে বিষক্রিয়া হয়। এর প্রধান লক্ষণ হাত-পায়ের তালুতে কালো দাগ বা শক্ত কড়া পড়া (Keratosis), ত্বকের ছোপ ছোপ দাগ (Melanosis), দুর্বলতা ও দীর্ঘমেয়াদে ক্যান্সার।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">২. উপকূল অঞ্চলে গভীর নলকূপের পানি নোনা হওয়ার প্রবণতা বাড়ে কেন?</div>
+                            <p>উপকূলীয় অঞ্চলে ভূগর্ভস্থ মিঠা পানির স্তরের নিচে ও পাশে সমুদ্রের লোনাপানির স্তর অবস্থান করে। অতিরিক্ত গভীর নলকূপে মিঠা পানি উত্তোলন করলে পানির চাপ কমে যায়, ফলে সমুদ্রের ঘন লোনাপানি ফাঁকা স্থানে প্রবেশ করে (<strong>Saltwater Intrusion</strong>)। এছাড়া জলোচ্ছ্বাস, ঘূর্ণিঝড় ও নদীতে মিঠা পানির প্রবাহ কমে যাওয়ায় লবণাক্ততা বাড়ে।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base">৩. প্যাস্টুরাইজেশন (Pasteurization)</div>
+                            <p>দুধ বা তরল খাদ্যকে নির্দিষ্ট তাপমাত্রায় নির্দিষ্ট সময় গরম করে হঠাৎ ঠান্ডা করার প্রক্রিয়াকে প্যাস্টুরাইজেশন বলে (বিজ্ঞানী লুই পাস্তুরের নামানুসারে)। দুধের পুষ্টিগুণ ও স্বাদ অক্ষুণ্ণ রেখে ক্ষতিকর রোগজীবাণু ধ্বংস ও সংরক্ষণকাল বাড়ানোর জন্য এটি করা হয়।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>LTLT (নিম্ন তাপমাত্রা ও দীর্ঘ সময়):</strong> 63°C তাপমাত্রায় ৩০ মিনিট গরম করে দ্রুত ঠান্ডা করা হয়।</li>
+                                <li><strong>HTST (উচ্চ তাপমাত্রা ও স্বল্প সময়):</strong> 72°C তাপমাত্রায় ১৫ সেকেন্ড গরম করে দ্রুত 4°C বা তার নিচে ঠান্ডা করা হয়।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: সপ্তম অধ্যায়: ওজোন স্তর, সিএফসি (CFC) ও জৈব-রাসায়নিক চক্র</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">বায়ুমণ্ডল • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
