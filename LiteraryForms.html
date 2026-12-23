@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইংলিশ লিটারেচার ফর্মস | বিসিএস প্রিলি ইংলিশ সাহিত্য</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li, a {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium no-print">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস প্রিলি ইংলিশ সাহিত্য</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>লিটারেচার ফর্মস</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    ইংলিশ লিটারেচার ফর্মস <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস প্রিলি ইংলিশ সাহিত্য সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস প্রিলিমিনারি পরীক্ষার জন্য <strong>ইংরেজি সাহিত্যের ফর্ম, অলংকার ও পরিভাষা</strong>-র সুবিন্যস্ত অধ্যায়ভিত্তিক সংকলন। এখানে একই ধরনের কাব্যরূপ, নাট্যরূপ, গদ্যধারা, অলংকার ও নাট্য পরিভাষাগুলোকে ৬টি অধ্যায়ে ভাগ করে প্রতিটি বিষয়ের সংজ্ঞা, বিখ্যাত উদাহরণ এবং কেন সেটি সঠিক উদাহরণ তার সহজ ও প্রাঞ্জল ব্যাখ্যা দেওয়া হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (6 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৬টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">Poetry &amp; Poetic Forms</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">Drama &amp; Theatrical Forms</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">Fiction &amp; Non-Fiction</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">Comparison, Contrast &amp; Emphasis</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">Sound, Wordplay &amp; Allusion</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">Narrative &amp; Dramatic Concepts</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: Poetry & Poetic Forms ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস প্রিলি ইংলিশ সাহিত্য</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">Poetry &amp; Poetic Forms</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Poetry -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">পোয়েট্রি (Poetry)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পোয়েট্রি বা কবিতা হলো সাহিত্যের এমন একটি মাধ্যম যেখানে ছন্দ, মাত্রা, অলংকার, রূপক ও ঘনবদ্ধ ভাষার মাধ্যমে আবেগ, চিন্তা বা অভিজ্ঞতাকে শৈল্পিকভাবে প্রকাশ করা হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Waste Land</em> <strong>—</strong> T. S. Eliot
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        টি. এস. এলিয়টের <em>The Waste Land</em> গদ্যের মতো সরল বর্ণনায় নয়, বরং গভীর রূপক, প্রতীক, ছন্দবৈচিত্র্য ও পরোক্ষ ইঙ্গিতের ঘনবদ্ধ ভাষায় প্রথম বিশ্বযুদ্ধ-পরবর্তী মানুষের মানসিক শূন্যতাকে শৈল্পিকভাবে প্রকাশ করেছে। তাই এটি আধুনিক ইংরেজি পোয়েট্রির অন্যতম শ্রেষ্ঠ উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Subjective Poetry -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">সাবজেক্টিভ পোয়েম (Subjective Poetry)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        যে কবিতায় কবির নিজস্ব অনুভূতি, অন্তর্দৃষ্টি, স্মৃতি বা আত্মিক অভিজ্ঞতা কেন্দ্রে থাকে, তাকে সাবজেক্টিভ পোয়েম বা আত্মগত কবিতা বলে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Ode to a Nightingale</em> <strong>—</strong> John Keats
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এই কবিতায় জন কিটস নাইটিঙ্গেল পাখির গান শুনে নিজের ভেতরের বেদনা, মরণশীলতার ভয়, সৌন্দর্য-পিপাসা ও একাকিত্বের ব্যক্তিগত অনুভূতি সরাসরি প্রকাশ করেছেন। বাইরের ঘটনার চেয়ে কবির নিজের মনের ভাবই এখানে প্রধান হওয়ায় এটি সাবজেক্টিভ পোয়েম।
+                    </div>
+                </article>
+
+                <!-- Objective Poetry -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অবজেক্টিভ পোয়েম (Objective Poetry)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        যেখানে কবি নিজের ব্যক্তিগত আবেগের চেয়ে বাইরের ঘটনা, চরিত্র, সমাজ বা কাহিনির নিরপেক্ষ উপস্থাপনাকে গুরুত্ব দেন, তাকে অবজেক্টিভ পোয়েম বা বস্তুগত কবিতা বলে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Canterbury Tales</em> <strong>—</strong> Geoffrey Chaucer
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        জিওফ্রে চসার এখানে নিজের ব্যক্তিগত সুখ-দুঃখের বদলে ক্যান্টারবেরিগামী নানা শ্রেণির তীর্থযাত্রীদের (নাইট, মিলার, ওয়াইফ অফ বাথ ইত্যাদি) চরিত্র, আচরণ ও তাদের বলা গল্পগুলোকে নিরপেক্ষভাবে তুলে ধরেছেন। তাই এটি অবজেক্টিভ পোয়েট্রির প্রকৃষ্ট উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Ballad -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ব্যালেড (Ballad)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        লোকসাহিত্যঘনিষ্ঠ আখ্যানকাব্য, যা সাধারণত সরল ছন্দে, পুনরাবৃত্তিমূলক ধুয়ায় এবং নাটকীয় বা বিয়োগান্তক কাহিনির মাধ্যমে শোনানো বা গাওয়া হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Rime of the Ancient Mariner</em> <strong>—</strong> Samuel Taylor Coleridge
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এতে একজন বৃদ্ধ নাবিকের সমুদ্রযাত্রা, অ্যালবাট্রস পাখি হত্যা এবং তার ভয়াবহ অভিশাপের নাটকীয় গল্প সরল ও গীতল ছন্দে (ব্যালেড স্তবকে) বর্ণিত হয়েছে। লোককাহিনিধর্মী আবহ ও পুনরাবৃত্তিমূলক ছন্দের কারণে এটি একটি বিখ্যাত লিটারারি ব্যালেড।
+                    </div>
+                </article>
+
+                <!-- Epic -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">এপিক (Epic)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2">
+                        <p>সুদীর্ঘ, গম্ভীর ও মহাকাব্যিক আখ্যানকাব্য, যেখানে কোনো জাতি বা সভ্যতার ভাগ্য, পৌরাণিক পটভূমি এবং অতিমানবীয় বা বীরত্বপূর্ণ চরিত্রের কর্মকাণ্ড তুলে ধরা হয়।</p>
+                        <p><strong>ক) ট্র্যাডিশনাল এপিক (Traditional Epic):</strong> মৌখিক লোককাহিনি ও জনশ্রুতি থেকে জন্ম নেওয়া মহাকাব্য, যার মূল রচয়িতা অনেক সময় অজ্ঞাত বা প্রজন্মের পর প্রজন্ম ধরে পরিমার্জিত।</p>
+                        <p><strong>খ) লিটারারি এপিক (Literary Epic):</strong> একজন সচেতন ও সুপরিচিত কবির হাতে লিখিত মহাকাব্য, যেখানে শাস্ত্রীয় কাঠামো ও ব্যক্তিগত শিল্পচিন্তা স্পষ্ট থাকে।</p>
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed space-y-1.5">
+                        <div>ট্র্যাডিশনাল এপিক: <em>Beowulf</em> <strong>—</strong> অজ্ঞাতনামা অ্যাংলো-স্যাক্সন কবি</div>
+                        <div>লিটারারি এপিক: <em>Paradise Lost</em> <strong>—</strong> John Milton</div>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <em>Beowulf</em> মৌখিক ঐতিহ্য থেকে সংকলিত এবং এর রচয়িতা অজ্ঞাত <strong>—</strong> এতে বীর বেওউলফের দৈত্য বধের মহাকাব্যিক কাহিনি আছে, তাই এটি ট্র্যাডিশনাল এপিক। অন্যদিকে <em>Paradise Lost</em> সুপরিচিত কবি জন মিল্টন সচেতনভাবে শাস্ত্রীয় মহাকাব্যের কাঠামোয় মানবজাতির পতনের বিশাল কাহিনি নিয়ে রচনা করেছেন, তাই এটি লিটারারি এপিক।
+                    </div>
+                </article>
+
+                <!-- Mock Epic -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">মক এপিক (Mock Epic)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মহাকাব্যের গম্ভীর ভাষা, ছন্দ ও কাঠামোকে তুচ্ছ, হাস্যকর বা দৈনন্দিন বিষয়ের ওপর প্রয়োগ করে ব্যঙ্গ ও শ্লেষ সৃষ্টি করাকে মক এপিক বলে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Rape of the Lock</em> <strong>—</strong> Alexander Pope
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে একজন অভিজাত তরুণীর (বেলিন্ডা) চুলের এক গোছা কেটে নেওয়ার মতো অত্যন্ত তুচ্ছ ঘটনাকে ইলিয়াড-ওডিসির মতো মহাকাব্যিক গাম্ভীর্য, দেব-দেবীর হস্তক্ষেপ ও যুদ্ধের ভাষায় বর্ণনা করে উচ্চবিত্ত সমাজের ভানকে ব্যঙ্গ করা হয়েছে। তাই এটি ইংরেজি সাহিত্যের শ্রেষ্ঠ মক এপিক।
+                    </div>
+                </article>
+
+                <!-- Couplet -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">কাপলেট (Couplet)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পরপর দুটি পঙ্‌ক্তির স্তবক, যা সাধারণত অন্ত্যমিলে বাঁধা থাকে এবং একটি পূর্ণ ভাব বা তীক্ষ্ণ মন্তব্য প্রকাশ করে। (ইংরেজি সাহিত্যে Heroic Couplet বিশেষভাবে পরিচিত।)
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Know then thyself, presume not God to scan; / The proper study of mankind is Man.”</em> (<em>An Essay on Man</em>) <strong>—</strong> Alexander Pope
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে পরপর দুটি পঙ্‌ক্তি (<em>scan</em> এবং <em>Man</em>) অন্ত্যমিলে বাঁধা রয়েছে, দুটি লাইনই আইয়াম্বিক পেন্টামিটার ছন্দে রচিত এবং একত্রে একটি সম্পূর্ণ দার্শনিক বক্তব্য প্রকাশ করেছে। তাই এটি হিরোইক কাপলেটের আদর্শ উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Canso -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ক্যানসো (Canso)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মধ্যযুগীয় রোমান্স ও ট্রুবাডুর ঐতিহ্য থেকে আসা একটি গীতিধর্মী স্তবক বা গান, যা মূলত প্রেম, আভিজাত্য ও কাব্যিক বিন্যাসের জন্য পরিচিত; ইংরেজি সাহিত্যে এর প্রভাব রূপক ও স্ট্রাকচারাল পরীক্ষায় দেখা যায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Can vei la lauzeta mover”</em> <strong>—</strong> Bernart de Ventadorn (মধ্যযুগীয় ট্রুবাডুর ক্যানসো, যার প্রভাব ইংরেজি কোর্টলি লাভ বা দরবারি প্রেম-কবিতায় ব্যাপকভাবে পড়েছে)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        বার্নার্ট দ্য ভেনটাডর্নের এই বিখ্যাত গানে একজন ভরতপাখির উড়ে যাওয়া দেখে কবির অপূর্ণ প্রেম, আভিজাত্য ও হৃদয়-বেদনার ভাব গীতিধর্মী স্তবকে সুনির্দিষ্ট ছন্দ ও অন্ত্যমিলের কাঠামোয় সাজানো হয়েছে। এটি মধ্যযুগীয় ক্যানসো ঐতিহ্যের সবচেয়ে পরিচিত নিদর্শন।
+                    </div>
+                </article>
+
+                <!-- Elegy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">এলজি (Elegy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কারও মৃত্যু, বিচ্ছেদ বা গভীর ক্ষতির শোকে রচিত গম্ভীর ও চিন্তামূলক কবিতা, যা অনেক সময় শোক থেকে সান্ত্বনা বা দার্শনিক পুনর্গঠনে পৌঁছায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Elegy Written in a Country Churchyard</em> <strong>—</strong> Thomas Gray
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        গোধূলি বেলায় গ্রামীণ গোরস্থানে দাঁড়িয়ে কবি সাধারণ ও অখ্যাত মৃত মানুষদের কথা ভেবে গভীর শোক ও জীবনের অস্থায়িত্ব নিয়ে দার্শনিক চিন্তা প্রকাশ করেছেন। মৃত্যু-চিন্তা ও বিষাদময় গাম্ভীর্যের কারণে এটি ইংরেজি সাহিত্যের সবচেয়ে বিখ্যাত এলজি।
+                    </div>
+                </article>
+
+                <!-- Lyric -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">লিরিক (Lyric)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সংক্ষিপ্ত, সংগীতধর্মী ও আবেগঘন কবিতা, যা কোনো একক অনুভূতি, মুহূর্ত বা মানসিক অবস্থাকে তীব্রভাবে ফুটিয়ে তোলে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>I Wandered Lonely as a Cloud</em> (<em>Daffodils</em>) <strong>—</strong> William Wordsworth
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কবিতাটি সংক্ষিপ্ত ও সুরেলা ছন্দে রচিত এবং এতে প্রকৃতির মাঝে ড্যাফোডিল ফুল দেখে কবির মনে জেগে ওঠা একক আনন্দ ও প্রশান্তির অনুভূতি নিখুঁতভাবে ফুটে উঠেছে। তাই এটি একটি উৎকৃষ্ট লিরিক কবিতা।
+                    </div>
+                </article>
+
+                <!-- Sonnet -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">সনেট (Sonnet)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify space-y-2">
+                        <p>চৌদ্দ পঙ্‌ক্তির সুনির্দিষ্ট ছন্দ ও অন্ত্যমিলবিশিষ্ট কবিতা, যেখানে সাধারণত একটি যুক্তি, আবেগ বা দৃশ্যের বিবর্তন ও সমাপ্তি ঘটে। এর প্রধান তিনটি রূপ:</p>
+                        <p><strong>ক) পেত্রার্কান সনেট (Petrarchan / Italian Sonnet):</strong> অষ্টক (৮ পঙ্‌ক্তি) ও ষটক (৬ পঙ্‌ক্তি)-এ বিভক্ত; মাঝখানে ভাবের মোড় বা <em>volta</em> থাকে।</p>
+                        <p><strong>খ) শেক্সপিয়রিয়ান সনেট (Shakespearean / English Sonnet):</strong> তিনটি কোয়াট্রেন ও শেষে একটি রাইমড কাপলেট (ABAB CDCD EFEF GG)।</p>
+                        <p><strong>গ) স্পেন্সারিয়ান সনেট (Spenserian Sonnet):</strong> আন্তঃসংযুক্ত অন্ত্যমিল (ABAB BCBC CDCD EE) এবং শেষের কাপলেটে উপসংহার।</p>
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed space-y-1.5">
+                        <div>পেত্রার্কান সনেট: <em>On His Blindness</em> <strong>—</strong> John Milton</div>
+                        <div>শেক্সপিয়রিয়ান সনেট: <em>Sonnet 18</em> (<em>“Shall I compare thee to a summer's day?”</em>) <strong>—</strong> William Shakespeare</div>
+                        <div>স্পেন্সারিয়ান সনেট: <em>Sonnet 75</em> (<em>“One day I wrote her name upon the strand”</em>) <strong>—</strong> Edmund Spenser</div>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        তিনটি কবিতাই ১৪ লাইনের আইয়াম্বিক পেন্টামিটার ছন্দে রচিত। <em>On His Blindness</em>-এ প্রথম ৮ লাইনে দৃষ্টিশক্তি হারানোর হতাশা এবং পরের ৬ লাইনে ঈশ্বরের প্রতি আত্মসমর্পণের সমাধান রয়েছে। <em>Sonnet 18</em> তিনটি চার-লাইনের স্তবক ও শেষের দুই লাইনে অমরত্বের ঘোষণায় শেষ হয়েছে। আর <em>Sonnet 75</em>-এ এক স্তবকের শেষের মিল পরের স্তবকের সাথে যুক্ত (ABAB BCBC CDCD EE) হয়েছে।
+                    </div>
+                </article>
+
+                <!-- Ode -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ওড (Ode)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        উচ্চকিত, সম্ভাষণমূলক ও ভাবগম্ভীর লিরিক কবিতা, যা কোনো ব্যক্তি, বস্তু, আদর্শ বা প্রকৃতির শক্তিকে উদ্দেশ করে রচিত হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Ode on a Grecian Urn</em> <strong>—</strong> John Keats
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এই কবিতায় কিটস একটি প্রাচীন গ্রিক মৃৎপাত্রকে (Grecian Urn) সরাসরি জীবন্ত সত্তার মতো সম্বোধন করে তার গায়ে আঁকা অমর শিল্পকলা ও সৌন্দর্য-সত্যের স্তুতি করেছেন। উচ্চ ভাবগাম্ভীর্য ও সম্বোধনমূলক ভঙ্গির জন্য এটি একটি বিখ্যাত ওড।
+                    </div>
+                </article>
+
+                <!-- Dramatic Monologue -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ড্রামাটিক মনোলগ (Dramatic Monologue)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এমন একটি কবিতা যেখানে একজন কাল্পনিক বা ঐতিহাসিক বক্তা নীরব শ্রোতার সামনে নিজের চরিত্র, উদ্দেশ্য ও মানসিকতা উন্মোচন করে <strong>—</strong> পাঠক বক্তার কথার আড়ালে তার সীমাবদ্ধতা বা দ্বিধাও বুঝতে পারেন।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><em>My Last Duchess</em> <strong>—</strong> Robert Browning</li>
+                            <li><em>Ulysses</em> <strong>—</strong> Alfred, Lord Tennyson</li>
+                            <li><em>The Love Song of J. Alfred Prufrock</em> <strong>—</strong> T. S. Eliot</li>
+                        </ul>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        যেমন <em>My Last Duchess</em>-এ ফেরারার ডিউক একজন নীরব দূতের কাছে নিজের মৃত স্ত্রীর ছবি দেখিয়ে কথা বলতে বলতে নিজের ঈর্ষা, অহংকার ও নিষ্ঠুরতা নিজেই ফাঁস করে দেন। এখানে বক্তা একজন, শ্রোতা নীরব এবং বক্তার মনস্তত্ত্ব প্রকাশ পাওয়ায় এটি ড্রামাটিক মনোলগ।
+                    </div>
+                </article>
+
+                <!-- Hymn -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">হাইম (Hymn)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ঈশ্বর, দেবতা, পবিত্র শক্তি বা মহৎ আদর্শের প্রশংসা, কৃতজ্ঞতা বা প্রার্থনার উদ্দেশ্যে রচিত ভক্তিমূলক ও ছন্দোবদ্ধ স্তোত্রকাব্য।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><em>A Hymn to God the Father</em> <strong>—</strong> John Donne</li>
+                            <li><em>Hymn to Intellectual Beauty</em> <strong>—</strong> Percy Bysshe Shelley</li>
+                            <li><em>Jerusalem (And did those feet in ancient time)</em> <strong>—</strong> William Blake</li>
+                        </ul>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        জন ডানের <em>A Hymn to God the Father</em>-এ ঈশ্বরের কাছে পাপমোচন ও ক্ষমার আকুতি রয়েছে, আর শেলির <em>Hymn to Intellectual Beauty</em>-তে অদৃশ্য বৌদ্ধিক সৌন্দর্যের প্রতি গভীর শ্রদ্ধা ও স্তুতি প্রকাশ করা হয়েছে। ভক্তি ও স্তুতির এই বৈশিষ্ট্যই এগুলোকে হাইম করে তুলেছে।
+                    </div>
+                </article>
+
+                <!-- Limerick -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">লিমেরিক (Limerick)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পাঁচ পঙ্‌ক্তির হালকা ও হাস্যরসাত্মক কবিতা, যার অন্ত্যমিলের ছক সাধারণত AABBA এবং ছন্দ প্রাণবন্ত ও চটুল হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>A Book of Nonsense</em>-এর লিমেরিকসমূহ <strong>—</strong> Edward Lear
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এডওয়ার্ড লিয়ারের <em>A Book of Nonsense</em>-এর কবিতাগুলো ঠিক পাঁচ লাইনের, প্রথম-দ্বিতীয়-পঞ্চম লাইনে এবং তৃতীয়-চতুর্থ লাইনে মিল (AABBA) থাকে এবং সেগুলোতে অদ্ভুত ও হাস্যরসাত্মক ঘটনা চটুল ছন্দে বলা হয়েছে। তাই এটি লিমেরিকের প্রামাণ্য উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Pentameter -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">পেন্টামিটার (Pentameter)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        একটি কাব্য-পঙ্‌ক্তিতে পাঁচটি ছন্দোমাপ বা <em>metrical feet</em> থাকার কাঠামো। ইংরেজি সাহিত্যে <em>Iambic Pentameter</em> (দশ মাত্রার পাঁচটি দুর্বল-সবল জোড়া) সবচেয়ে বিখ্যাত।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Shall I compare thee to a summer's day?”</em> (<em>Sonnet 18</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এই লাইনটিতে ঠিক দশটি সিলেবল রয়েছে যা পাঁচটি দুর্বল-সবল জোড়ায় (<em>Shall I / com-pare / thee to / a sum- / mer's day?</em>) বিভক্ত। প্রতিটি জোড়া একটি আইয়াম্ব (da-DUM) হওয়ায় এবং লাইনটিতে ৫টি ফুট থাকায় এটি আইয়াম্বিক পেন্টামিটারের নিখুঁত উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Epitaph -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">এপিটাফ (Epitaph)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মৃত ব্যক্তির স্মৃতিতে সমাধিফলকে খোদাই করা বা তার উদ্দেশে রচিত সংক্ষিপ্ত, ভাবগম্ভীর বা কখনো কখনো ব্যঙ্গাত্মক পঙ্‌ক্তি।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Elegy Written in a Country Churchyard</em>-এর সমাপ্তির <em>“The Epitaph”</em> অংশ <strong>—</strong> Thomas Gray
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        টমাস গ্রে তাঁর কবিতার একেবারে শেষে একজন সাধারণ ও অখ্যাত কবির সমাধিফলকে লেখা থাকতে পারে এমন তিনটি স্তবক যুক্ত করেছেন, যেখানে মৃত ব্যক্তির বিনয়, দুঃখ ও ঈশ্বরের ওপর বিশ্বাসের স্মৃতিচারণ করা হয়েছে। তাই এটি একটি ধ্রুপদী এপিটাফ।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">Next: Drama &amp; Theatrical Forms →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: Drama & Theatrical Forms ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস প্রিলি ইংলিশ সাহিত্য</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">Drama &amp; Theatrical Forms</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Drama -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ড্রামা (Drama)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সংলাপ, চরিত্র ও সংঘাতের মাধ্যমে মঞ্চে বা পর্দায় পরিবেশনের জন্য রচিত সাহিত্যরূপ, যেখানে কাহিনি বর্ণনার চেয়ে অভিনয়ের মধ্য দিয়ে অগ্রসর হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Hamlet</em> <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <em>Hamlet</em> কোনো গল্পকারের বর্ণনা নয়, বরং ডেনমার্কের রাজপুত্র হ্যামলেট ও অন্যান্য চরিত্রের সংলাপ, দ্বন্দ্ব ও মঞ্চাভিনয়ের মাধ্যমে এগিয়ে চলে। এতে প্রতিশোধ, মানসিক টানাপড়েন ও নাটকীয় ঘটনাপ্রবাহ সরাসরি দর্শকের সামনে উপস্থাপিত হয়।
+                    </div>
+                </article>
+
+                <!-- Soliloquy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">স্বগতোক্তি (Soliloquy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নাটকের ভেতরে চরিত্রের একাকী স্বগতোক্তি, যেখানে সে মঞ্চে অন্য কারও উপস্থিতি ছাড়াই নিজের গোপন সংকল্প, দ্বন্দ্ব বা বিবেকের কথা দর্শকের সামনে প্রকাশ করে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><em>“To be, or not to be”</em> (<em>Hamlet</em>) <strong>—</strong> William Shakespeare</li>
+                            <li><em>“Is this a dagger which I see before me”</em> (<em>Macbeth</em>) <strong>—</strong> William Shakespeare</li>
+                            <li><em>Doctor Faustus</em>-এর শেষ ভাষণ (<em>Doctor Faustus</em>) <strong>—</strong> Christopher Marlowe</li>
+                        </ul>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        হ্যামলেট যখন <em>“To be, or not to be”</em> বলেন, তখন তিনি মঞ্চে একা থেকে বেঁচে থাকা বনাম মৃত্যুর দ্বন্দ্ব নিয়ে নিজের সাথেই কথা বলেন। অন্য কোনো চরিত্র এই কথা শুনতে পায় না; কেবল দর্শক তার মনের গভীর চিন্তা জানতে পারে বলেই এটি সলিলোকি।
+                    </div>
+                </article>
+
+                <!-- Monologue -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">মনোলগ (Monologue)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নাটক বা সাহিত্যে একক চরিত্রের দীর্ঘ ও নিরবচ্ছিন্ন বক্তব্য, যেখানে অন্য চরিত্রের উপস্থিতি থাকলেও মূল মনোযোগ বক্তার চিন্তাধারা বা যুক্তির ওপর থাকে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        মার্ক অ্যান্টনির বিখ্যাত ভাষণ <em>“Friends, Romans, countrymen, lend me your ears”</em> (<em>Julius Caesar</em>) <strong>—</strong> William Shakespeare (অথবা <em>As You Like It</em> নাটকে জ্যাকসের <em>“All the world's a stage”</em> বক্তব্য)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সলিলোকিতে বক্তা একা থাকেন, কিন্তু মনোলগে মঞ্চে অন্য চরিত্ররা উপস্থিত থাকে। <em>Julius Caesar</em>-এ মার্ক অ্যান্টনি রোমান জনতা ও ষড়যন্ত্রকারীদের সামনে দাঁড়িয়ে দীর্ঘ সময় একাই কথা বলেন এবং তাঁর যুক্তি দিয়ে জনতার মন ঘুরিয়ে দেন। তাই এটি একটি ধ্রুপদী মনোলগ।
+                    </div>
+                </article>
+
+                <!-- Melodrama -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">মেলোড্রামা (Melodrama)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        চড়া আবেগ, অতিরঞ্জিত ঘটনা, স্পষ্ট ভালো-মন্দ মেরুকরণ এবং নাটকীয় সংগীত বা চমকের ওপর নির্ভরশীল জনপ্রিয় নাট্যধারা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Octoroon</em> <strong>—</strong> Dion Boucicault (অথবা <em>East Lynne</em> <strong>—</strong> Mrs. Henry Wood-এর মঞ্চরূপ)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ডায়ন বুসিকল্টের <em>The Octoroon</em>-এ নিষ্পাপ নায়িকা, কুটিল খলনায়ক, আকস্মিক বিপদ, তীব্র আবেগ ও নাটকীয় মোড়ের ছড়াছড়ি রয়েছে। এখানে চরিত্রগুলো স্পষ্টভাবে ‘সম্পূর্ণ ভালো’ বনাম ‘সম্পূর্ণ মন্দ’ হিসেবে চিহ্নিত, যা মেলোড্রামার মূল বৈশিষ্ট্য।
+                    </div>
+                </article>
+
+                <!-- Miracle Play -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">মিরাকেল প্লে (Miracle Play)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মধ্যযুগীয় ইংরেজি নাটকের একটি রূপ, যেখানে সাধুদের অলৌকিক কর্মকাণ্ড বা বাইবেল-সংশ্লিষ্ট অলৌকিক কাহিনি মঞ্চায়িত হতো।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Play of Saint Nicholas</em> <strong>—</strong> Jean Bodel (ইংরেজি মধ্যযুগীয় ঐতিহ্যে <em>York Mystery/Miracle Plays</em>)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মধ্যযুগে গির্জার পৃষ্ঠপোষকতায় ধর্মীয় শিক্ষা প্রচারের জন্য সাধুদের জীবন ও অলৌকিক ঘটনা অভিনয় করে দেখানো হতো। <em>The Play of Saint Nicholas</em>-এ সেন্ট নিকোলাসের অলৌকিক শক্তির মাধ্যমে এক ব্যক্তির বিশ্বাস ও সম্পদ রক্ষার কাহিনি দেখানো হয়েছে, তাই এটি মিরাকেল প্লে।
+                    </div>
+                </article>
+
+                <!-- Theatre of the Absurd -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যাবসার্ড ড্রামা (Theatre of the Absurd)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        অস্তিত্বের অর্থহীনতা, ভাঙা সংলাপ, অযৌক্তিক পরিস্থিতি ও চক্রাকার কাঠামোর মাধ্যমে আধুনিক মানুষের নিঃসঙ্গতা তুলে ধরা নাট্যধারা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Waiting for Godot</em> <strong>—</strong> Samuel Beckett
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এই নাটকে ভ্লাদিমির ও এস্ট্রাগন নামের দুটি চরিত্র অজানা ‘গডো’-র জন্য অনন্তকাল অপেক্ষা করে, কিন্তু গডো কখনোই আসে না। কোনো প্রচলিত গল্প বা যৌক্তিক সমাপ্তি নেই <strong>—</strong> এই অর্থহীন অপেক্ষাই আধুনিক মানুষের অস্তিত্বের সংকটকে ফুটিয়ে তোলে।
+                    </div>
+                </article>
+
+                <!-- Comedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">কমেডি (Comedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        হালকা মেজাজ, বুদ্ধিদীপ্ত সংলাপ, ভুল-বোঝাবুঝি বা সামাজিক বিচ্যুতির মাধ্যমে হাস্যরস তৈরি করে এবং সাধারণত মিলন বা পুনর্মিলনে শেষ হয় এমন নাটক।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>A Midsummer Night's Dream</em> <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পরীদের জাদু ও প্রেমের ভুল-বোঝাবুঝি থেকে এতে অসংখ্য মজার পরিস্থিতির সৃষ্টি হয় এবং শেষে সব প্রেমিক-প্রেমিকার ভুল ভেঙে গিয়ে আনন্দঘন বিয়ের মাধ্যমে নাটকটি সমাপ্ত হয়। তাই এটি কমেডির চমৎকার উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Romantic Comedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">রোমান্টিক কমেডি (Romantic Comedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        প্রেম, কল্পনা, ছদ্মবেশ ও বাধাবিপত্তি পেরিয়ে দুটি চরিত্রের মিলনকে কেন্দ্র করে গড়ে ওঠা আবেগঘন ও কৌতুকময় নাটক।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>As You Like It</em> <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এতে রোজালিন্ড ছদ্মবেশে আর্ডেনের বনে চলে যান এবং সেখানে প্রেমিক অরল্যান্ডোর সাথে মজার সব ঘটনায় জড়িয়ে পড়েন। প্রেম, কল্পনা, ছদ্মবেশ ও শেষপর্যন্ত চারটি জুটির মিলন এই নাটকটিকে রোমান্টিক কমেডি হিসেবে পরিচিত করেছে।
+                    </div>
+                </article>
+
+                <!-- Satiric Comedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">স্যাটারিক কমেডি (Satiric Comedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সমাজের ভণ্ডামি, লোভ, মূর্খতা বা দুর্নীতিকে তীব্র ব্যঙ্গ, বিদ্রূপ ও হাস্যরসের মাধ্যমে সমালোচনা করে এমন কমেডি।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Volpone</em> <strong>—</strong> Ben Jonson
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ভলপোনি অসুস্থতার ভান করে ধনলোভী মানুষদের কাছ থেকে উপহার আদায় করে। এখানে মানুষের অর্থলোভ ও নৈতিক পতনকে হাস্যরস ও তীব্র ব্যঙ্গের মাধ্যমে আক্রমণ করা হয়েছে বলে এটি স্যাটারিক কমেডি।
+                    </div>
+                </article>
+
+                <!-- Comedy of Humours -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">কমেডি অফ হিউমার (Comedy of Humours)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        প্রাচীন চিকিৎসাতত্ত্বের চারটি শারীরিক রস বা <em>humours</em>-এর প্রভাবে চরিত্রের একরোখা স্বভাব ও বাতিককে কেন্দ্র করে নির্মিত কমেডি।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Every Man in His Humour</em> <strong>—</strong> Ben Jonson
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        বেন জনসন এই নাটকে প্রতিটি চরিত্রকে একটি নির্দিষ্ট স্বভাবগত বাতিক বা <em>humour</em> (যেমন <strong>—</strong> অতিরিক্ত ঈর্ষা, ক্রোধ বা বোকামি) দিয়ে তৈরি করেছেন এবং সেই বাতিকগুলোর সংঘর্ষ থেকেই হাস্যরস সৃষ্টি করেছেন।
+                    </div>
+                </article>
+
+                <!-- Comedy of Manners -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">কমেডি অফ ম্যানারস (Comedy of Manners)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        উচ্চবিত্ত বা অভিজাত সমাজের আচার-ব্যবহার, শ্লেষাত্মক সংলাপ, পরকীয়া ও সামাজিক ভানকে উপজীব্য করে রচিত তীক্ষ্ণ কমেডি।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Way of the World</em> <strong>—</strong> William Congreve
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        রেস্টোরেশন যুগের অভিজাত লন্ডন সমাজের বিয়ে, সম্পত্তি, পরকীয়া ও বুদ্ধিদীপ্ত চটুল সংলাপকে কেন্দ্র করে নাটকটি নির্মিত। সমাজের উচ্চবিত্তের আদবকেতা ও ভণ্ডামিকে তুলে ধরার জন্য এটি কমেডি অফ ম্যানারসের সেরা নিদর্শন।
+                    </div>
+                </article>
+
+                <!-- Historical Comedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">হিস্টোরিক্যাল কমেডি (Historical Comedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ঐতিহাসিক পটভূমি বা ব্যক্তিত্বকে ব্যবহার করে কৌতুক, ব্যঙ্গ ও হালকা নাটকীয়তা সৃষ্টি করা কমেডি।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Henry IV, Part 1</em> <strong>—</strong> William Shakespeare (ফলস্টাফের কৌতুকময় দৃশ্যগুলো)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এতে রাজা চতুর্থ হেনরির শাসনামলের বাস্তব ঐতিহাসিক বিদ্রোহ ও যুদ্ধের পাশাপাশি প্রিন্স হ্যাল ও ফলস্টাফের মতো চরিত্রদের মজার কাণ্ডকারখানা ও তীব্র হাস্যরস যুক্ত হয়েছে। ইতিহাস ও কমেডির এই চমৎকার মিশ্রণ একে হিস্টোরিক্যাল কমেডির উৎকৃষ্ট উদাহরণ করেছে।
+                    </div>
+                </article>
+
+                <!-- Tragicomedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ট্র্যাজিক কমেডি (Tragicomedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        করুণ পরিণতির আশঙ্কা ও গুরুগম্ভীর দ্বন্দ্বের সঙ্গে হাস্যরস বা স্বস্তিদায়ক সমাপ্তির মিশ্রণে গঠিত নাট্যধারা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Winter's Tale</em> <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নাটকের প্রথমার্ধে রাজা লিওনটিসের অন্ধ ঈর্ষার কারণে ভয়াবহ ট্র্যাজিক পরিস্থিতি তৈরি হয় এবং রানী হারমাইওনিকে মৃত বলে ধারণা করা হয়। কিন্তু দ্বিতীয়ার্ধে মেষপালকদের হাস্যরস এবং শেষে হারানো মেয়ে ও রানীর সাথে পুনর্মিলনের মাধ্যমে নাটকটি সুখকরভাবে শেষ হয়।
+                    </div>
+                </article>
+
+                <!-- Tragedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ট্র্যাজেডি (Tragedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মহৎ বা গুরুত্বপূর্ণ চরিত্রের নৈতিক দ্বন্দ্ব, ভাগ্য বা চারিত্রিক ত্রুটির (<em>hamartia</em>) কারণে অবশ্যম্ভাবী পতন ও গভীর করুণ রস সৃষ্টিকারী নাটক।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Othello</em> <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        বীর সেনাপতি ওথেলো একজন মহৎ চরিত্র হলেও ইয়াগোর ষড়যন্ত্রে নিজের অতিবিশ্বাস ও ঈর্ষার কারণে নির্দোষ স্ত্রী ডেসডিমোনাকে হত্যা করেন এবং সত্য জানার পর নিজেও আত্মহত্যা করেন। তাঁর এই করুণ পতন দর্শকের মনে গভীর শোক ও করুণার সৃষ্টি করে।
+                    </div>
+                </article>
+
+                <!-- Revenge Tragedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">রিভেঞ্জ ট্র্যাজেডি (Revenge Tragedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        অন্যায় হত্যার প্রতিশোধ, প্রেতাত্মা, ষড়যন্ত্র, উন্মাদনা ও রক্তক্ষয়ী পরিণতিকে কেন্দ্র করে গড়ে ওঠা ট্র্যাজেডি (ইংরেজি সাহিত্যে <em>Revenge Play</em> নামেও পরিচিত)।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Spanish Tragedy</em> <strong>—</strong> Thomas Kyd
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এই নাটকে পুত্র হত্যার প্রতিশোধ নিতে পিতা হিয়েরোনিমো উন্মাদনার ভান করেন, প্রেতাত্মা ও রক্তাক্ত ষড়যন্ত্রের ভেতর দিয়ে নাটক এগোয় এবং শেষে এক ভয়াবহ হত্যাকাণ্ডের মধ্য দিয়ে প্রতিশোধ পূর্ণ হয়। ইংরেজি সাহিত্যে এটিই রিভেঞ্জ ট্র্যাজেডির পথপ্রদর্শক।
+                    </div>
+                </article>
+
+                <!-- Heroic Tragedy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">হিরোইক ট্র্যাজেডি (Heroic Tragedy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        রেস্টোরেশন যুগে জনপ্রিয় ধারা, যেখানে বীরত্ব, সম্মান, ভালোবাসা ও কর্তব্যের সংঘাতকে উচ্চকিত ছন্দ ও মহাকাব্যিক গাম্ভীর্যে উপস্থাপন করা হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>All for Love</em> <strong>—</strong> John Dryden
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        জন ড্রাইডেনের এই নাটকে বীর মার্ক অ্যান্টনির রোমান সাম্রাজ্যের প্রতি কর্তব্য ও সম্মানের সাথে ক্লিওপেট্রার প্রতি তীব্র ভালোবাসার সংঘাত অত্যন্ত গম্ভীর ও উচ্চকিত ভাষায় দেখানো হয়েছে।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← Previous: Poetry &amp; Poetic Forms</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">Next: Fiction &amp; Non-Fiction →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: Fiction & Non-Fiction ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস প্রিলি ইংলিশ সাহিত্য</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">Fiction &amp; Non-Fiction</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Short Story -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">শর্ট স্টোরি (Short Story)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সংক্ষিপ্ত পরিসরে রচিত গদ্যকাহিনি, যেখানে সাধারণত সীমিত চরিত্র, একটি প্রধান ঘটনা বা মানসিক মোড় এবং ঘনবদ্ধ আবহ থাকে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Tell-Tale Heart</em> <strong>—</strong> Edgar Allan Poe
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মাত্র দুটি প্রধান চরিত্র ও একটি হত্যাকাণ্ডের মানসিক উত্তেজনাকে কেন্দ্র করে এক নিঃশ্বাসে পড়া যায় এমন সংক্ষিপ্ত ও ঘনবদ্ধ আবহে গল্পটি লেখা হয়েছে। তাই এটি ছোটগল্পের আদর্শ উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Novel -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">নভেল (Novel)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        দীর্ঘ ও বিস্তৃত গদ্যকাহিনি, যেখানে একাধিক চরিত্র, জটিল কাহিনিবিন্যাস, সামাজিক পটভূমি ও সময়ের বিবর্তন তুলে ধরা হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Pride and Prejudice</em> <strong>—</strong> Jane Austen
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এতে বেনেট পরিবার, মিস্টার ডার্সি ও তৎকালীন ইংরেজ সমাজের শ্রেণি-বৈষম্য, বিয়ে, ভুল-বোঝাবুঝি এবং চরিত্রগুলোর দীর্ঘ সময়ের মানসিক পরিবর্তন বিস্তৃতভাবে বর্ণিত হয়েছে। তাই এটি একটি পূর্ণাঙ্গ নভেল।
+                    </div>
+                </article>
+
+                <!-- Gothic Novel -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">গথিক নভেল (Gothic Novel)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ভীতি, রহস্য, অতিপ্রাকৃত আভাস, ধ্বংসাবশেষ বা প্রাচীন দুর্গের আবহ এবং মানসিক উন্মাদনার সংমিশ্রণে গড়ে ওঠা উপন্যাসধারা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Frankenstein</em> <strong>—</strong> Mary Shelley
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ভিক্টর ফ্র্যাঙ্কেনস্টাইনের গোপন গবেষণাগারে মৃতদেহের অংশ থেকে ভয়ংকর দানব সৃষ্টি, অন্ধকারাচ্ছন্ন নির্জন পরিবেশ ও মানসিক আতঙ্ক এই উপন্যাসটিকে গথিক নভেলের অন্যতম শ্রেষ্ঠ উদাহরণ করে তুলেছে।
+                    </div>
+                </article>
+
+                <!-- Historical Novel -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">হিস্টোরিক্যাল নভেল (Historical Novel)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        অতীতের কোনো বাস্তব ঐতিহাসিক যুগ, ঘটনা বা ব্যক্তিত্বের পটভূমিতে কল্পনা ও গবেষণার সমন্বয়ে রচিত উপন্যাস।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>A Tale of Two Cities</em> <strong>—</strong> Charles Dickens
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        চার্লস ডিকেন্সের এই উপন্যাসটি ফরাসি বিপ্লবের বাস্তব ঐতিহাসিক পটভূমিতে (লন্ডন ও প্যারিস শহরকে ঘিরে) রচিত, যেখানে ইতিহাসের বাস্তব অস্থিরতার সাথে কাল্পনিক চরিত্রদের জীবন ও ত্যাগ জড়িয়ে রয়েছে।
+                    </div>
+                </article>
+
+                <!-- Parable -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্যারাবল (Parable)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        একটি সংক্ষিপ্ত, সরল ও রূপকধর্মী কাহিনি, যার অন্তরালে নৈতিক, আধ্যাত্মিক বা জীবনমুখী শিক্ষা লুকানো থাকে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Prodigal Son</em> <strong>—</strong> King James Version (বাইবেলীয় ঐতিহ্য)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        একজন অবাধ্য পুত্রের সম্পত্তি নষ্ট করে অনুতপ্ত হয়ে ফিরে আসা এবং পিতার তাকে ক্ষমা করে দেওয়ার এই সরল গল্পটির মাধ্যমে মূলত মানুষের অনুশোচনা ও ঈশ্বরের অসীম ক্ষমার নৈতিক শিক্ষা দেওয়া হয়েছে। তাই এটি একটি বিখ্যাত প্যারাবল।
+                    </div>
+                </article>
+
+                <!-- Fantasy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ফ্যান্টাসি (Fantasy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        জাদু, কল্পিত জগৎ, পৌরাণিক প্রাণী বা প্রচলিত ভৌত নিয়মের বাইরে থাকা কল্পনার ওপর ভিত্তি করে নির্মিত সাহিত্যধারা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Harry Potter and the Philosopher's Stone</em> <strong>—</strong> J. K. Rowling
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        হগওয়ার্টসের জাদুস্কুল, জাদুদণ্ড, উড়ন্ত ঝাড়ু, ড্রাগন ও ফিনিক্স পাখির মতো বাস্তববিজ্ঞান-বহির্ভূত কল্পিত উপাদান নিয়ে এর পুরো জগৎ নির্মিত। তাই এটি আধুনিক ফ্যান্টাসি সাহিত্যের সবচেয়ে জনপ্রিয় উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Legend -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">লেজেন্ড (Legend)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ঐতিহাসিক সত্য ও জনশ্রুতির মিশ্রণে গড়ে ওঠা ঐতিহ্যবাহী কাহিনি, যা কোনো বীর, সাধু বা ঐতিহাসিক স্থানকে ঘিরে প্রজন্ম থেকে প্রজন্মে ছড়ায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Le Morte d'Arthur</em> <strong>—</strong> Sir Thomas Malory
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এতে কিং আর্থার, গোলটেবিলের নাইট ও এক্সক্যালিবার তলোয়ারের মতো ঐতিহাসিক আবহ ও লোকশ্রুতিমিশ্রিত বীরত্বের কাহিনি সংকলিত হয়েছে, যা প্রজন্ম ধরে কিংবদন্তি হিসেবে টিকে আছে।
+                    </div>
+                </article>
+
+                <!-- Utopia -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ইউটোপিয়া (Utopia)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এমন একটি কাল্পনিক আদর্শ সমাজ, রাষ্ট্র বা ব্যবস্থার বর্ণনা, যেখানে সামাজিক সাম্য, ন্যায়বিচার ও সর্বাঙ্গীণ সুখ বিরাজমান (অনেক সময় বাস্তবতার সীমাবদ্ধতাও ইঙ্গিত করে)।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Utopia</em> <strong>—</strong> Thomas More
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        স্যার টমাস মোর তাঁর এই গ্রন্থে এমন একটি কাল্পনিক দ্বীপরাষ্ট্রের চিত্র এঁকেছেন যেখানে ব্যক্তিগত সম্পত্তি নেই, দারিদ্র্য নেই এবং সবাই সাম্য ও ন্যায়ের সাথে বসবাস করে। এই গ্রন্থ থেকেই ‘ইউটোপিয়া’ শব্দটির উৎপত্তি।
+                    </div>
+                </article>
+
+                <!-- Essay -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">এসে (Essay)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কোনো বিষয়, ধারণা, অভিজ্ঞতা বা যুক্তিকে বিশ্লেষণ, পর্যবেক্ষণ ও ব্যক্তিগত দৃষ্টিভঙ্গির মাধ্যমে সংক্ষিপ্ত বা মধ্যম পরিসরে উপস্থাপনকারী গদ্যরচনা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Of Studies</em> <strong>—</strong> Francis Bacon
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ফ্রান্সিস বেকন এখানে সংক্ষিপ্ত, তীক্ষ্ণ ও যুক্তিনির্ভর গদ্যে পড়াশোনার উদ্দেশ্য, উপকারিতা ও বই পড়ার সঠিক কৌশল বিশ্লেষণ করেছেন। তাই এটি ইংরেজি প্রবন্ধ বা এসের অন্যতম শ্রেষ্ঠ উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Biography -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">বায়োগ্রাফি (Biography)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        অন্য কোনো বাস্তব ব্যক্তির জীবন, কর্ম, সংগ্রাম ও সময়ের বিস্তারিত ও তথ্যনির্ভর বিবরণ।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Life of Samuel Johnson</em> <strong>—</strong> James Boswell
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        জেমস বসওয়েল এখানে নিজেই একজন অন্য ব্যক্তির <strong>—</strong> বিখ্যাত অভিধানকার ও সাহিত্যিক ড. স্যামুয়েল জনসনের <strong>—</strong> বাস্তব জীবন, সংলাপ, স্বভাব ও সাহিত্যকর্মের তথ্যনির্ভর ও জীবন্ত বিবরণ লিখেছেন। এটি ইংরেজি সাহিত্যের সবচেয়ে বিখ্যাত বায়োগ্রাফি।
+                    </div>
+                </article>
+
+                <!-- Autobiography -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অটোবায়োগ্রাফি (Autobiography)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        লেখকের নিজের জীবন, শৈশব, অভিজ্ঞতা ও আত্মোপলব্ধির ধারাবাহিক ও আত্মজৈবনিক বিবরণ।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Autobiography of Charles Darwin</em> <strong>—</strong> Charles Darwin
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে বিজ্ঞানী চার্লস ডারউইন নিজেই তাঁর শৈশব, শিক্ষা, বিগল জাহাজের সমুদ্রযাত্রা এবং বিবর্তন তত্ত্বের বিকাশের অভিজ্ঞতা প্রথম পুরুষে বর্ণনা করেছেন। নিজের হাতে নিজের জীবনী লেখায় এটি একটি অটোবায়োগ্রাফি।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← Previous: Drama &amp; Theatrical Forms</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">Next: Comparison, Contrast &amp; Emphasis →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: Comparison, Contrast & Emphasis ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস প্রিলি ইংলিশ সাহিত্য</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">Comparison, Contrast &amp; Emphasis</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Metaphor -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">মেটাফর (Metaphor)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        দুটি ভিন্নধর্মী জিনিসের মধ্যে তুলনা করা হয় ‘like’ বা ‘as’ ছাড়াই <strong>—</strong> একটিকে সরাসরি অন্যটি বলে ধরে নেওয়া হয়, যাতে অর্থের গভীরতা বা নতুন দৃষ্টিভঙ্গি তৈরি হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed space-y-1.5">
+                        <div><em>“All the world's a stage, / And all the men and women merely players”</em> (<em>As You Like It</em>) <strong>—</strong> William Shakespeare</div>
+                        <div><em>“Hope is the thing with feathers”</em> <strong>—</strong> Emily Dickinson</div>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        প্রথম উদ্ধৃতিতে কোনো ‘like’ বা ‘as’ ব্যবহার না করেই পৃথিবীকে সরাসরি একটি ‘মঞ্চ’ এবং মানুষদের ‘অভিনেতা’ বলা হয়েছে। দ্বিতীয় উদ্ধৃতিতে ‘আশা’-কে সরাসরি পালকযুক্ত পাখি বলে রূপক তৈরি করা হয়েছে। সরাসরি অভেদ কল্পনা করায় এগুলো মেটাফর।
+                    </div>
+                </article>
+
+                <!-- Simile -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">সিমিলি (Simile)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ‘like’ বা ‘as’ (বা সমতুল্য তুলনাবাচক শব্দ) ব্যবহার করে দুটি ভিন্ন জিনিসের মধ্যে স্পষ্ট সাদৃশ্য দেখানো হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“O my Luve is like a red, red rose”</em> (<em>“A Red, Red Rose”</em>) <strong>—</strong> Robert Burns
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে কবি তাঁর প্রেয়সী বা ভালোবাসাকে সরাসরি গোলাপ না বলে <strong>‘like’</strong> শব্দটি ব্যবহার করে একটি ‘লাল গোলাপের মতো’ হিসেবে তুলনা করেছেন। স্পষ্ট তুলনাবাচক শব্দ থাকায় এটি সিমিলি।
+                    </div>
+                </article>
+
+                <!-- Allegory -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যালিগরি (Allegory)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এমন একটি কাহিনি, নাটক বা কবিতা, যার পৃষ্ঠতলের ঘটনার আড়ালে ধারাবাহিক নৈতিক, রাজনৈতিক, দার্শনিক বা ধর্মীয় অর্থ লুকানো থাকে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Animal Farm</em> <strong>—</strong> George Orwell (কবিতার ক্ষেত্রে: <em>The Faerie Queene</em> <strong>—</strong> Edmund Spenser অথবা <em>“A Poison Tree”</em> <strong>—</strong> William Blake)
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <em>Animal Farm</em>-কে বাইরে থেকে খামারের পশুদের বিদ্রোহের একটি সরল গল্প মনে হলেও এর প্রতিটি চরিত্র ও ঘটনার আড়ালে রুশ বিপ্লব ও সোভিয়েত একনায়কতন্ত্রের গভীর রাজনৈতিক ব্যঙ্গ লুকানো আছে। দুটি সমান্তরাল অর্থ থাকায় এটি একটি সার্থক অ্যালিগরি।
+                    </div>
+                </article>
+
+                <!-- Analogy -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যানালজি (Analogy)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কোনো জটিল বা অপরিচিত ধারণাকে সহজবোধ্য করতে দুটি ভিন্ন বিষয়ের মধ্যে যুক্তিনির্ভর ও বিস্তৃত সাদৃশ্য দেখানো।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“What's in a name? That which we call a rose / By any other name would smell as sweet”</em> (<em>Romeo and Juliet</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        জুলিয়েট বোঝাতে চাইছেন যে ‘মন্ট্যাগিউ’ পদবির কারণে রোমিওর আসল সত্তা বদলে যায় না। এই জটিল যুক্তিটি সহজভাবে বোঝাতে তিনি গোলাপের উদাহরণ টেনেছেন <strong>—</strong> অর্থাৎ গোলাপকে অন্য নামে ডাকলেও তার সুগন্ধ একই থাকে। তাই এটি অ্যানালজি।
+                    </div>
+                </article>
+
+                <!-- Antithesis -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যান্টিথিসিস (Antithesis)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        একই বাক্য বা সমান্তরাল কাঠামোতে দুটি বিপরীত ধারণা, শব্দ বা প্রতিচ্ছবি পাশাপাশি বসিয়ে বৈপরীত্য ও তীক্ষ্ণতা তৈরি করা হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“To err is human; to forgive, divine”</em> (<em>An Essay on Criticism</em>) <strong>—</strong> Alexander Pope
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে একই সমান্তরাল বাক্যে <em>‘err’</em> (ভুল করা) ও <em>‘human’</em> (মানবিক)-এর বিপরীতে <em>‘forgive’</em> (ক্ষমা করা) ও <em>‘divine’</em> (ঐশ্বরিক) ধারণা দুটিকে পাশাপাশি বসিয়ে সুন্দর বৈপরীত্য সৃষ্টি করা হয়েছে। তাই এটি অ্যান্টিথিসিস।
+                    </div>
+                </article>
+
+                <!-- Climax -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ক্লাইম্যাক্স (Climax)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ধারণা, গুরুত্ব, আবেগ বা ঘটনার ক্রমবর্ধমান বিন্যাস, যেখানে প্রতিটি ধাপ আগেরটির চেয়ে বেশি তীব্র হয়ে সর্বোচ্চ শিখরে পৌঁছায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Veni, vidi, vici”</em> / <em>“I came, I saw, I conquered”</em> <strong>—</strong> Julius Caesar
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এই বাক্যে ‘আসা’ (came) থেকে ‘দেখা’ (saw) এবং তারপর ‘জয় করা’ (conquered) <strong>—</strong> এভাবে প্রতিটি ধাপে কাজের গুরুত্ব ও তীব্রতা ক্রমান্বয়ে বেড়ে চূড়ান্ত শিখরে পৌঁছেছে। তাই এটি ক্লাইম্যাক্সের চমৎকার উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Anti-climax -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যান্টি-ক্লাইম্যাক্স (Anti-climax)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        উচ্চাকাঙ্ক্ষী বা গম্ভীর প্রত্যাশার পর হঠাৎ তুচ্ছ, হাস্যকর বা হতাশাজনক পরিণতিতে নেমে আসা <strong>—</strong> যা অনেক সময় ব্যঙ্গ বা শ্লেষ তৈরি করে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Not louder shrieks to pitying heaven are cast, / When husbands, or when lapdogs breathe their last”</em> (<em>The Rape of the Lock</em>) <strong>—</strong> Alexander Pope
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        প্রথম লাইনে স্বামীর মৃত্যুজনিত গম্ভীর আর্তনাদের কথা বলে হঠাৎ দ্বিতীয় লাইনে পোষা কুকুরের (lapdogs) মৃত্যুর মতো তুচ্ছ বিষয়ের সাথে তাকে এক কাতারে নামিয়ে আনা হয়েছে। এই আকস্মিক পতনই হাস্যরস ও অ্যান্টি-ক্লাইম্যাক্স তৈরি করেছে।
+                    </div>
+                </article>
+
+                <!-- Oxymoron -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অক্সিমোরন (Oxymoron)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পরস্পরবিরোধী বা বিপরীতধর্মী দুটি শব্দকে পাশাপাশি বসিয়ে একটি সংক্ষিপ্ত, চমকপ্রদ বা ব্যঞ্জনাধর্মী অর্থ তৈরি করা হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“O heavy lightness! serious vanity!”</em> (<em>Romeo and Juliet</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে <em>‘heavy’</em> (ভারী) ও <em>‘lightness’</em> (হালকাপনা) এবং <em>‘serious’</em> (গম্ভীর) ও <em>‘vanity’</em> (অসারতা) <strong>—</strong> এই পরস্পরবিরোধী দুটি শব্দ একসাথে পাশাপাশি বসেছে। এভাবে বিপরীত শব্দের জোট বাঁধাই অক্সিমোরন।
+                    </div>
+                </article>
+
+                <!-- Paradox -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্যারাডক্স (Paradox)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        আপাতদৃষ্টিতে স্ববিরোধী বা অযৌক্তিক মনে হলেও গভীরভাবে ভাবলে যার ভেতরে সত্য বা তাৎপর্য খুঁজে পাওয়া যায় এমন উক্তি।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“The child is father of the Man”</em> (<em>“My Heart Leaps Up”</em>) <strong>—</strong> William Wordsworth
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সাধারণ যুক্তিতে ‘শিশু কখনো মানুষের পিতা’ হতে পারে না। কিন্তু গভীর অর্থে একজন মানুষ শৈশবে যে শিক্ষা, স্বভাব ও অভিজ্ঞতা অর্জন করে, তা-ই তার বড় বয়সের ব্যক্তিত্ব গড়ে দেয়। আপাত অযৌক্তিক বাক্যে গভীর সত্য থাকায় এটি প্যারাডক্স।
+                    </div>
+                </article>
+
+                <!-- Hyperbole -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">হাইপারবোল / অতিরঞ্জন (Hyperbole)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কোনো অনুভূতি, গুণ বা পরিস্থিতিকে জোরালোভাবে বোঝাতে বাস্তবের চেয়ে অনেক বাড়িয়ে বলা <strong>—</strong> যার উদ্দেশ্য আক্ষরিক সত্য নয়, বরং তীব্র প্রভাব তৈরি করা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed space-y-1.5">
+                        <div><em>“All the perfumes of Arabia will not sweeten this little hand”</em> (<em>Macbeth</em>) <strong>—</strong> William Shakespeare</div>
+                        <div><em>“Ten thousand saw I at a glance”</em> (<em>“I Wandered Lonely as a Cloud”</em>) <strong>—</strong> William Wordsworth</div>
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        লেডি ম্যাকবেথের অপরাধবোধ বোঝাতে বলা হয়েছে যে আরবের সব সুগন্ধি দিয়েও তাঁর ছোট্ট হাতটি পবিত্র করা যাবে না। আর ওয়ার্ডসওয়ার্থ ড্যাফোডিল ফুলের আধিক্য বোঝাতে এক নজরে ‘দশ হাজার’ ফুল দেখার কথা বলেছেন <strong>—</strong> দুটিই আবেগের তীব্রতা বাড়াতে করা কাব্যিক অতিরঞ্জন বা হাইপারবোল।
+                    </div>
+                </article>
+
+                <!-- Personification -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">পার্সোনিফিকেশন / মানবিকীকরণ (Personification)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নির্জীব বস্তু, প্রকৃতি বা বিমূর্ত ধারণাকে মানুষের মতো অনুভূতি, চেতনা, ইচ্ছা বা কর্মক্ষমতা আরোপ করা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Because I could not stop for Death – / He kindly stopped for me”</em> <strong>—</strong> Emily Dickinson
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ‘মৃত্যু’ (Death) একটি বিমূর্ত ধারণা, কিন্তু কবি একে <em>‘He’</em> সম্বোধন করে একজন ভদ্র ও দয়ালু মানুষের মতো গাড়ি থামিয়ে তাঁকে তুলে নেওয়ার আচরণ আরোপ করেছেন। তাই এটি পার্সোনিফিকেশনের অনন্য উদাহরণ।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← Previous: Fiction &amp; Non-Fiction</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">Next: Sound, Wordplay &amp; Allusion →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: Sound, Wordplay & Allusion ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস প্রিলি ইংলিশ সাহিত্য</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">Sound, Wordplay &amp; Allusion</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Alliteration -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যালিটারেশন (Alliteration)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কাছাকাছি অবস্থিত শব্দগুলোর শুরুতে একই ব্যঞ্জনধ্বনির পুনরাবৃত্তি, যা ছন্দ, সংগীতময়তা বা স্মরণযোগ্যতা বাড়ায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“The fair breeze blew, the white foam flew, / The furrow followed free”</em> (<em>The Rime of the Ancient Mariner</em>) <strong>—</strong> Samuel Taylor Coleridge
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        প্রথম অংশে <em>‘breeze’</em> ও <em>‘blew’</em> শব্দের শুরুতে <strong>‘b’</strong> ধ্বনি এবং পরের অংশে <em>‘foam’</em>, <em>‘flew’</em>, <em>‘furrow’</em>, <em>‘followed’</em>, <em>‘free’</em> শব্দের শুরুতে <strong>‘f’</strong> ব্যঞ্জনধ্বনির পুনরাবৃত্তি ঘটেছে। এটি কবিতায় জাহাজের দ্রুত গতির অনুভূতি ও সুর সৃষ্টি করেছে।
+                    </div>
+                </article>
+
+                <!-- Assonance -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যাসোন্যান্স (Assonance)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কাছাকাছি অবস্থিত শব্দের ভেতরে (ভিন্ন ব্যঞ্জনধ্বনির মাঝে) একই স্বরধ্বনির পুনরাবৃত্তি, যা কাব্যে সুর ও সংগীতময়তা তৈরি করে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Hear the mellow wedding bells”</em> (<em>“The Bells”</em>) <strong>—</strong> Edgar Allan Poe
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        এখানে <em>‘m<strong>e</strong>llow’</em>, <em>‘w<strong>e</strong>dding’</em> এবং <em>‘b<strong>e</strong>lls’</em> শব্দগুলোর মাঝে ভিন্ন ব্যঞ্জনধ্বনি থাকা সত্ত্বেও <strong>‘e’</strong> স্বরধ্বনিটি বারবার উচ্চারিত হয়েছে। এই স্বরধ্বনির পুনরাবৃত্তিই অ্যাসোন্যান্স।
+                    </div>
+                </article>
+
+                <!-- Pun -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">পান (Pun)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        একই শব্দের একাধিক অর্থ বা সমধ্বনিমূলক শব্দের কৌশলী ব্যবহারের মাধ্যমে কৌতুক, শ্লেষ বা দ্ব্যর্থকতা সৃষ্টি করা হয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Ask for me tomorrow, and you shall find me a grave man”</em> (<em>Romeo and Juliet</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মারকুশিও মুমূর্ষু অবস্থায় <strong>‘grave’</strong> শব্দটি ব্যবহার করেছেন, যার এক অর্থ ‘গম্ভীর’ এবং অন্য অর্থ ‘কবর বা মৃত’। একটি শব্দের এমন দ্বৈত অর্থ দিয়ে রসিকতা ও করুণ শ্লেষ তৈরি করায় এটি একটি বিখ্যাত পান।
+                    </div>
+                </article>
+
+                <!-- Paronomasia -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্যারোনোমাসিয়া (Paronomasia)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        প্রায় সমধ্বনিমূলক বা একাধিক অর্থবিশিষ্ট শব্দের কৌশলী ব্যবহারের মাধ্যমে শ্লেষ বা কৌতুক তৈরি করা (এটি <em>Pun</em>-এর আনুষ্ঠানিক অলংকারশাস্ত্রীয় নাম)।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“Ask for me tomorrow, and you shall find me a grave man”</em> (<em>Romeo and Juliet</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পান (Pun)-এরই শাস্ত্রীয় বা রেটোরিক্যাল নাম হলো প্যারোনোমাসিয়া। এখানেও <em>‘grave’</em> শব্দের দুটি ভিন্ন অর্থের (গম্ভীর ও কবর) খেলার মাধ্যমে শ্লেষ তৈরি হয়েছে।
+                    </div>
+                </article>
+
+                <!-- Allusion -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">অ্যালিউশন (Allusion)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        অন্য কোনো বিখ্যাত সাহিত্যকর্ম, ঐতিহাসিক ঘটনা, পৌরাণিক চরিত্র বা ধর্মগ্রন্থের প্রতি সংক্ষিপ্ত ও পরোক্ষ ইঙ্গিত, যা সরাসরি ব্যাখ্যা ছাড়াই অর্থের গভীরতা বাড়ায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Waste Land</em> <strong>—</strong> T. S. Eliot
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        টি. এস. এলিয়ট তাঁর এই কবিতায় বাইবেল, শেক্সপিয়ারের নাটক, দান্তে এবং গ্রিক পুরাণের বহু চরিত্র ও ঘটনার সংক্ষিপ্ত ইঙ্গিত সরাসরি ব্যাখ্যা ছাড়াই ব্যবহার করেছেন, যা কবিতাটিকে গভীর অর্থবহ করে তুলেছে।
+                    </div>
+                </article>
+
+                <!-- Euphemism -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ইউফেমিজম (Euphemism)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কোনো কঠোর, অপ্রীতিকর, বিব্রতকর বা মৃত্যু-সংশ্লিষ্ট সত্যকে সরাসরি না বলে নম্র, শোভন বা কোমল ভাষায় প্রকাশ করার কৌশল।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“He is at rest”</em> বা মৃত্যুকে <em>“To sleep, perchance to dream”</em> বলা (<em>Hamlet</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        সরাসরি ‘মরে গেছে’ বা ‘মৃত্যু’ বলার বদলে ‘চিরনিদ্রা’ বা ‘বিশ্রামে আছেন’ বললে কথাটি শুনতে কোমল ও শোভন মনে হয়। অপ্রিয় সত্যকে কোমল ভাষায় বলার এই কৌশলই ইউফেমিজম।
+                    </div>
+                </article>
+
+                <!-- Irony -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">আয়রনি (Irony)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        যা বলা হয় বা প্রত্যাশা করা হয়, তার ঠিক বিপরীত অর্থ বা পরিণতি ঘটে এমন সাহিত্যিক কৌশল (<em>verbal</em>, <em>situational</em> ও <em>dramatic</em> <strong>—</strong> তিন ধরনের হয়)।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>“For Brutus is an honourable man”</em> (<em>Julius Caesar</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মার্ক অ্যান্টনি বারবার ব্রুটাসকে ‘সম্মানিত ব্যক্তি’ বলছেন, কিন্তু তাঁর আসল উদ্দেশ্য জনতাকে বোঝানো যে সিজারকে হত্যা করে ব্রুটাস আসলে বিশ্বাসঘাতকতা করেছেন। কথার আড়ালে ঠিক বিপরীত অর্থ থাকায় এটি ভার্বাল আয়রনির শ্রেষ্ঠ উদাহরণ।
+                    </div>
+                </article>
+
+                <!-- Satire -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">স্যাটায়ার (Satire)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        হাস্যরস, শ্লেষ, অতিরঞ্জন ও বিদ্রূপের মাধ্যমে সমাজ, রাজনীতি, প্রতিষ্ঠান বা মানুষের মূর্খতা ও দুর্নীতির সমালোচনা করা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Gulliver's Travels</em> <strong>—</strong> Jonathan Swift
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        লিলিপুট বা ইয়াহুদের কাল্পনিক ভ্রমণকাহিনির আড়ালে জোনাথন সুইফট আসলে তৎকালীন ব্রিটিশ রাজনীতি, ধর্মীয় বিবাদ ও মানুষের অহংকারকে তীব্র ব্যঙ্গ ও সমালোচনা করেছেন। তাই এটি একটি বিশ্ববিখ্যাত স্যাটায়ার।
+                    </div>
+                </article>
+
+                <!-- Parody -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্যারোডি (Parody)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        কোনো পরিচিত লেখক, ধারা বা রচনার ভাষা, ভঙ্গি ও কাঠামোকে ইচ্ছাকৃতভাবে অনুকরণ করে হাস্যরস বা ব্যঙ্গ সৃষ্টি করা।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Joseph Andrews</em> <strong>—</strong> Henry Fielding
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        স্যামুয়েল রিচার্ডসনের <em>Pamela</em> উপন্যাসের অতিরিক্ত নৈতিক ভান ও ভঙ্গিকে ইচ্ছাকৃতভাবে অনুকরণ ও উল্টে দিয়ে হেনরি ফিল্ডিং হাস্যরসাত্মক <em>Joseph Andrews</em> রচনা করেন। এটি ইংরেজি সাহিত্যের অন্যতম বিখ্যাত প্যারোডি।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← Previous: Comparison, Contrast &amp; Emphasis</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">Next: Narrative &amp; Dramatic Concepts →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: Narrative & Dramatic Concepts ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস প্রিলি ইংলিশ সাহিত্য</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">Narrative &amp; Dramatic Concepts</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- Plot -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্লট (Plot)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ঘটনাগুলোর কেবল ধারাবাহিক বর্ণনা নয়, বরং কারণ-কার্য সম্পর্কযুক্ত (<em>cause-and-effect</em>) কাঠামোবদ্ধ বিন্যাস, যা সূচনা, সংঘাত, ক্লাইম্যাক্স ও পরিণতির মধ্য দিয়ে এগোয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Great Expectations</em> <strong>—</strong> Charles Dickens
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পিপের শৈশবে একজন পলাতক আসামিকে (ম্যাগউইচ) সাহায্য করা <strong>—</strong> এই একটি ঘটনার কারণ-কার্য শৃঙ্খল থেকেই তার অজ্ঞাত অর্থসাহায্য, ভদ্রলোক হওয়ার স্বপ্ন, এস্টেলার প্রতি ভালোবাসা এবং শেষে সত্য উন্মোচনের পুরো কাহিনিটি সূক্ষ্মভাবে বোনা হয়েছে।
+                    </div>
+                </article>
+
+                <!-- Protagonist -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্রোটাগনিস্ট (Protagonist)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        গল্প, উপন্যাস বা নাটকের কেন্দ্রীয় চরিত্র, যার লক্ষ্য, দ্বন্দ্ব ও পরিবর্তনকে ঘিরে মূল কাহিনি এগিয়ে চলে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        Elizabeth Bennet (<em>Pride and Prejudice</em>) <strong>—</strong> Jane Austen
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        পুরো উপন্যাসটির ঘটনাপ্রবাহ, সামাজিক দ্বন্দ্ব এবং মিস্টার ডার্সির প্রতি দৃষ্টিভঙ্গির পরিবর্তন সবই এলিজাবেথ বেনেটকে কেন্দ্র করে আবর্তিত হয়। তাই তিনি এই উপন্যাসের প্রধান চরিত্র বা প্রোটাগনিস্ট।
+                    </div>
+                </article>
+
+                <!-- Prologue -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">প্রোলোগ (Prologue)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মূল নাটক বা কাহিনি শুরুর আগে যুক্ত প্রারম্ভিক অংশ, যা পটভূমি, চরিত্রের আভাস বা মূল সংঘাতের ইঙ্গিত দেয়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Romeo and Juliet</em>-এর সূচনা-সনেট (Chorus-এর বক্তব্য) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        মূল নাটক শুরু হওয়ার আগেই কোরাস এসে ১৪ লাইনের একটি সনেটের মাধ্যমে ভেরোনা শহরের দুটি পরিবারের শত্রুতা ও দুই হতভাগ্য প্রেমিক-প্রেমিকার আসন্ন পরিণতির আভাস দিয়ে দেয়। তাই এটি একটি প্রোলোগ।
+                    </div>
+                </article>
+
+                <!-- Epilogue -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">এপিলোগ (Epilogue)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নাটক বা বইয়ের মূল কাহিনি শেষ হওয়ার পর যুক্ত সংক্ষিপ্ত অংশ, যেখানে চরিত্রদের পরবর্তী পরিণতি, মন্তব্য বা দর্শকের উদ্দেশে বিদায়ি বক্তব্য থাকে।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>The Tempest</em>-এর সমাপ্তিতে প্রসপেরোর (Prospero) বিদায়ী ভাষণ <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নাটকের মূল ঘটনা শেষ হওয়ার পর প্রসপেরো একা মঞ্চে এসে নিজের জাদুশক্তি ত্যাগ করার ঘোষণা দেন এবং দর্শকদের করতালির মাধ্যমে তাঁকে মুক্তি দেওয়ার অনুরোধ জানান। এটিই এপিলোগ বা উপসংহার।
+                    </div>
+                </article>
+
+                <!-- Hamartia -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">হামার্শিয়া (Hamartia)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ট্র্যাজিক নায়কের এমন কোনো চারিত্রিক দুর্বলতা, বিচারভ্রংশ বা সিদ্ধান্তগত ভুল, যা শেষ পর্যন্ত তার পতনের কারণ হয়ে দাঁড়ায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        Othello-র অতিবিশ্বাস ও ঈর্ষা (<em>Othello</em>) <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ওথেলো একজন সাহসী ও মহৎ সেনাপতি হওয়া সত্ত্বেও কোনো প্রমাণ ছাড়াই ইয়াগোর কথায় বিশ্বাস করেন এবং অন্ধ ঈর্ষায় ডুবে যান। তাঁর এই বিচারভ্রংশ বা চারিত্রিক ত্রুটিই তাঁর ও ডেসডিমোনার করুণ মৃত্যুর কারণ হয়, যাকে অ্যারিস্টটল ‘হামার্শিয়া’ বলেছেন।
+                    </div>
+                </article>
+
+                <!-- Catharsis -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ক্যাথারসিস (Catharsis)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ট্র্যাজেডি দেখার বা পড়ার পর দর্শকের/পাঠকের মনে করুণা ও ভয় জেগে ওঠে এবং কাহিনির পরিণতিতে সেই আবেগের এক ধরনের মানসিক মুক্তি বা প্রশান্তি ঘটে (অ্যারিস্টটলীয় ধারণা)।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>King Lear</em> <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        বৃদ্ধ রাজা লিয়ারের অহংকার, কন্যাদের বিশ্বাসঘাতকতা ও কর্ডেলিয়ার মৃত্যু দর্শকের মনে গভীর করুণা ও ভয় (<em>pity and fear</em>) তৈরি করে। নাটক শেষে এই আবেগগুলোর নিষ্কাশন ও মানসিক প্রশান্তিই হলো ক্যাথারসিস।
+                    </div>
+                </article>
+
+                <!-- Catastrophe -->
+                <article class="term-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a]">ক্যাটাস্ট্রফি (Catastrophe)</h3>
+                    <div class="def-box-bn rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        ট্র্যাজিক নাটকের শেষ ধাপ, যেখানে প্রধান চরিত্রের পতন, মৃত্যু বা চূড়ান্ত ধ্বংস ঘটে এবং কাহিনি তার করুণ সমাপ্তিতে পৌঁছায়।
+                    </div>
+                    <div class="def-box-en rounded-xl p-4 text-sm sm:text-base leading-relaxed">
+                        <em>Romeo and Juliet</em>-এর সমাপ্তিতে দুজনের মৃত্যু <strong>—</strong> William Shakespeare
+                    </div>
+                    <div class="formula-box-indigo rounded-xl p-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        নাটকের একেবারে শেষ দৃশ্যে ভুল-বোঝাবুঝির কারণে রোমিওর বিষপান এবং জেগে উঠে জুলিয়েটের আত্মহত্যার মাধ্যমে কাহিনিটি চূড়ান্ত বিপর্যয় ও করুণ সমাপ্তিতে পৌঁছায়। এটিই ট্র্যাজেডির ক্যাটাস্ট্রফি।
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← Previous: Sound, Wordplay &amp; Allusion</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ Back to Chapter 1</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1.5">
+            <a href="EnglishLiterature.html" class="font-bn-heading text-lg font-semibold text-white hover:text-amber-300 no-underline transition">বিসিএস প্রিলি ইংলিশ সাহিত্য</a>
+            <p class="text-xs sm:text-sm text-amber-200">ইংলিশ লিটারেচার ফর্মস • বিসিএস প্রিলিমিনারি প্রস্তুতি সহায়িকা</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
