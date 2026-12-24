@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>খাদ্য ও পুষ্টি | বিসিএস লিখিত প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Chemical Reaction Box */
+        .reaction-box {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+            padding: 0.85rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+        .chem {
+            font-family: 'Noto Serif Bengali', 'Times New Roman', serif;
+            font-weight: 600;
+        }
+
+        /* Diagram container inside topics */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 0.9rem;
+        }
+
+        /* Fit-screen tables */
+        .fit-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+        }
+        .fit-table th, .fit-table td {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            vertical-align: top;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস লিখিত বিজ্ঞান</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>খাদ্য ও পুষ্টি</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    খাদ্য ও পুষ্টি <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস লিখিত প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বিসিএস লিখিত পরীক্ষার জন্য <strong>খাদ্য ও পুষ্টি</strong> অধ্যায়ের সুবিন্যস্ত টপিকভিত্তিক সংকলন—যেখানে ৫০তম থেকে ৩৫তম বিসিএস লিখিত প্রশ্নাবলি, খাদ্যের প্রধান ৬টি উপাদান, শর্করা-আমিষ-স্নেহ, ভিটামিন ও খনিজ লবণ, পানি ও রাফেজ, সুষম খাদ্য ও পিরামিড, BMI, জাঙ্ক ফুড এবং খাদ্য সংরক্ষণ, ভেজাল ও রাসায়নিকের ক্ষতিকর প্রভাব বড় চিত্র, ছক ও রাসায়নিক বিক্রিয়াসহ সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (8 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৮টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">প্রথম অধ্যায়: বিগত সালের প্রশ্ন (৫০তম – ৩৫তম বিসিএস)</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">দ্বিতীয় অধ্যায়: খাদ্য, পুষ্টি ও খাদ্যের প্রধান উপাদানসমূহ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">তৃতীয় অধ্যায়: শর্করা বা কার্বোহাইড্রেট</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">চতুর্থ অধ্যায়: আমিষ (প্রোটিন) ও স্নেহ পদার্থ (লিপিড)</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পঞ্চম অধ্যায়: ভিটামিন, অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিকেল</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ষষ্ঠ অধ্যায়: খনিজ লবণ, পানি ও খাদ্যআঁশ (রাফেজ)</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সপ্তম অধ্যায়: সুষম খাদ্য, খাদ্য পিরামিড, BMI ও জাঙ্ক ফুড</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(8)" data-tab="8" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৮</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">অষ্টম অধ্যায়: খাদ্য সংরক্ষণ, ভেজাল ও রাসায়নিক পদার্থ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: বিগত সালের প্রশ্ন ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">প্রথম অধ্যায়: বিগত সালের প্রশ্ন (৫০তম – ৩৫তম বিসিএস)</h2>
+            </div>
+
+            <div class="space-y-5">
+                <!-- ৫০তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৫০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> খাদ্য সংরক্ষণ কেন প্রয়োজন? খাদ্য সংরক্ষণের বিভিন্ন পদ্ধতি আলোচনা করুন এবং খাদ্য সংরক্ষণে ব্যবহৃত রাসায়নিকের শারীরবৃত্তীয় প্রভাব উল্লেখ করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৭তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> খাদ্যের প্রধান উপাদানসমূহের নাম এবং মানবদেহে তাদের কাজসমূহ সম্পর্কে লিখুন।</p>
+                        <p><strong>খ.</strong> সুষম খাদ্য কী এবং সুস্থ শরীরের জন্য এর গুরুত্ব লিখুন।</p>
+                        <p><strong>গ.</strong> একজন মানুষ পর্যাপ্ত খাবার খাওয়ার পরও কেন ভিটামিনজনিত রোগে ভুগতে পারে তা সংক্ষেপে বর্ণনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৬তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> মানবদেহে কার্বোহাইড্রেটের ভূমিকা আলোচনা করুন।</p>
+                        <p><strong>খ.</strong> Body Mass Index (BMI)-এর গাণিতিক সমীকরণ লিখুন। জেনেটিক বিশৃঙ্খলার ২টি কারণ লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৫তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> মনোস্যাকারাইড ও পলিস্যাকারাইড কী? স্টার্চ ও সেলুলোজের মৌলিক গঠনের পার্থক্য কী?</p>
+                        <p><strong>খ.</strong> খাদ্য ও পুষ্টির মৌলিক ধারণা দাও।</p>
+                        <p><strong>গ.</strong> ভিটামিন, অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিকেল কী? স্বাস্থ্য রক্ষায় এদের ভূমিকা ব্যাখ্যা করো।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৪তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৪তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> সকল এনজাইমই প্রোটিন কিন্তু সকল প্রোটিন এনজাইম নয় - ব্যাখ্যা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪৩তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪৩তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> আঁশ জাতীয় খাবার কি? মানব স্বাস্থ্যের এর গুরুত্ব লিখুন।</p>
+                        <p><strong>খ.</strong> একজন গর্ভবতী মায়ের দৈনিক সুষম খাদ্যের তালিকা দিন। পার্থক্য লিখুন: ফুড সেফটি ও ফুড সিকিউরিটি।</p>
+                    </div>
+                </article>
+
+                <!-- ৪১তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪১তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> ফাস্ট ফুড কিভাবে মানব শরীরের ক্ষতি সাধন করে?</p>
+                        <p><strong>খ.</strong> ভিনেগার কি? এর রাসায়নিক সংকেত লিখুন। ভিনেগার দিয়ে আচার প্রক্রিয়াজাত করা হয় কেন?</p>
+                        <p><strong>গ.</strong> মানবদেহে জিংক সমৃদ্ধ খাদ্যের ভূমিকা আলোচনা করুন।</p>
+                        <p><strong>ঘ.</strong> চর্বিতে দ্রবণীয় ভিটামিন কয়টি ও কি কি? মানবদেহে এই ভিটামিনগুলোর গুরুত্ব আলোচনা করুন।</p>
+                        <p><strong>ঙ.</strong> আধুনিক জীববিজ্ঞানে সকল এনজাইম বা উৎসেচক প্রোটিন বলা হয় কেন? উদাহরণসহ যুক্তি দিন।</p>
+                    </div>
+                </article>
+
+                <!-- ৪০তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৪০তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> মনোস্যাকারাইড ও পলিস্যাকারাইড কী? এদের এগুলো মানবদেহের জীবনে কেন গুরুত্বপূর্ণ?</p>
+                        <p><strong>খ.</strong> আমাদের দেশে কি কি ফলের খাদ্যমান আলোচনা করো।</p>
+                        <p><strong>গ.</strong> লিপিড কী? লিপিডের বৈশিষ্ট্য ও কাজ উল্লেখ করো।</p>
+                        <p><strong>ঘ.</strong> ভিটামিন, অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিক্যাল কী? স্বাস্থ্য রক্ষায় এদের ভূমিকা ব্যাখ্যা করো।</p>
+                        <p><strong>ঙ.</strong> সুষম খাবারের উপাদানগুলো কী কী? খাদ্যাভ্যাস শরীরের ওজন বাড়িয়ে কীভাবে ডায়াবেটিসের কারণ হয়ে দাঁড়ায় তা আলোচনা করো।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৮তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৮তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> চর্বি ও লিপিডের মধ্যে পার্থক্য লিখুন। মানব স্বাস্থ্যের সুষম খাদ্যের পিরামিড বিষয় ব্যাখ্যা করুন।</p>
+                        <p><strong>খ.</strong> একজন পূর্ণবয়স্ক মানুষের দৈনিক সুষম খাদ্যের বিভাজন লিখুন।</p>
+                        <p><strong>গ.</strong> খাদ্য সংরক্ষণে রাসায়নিক পদার্থের ব্যবহারের শারীরিক প্রতিক্রিয়া লিখুন।</p>
+                        <p><strong>ঘ.</strong> প্রোটিনের রাসায়নিক উপাদান কি? প্রোটিন প্রধান মাছ ও মাংসের পুষ্টিগুণ আলোচনা করুন। জীবদেহে কার্বোহাইড্রেটের ভূমিকা বিবৃত করুন। ভিনেগার ও কস্টিক সোডার ব্যবহার লিখুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৭তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৭তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> বডি ম্যাস ইনডেক্স (BMI) এর গাণিতিক সমীকরণ লিখুন। ১.৭০ মিটার উচ্চতা বিশিষ্ট ব্যক্তির BMI ২১ হলে তার দেহের ওজন কত?</p>
+                        <p><strong>খ.</strong> সুষম খাদ্যের প্রতিটি পুষ্টির উৎস দুটি উদাহরণ দিন। একটি সুষম খাদ্যে প্রোটিন ও শর্করা অনুপাত কত হওয়া প্রয়োজন?</p>
+                        <p><strong>গ.</strong> গর্ভাবস্থায় সুষম খাদ্যের প্রয়োজনীয়তা আলোচনা করুন।</p>
+                        <p><strong>ঘ.</strong> খাদ্যদ্রব্য সংরক্ষণে রাসায়নিক পদার্থের ব্যবহারে মানবদেহে কী কী ধরনের শারীরিক প্রতিক্রিয়া সৃষ্টি হয় এবং এর প্রতিকার কী?</p>
+                        <p><strong>ঙ.</strong> গোদামজাত খাদ্যদ্রব্যের স্থায়িত্বকাল কী কী বিষয়ের ওপর নির্ভর করে?</p>
+                        <p><strong>চ.</strong> ফরমালিন বলতে কী বুঝায়? খাদ্যদ্রব্যে ফরমালিন ব্যবহার করলে মানবদেহে কী কী ক্ষতিকর প্রভাব হতে পারে?</p>
+                    </div>
+                </article>
+
+                <!-- ৩৬তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৬তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><strong>ক.</strong> বডি মাস ইনডেক্স (BMI) বলতে কী বোঝায়?</p>
+                        <p><strong>খ.</strong> BMI এর মান দৃষ্টির মানুষের শরীরের কত হওয়া উচিত?</p>
+                        <p><strong>গ.</strong> খাদ্যদ্রব্য সংরক্ষণে ফরমালিন ও ক্যালসিয়াম কার্বাইডের ব্যবহার মানুষের শরীরে কীভাবে প্রতিক্রিয়া সৃষ্টি করে? এর প্রতিকার বিশ্লেষণ করুন।</p>
+                        <p><strong>ঘ.</strong> মানবদেহে জিংক সমৃদ্ধ খাদ্যের ভূমিকা আলোচনা করুন।</p>
+                    </div>
+                </article>
+
+                <!-- ৩৫তম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩৫তম বিসিএস</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p class="italic text-stone-700 border-b border-amber-300 pb-2 mb-2">শতাব্দু করিম সাহেব-এর নিয়মিত প্রাতঃভ্রমণের সঙ্গী হওয়ার জন্য তাঁর কোনো বন্ধু-বান্ধবই আজ আর বেঁচে নেই। তিনি স্বল্পাহারী মানুষ। সারা জীবনই তেল-চর্বিযুক্ত খাবার পরিহার করেছেন। টাটকা ফলমূল, সালাদ ও শাক-সবজি তাঁর দৈনন্দিন খাদ্য তালিকার অংশ ছিল। কৈশোর ও যৌবনে নিয়মিত খেলাধুলা ও শরীরচর্চা করেছেন। তিনি সৎ সরকারি কর্মকর্তা ছিলেন। সব সময় মানুষের মঙ্গল চিন্তা করেছেন এবং ধর্মপরায়ণ মানুষ হিসেবে জীবন কাটিয়েছেন।</p>
+                        <p><strong>ক.</strong> ভিটামিন, এন্টি-অক্সিডেন্ট ও ফ্রি-রেডিক্যাল কি?</p>
+                        <p><strong>খ.</strong> মানবদেহে ফ্রি-রেডিক্যালের প্রভাব ব্যাখ্যা করুন।</p>
+                        <p><strong>গ.</strong> স্বাস্থ্যরক্ষায় ভিটামিন ও এন্টি-অক্সিডেন্টের ভূমিকা কি?</p>
+                        <p><strong>ঘ.</strong> উদ্দীপকে বর্ণিত করিম সাহেবের জীবনাচরণ তাঁকে দীর্ঘায়ু প্রাপ্তিতে কিভাবে সাহায্য করেছে তার বৈজ্ঞানিক বিশ্লেষণ করুন।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: দ্বিতীয় অধ্যায়: খাদ্য, পুষ্টি ও খাদ্যের প্রধান উপাদানসমূহ →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: খাদ্য, পুষ্টি ও খাদ্যের প্রধান উপাদানসমূহ ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">দ্বিতীয় অধ্যায়: খাদ্য, পুষ্টি ও খাদ্যের প্রধান উপাদানসমূহ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- খাদ্য ও পুষ্টির সংজ্ঞা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খাদ্য ও পুষ্টি (৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>খাদ্য (Food):</strong> যেসব জৈব বা অজৈব উপাদান গ্রহণের ফলে জীবদেহের বৃদ্ধি, ক্ষয়পূরণ, শক্তি উৎপাদন ও রোগ প্রতিরোধ ক্ষমতা বজায় থাকে, তাকে খাদ্য বলে। সহজ কথায়, যা খেয়ে আমরা বেঁচে থাকি ও কাজের শক্তি পাই তাই খাদ্য।</p>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>পুষ্টি (Nutrition):</strong> খাদ্য গ্রহণের পর পরিপাক, শোষণ ও আত্মীকরণের মাধ্যমে দেহের প্রয়োজনীয় উপাদানগুলো কাজে লাগানোর সামগ্রিক জৈবিক প্রক্রিয়াকে পুষ্টি বলে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- খাদ্যের ৬টি উপাদান ও শ্রেণিবিভাগ চিত্র -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খাদ্যের উপাদান ও পরিমাণগত শ্রেণিবিভাগ (৪৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>রাসায়নিক গঠনের ভিত্তিতে খাদ্যকে প্রধানত ৬টি উপাদানে ভাগ করা যায়:</strong> ১. শর্করা (Carbohydrate) ২. আমিষ বা প্রোটিন (Protein) ৩. স্নেহ বা লিপিড (Fat/Lipid) ৪. ভিটামিন (Vitamin) ৫. খনিজ লবণ (Mineral Salt) ৬. পানি (Water)।</p>
+                            <p><strong>পরিমাণগত প্রয়োজনীয়তার ভিত্তিতে ভাগ:</strong></p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>ম্যাক্রোনিউট্রিয়েন্টস (Macronutrients):</strong> যেসব পুষ্টি উপাদান দেহে তুলনামূলক বেশি পরিমাণে প্রয়োজন হয়—শর্করা, আমিষ ও স্নেহ।</li>
+                                <li><strong>মাইক্রোনিউট্রিয়েন্টস (Micronutrients):</strong> যেসব পুষ্টি উপাদান দেহে স্বল্প বা সূক্ষ্ম পরিমাণে প্রয়োজন হয়—ভিটামিন ও খনিজ লবণ। (পানিকে সাধারণত আলাদা অপরিহার্য মাধ্যম হিসেবে ধরা হয়।)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Large Single-Topic Diagram 2.1: Food Components Classification -->
+                        <div class="topic-diagram">
+                            <div class="text-xs sm:text-sm font-bold text-[#0f4c3a] mb-3">চিত্র ২.১: খাদ্যের ৬টি প্রধান উপাদান ও পরিমাণগত শ্রেণিবিভাগ</div>
+                            <svg viewBox="0 0 800 320" class="w-full h-auto" role="img" aria-label="খাদ্যের ৬টি উপাদানের শ্রেণিবিভাগের চিত্র">
+                                <!-- Root Node -->
+                                <rect x="280" y="14" width="240" height="44" rx="10" fill="#0f4c3a"/>
+                                <text x="400" y="42" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">খাদ্যের প্রধান উপাদান (৬টি)</text>
+
+                                <!-- Main Branches -->
+                                <line x1="400" y1="58" x2="400" y2="85" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <line x1="175" y1="85" x2="660" y2="85" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <line x1="175" y1="85" x2="175" y2="112" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <line x1="465" y1="85" x2="465" y2="112" stroke="#d97706" stroke-width="2.5"/>
+                                <line x1="660" y1="85" x2="660" y2="112" stroke="#4338ca" stroke-width="2.5"/>
+
+                                <!-- Macro Group -->
+                                <rect x="55" y="112" width="240" height="42" rx="8" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                                <text x="175" y="138" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ম্যাক্রোনিউট্রিয়েন্টস (বেশি প্রয়োজন)</text>
+
+                                <line x1="175" y1="154" x2="175" y2="180" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="65" y1="180" x2="285" y2="180" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="65" y1="180" x2="65" y2="205" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="175" y1="180" x2="175" y2="205" stroke="#0f4c3a" stroke-width="2"/>
+                                <line x1="285" y1="180" x2="285" y2="205" stroke="#0f4c3a" stroke-width="2"/>
+
+                                <rect x="18" y="205" width="94" height="84" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <text x="65" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">১. শর্করা</text>
+                                <text x="65" y="262" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">শক্তি সরবরাহ</text>
+
+                                <rect x="128" y="205" width="94" height="84" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <text x="175" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">২. আমিষ</text>
+                                <text x="175" y="262" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">দেহগঠন ও বৃদ্ধি</text>
+
+                                <rect x="238" y="205" width="94" height="84" rx="8" fill="#ffffff" stroke="#0f4c3a" stroke-width="1.8"/>
+                                <text x="285" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">৩. স্নেহ</text>
+                                <text x="285" y="262" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">শক্তি সঞ্চয়</text>
+
+                                <!-- Micro Group -->
+                                <rect x="355" y="112" width="220" height="42" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                                <text x="465" y="138" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">মাইক্রোনিউট্রিয়েন্টস (স্বল্প প্রয়োজন)</text>
+
+                                <line x1="465" y1="154" x2="465" y2="180" stroke="#d97706" stroke-width="2"/>
+                                <line x1="408" y1="180" x2="522" y2="180" stroke="#d97706" stroke-width="2"/>
+                                <line x1="408" y1="180" x2="408" y2="205" stroke="#d97706" stroke-width="2"/>
+                                <line x1="522" y1="180" x2="522" y2="205" stroke="#d97706" stroke-width="2"/>
+
+                                <rect x="358" y="205" width="100" height="84" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="408" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">৪. ভিটামিন</text>
+                                <text x="408" y="262" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">রোগ প্রতিরোধ</text>
+
+                                <rect x="472" y="205" width="100" height="84" rx="8" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+                                <text x="522" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">৫. খনিজ লবণ</text>
+                                <text x="522" y="262" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">হাড় ও বিপাক</text>
+
+                                <!-- Water Group -->
+                                <rect x="595" y="112" width="130" height="42" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                                <text x="660" y="138" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">অপরিহার্য মাধ্যম</text>
+
+                                <line x1="660" y1="154" x2="660" y2="205" stroke="#4338ca" stroke-width="2"/>
+                                <rect x="605" y="205" width="110" height="84" rx="8" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
+                                <text x="660" y="236" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">৬. পানি</text>
+                                <text x="660" y="262" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">পরিবহন ও রেচন</text>
+                            </svg>
+                        </div>
+
+                        <!-- Fit-Screen Table -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[18%]">উপাদান</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[18%]">ধরন</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[34%]">প্রধান কাজ</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[30%]">প্রধান উৎস</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">শর্করা</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">ম্যাক্রো</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">তাৎক্ষণিক ও প্রধান শক্তি সরবরাহ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">চাল, গম, আলু, চিনি, ভুট্টা</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">আমিষ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">ম্যাক্রো</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">দেহের বৃদ্ধি, কোষ গঠন ও ক্ষয়পূরণ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">মাছ, মাংস, ডিম, দুধ, ডাল</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">স্নেহ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">ম্যাক্রো</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">ঘনীভূত শক্তি সঞ্চয়, তাপ নিয়ন্ত্রণ, চর্বিতে দ্রবণীয় ভিটামিন শোষণ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">তেল, ঘি, মাখন, বাদাম, চর্বি</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিটামিন</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">মাইক্রো</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">বিপাক নিয়ন্ত্রণ, রোগ প্রতিরোধ ও অঙ্গের স্বাভাবিক কার্যকারিতা</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">তাজা ফল, শাকসবজি, কলিজা, ডিম</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">খনিজ লবণ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">মাইক্রো</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">হাড় ও দাঁত গঠন, স্নায়ু ও পেশির কাজ, তরলের ভারসাম্য</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">দুধ, শাক, লবণ, সামুদ্রিক মাছ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">পানি</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">অপরিহার্য মাধ্যম</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পরিপাক, পরিবহন, তাপমাত্রা নিয়ন্ত্রণ ও বর্জ্য নিষ্কাশন</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">বিশুদ্ধ পানীয় জল, ফলমূল, তরল খাবার</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- প্রতিটি উপাদানের কাজ ও উৎস -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রতিটি উপাদানের সংক্ষিপ্ত কাজ ও উৎস</h3>
+                    <div class="def-box-en rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <ul class="list-disc pl-5 space-y-1.5">
+                            <li><strong>শর্করা:</strong> কাজ—শক্তি জোগানো; উৎস—ধান, গম, আলু, গুড়, মধু।</li>
+                            <li><strong>আমিষ:</strong> কাজ—দেহগঠন, এনজাইম ও হরমোন তৈরি; উৎস—মাছ, মাংস, ডিম, সয়াবিন, ছোলা।</li>
+                            <li><strong>স্নেহ:</strong> কাজ—শক্তি সঞ্চয়, অঙ্গের সুরক্ষা; উৎস—সরিষা/সয়াবিন তেল, ঘি, চর্বিযুক্ত মাংস।</li>
+                            <li><strong>ভিটামিন:</strong> কাজ—রাতকানা, স্কার্ভি, রিকেটস প্রতিরোধ; উৎস—গাজর, লেবু, আমলকী, পালং শাক।</li>
+                            <li><strong>খনিজ লবণ:</strong> কাজ—রক্তে হিমোগ্লোবিন (লোহা), হাড়ের গঠন (ক্যালসিয়াম); উৎস—কচু শাক, দুধ, কলা, আয়োডিনযুক্ত লবণ।</li>
+                            <li><strong>পানি:</strong> কাজ—কোষের অভ্যন্তরীণ বিক্রিয়া ও রেচন; উৎস—পানীয় জল, ডাবের পানি, শসা, তরমুজ।</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: বিগত সালের প্রশ্ন</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: তৃতীয় অধ্যায়: শর্করা বা কার্বোহাইড্রেট →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: শর্করা বা কার্বোহাইড্রেট ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">তৃতীয় অধ্যায়: শর্করা বা কার্বোহাইড্রেট</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- শর্করার সংজ্ঞা ও প্রকারভেদ ছক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">শর্করা বা কার্বোহাইড্রেটের সংজ্ঞা ও প্রকারভেদ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            কার্বন, হাইড্রোজেন ও অক্সিজেন (সাধারণত <strong>1:2:1</strong> অনুপাতে) নিয়ে গঠিত জৈব যৌগকে শর্করা বা কার্বোহাইড্রেট বলে। গঠন ও আর্দ্রবিশ্লেষণের ভিত্তিতে এটি ৩ প্রকার:
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[28%]">শর্করার প্রকার</th>
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[42%]">গঠন ও বৈশিষ্ট্য</th>
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[30%]">উদাহরণ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">১. একশর্করা (Monosaccharide)</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">সরলতম শর্করা, আর ভাঙা যায় না।</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">গ্লুকোজ, ফ্রুক্টোজ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">২. দ্বিশর্করা (Disaccharide)</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">দুটি একশর্করা অণু যুক্ত হয়ে গঠিত।</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">সুক্রোজ, ল্যাক্টোজ, মল্টোজ</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">৩. বহুশর্করা (Polysaccharide)</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">বহু একশর্করা অণু শৃঙ্খলবদ্ধ হয়ে গঠিত।</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">স্টার্চ, সেলুলোজ, গ্লাইকোজেন</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- মনোস্যাকারাইড ও পলিস্যাকারাইড -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মনোস্যাকারাইড ও পলিস্যাকারাইড (৪৫ ও ৪০তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>মনোস্যাকারাইড:</strong> সবচেয়ে সরল শর্করা অণু (সাধারণত ৩–৬ কার্বনবিশিষ্ট), যা সরাসরি রক্তে শোষিত হতে পারে।</p>
+                            <p><strong>পলিস্যাকারাইড:</strong> শত শত বা হাজার হাজার মনোস্যাকারাইড অণু গ্লাইকোসিডিক বন্ধনে যুক্ত হয়ে গঠিত জটিল শর্করা।</p>
+                            <p><strong>কোথা থেকে পাওয়া যায়?</strong> মনোস্যাকারাইড পাওয়া যায় পাকা ফল, মধু ও খেজুরে; পলিস্যাকারাইড পাওয়া যায় চাল, গম, ভুট্টা, আলু ও উদ্ভিদের কোষপ্রাচীরে।</p>
+                            <p><strong>মানবদেহের জন্য কিরকম?</strong> মনোস্যাকারাইড দ্রুত শক্তি দেয় (রক্তে শর্করা বাড়াতে পারে), আর পলিস্যাকারাইড ধীরে ভেঙে দীর্ঘস্থায়ী শক্তি ও আঁশ (ফাইবার) জোগায়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">মানবদেহে এদের গুরুত্ব</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>মস্তিষ্ক ও লোহিত রক্তকণিকার প্রধান জ্বালানি হিসেবে গ্লুকোজ কাজ করে।</li>
+                                <li>পেশি সংকোচন ও দৈহিক পরিশ্রমের তাৎক্ষণিক শক্তি জোগায়।</li>
+                                <li>পলিস্যাকারাইড (বিশেষ করে খাদ্যআঁশ) কোষ্ঠকাঠিন্য দূর করে।</li>
+                                <li>রক্তে শর্করার মাত্রা হঠাৎ বেড়ে যাওয়া বা কমে যাওয়া নিয়ন্ত্রণে সহায়তা করে।</li>
+                                <li>প্রোটিনকে শক্তির কাজে ব্যয় হওয়া থেকে বাঁচায় (Protein-sparing effect)।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- স্টার্চ ও সেলুলোজ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">স্টার্চ ও সেলুলোজ এবং এদের পার্থক্য (৪৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>স্টার্চ (শ্বেতসার):</strong> উদ্ভিদের সঞ্চিত খাদ্য হিসেবে কাজ করা বহুশর্করা; এটি অ্যামাইলোজ ও অ্যামাইলোপেকটিন নিয়ে গঠিত এবং মানুষের পরিপাক এনজাইম দিয়ে হজমযোগ্য।</p>
+                            <p><strong>সেলুলোজ:</strong> উদ্ভিদের কোষপ্রাচীরের প্রধান গাঠনিক উপাদান; এটি অদ্রবণীয় বহুশর্করা এবং মানুষের শরীরে সেলুলেজ এনজাইম না থাকায় হজম হয় না, তবে রাফেজ হিসেবে কাজ করে।</p>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[24%]">পার্থক্যের বিষয়</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">স্টার্চ (Starch)</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">সেলুলোজ (Cellulose)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">১. মৌলিক ভূমিকা</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">উদ্ভিদের সঞ্চিত খাদ্য হিসেবে কাজ করে।</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">উদ্ভিদের কোষপ্রাচীরের গাঠনিক কাঠামো তৈরি করে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">২. গাঠনিক বন্ধন</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">প্রধানত α-গ্লুকোজ ইউনিট α-1,4 ও α-1,6 বন্ধনে যুক্ত।</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">β-গ্লুকোজ ইউনিট সরল শৃঙ্খলে β-1,4 বন্ধনে যুক্ত।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৩. শাখান্বিত গঠন</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">অ্যামাইলোপেকটিন অংশটি শাখান্বিত।</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">সাধারণত শাখাহীন, সোজা তন্তুময় শৃঙ্খল।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৪. মানবদেহে হজম</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">অ্যামাইলেজ এনজাইমের মাধ্যমে সহজে হজমযোগ্য।</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">মানুষের দেহে হজম হয় না; খাদ্যআঁশ হিসেবে নিঃসৃত হয়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৫. দ্রবণীয়তা ও প্রকৃতি</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">গরম পানিতে কোলয়েডাল দ্রবণ বা পেস্ট তৈরি করে।</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পানিতে অদ্রবণীয় এবং যান্ত্রিকভাবে দৃঢ়।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৬. আয়ন বা রাসায়নিক পরীক্ষা</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">আয়োডিন দ্রবণে নীল-কালো বর্ণ ধারণ করে।</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">সাধারণ আয়োডিন পরীক্ষায় স্পষ্ট নীল বর্ণ দেয় না।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- গ্লাইকোজেন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গ্লাইকোজেন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            প্রাণিদেহ ও ছত্রাকের সঞ্চিত বহুশর্করা, যাকে অনেক সময় ‘প্রাণিজ স্টার্চ’ বলা হয়। অতিরিক্ত গ্লুকোজ ইনসুলিনের প্রভাবে যকৃত ও পেশিতে গ্লাইকোজেন রূপে জমা থাকে।
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">বৈশিষ্ট্য</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>এটি অত্যন্ত শাখান্বিত পলিস্যাকারাইড (প্রতি ৮–১২টি গ্লুকোজ পর পর শাখা থাকে)।</li>
+                                    <li>পানিতে আংশিক বিচ্ছুরিত হয়ে কোলয়েডাল অবস্থা তৈরি করে।</li>
+                                    <li>প্রয়োজনে দ্রুত গ্লুকোজে ভেঙে রক্তে শর্করার ভারসাম্য রক্ষা করে।</li>
+                                    <li>আয়োডিন দ্রবণের সাথে লালচে-বাদামি বা বেগুনি-লাল রঙ দেয়।</li>
+                                    <li>উদ্ভিদের স্টার্চের তুলনায় এর আণবিক গঠন আরও ঘন ও দ্রুত ভেঙে যাওয়ার উপযোগী।</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">উদাহরণ / অবস্থানভিত্তিক রূপ</div>
+                                <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                    <li>যকৃতের গ্লাইকোজেন (রক্তে গ্লুকোজের মাত্রা নিয়ন্ত্রণ করে)</li>
+                                    <li>কঙ্কাল পেশির গ্লাইকোজেন (ব্যায়াম ও পরিশ্রমে স্থানীয় শক্তি দেয়)</li>
+                                    <li>হৃৎপেশির গ্লাইকোজেন (হৃৎপিণ্ডের জরুরি শক্তি সঞ্চয়)</li>
+                                    <li>বৃক্কের কর্টেক্সে সঞ্চিত গ্লাইকোজেন</li>
+                                    <li>ইস্ট বা ছত্রাকের সঞ্চিত গ্লাইকোজেন</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- উৎস ও গুরুত্ব -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">শর্করা জাতীয় খাদ্যের উৎস ও গুরুত্ব (৪৬ ও ৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">ক. উদ্ভিদজ উৎস</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>চাল, গম, ভুট্টা, যব ও বাজরা</li>
+                                    <li>আলু, মিষ্টি আলু ও কচু</li>
+                                    <li>আখ, গুড়, চিনি ও খেজুর</li>
+                                    <li>পাকা আম, কলা, আপেল ও আঙুর</li>
+                                    <li>ডাল, মটরশুঁটি ও শিমের বীজ</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">খ. প্রাণিজ উৎস</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>দুধ ও দুগ্ধজাত খাবার (ল্যাক্টোজের উৎস)</li>
+                                    <li>মধু (ফুলের নেক্টার থেকে সংগৃহীত, সরল শর্করা সমৃদ্ধ)</li>
+                                    <li>যকৃত ও মাংসের সঞ্চিত গ্লাইকোজেন (খুব সামান্য পরিমাণে, বিশেষত জবাইয়ের পরপর)</li>
+                                    <li>সামুদ্রিক কিছু শেলফিশ/ঝিনুক জাতীয় খাদ্যে সামান্য গ্লাইকোজেন</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">শর্করা বা কার্বোহাইড্রেটের গুরুত্ব</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>প্রধান শক্তির উৎস:</strong> দৈনন্দিন কাজের মোট শক্তির বড় অংশ শর্করা থেকে আসে।</li>
+                                <li><strong>মস্তিষ্ক ও স্নায়ুতন্ত্রের জ্বালানি:</strong> স্বাভাবিক স্নায়বিক কাজের জন্য নিয়মিত গ্লুকোজ অপরিহার্য।</li>
+                                <li><strong>আমিষ সাশ্রয়:</strong> পর্যাপ্ত শর্করা থাকলে দেহ প্রোটিনকে শক্তিতে পোড়ায় না; প্রোটিন দেহগঠনে ব্যবহৃত হয়।</li>
+                                <li><strong>চর্বি বিপাকের ভারসাম্য:</strong> শর্করার অভাবে স্নেহ অস্বাভাবিকভাবে ভেঙে কিটোন বডি তৈরি হতে পারে।</li>
+                                <li><strong>শক্তি সঞ্চয়:</strong> যকৃত ও পেশিতে গ্লাইকোজেন রূপে জমা থেকে জরুরি প্রয়োজনে কাজে লাগে।</li>
+                                <li><strong>পরিপাকতন্ত্রের সুস্থতা:</strong> সেলুলোজ ও অন্যান্য আঁশ মলের আয়তন বাড়িয়ে কোষ্ঠকাঠিন্য প্রতিরোধ করে।</li>
+                                <li><strong>কোষীয় গঠন ও সংকেত:</strong> গ্লাইকোলিপিড ও গ্লাইকোপ্রোটিনের অংশ হয়ে কোষের পরিচয় ও যোগাযোগে সাহায্য করে।</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: খাদ্য, পুষ্টি ও উপাদান</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: চতুর্থ অধ্যায়: আমিষ ও স্নেহ পদার্থ →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: আমিষ (প্রোটিন) ও স্নেহ পদার্থ (লিপিড) ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">চতুর্থ অধ্যায়: আমিষ (প্রোটিন) ও স্নেহ পদার্থ (লিপিড)</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- প্রোটিন বা আমিষ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রোটিন বা আমিষ: গুরুত্ব, চাহিদা ও উৎস</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            কার্বন, হাইড্রোজেন, অক্সিজেন ও নাইট্রোজেন (এবং অনেক ক্ষেত্রে সালফার, ফসফরাস বা সামান্য আয়রন) সমন্বয়ে গঠিত জটিল জৈব পলিমারকে প্রোটিন বা আমিষ বলে, যা জীবদেহের বৃদ্ধি, কোষগঠন ও ক্ষয়পূরণে অপরিহার্য।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">গুরুত্ব</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>দেহের বৃদ্ধি ও নতুন কোষ গঠন</li>
+                                <li>ক্ষয়প্রাপ্ত কলা ও টিস্যুর মেরামত</li>
+                                <li>এনজাইম ও হরমোন সংশ্লেষণ</li>
+                                <li>রোগ প্রতিরোধে অ্যান্টিবডি তৈরি</li>
+                                <li>অক্সিজেন ও পুষ্টি উপাদান পরিবহন</li>
+                                <li>পেশি সংকোচন ও কাঠামোগত সহায়তা</li>
+                                <li>জরুরি অবস্থায় বিকল্প শক্তি সরবরাহ</li>
+                            </ul>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/2">শ্রেণি</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/2">আনুমানিক দৈনিক আমিষের চাহিদা</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">প্রাপ্তবয়স্ক পুরুষ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রায় ৬০–৬৫ গ্রাম</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">প্রাপ্তবয়স্ক নারী</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রায় ৫০–৫৫ গ্রাম</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">শিশু ও কিশোর (বালক)</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রায় ৩৫–৫৫ গ্রাম (বয়স ও ওজনভেদে)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">কিশোরী (বালিকা)</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">প্রায় ৪০–৫০ গ্রাম</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">প্রাণিজ আমিষ</div>
+                                <p class="text-sm">যে আমিষ প্রাণী থেকে পাওয়া যায় এবং সাধারণত দেহের জন্য প্রয়োজনীয় সব অত্যাবশ্যকীয় অ্যামিনো অ্যাসিড সঠিক অনুপাতে ধারণ করে। <strong>উদাহরণ:</strong> মাছ, মাংস, ডিম, দুধ, দই, পনির, কলিজা।</p>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">উদ্ভিদজ আমিষ</div>
+                                <p class="text-sm">যে আমিষ উদ্ভিদ থেকে পাওয়া যায় এবং অনেক ক্ষেত্রে এক বা একাধিক অত্যাবশ্যকীয় অ্যামিনো অ্যাসিডে তুলনামূলক সীমিত থাকে। <strong>উদাহরণ:</strong> ডাল, মটরশুঁটি, ছোলা, সয়াবিন, শিমের বীজ, বাদাম, গম।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- অ্যামিনো অ্যাসিডের গাঠনিক চিত্র ও এনজাইম -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">প্রোটিনের রাসায়নিক উপাদান ও অ্যামিনো অ্যাসিডের গঠন (৪৪, ৪১ ও ৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>প্রোটিনের মৌলিক রাসায়নিক একক হলো <strong>অ্যামিনো অ্যাসিড</strong>। প্রকৃতিতে প্রোটিন গঠনে প্রধানত ২০ ধরনের অ্যামিনো অ্যাসিড ব্যবহৃত হয়; এগুলো পেপটাইড বন্ধনে যুক্ত হয়ে পলিপেপটাইড শৃঙ্খল ও প্রোটিন তৈরি করে। সাধারণ রাসায়নিক কাঠামোয় কেন্দ্রীয় α-কার্বনের সাথে যুক্ত থাকে: একটি অ্যামিনো গ্রুপ (<span class="chem">−NH<sub>2</sub></span>), একটি কার্বক্সিল গ্রুপ (<span class="chem">−COOH</span>), একটি হাইড্রোজেন পরমাণু (<span class="chem">−H</span>), এবং একটি পরিবর্তনশীল পার্শ্বশৃঙ্খল (<span class="chem">−R</span>)।</p>
+                        </div>
+
+                        <!-- Large Single-Topic Diagram 4.1: Amino Acid Structure -->
+                        <div class="topic-diagram">
+                            <div class="text-xs sm:text-sm font-bold text-[#0f4c3a] mb-3">চিত্র ৪.১: অ্যামিনো অ্যাসিডের সাধারণ রাসায়নিক গঠন</div>
+                            <svg viewBox="0 0 760 280" class="w-full h-auto" role="img" aria-label="অ্যামিনো অ্যাসিডের সাধারণ রাসায়নিক গঠন চিত্র">
+                                <!-- Background frame -->
+                                <rect x="10" y="10" width="740" height="260" rx="12" fill="#ffffff" stroke="#e7e5e4" stroke-width="2"/>
+                                
+                                <!-- Center Alpha Carbon -->
+                                <circle cx="380" cy="145" r="36" fill="#dcfce7" stroke="#0f4c3a" stroke-width="3"/>
+                                <text x="380" y="151" text-anchor="middle" font-size="22" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">α-C</text>
+
+                                <!-- Top: Hydrogen (-H) -->
+                                <line x1="380" y1="109" x2="380" y2="66" stroke="#1c1917" stroke-width="3"/>
+                                <circle cx="380" cy="46" r="22" fill="#f3ece0" stroke="#78716c" stroke-width="2"/>
+                                <text x="380" y="53" text-anchor="middle" font-size="20" font-weight="bold" fill="#1c1917">H</text>
+                                <text x="415" y="52" font-size="13" font-weight="bold" fill="#57534e" font-family="Noto Serif Bengali, serif">হাইড্রোজেন পরমাণু (−H)</text>
+
+                                <!-- Bottom: R-group -->
+                                <line x1="380" y1="181" x2="380" y2="218" stroke="#d97706" stroke-width="3"/>
+                                <rect x="342" y="218" width="76" height="40" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="380" y="245" text-anchor="middle" font-size="22" font-weight="bold" fill="#92400e">R</text>
+                                <text x="430" y="243" font-size="13" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">পরিবর্তনশীল পার্শ্বশৃঙ্খল (−R)</text>
+
+                                <!-- Left: Amino Group (-NH2) -->
+                                <line x1="344" y1="145" x2="225" y2="145" stroke="#4338ca" stroke-width="3"/>
+                                <rect x="85" y="114" width="140" height="62" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+                                <text x="155" y="152" text-anchor="middle" font-size="22" font-weight="bold" fill="#1e1b4b">H<tspan dy="5" font-size="15">2</tspan><tspan dy="-5">N −</tspan></text>
+                                <text x="155" y="200" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4338ca" font-family="Noto Serif Bengali, serif">অ্যামিনো গ্রুপ (−NH<tspan dy="3" font-size="10">2</tspan><tspan dy="-3">)</tspan></text>
+                                <text x="155" y="219" text-anchor="middle" font-size="11.5" fill="#57534e" font-family="Noto Serif Bengali, serif">(ক্ষারীয় বৈশিষ্ট্য)</text>
+
+                                <!-- Right: Carboxyl Group (-COOH) -->
+                                <line x1="416" y1="145" x2="535" y2="145" stroke="#b91c1c" stroke-width="3"/>
+                                <rect x="535" y="114" width="150" height="62" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+                                <text x="610" y="152" text-anchor="middle" font-size="22" font-weight="bold" fill="#991b1b">− COOH</text>
+                                <text x="610" y="200" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#b91c1c" font-family="Noto Serif Bengali, serif">কার্বক্সিল গ্রুপ (−COOH)</text>
+                                <text x="610" y="219" text-anchor="middle" font-size="11.5" fill="#57534e" font-family="Noto Serif Bengali, serif">(অম্লীয় বৈশিষ্ট্য)</text>
+                            </svg>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">মাছ ও মাংসের পুষ্টিগুণ</div>
+                            <p class="text-sm">মাছ ও মাংস উচ্চমানের সম্পূর্ণ প্রোটিনের উৎকৃষ্ট উৎস, যা দেহের ক্ষয়পূরণ ও বৃদ্ধিতে দ্রুত কাজ করে। এদের প্রোটিনে লাইসিন, মেথিওনিন, লিউসিন, আইসোলিউসিন ও ভ্যালিনের মতো অত্যাবশ্যকীয় অ্যামিনো অ্যাসিড পর্যাপ্ত মাত্রায় থাকে। মাছে তুলনামূলক সহজে হজমযোগ্য মায়োসিন ও অ্যাক্টিন প্রোটিনের পাশাপাশি ওমেগা-৩ ফ্যাটি অ্যাসিড পাওয়া যায়। মাংসে প্রোটিনের সাথে মায়োগ্লোবিন ও হিম-আয়রন থাকায় রক্তস্বল্পতা প্রতিরোধে সহায়ক হয়। উদ্ভিদজ আমিষের ঘাটতি পূরণে মাছ-মাংসের অ্যামিনো অ্যাসিড প্রোফাইল বিশেষভাবে কার্যকর। তবে অতিরিক্ত চর্বিযুক্ত মাংস নিয়মিত খেলে রক্তে কোলেস্টেরল বাড়ার ঝুঁকি থাকে। তাই পরিমিত পরিমাণে মাছ ও চর্বিহীন মাংস রাখাই সুষম খাদ্যের জন্য উত্তম।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-indigo-300 pb-1">“সকল এনজাইম প্রোটিন কিন্তু সকল প্রোটিন এনজাইম নয়”</div>
+                            <p class="text-sm">এনজাইম হলো জৈব অনুঘটক, যা কোষের রাসায়নিক বিক্রিয়ার গতি বাড়ায় এবং অধিকাংশ এনজাইমের মূল কাঠামো পলিপেপটাইড বা প্রোটিন দিয়ে গঠিত (রাইবোজাইমের মতো ব্যতিক্রম বাদ দিলে সাধারণ পাঠ্যবইয়ে এ নিয়মই প্রযোজ্য)। তাই রাসায়নিক গঠনের দিক থেকে এনজাইমগুলো প্রোটিনেরই একটি বিশেষ শ্রেণি। অন্যদিকে, মানবদেহে অসংখ্য প্রোটিন রয়েছে যাদের কাজ অনুঘটন নয়, বরং গঠন, পরিবহন বা সুরক্ষা দেওয়া। উদাহরণস্বরূপ, কোলাজেন ও কেরাটিন গাঠনিক প্রোটিন, হিমোগ্লোবিন অক্সিজেন পরিবহন করে এবং অ্যান্টিবডি রোগ প্রতিরোধে কাজ করে। ফলে প্রতিটি এনজাইমকে প্রোটিন বলা গেলেও প্রতিটি প্রোটিনকে এনজাইম বলা যায় না।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- স্নেহ পদার্থ বা লিপিড -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">স্নেহ পদার্থ বা লিপিড (৪০ ও ৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            ফ্যাটি অ্যাসিড ও গ্লিসারলের সমন্বয়ে গঠিত পানিতে অদ্রবণীয় কিন্তু জৈব দ্রাবকে (যেমন ইথার, ক্লোরোফর্ম) দ্রবণীয় জৈব যৌগকে স্নেহ পদার্থ বা লিপিড বলে। সাধারণ তাপমাত্রায় তরল লিপিডকে <strong>তেল</strong> এবং কঠিন বা আধা-কঠিন লিপিডকে <strong>চর্বি</strong> বলা হয়।
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/2">প্রাণিজ উৎস</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/2">উদ্ভিদজ উৎস</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">মাখন, ঘি, চর্বিযুক্ত মাংস</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">সয়াবিন তেল, সরিষার তেল, সূর্যমুখী তেল</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">মাছের তেল, ডিমের কুসুম</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">জলপাই তেল, তিল ও তিসির তেল</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">পূর্ণাঙ্গ দুধ, পনির</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">চিনাবাদাম, কাজু, আখরোট, নারকেল</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">বৈশিষ্ট্য</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>পানিতে অদ্রবণীয় কিন্তু জৈব দ্রাবকে দ্রবণীয়</li>
+                                    <li>উচ্চ ক্যালরি বা ঘনীভূত শক্তির ধারক</li>
+                                    <li>গ্লিসারল ও ফ্যাটি অ্যাসিডের এস্টার প্রকৃতির</li>
+                                    <li>কোষপর্দার ফসফোলিপিড গঠনে অংশগ্রহণকারী</li>
+                                    <li>তাপীয় অন্তরক ও যান্ত্রিক সুরক্ষাদায়ক</li>
+                                </ul>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">কাজ</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>দীর্ঘমেয়াদি শক্তি সঞ্চয়</li>
+                                    <li>দেহের তাপমাত্রা নিয়ন্ত্রণ</li>
+                                    <li>A, D, E, K ভিটামিন শোষণ ও পরিবহন</li>
+                                    <li>কোমল অঙ্গের আঘাতজনিত সুরক্ষা</li>
+                                    <li>হরমোন ও পিত্তলবণ গঠনের কাঁচামাল</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[35%]">শ্রেণি</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-[65%]">স্নেহ পদার্থের দৈনিক চাহিদা</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">প্রাপ্তবয়স্ক পুরুষ</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">মোট শক্তির প্রায় ২০–৩০% (সাধারণত প্রায় ৫০–৭০ গ্রাম, পরিশ্রমভেদে)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">প্রাপ্তবয়স্ক নারী</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">মোট শক্তির প্রায় ২০–৩০% (সাধারণত প্রায় ৪৫–৬০ গ্রাম)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">অপ্রাপ্তবয়স্ক কিশোর ও কিশোরী</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">বয়স ও বৃদ্ধির হার অনুযায়ী প্রায় ৩৫–৬০ গ্রাম (সুস্থ স্নায়ু ও হরমোন বিকাশে অপরিহার্য)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-300 pb-1">অভাবজনিত অবস্থা</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>ওজন হ্রাস ও শক্তিহীনতা</li>
+                                    <li>চর্বিতে দ্রবণীয় ভিটামিনের ঘাটতি</li>
+                                    <li>ত্বকের শুষ্কতা ও খসখসে ভাব</li>
+                                    <li>শিশুদের বৃদ্ধি ব্যাহত হওয়া</li>
+                                    <li>ক্ষত সারতে দেরি ও রোগপ্রতিরোধ হ্রাস</li>
+                                </ul>
+                            </div>
+                            <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-red-300 pb-1">অধিক ফ্যাট গ্রহণের সম্ভাব্য অবস্থা</div>
+                                <ul class="list-disc pl-5 space-y-1 text-sm">
+                                    <li>স্থূলতা বা ওবেসিটি বৃদ্ধি</li>
+                                    <li>রক্তে কোলেস্টেরল ও ট্রাইগ্লিসারাইড বৃদ্ধি</li>
+                                    <li>উচ্চ রক্তচাপ ও হৃদরোগের ঝুঁকি</li>
+                                    <li>ফ্যাটি লিভার বা যকৃতের চর্বি জমে যাওয়া</li>
+                                    <li>ইনসুলিন রেজিস্ট্যান্স ও টাইপ-২ ডায়াবেটিসের প্রবণতা</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[24%]">পার্থক্যের বিষয়</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">তেল (Oil)</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">চর্বি (Fat)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">১. ভৌত অবস্থা</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">সাধারণ তাপমাত্রায় তরল থাকে</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">সাধারণ তাপমাত্রায় কঠিন বা আধা-কঠিন থাকে</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">২. ফ্যাটি অ্যাসিডের প্রকৃতি</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">প্রধানত অসম্পৃক্ত ফ্যাটি অ্যাসিড বেশি থাকে</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">প্রধানত সম্পৃক্ত ফ্যাটি অ্যাসিড বেশি থাকে</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৩. প্রধান উৎস</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">অধিকাংশ ক্ষেত্রে উদ্ভিদজ (সয়াবিন, সরিষা, সূর্যমুখী)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">অধিকাংশ ক্ষেত্রে প্রাণিজ (মাখন, ঘি, মাংসের চর্বি)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৪. গলনাঙ্ক</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">তুলনামূলক কম</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">তুলনামূলক বেশি</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৫. স্বাস্থ্য প্রভাব</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">পরিমিত হলে হৃদরোগের ঝুঁকি কম রাখতে সহায়ক</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">অতিরিক্ত গ্রহণে কোলেস্টেরল ও স্থূলতা বাড়াতে পারে</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">চর্বি ও লিপিডের মধ্যে পার্থক্য</div>
+                            <p class="text-sm">লিপিড হলো একটি বিস্তৃত রাসায়নিক শ্রেণি, যার মধ্যে তেল, চর্বি, ফসফোলিপিড, মোম ও স্টেরয়েড অন্তর্ভুক্ত। অন্যদিকে চর্বি হলো লিপিডেরই একটি নির্দিষ্ট উপশ্রেণি, যা সাধারণত গ্লিসারল ও ফ্যাটি অ্যাসিডের সমন্বয়ে গঠিত ট্রাইগ্লিসারাইড। সব চর্বিই লিপিড, কিন্তু সব লিপিড চর্বি নয়; যেমন কোষপর্দার ফসফোলিপিড বা কোলেস্টেরল লিপিড হলেও চর্বি নয়। সাধারণ তাপমাত্রায় চর্বি কঠিন বা আধা-কঠিন থাকে, লিপিডের আওতাভুক্ত তেল তরল অবস্থায় থাকে। গঠনগত ও কার্যকরী দিক থেকে লিপিড দেহের ঝিল্লি, হরমোন ও শক্তি সঞ্চয়ের সামগ্রিক কাঠামো বোঝায়, আর চর্বি মূলত ঘনীভূত শক্তি সঞ্চয়ের মাধ্যম।</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: শর্করা বা কার্বোহাইড্রেট</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পঞ্চম অধ্যায়: ভিটামিন ও অ্যান্টিঅক্সিডেন্ট →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: ভিটামিন, অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিকেল ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পঞ্চম অধ্যায়: ভিটামিন, অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিকেল</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- ভিটামিন ও প্রকারভেদ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ভিটামিন ও এর প্রকারভেদ (৪১তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            ভিটামিন হলো জৈব রাসায়নিক যৌগ, যা মানবদেহে অত্যন্ত স্বল্প পরিমাণে প্রয়োজন হয় কিন্তু স্বাভাবিক বৃদ্ধি, বিপাক, রোগ প্রতিরোধ ও অঙ্গের কার্যকারিতার জন্য অপরিহার্য। দেহ সাধারণত প্রয়োজনীয় অধিকাংশ ভিটামিন নিজে তৈরি করতে পারে না, তাই খাদ্য থেকে গ্রহণ করতে হয়। এদের ঘাটতি হলে নির্দিষ্ট অভাবজনিত রোগ দেখা দেয়।
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/2">দ্রবণীয়তার ধরন</th>
+                                        <th class="py-2.5 px-2.5 sm:px-3.5 font-bold w-1/2">অন্তর্ভুক্ত ভিটামিন (মোট ৬টি প্রধান শ্রেণি)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">স্নেহজাতীয় পদার্থে দ্রবণীয় (Fat-soluble)</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">ভিটামিন A, ভিটামিন D, ভিটামিন E, ভিটামিন K</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5 font-bold">পানিতে দ্রবণীয় (Water-soluble)</td>
+                                        <td class="py-2.5 px-2.5 sm:px-3.5">ভিটামিন B (কমপ্লেক্স), ভিটামিন C</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিকেল -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ভিটামিন অ্যান্টিঅক্সিডেন্ট ও ফ্রি র‍্যাডিকেল (৪৫, ৪০ ও ৩৫তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">ভিটামিন অ্যান্টিঅক্সিডেন্ট</div>
+                            <p class="text-sm">যেসব ভিটামিন (যেমন ভিটামিন C ও E) কোষের ভেতরে তৈরি ক্ষতিকর জারক পদার্থ বা ফ্রি র‍্যাডিকেলকে নিষ্ক্রিয় করে কোষকে ক্ষতি থেকে বাঁচায়, তাদের ভিটামিন অ্যান্টিঅক্সিডেন্ট বলে। এগুলো ইলেকট্রন দান করে অস্থিতিশীল অণুকে স্থিতিশীল করে। স্বাস্থ্য রক্ষায় এগুলো ডিএনএ, প্রোটিন ও কোষপর্দার জারণজনিত ক্ষয় কমায়। অকাল বার্ধক্য ও দীর্ঘমেয়াদি প্রদাহ প্রতিরোধেও এদের ভূমিকা গুরুত্বপূর্ণ।</p>
+                        </div>
+
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-amber-600/20 pb-1">ফ্রি র‍্যাডিকেল</div>
+                            <p class="text-sm">ফ্রি র‍্যাডিকেল হলো এমন পরমাণু, অণু বা আয়ন যাদের বহিস্তর কক্ষপথে অন্তত একটি অযুগ্ম (unpaired) ইলেকট্রন থাকে। অত্যন্ত অস্থিতিশীল হওয়ায় এগুলো আশপাশের অণু থেকে ইলেকট্রন ছিনিয়ে নিতে চায়। সাধারণ বিপাকীয় প্রক্রিয়ার পাশাপাশি ধোঁয়া, দূষণ ও বিকিরণ থেকে এগুলো তৈরি হয়। পরিমিত মাত্রায় এগুলো সংকেত বা জীবাণু ধ্বংসে সামান্য কাজে লাগলেও অতিরিক্ত হলে কোষের ক্ষতি করে।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-red-300 pb-1">ফ্রি র‍্যাডিকেলের প্রভাব</div>
+                            <p class="text-sm">ফ্রি র‍্যাডিকেল হলো অযুগ্ম ইলেকট্রনযুক্ত অত্যন্ত সক্রিয় ও অস্থিতিশীল রাসায়নিক সত্তা, যা দেহের কোষের স্বাভাবিক ভারসাম্য নষ্ট করতে পারে। অক্সিডেটিভ স্ট্রেস তৈরি করে এগুলো কোষপর্দার লিপিডকে ক্ষতিগ্রস্ত করে, ফলে কোষের কার্যক্ষমতা কমে যায়। দীর্ঘমেয়াদে ফ্রি র‍্যাডিকেলের অতিরিক্ত উপস্থিতি ডিএনএ-তে মিউটেশন ঘটিয়ে ক্যানসারের ঝুঁকি বাড়াতে পারে। রক্তনালির গায়ে চর্বি জমে এথেরোস্ক্লেরোসিস ও হৃদরোগ সৃষ্টিতে এর ভূমিকা রয়েছে। স্নায়ুকোষ ক্ষতিগ্রস্ত হওয়ায় বয়সজনিত স্নায়বিক দুর্বলতাও দেখা দিতে পারে। ত্বকের কোলাজেন ভেঙে যাওয়ায় বলিরেখা ও অকাল বার্ধক্য ত্বরান্বিত হয়। তাই সুষম খাবার ও অ্যান্টিঅক্সিডেন্টের মাধ্যমে এর মাত্রা নিয়ন্ত্রণে রাখা জরুরি।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ছয়টি প্রধান ভিটামিন -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ছয়টি প্রধান ভিটামিনের উৎস, কাজ, অভাবজনিত রোগ ও চাহিদা</h3>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <!-- Vitamin A -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ভিটামিন A</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">গাজর, মিষ্টি আলু, কুমড়া • পালং শাক, লাল শাক • কলিজা, ডিমের কুসুম, দুধ</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">দৃষ্টিশক্তি ও রেটিনার রড কোষের কার্যকারিতা • ত্বক ও শ্লেষ্মা ঝিল্লির সুরক্ষা • রোগ প্রতিরোধ ক্ষমতা বজায় রাখা</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">রাতকানা রোগ • জেরোফথ্যালমিয়া ও কর্নিয়ার শুষ্কতা • ত্বকের খসখসে ভাব</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ৭০০–৯০০ মাইক্রোগ্রাম RAE (বয়স ও লিঙ্গভেদে)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Vitamin D -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ভিটামিন D</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">সূর্যালোকের সংস্পর্শে ত্বকে সংশ্লেষ • সামুদ্রিক তৈলাক্ত মাছ (কড লিভার অয়েল) • ডিমের কুসুম, ফর্টিফায়েড দুধ</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">অন্ত্রে ক্যালসিয়াম ও ফসফরাস শোষণ • হাড় ও দাঁতের খনিজীকরণ • পেশি ও রোগপ্রতিরোধের ভারসাম্য</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">শিশুদের রিকেটস • বড়দের অস্টিওম্যালাসিয়া • হাড়ের ঘনত্ব কমে যাওয়া</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">সাধারণত প্রায় ১৫ মাইক্রোগ্রাম (৬০০ IU) (বয়স ও সূর্যালোকভেদে)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Vitamin E -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ভিটামিন E</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">সূর্যমুখী, গম অঙ্কুর ও সয়াবিন তেল • কাঠবাদাম, চিনাবাদাম, সূর্যমুখীর বীজ • সবুজ পাতাযুক্ত শাকসবজি</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">কোষপর্দার অ্যান্টিঅক্সিডেন্ট সুরক্ষা • লোহিত রক্তকণিকার স্থিতিশীলতা • ইমিউন কোষের স্বাভাবিক কাজ</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">স্নায়ু ও পেশির দুর্বলতা • দৃষ্টি ও সমন্বয়ের সমস্যা • হিমোলাইটিক অ্যানিমিয়ার ঝুঁকি</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ১৫ মিলিগ্রাম আলফা-টোকোফেরল</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Vitamin K -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ভিটামিন K</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">ব্রকলি, বাঁধাকপি, পালং ও লেটুস শাক • সয়াবিন তেল ও সবুজ চা • অন্ত্রের উপকারী ব্যাকটেরিয়া (আংশিক)</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">রক্ত জমাট বাঁধার উপাদান সংশ্লেষ • অতিরিক্ত রক্তক্ষরণ প্রতিরোধ • হাড়ের প্রোটিন সক্রিয়করণ</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">রক্ত জমাট বাঁধতে দেরি • ক্ষত বা মাড়ি থেকে রক্তক্ষরণ • নবজাতকের রক্তক্ষরণজনিত সমস্যা</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ৯০–১২০ মাইক্রোগ্রাম (লিঙ্গভেদে)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Vitamin B -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ভিটামিন B (কমপ্লেক্স)</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">পূর্ণ শস্য (ঢেঁকিছাঁটা চাল, গম, ওটস) • ডাল, শিম, বাদাম, সূর্যমুখী বীজ • মাছ, মাংস, ডিম, দুধ, কলিজা</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">শর্করা, আমিষ ও স্নেহ থেকে শক্তি উৎপাদন • স্নায়ুতন্ত্র ও মস্তিষ্কের কার্যকারিতা • লোহিত রক্তকণিকা ও ডিএনএ গঠন</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">বেরিবেরি ও স্নায়ুপ্রদাহ • মুখে ঘা ও জিহ্বার প্রদাহ • মেগালোব্লাস্টিক অ্যানিমিয়া</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">উপ-ভিটামিনভেদে ভিন্ন (যেমন B1 ~১.১–১.২ mg, B12 ~২.৪ µg)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Vitamin C -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ভিটামিন C</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">আমলকী, পেয়ারা, লেবু, কমলা, জাম্বুরা • কাঁচা মরিচ, টমেটো, ক্যাপসিকাম • স্ট্রবেরি ও তাজা শাকসবজি</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">কোলাজেন সংশ্লেষ ও ক্ষত নিরাময় • অ্যান্টিঅক্সিডেন্ট প্রতিরক্ষা • উদ্ভিজ্জ আয়রন শোষণে সহায়তা</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">স্কার্ভি রোগ • মাড়ি ফোলা ও রক্তপাত • ক্ষত সারতে বিলম্ব</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ৭৫–৯০ মিলিগ্রাম (ধূমপায়ীদের ক্ষেত্রে কিছুটা বেশি)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ভিটামিন বি-কমপ্লেক্স -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ভিটামিন বি-কমপ্লেক্সের উপ-ভিটামিনসমূহ</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="fit-table text-left text-[11px] sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[24%]">ভিটামিন</th>
+                                    <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">উৎস</th>
+                                    <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">অভাবজনিত রোগ / লক্ষণ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিটামিন B1 (থায়ামিন)</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">ঢেঁকিছাঁটা চাল, গম, ডাল, সূর্যমুখীর বীজ, শুকনো শিম</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">বেরিবেরি, স্নায়ু দুর্বলতা, ক্ষুধামান্দ্য</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিটামিন B2 (রাইবোফ্লাভিন)</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">দুধ, দই, ডিম, কলিজা, সবুজ শাকসবজি, বাদাম</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">ঠোঁটের কোণে ফাটল (চিলিটিস), জিহ্বার প্রদাহ, চোখে জ্বালা</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিটামিন B5 (প্যান্টোথেনিক অ্যাসিড)</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">কলিজা, ডিম, মাশরুম, অ্যাভোকাডো, পূর্ণ শস্য</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">ক্লান্তি, হাত-পায়ে ঝিনঝিন অনুভূতি, বিপাকীয় দুর্বলতা</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিটামিন B6 (পাইরিডক্সিন)</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">মুরগি, মাছ, কলা, আলু, ছোলা, ডাল</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">রক্তস্বল্পতা, ত্বকের প্রদাহ, খিটখিটে মেজাজ ও স্নায়ু সমস্যা</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-1.5 sm:px-3 font-bold">ভিটামিন B12 (কোবালামিন)</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">মাছ, মাংস, ডিম, দুধ, দুগ্ধজাত খাবার, কলিজা</td>
+                                    <td class="py-2.5 px-1.5 sm:px-3">পারনিসিয়াস/মেগালোব্লাস্টিক অ্যানিমিয়া, স্নায়বিক ক্ষতি, অবসাদ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: আমিষ ও স্নেহ পদার্থ</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ষষ্ঠ অধ্যায়: খনিজ লবণ, পানি ও রাফেজ →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: খনিজ লবণ, পানি ও খাদ্যআঁশ (রাফেজ) ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ষষ্ঠ অধ্যায়: খনিজ লবণ, পানি ও খাদ্যআঁশ (রাফেজ)</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- খনিজ লবণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খনিজ লবণ (আলাদা আলাদা ছকে)</h3>
+                    <div class="space-y-4 text-sm sm:text-base">
+                        <!-- Calcium -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ক্যালসিয়াম (Calcium)</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">দুধ ও দুগ্ধজাত খাবার, ছোট মাছ (কাঁটাসহ), ডিম, কচু শাক, সয়াবিন, তিল।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">হাড় ও দাঁত গঠন, রক্ত জমাট বাঁধা, পেশি সংকোচন ও স্নায়ু সংকেত পরিবহন।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">রিকেটস, অস্টিওম্যালাসিয়া, অস্টিওপোরোসিস, পেশির খিঁচুনি (টিটানি)।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ১০০০ মিলিগ্রাম (কিশোর-কিশোরীদের ক্ষেত্রে প্রায় ১০০০–১৩০০ মিলিগ্রাম)।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Phosphorus -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">ফসফরাস (Phosphorus)</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">মাছ, মাংস, ডিম, দুধ, ডাল, বাদাম, পূর্ণ শস্য।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">হাড় ও দাঁতের দৃঢ়তা, ATP ও DNA/RNA গঠন, অ্যাসিড-ক্ষার ভারসাম্য রক্ষা।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">হাড় দুর্বল হওয়া, অস্টিওম্যালাসিয়া, পেশির দুর্বলতা, ক্ষুধামান্দ্য।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ৭০০ মিলিগ্রাম।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Iron -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">লৌহ / আয়রন (Iron)</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">কলিজা, লাল মাংস, কচু শাক, পালং শাক, ডাল, ছোলা, খেজুর, কালো তিল।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">হিমোগ্লোবিন ও মায়োগ্লোবিন তৈরি, অক্সিজেন পরিবহন, এনজাইম ও শক্তি বিপাক।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">আয়রন-ঘাটতিজনিত রক্তস্বল্পতা (অ্যানিমিয়া), অবসাদ, শ্বাসকষ্ট, মেধা ও কর্মক্ষমতা হ্রাস।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্ক পুরুষের জন্য প্রায় ৮ মিলিগ্রাম; নারীদের জন্য (মাসিক ও বয়সভেদে) প্রায় ১৫–১৮ মিলিগ্রাম।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Iodine -->
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <div class="bg-[#0f4c3a] text-white px-3.5 py-2 font-bold text-sm">আয়োডিন (Iodine)</div>
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><th class="py-2 px-3 bg-cream-50 w-[28%] font-bold">উৎস</th><td class="py-2 px-3 w-[72%]">আয়োডিনযুক্ত লবণ, সামুদ্রিক মাছ, চিংড়ি, সামুদ্রিক শৈবাল, দুধ ও ডিম।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">কাজ</th><td class="py-2 px-3">থাইরয়েড হরমোন (থাইরক্সিন) সংশ্লেষ, বেসাল মেটাবলিক রেট (BMR) ও মস্তিষ্কের বিকাশ নিয়ন্ত্রণ।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">অভাবজনিত রোগ</th><td class="py-2 px-3">গলগণ্ড (Goitre), হাইপোথাইরয়েডিজম, শিশুদের ক্রেটিনিজম বা মানসিক বৃদ্ধি ব্যাহত হওয়া।</td></tr>
+                                    <tr><th class="py-2 px-3 bg-cream-50 font-bold">দৈনিক চাহিদা</th><td class="py-2 px-3">প্রাপ্তবয়স্কদের জন্য প্রায় ১৫০ মাইক্রোগ্রাম।</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5 text-sm sm:text-base">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">মানবদেহে খনিজ লবণের গুরুত্ব</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>হাড় ও দাঁতের কাঠামোগত দৃঢ়তা</li>
+                                <li>রক্তে হিমোগ্লোবিন ও অক্সিজেন পরিবহন</li>
+                                <li>স্নায়ু উদ্দীপনা ও পেশি সংকোচন নিয়ন্ত্রণ</li>
+                                <li>দেহতরলের অসমোটিক ও অ্যাসিড-ক্ষার ভারসাম্য</li>
+                                <li>এনজাইম ও হরমোনের সক্রিয়তা বজায় রাখা</li>
+                                <li>রক্ত জমাট বাঁধার স্বাভাবিক প্রক্রিয়া</li>
+                                <li>স্বাভাবিক বৃদ্ধি ও বিপাকীয় ভারসাম্য</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- মানবদেহে পানি -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মানবদেহে পানি</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="fit-table text-left text-xs sm:text-sm">
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><th class="py-2.5 px-3 bg-[#0f4c3a] text-white w-[28%] font-bold">উৎস</th><td class="py-2.5 px-3 w-[72%]">বিশুদ্ধ পানীয় জল, তরল পানীয় (ডাবের পানি, স্যুপ, দুধ), ফলমূল ও শাকসবজি (শসা, তরমুজ, টমেটো), বিপাকীয় পানি।</td></tr>
+                                <tr><th class="py-2.5 px-3 bg-[#0f4c3a] text-white font-bold">কাজ</th><td class="py-2.5 px-3">পরিপাক ও পুষ্টি শোষণ, রক্ত ও লসিকার মাধ্যমে পরিবহন, ঘাম ও বাষ্পীভবনের মাধ্যমে তাপমাত্রা নিয়ন্ত্রণ, কোষের আকৃতি ও রেচনবস্তু নিষ্কাশন।</td></tr>
+                                <tr><th class="py-2.5 px-3 bg-[#0f4c3a] text-white font-bold">অভাবজনিত অবস্থা</th><td class="py-2.5 px-3">পানিশূন্যতা (Dehydration), মুখ ও ত্বক শুষ্ক হওয়া, মাথাব্যথা ও মাথা ঘোরা, প্রস্রাবের পরিমাণ কমে যাওয়া, চরম ক্ষেত্রে কিডনির ক্ষতি বা হিটস্ট্রোক।</td></tr>
+                                <tr><th class="py-2.5 px-3 bg-[#0f4c3a] text-white font-bold">দৈনিক চাহিদা</th><td class="py-2.5 px-3">জলবায়ু, ঘাম ও পরিশ্রমভেদে সাধারণত প্রায় ২ থেকে ৩.৫ লিটার (পানীয় ও খাবারের পানি মিলিয়ে; তৃষ্ণা ও প্রস্রাবের রঙ হালকা হলুদ থাকা ভালো সূচক)।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- আঁশ বা রাফেজ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আঁশ বা রাফেজ (Dietary Fibre / Roughage) (৪৩তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p><strong>পুষ্টিবিজ্ঞানের সংজ্ঞা:</strong> উদ্ভিদজাত খাদ্যের যে অংশ মানুষের ক্ষুদ্রান্ত্রে পরিপাক এনজাইম দ্বারা হজম হয় না কিন্তু বৃহদান্ত্রে গিয়ে মলের আয়তন বাড়ায়, তাকে আঁশ বা রাফেজ বলে।</p>
+                            <p><strong>রাসায়নিক সংজ্ঞা:</strong> সেলুলোজ, হেমিসেলুলোজ, পেকটিন, লিগনিন ও গামের মতো জটিল পলিস্যাকারাইড ও সংশ্লিষ্ট উদ্ভিদ উপাদানের সমষ্টিই রাফেজ।</p>
+                            <p><strong>স্বাস্থ্যগত সংজ্ঞা:</strong> অন্ত্রের গতিশীলতা বজায় রাখা, কোষ্ঠকাঠিন্য রোধ করা এবং রক্তে শর্করা ও কোলেস্টেরল নিয়ন্ত্রণে সহায়ক অপাচ্য খাদ্য-উপাদান হলো রাফেজ।</p>
+                            <p><strong>উদাহরণ:</strong> ঢেঁকিছাঁটা চাল, গমের আটা/ভুসি, ওটস, ডাল, শিমের বিচি, কাঁচা সালাদ, পেয়ারা, আপেল, ঢেঁড়স, কচু শাক।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">রাফেজের গুরুত্ব</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>কোষ্ঠকাঠিন্য ও অন্ত্রের অলসতা প্রতিরোধ</li>
+                                <li>মলের আয়তন বৃদ্ধি ও নরম রাখা</li>
+                                <li>পেরিস্টালসিস বা অন্ত্রের স্বাভাবিক সঞ্চালন</li>
+                                <li>রক্তে কোলেস্টেরল কমাতে সহায়তা</li>
+                                <li>খাবার শেষে রক্তে শর্করার আকস্মিক বৃদ্ধি রোধ</li>
+                                <li>দীর্ঘ সময় পেট ভরা থাকার অনুভূতি ও ওজন নিয়ন্ত্রণ</li>
+                                <li>অন্ত্রের উপকারী ব্যাকটেরিয়ার পুষ্টি ও কোলনের সুরক্ষা</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ভিটামিন ও অ্যান্টিঅক্সিডেন্ট</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সপ্তম অধ্যায়: সুষম খাদ্য ও পিরামিড →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: সুষম খাদ্য, খাদ্য পিরামিড, BMI ও জাঙ্ক ফুড ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সপ্তম অধ্যায়: সুষম খাদ্য, খাদ্য পিরামিড, BMI ও জাঙ্ক ফুড</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- পুষ্টিমান, মিশ্র ও বিশুদ্ধ খাদ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পুষ্টিমান, মিশ্র খাদ্য ও বিশুদ্ধ খাদ্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            <strong>পুষ্টিমান বা নিউট্রিশনাল ভ্যালু:</strong> কোনো খাদ্যে উপস্থিত শর্করা, আমিষ, স্নেহ, ভিটামিন, খনিজ লবণ ও আঁশের পরিমাণ এবং সেগুলোর গুণগত মানের পরিমাপ। এটি নির্দেশ করে যে একটি নির্দিষ্ট পরিমাণ খাবার গ্রহণের পর দেহ কতটুকু ক্যালরি ও প্রয়োজনীয় পুষ্টি পেতে পারে। হজমযোগ্যতা ও অ্যামিনো অ্যাসিডের ভারসাম্যের ওপরও এর মান নির্ভর করে। খাদ্য প্যাকেটের লেবেল দেখে সঠিক খাবার বেছে নিতে এটি সহায়তা করে।
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">মিশ্র খাদ্য</div>
+                                <p class="text-sm">যে খাদ্য একাধিক পুষ্টি উপাদানের (যেমন শর্করা, আমিষ, স্নেহ, ভিটামিন ও খনিজ লবণের) সমন্বয়ে গঠিত, তাকে মিশ্র খাদ্য বলে। যেমন—দুধ, ডিম, খিচুড়ি বা মাছ-ভাতের সমন্বিত প্লেট।</p>
+                            </div>
+                            <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                                <div class="font-bold text-base border-b border-amber-600/20 pb-1">বিশুদ্ধ খাদ্য</div>
+                                <p class="text-sm">যে খাদ্যে কোনো ভেজাল, ক্ষতিকর রাসায়নিক, কৃত্রিম রঙ বা জীবাণু নেই এবং যার উপাদানগুলো স্বাভাবিক ও নিরাপদ মানের, তাকে বিশুদ্ধ খাদ্য বলে।</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- সুষম খাদ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সুষম খাদ্য, বৈশিষ্ট্য, বিভাজন ও মেনু (৪৭, ৪০, ৩৮ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            যে খাদ্যে মানুষের বয়স, লিঙ্গ, ওজন ও শারীরিক পরিশ্রম অনুযায়ী ছয়টি উপাদানই সঠিক অনুপাতে উপস্থিত থাকে, তাকে <strong>সুষম খাদ্য</strong> বলে। সুষম খাদ্যের উপাদানগুলো হলো: শর্করা, আমিষ, স্নেহ বা লিপিড, ভিটামিন, খনিজ লবণ এবং পানি (ও সহায়ক হিসেবে খাদ্যআঁশ/রাফেজ)।
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">সুষম খাদ্যের বৈশিষ্ট্য ও নির্বাচনে বিবেচ্য বিষয়</div>
+                            <ul class="list-disc pl-5 space-y-1 text-sm">
+                                <li>ছয়টি পুষ্টি উপাদানের সঠিক আনুপাতিক উপস্থিতি ও ক্যালরির ভারসাম্য</li>
+                                <li>পর্যাপ্ত অত্যাবশ্যকীয় অ্যামিনো অ্যাসিড ও ফ্যাটি অ্যাসিডের জোগান</li>
+                                <li>সহজে হজমযোগ্যতা, তাজা, নিরাপদ ও ভেজালমুক্ত প্রকৃতি</li>
+                                <li>ব্যক্তির বয়স, লিঙ্গ, উচ্চতা, দৈনন্দিন কায়িক পরিশ্রম ও বিশেষ শারীরিক অবস্থা (গর্ভাবস্থা, রোগ)</li>
+                                <li>অর্থনৈতিক সামর্থ্য, মৌসুমি সহজলভ্যতা এবং সঠিক রান্নার পদ্ধতি</li>
+                            </ul>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base border-b border-indigo-300 pb-1">প্রাপ্তবয়স্ক মানুষের সুষম খাদ্যের বিভাজন</div>
+                            <p class="text-sm"><strong>শর্করা ৬০%</strong> • <strong>আমিষ বা প্রোটিন ১৫%</strong> • <strong>স্নেহ: সম্পৃক্ত ৫% ও অসম্পৃক্ত ২০%</strong> • <strong>ভিটামিন ও খনিজ লবণ বাকি ৫%</strong>।</p>
+                            <p class="text-sm"><strong>সম্পৃক্ত স্নেহ (Saturated Fat):</strong> যে ফ্যাটি অ্যাসিডে কার্বন পরমাণুগুলোর মধ্যে একক বন্ধন থাকে এবং সাধারণত প্রাণিজ চর্বি বা মাখনে বেশি পাওয়া যায়; অতিরিক্ত হলে রক্তে কোলেস্টেরল বাড়াতে পারে।</p>
+                            <p class="text-sm"><strong>অসম্পৃক্ত স্নেহ (Unsaturated Fat):</strong> যে ফ্যাটি অ্যাসিডে অন্তত একটি দ্বিবন্ধন থাকে এবং সাধারণত উদ্ভিজ্জ তেল, বাদাম ও সামুদ্রিক মাছে বেশি থাকে; এটি হৃদস্বাস্থ্যের জন্য তুলনামূলক উপকারী।</p>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[24%]">খাদ্য বিভাগ</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">নমুনা মেনু ১ (প্রচলিত ঘরোয়া)</th>
+                                        <th class="py-2.5 px-1.5 sm:px-3 font-bold w-[38%]">নমুনা মেনু ২ (বিকল্প সমন্বয়)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">১. শর্করা (প্রধান অংশ)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">ভাত, রুটি বা খিচুড়ি</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">আটার রুটি, চিড়া বা ভুট্টা/আলু</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">২. আমিষ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">রুই/তেলাপিয়া মাছ, ডাল, ডিম</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">মুরগির মাংস/চর্বিহীন মাংস, ছোলা/সয়াবিন</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৩. স্নেহ (তেল/চর্বি)</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">সরিষা বা সয়াবিন তেলে রান্না, সামান্য দই</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">সূর্যমুখী/জলপাই তেল, একমুঠো চিনাবাদাম</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৪. ভিটামিন ও খনিজ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">শাকসবজি (পালং/লাউ), পেয়ারা বা কলা</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">মিশ্র সবজি (গাজর/ঢেঁড়স), লেবু বা আমলকী</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-1.5 sm:px-3 font-bold">৫. পানি ও তরল</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">বিশুদ্ধ পানীয় জল, ডাবের পানি বা পাতলা স্যুপ</td>
+                                        <td class="py-2.5 px-1.5 sm:px-3">বিশুদ্ধ পানীয় জল, দুধ বা ঘোল</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- গর্ভাবস্থায় সুষম খাদ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গর্ভাবস্থায় সুষম খাদ্যের প্রয়োজনীয়তা ও তালিকা (৪৩ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            গর্ভাবস্থায় মায়ের নিজের শরীরের পাশাপাশি ভ্রূণের দ্রুত বৃদ্ধি, প্ল্যাসেন্টা গঠন ও অঙ্গের বিকাশের জন্য অতিরিক্ত পুষ্টির প্রয়োজন হয়। এ সময় শর্করা ও স্বাস্থ্যকর চর্বি প্রয়োজনীয় শক্তি জোগায়, আর প্রোটিন নতুন কোষ ও টিস্যু তৈরিতে মূল ভূমিকা রাখে। আয়রন ও ফোলেট রক্তস্বল্পতা রোধ করে এবং ভ্রূণের স্নায়ুতন্ত্রের ত্রুটি কমাতে সাহায্য করে। ক্যালসিয়াম ও ভিটামিন D ভ্রূণের হাড় ও দাঁত গঠনে অপরিহার্য।
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">গর্ভাবস্থার সুষম খাদ্যের তালিকা</div>
+                            <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                <li>ভাত, আটার রুটি বা ওটসের মতো পূর্ণ শস্য</li>
+                                <li>ডাল, শিমের বিচি ও সয়াবিন জাতীয় উদ্ভিজ্জ আমিষ</li>
+                                <li>ভালোভাবে রান্না করা মাছ (কম পারদযুক্ত) ও চর্বিহীন মাংস</li>
+                                <li>পাস্তুরিত দুধ, দই বা ছানা (ক্যালসিয়াম ও প্রোটিনের জন্য)</li>
+                                <li>কচু শাক, পালং শাক ও সবুজ পাতাযুক্ত শাকসবজি (আয়রন ও ফোলেট)</li>
+                                <li>আমলকী, পেয়ারা, কমলা বা কলার মতো মৌসুমি ফল</li>
+                                <li>বাদাম ও বীজ (স্বাস্থ্যকর স্নেহ ও খনিজ লবণের জন্য)</li>
+                                <li>পর্যাপ্ত বিশুদ্ধ পানীয় জল ও ঘরোয়া তরল খাবার</li>
+                            </ol>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- সুষম খাদ্য পিরামিড (বড় চিত্র) -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সুষম খাদ্য পিরামিড (৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4">
+                            সুষম খাদ্য পিরামিড হলো একটি ত্রিকোণাকার দৃশ্যমান নির্দেশিকা, যার তলা থেকে চূড়া পর্যন্ত খাদ্যের বিভিন্ন শ্রেণিকে প্রয়োজনীয়তার মাত্রা অনুযায়ী সাজানো থাকে। পিরামিডের ভিত্তি বা নিচের স্তরে থাকে শর্করা জাতীয় খাবার, তার ওপর শাকসবজি ও ফলমূল, মাঝামাঝি স্তরে আমিষ জাতীয় খাদ্য এবং চূড়ায় বা সবচেয়ে সরু অংশে থাকে স্নেহ, তেল, চিনি ও লবণ।
+                        </div>
+
+                        <!-- Large Food Pyramid SVG Diagram 7.1 -->
+                        <div class="topic-diagram">
+                            <div class="text-xs sm:text-sm font-bold text-[#0f4c3a] mb-3">চিত্র ৭.১: সুষম খাদ্য পিরামিড (নিচ থেকে উপরে প্রয়োজনীয়তার মাত্রা)</div>
+                            <svg viewBox="0 0 800 420" class="w-full h-auto" role="img" aria-label="সুষম খাদ্য পিরামিডের বড় চিত্র">
+                                <!-- Background -->
+                                <rect x="10" y="10" width="780" height="400" rx="14" fill="#ffffff" stroke="#e7e5e4" stroke-width="2"/>
+
+                                <!-- Level 4 (Top): Fats, Oils, Sugar -->
+                                <polygon points="400,32 315,122 485,122" fill="#fee2e2" stroke="#b91c1c" stroke-width="2.5"/>
+                                <text x="400" y="88" text-anchor="middle" font-size="14" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">স্নেহ, তেল</text>
+                                <text x="400" y="108" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">চিনি ও লবণ</text>
+                                <!-- Right Label -->
+                                <line x1="485" y1="88" x2="545" y2="88" stroke="#b91c1c" stroke-width="2" stroke-dasharray="4,3"/>
+                                <text x="555" y="84" font-size="14" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">চতুর্থ স্তর (চূড়া): সবচেয়ে কম</text>
+                                <text x="555" y="104" font-size="12" fill="#57534e" font-family="Noto Serif Bengali, serif">পরিমিত ও সংযতভাবে গ্রহণীয়</text>
+
+                                <!-- Level 3: Protein -->
+                                <polygon points="311,128 489,128 568,214 232,214" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="400" y="165" text-anchor="middle" font-size="17" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">আমিষ / প্রোটিন জাতীয় খাদ্য</text>
+                                <text x="400" y="191" text-anchor="middle" font-size="13.5" fill="#78350f" font-family="Noto Serif Bengali, serif">(মাছ, মাংস, ডিম, দুধ, ডাল, বাদাম)</text>
+                                <!-- Right Label -->
+                                <line x1="568" y1="171" x2="600" y2="171" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
+                                <text x="610" y="167" font-size="14" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">তৃতীয় স্তর: মাঝারি</text>
+                                <text x="610" y="187" font-size="12" fill="#57534e" font-family="Noto Serif Bengali, serif">দেহগঠন ও ক্ষয়পূরণ</text>
+
+                                <!-- Level 2: Fruits & Vegetables -->
+                                <polygon points="228,220 572,220 650,306 150,306" fill="#dcfce7" stroke="#15803d" stroke-width="2.5"/>
+                                <text x="400" y="257" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">শাকসবজি ও ফলমূল</text>
+                                <text x="400" y="283" text-anchor="middle" font-size="14" fill="#166534" font-family="Noto Serif Bengali, serif">(ভিটামিন, খনিজ লবণ ও খাদ্যআঁশ / রাফেজ)</text>
+                                <!-- Left Arrow Hint -->
+                                <text x="110" y="268" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d" font-family="Noto Serif Bengali, serif">দ্বিতীয় স্তর</text>
+                                <text x="110" y="286" text-anchor="middle" font-size="11.5" fill="#44403c" font-family="Noto Serif Bengali, serif">প্রচুর পরিমাণে</text>
+
+                                <!-- Level 1 (Base): Carbohydrates -->
+                                <polygon points="146,312 654,312 732,394 68,394" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+                                <text x="400" y="348" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">শর্করা / কার্বোহাইড্রেট জাতীয় খাদ্য</text>
+                                <text x="400" y="375" text-anchor="middle" font-size="14.5" fill="#312e81" font-family="Noto Serif Bengali, serif">(ভাত, রুটি, চাল, গম, ভুট্টা, আলু — ভিত্তি স্তর: সবচেয়ে বেশি)</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- BMI ও জাঙ্ক ফুড -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বডি মাস ইনডেক্স (BMI) ও জাঙ্ক ফুড (৪৬, ৪১, ৩৭ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2 text-center">
+                            <div class="font-bold text-base">BMI নির্ণয় সূত্র:</div>
+                            <div class="text-lg sm:text-xl font-bold">BMI = ওজন (কেজিতে) ÷ { উচ্চতা (মিটারে) }<sup>২</sup></div>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-xs sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-3 font-bold w-1/2">BMI মান (প্রাপ্তবয়স্ক সাধারণ মানদণ্ড)</th>
+                                        <th class="py-2.5 px-3 font-bold w-1/2">শ্রেণি বিন্যাস</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr><td class="py-2.5 px-3 font-bold">১৮.৫ এর কম</td><td class="py-2.5 px-3">কম ওজন (Underweight)</td></tr>
+                                    <tr><td class="py-2.5 px-3 font-bold">১৮.৫ – ২৪.৯</td><td class="py-2.5 px-3">স্বাভাবিক ওজন (Normal / Healthy)</td></tr>
+                                    <tr><td class="py-2.5 px-3 font-bold">২৫.০ – ২৯.৯</td><td class="py-2.5 px-3">অতিরিক্ত ওজন (Overweight)</td></tr>
+                                    <tr><td class="py-2.5 px-3 font-bold">৩০.০ বা তার বেশি</td><td class="py-2.5 px-3">স্থূলতা (Obesity)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">করণীয়</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>কম ওজন হলে:</strong> পুষ্টিকর ক্যালরি ও প্রোটিনসমৃদ্ধ খাবার বাড়ানো, নিয়মিত হালকা ব্যায়াম এবং প্রয়োজনে চিকিৎসকের পরামর্শ নেওয়া।</li>
+                                <li><strong>স্বাভাবিক হলে:</strong> সুষম খাদ্য, পর্যাপ্ত পানি ও নিয়মিত কায়িক পরিশ্রম বজায় রাখা।</li>
+                                <li><strong>অতিরিক্ত ওজন বা স্থূলতা হলে:</strong> চিনি, ভাজাপোড়া ও অতি-প্রক্রিয়াজাত খাবার কমানো, সবজি-রাফেজ বাড়ানো এবং নিয়মিত হাঁটা বা ব্যায়াম করা।</li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-base border-b border-red-300 pb-1">জাঙ্ক ফুড বা ফাস্ট ফুড ও এর ক্ষতি</div>
+                            <p>যেসব খাবার দ্রুত তৈরি বা পরিবেশন করা হয়, সাধারণত উচ্চ ক্যালরি, অতিরিক্ত চিনি, লবণ বা অস্বাস্থ্যকর চর্বিযুক্ত কিন্তু আঁশ, ভিটামিন ও খনিজ লবণে ঘাটতি থাকে, তাদের জাঙ্ক ফুড বা ফাস্ট ফুড বলে। <strong>উদাহরণ:</strong> বার্গার, পিৎজা, ফ্রেঞ্চ ফ্রাই, চিপস, কোমল পানীয়, ডোনাট, প্যাকেটজাত নুডলস।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>স্থূলতা ও ওজন বৃদ্ধি</li>
+                                <li>হৃদরোগ ও উচ্চ রক্তচাপের ঝুঁকি</li>
+                                <li>টাইপ-২ ডায়াবেটিস ও ইনসুলিন রেজিস্ট্যান্স</li>
+                                <li>ফ্যাটি লিভার ও হজমের গোলযোগ</li>
+                                <li>দাঁতের ক্ষয় ও পুষ্টিহীনতা</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: খনিজ লবণ, পানি ও রাফেজ</button>
+                <button onclick="switchTab(8)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: অষ্টম অধ্যায়: খাদ্য সংরক্ষণ ও ভেজাল →</button>
+            </div>
+        </section>
+
+        <!-- ========== অষ্টম অধ্যায়: খাদ্য সংরক্ষণ, ভেজাল ও রাসায়নিক পদার্থ ========== -->
+        <section id="tab-8" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">অষ্টম অধ্যায় • বিসিএস লিখিত বিজ্ঞান • খাদ্য ও পুষ্টি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">অষ্টম অধ্যায়: খাদ্য সংরক্ষণ, ভেজাল ও রাসায়নিক পদার্থ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- খাদ্য নষ্ট হওয়ার কারণ ও সংরক্ষণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খাদ্যদ্রব্য নষ্ট হওয়ার কারণ ও সংরক্ষণের পদ্ধতি (৫০ ও ৩৭তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-base border-b border-amber-600/20 pb-1">খাদ্যদ্রব্য নষ্ট হওয়ার কারণসমূহ</div>
+                            <ol class="list-decimal pl-5 space-y-1 text-sm">
+                                <li>ব্যাকটেরিয়া, ছত্রাক ও ঈস্টের বংশবিস্তার</li>
+                                <li>খাদ্যের নিজস্ব এনজাইমের ক্রিয়া (অটোলাইসিস)</li>
+                                <li>বাতাসের অক্সিজেনের প্রভাবে জারণ (Rancidity)</li>
+                                <li>অতিরিক্ত আর্দ্রতা বা জলীয় অংশের উপস্থিতি</li>
+                                <li>অনুপযুক্ত তাপমাত্রা (খুব গরম বা ওঠানামা করা পরিবেশ)</li>
+                                <li>পোকামাকড়, ইঁদুর ও অন্যান্য প্রাণীর আক্রমণ</li>
+                                <li>আলোর সংস্পর্শ, আঘাত বা ত্রুটিপূর্ণ প্যাকেজিং</li>
+                            </ol>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-base border-b border-[#0f4c3a]/20 pb-1">খাদ্য সংরক্ষণের প্রধান পদ্ধতিসমূহ</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>শুষ্ককরণ (Drying / Dehydration):</strong> রোদে শুকিয়ে বা ড্রায়ারের মাধ্যমে খাদ্য থেকে জলীয় অংশ কমিয়ে আনা হয় (যেমন মাছ, ফল, শস্য)।</li>
+                                <li><strong>রেফ্রিজারেশন (Refrigeration):</strong> সাধারণত 0°C থেকে 4°C তাপমাত্রায় খাদ্য রাখার পদ্ধতি। এটি ব্যাকটেরিয়ার বংশবিস্তার ও এনজাইমের গতি কমিয়ে স্বল্পমেয়াদে তাজা রাখে।</li>
+                                <li><strong>ফ্রিজিং (Freezing):</strong> সাধারণত -18°C বা তার নিচে খাদ্য জমাট বাঁধানোর প্রক্রিয়া। এতে মাছ, মাংস ও শাকসবজি দীর্ঘদিন সংরক্ষণে কার্যকর।</li>
+                                <li><strong>খাদ্য সংরক্ষক দ্রব্য বা প্রিজারভেটিভ:</strong> জীবাণু ও জারণ রোধে ভিনেগার (অ্যাসিটিক অ্যাসিড), সোডিয়াম বেনজয়েট, সালফেট লবণ (সোডিয়াম মেটাবিসালফাইট) মেশানো হয়।</li>
+                                <li><strong>চিনি বা লবণের দ্রবণে সংরক্ষণ:</strong> উচ্চ ঘনত্বের চিনির সিরাপ (জ্যাম, জেলি) বা লবণের ব্রাইন (আচার, লোনা মাছ) অসমোসিস প্রক্রিয়ায় জীবাণু নিষ্ক্রিয় করে।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- খাদ্যে ভেজাল ও ক্ষতিকর রাসায়নিক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খাদ্যে ভেজাল ও ক্ষতিকর রাসায়নিক পদার্থ (৩৮, ৩৭ ও ৩৬তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2 text-sm">
+                            <p><strong>ফরমালিন:</strong> ফরমালডিহাইডের জলীয় দ্রবণ, যা মূলত চিকিৎসা বা গবেষণাগারে নমুনা সংরক্ষণে ব্যবহৃত হয়; এটি খাদ্য সংরক্ষণের জন্য অনুমোদিত নয়।</p>
+                            <p><strong>ক্যালসিয়াম কার্বাইড:</strong> শিল্পক্ষেত্রে ব্যবহৃত রাসায়নিক যৌগ, যা আর্দ্রতার সংস্পর্শে এলে অ্যাসিটিলিন গ্যাস উৎপন্ন করে। ফল দ্রুত পাকানোর জন্য অবৈধভাবে এটি প্রয়োগ করা হয়।</p>
+                        </div>
+
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[28%]">রাসায়নিক পদার্থ</th>
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[72%]">প্রধান ক্ষতিকর প্রভাব</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">ফরমালিন</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">পাকস্থলী ও খাদ্যনালিতে প্রদাহ ও আলসার • যকৃত ও কিডনির মারাত্মক ক্ষতি • চোখ, নাক ও গলায় তীব্র জ্বালাপোড়া • দীর্ঘমেয়াদে ক্যানসার ও স্নায়বিক ঝুঁকি</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">ক্যালসিয়াম কার্বাইড</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">অ্যাসিটিলিন ও আর্সেনিক/ফসফরাসজনিত বিষক্রিয়া • তীব্র বমি, পেটব্যথা ও ডায়রিয়া • মাথা ঘোরা, খিঁচুনি ও স্নায়ু দুর্বলতা • ফলের স্বাভাবিক পুষ্টিগুণ নষ্ট</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">ইথিলিন</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">প্রত্যক্ষভাবে কার্বাইডের চেয়ে কম বিষাক্ত হলেও উচ্চ ঘনত্বে শ্বাসকষ্ট ও মাথা ব্যথা • দীর্ঘমেয়াদে শ্বাসনালির সংবেদনশীলতা বৃদ্ধি • অতিরিক্ত পাকা ফলে ছত্রাকের বিষ (মাইকোটক্সিন) জমার ঝুঁকি</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ভিনেগার ও কস্টিক সোডা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ভিনেগার ও কস্টিক সোডা (৪১ ও ৩৮তম বিসিএস)</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="rounded-xl border border-stone-200 overflow-hidden">
+                            <table class="fit-table text-left text-[11px] sm:text-sm">
+                                <thead>
+                                    <tr class="bg-[#0f4c3a] text-white">
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[22%]">পদার্থ</th>
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[20%]">রাসায়নিক সংকেত</th>
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[28%]">সংজ্ঞা</th>
+                                        <th class="py-2.5 px-2 sm:px-3.5 font-bold w-[30%]">ব্যবহার</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-stone-200 bg-white">
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">ভিনেগার (Vinegar)</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5 chem">CH<sub>3</sub>COOH</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">সাধারণত ৪% থেকে ৮% অ্যাসিটিক অ্যাসিডের জলীয় দ্রবণ।</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">আচার ও সস সংরক্ষণে, সালাদ ড্রেসিং, রান্না ও হালকা পরিষ্কারক হিসেবে।</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-2 sm:px-3.5 font-bold">কস্টিক সোডা (Caustic Soda)</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5 chem">NaOH</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">তীব্র ক্ষারধর্মী কঠিন রাসায়নিক যৌগ সোডিয়াম হাইড্রক্সাইড।</td>
+                                        <td class="py-2.5 px-2 sm:px-3.5">সাবান ও ডিটারজেন্ট, কাগজ ও পাল্প, বস্ত্রশিল্প ও ড্রেন পরিষ্কারে (খাদ্যে নিষিদ্ধ)।</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="reaction-box space-y-2">
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-800">ভিনেগার দিয়ে আচার প্রক্রিয়াজাতকরণ ও রাসায়নিক বিক্রিয়া</div>
+                            <p class="text-sm">ভিনেগার আচারের পরিবেশকে অম্লীয় (pH কমিয়ে) করে তোলে, ফলে পচন সৃষ্টিকারী ব্যাকটেরিয়া ও ছত্রাক জন্মাতে পারে না।</p>
+                            <div class="bg-white rounded-lg p-3 border border-indigo-200 text-center chem">
+                                CH<sub>3</sub>COOH &nbsp;⇌&nbsp; CH<sub>3</sub>COO<sup>−</sup> + H<sup>+</sup>
+                            </div>
+                            <div class="bg-white rounded-lg p-3 border border-indigo-200 text-center chem">
+                                CH<sub>3</sub>COOH + NaHCO<sub>3</sub> &nbsp;→&nbsp; CH<sub>3</sub>COONa + H<sub>2</sub>O + CO<sub>2</sub>↑
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: সুষম খাদ্য ও পিরামিড</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">খাদ্য ও পুষ্টি • বিসিএস লিখিত প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস লিখিত পরীক্ষার জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
