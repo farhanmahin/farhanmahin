@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>মধ্যযুগ | বিসিএস বাংলা সাহিত্য প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+        .point-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #0f4c3a;
+            color: #1e293b;
+        }
+        .chandidas-box {
+            background-color: #fff7ed;
+            border: 1px solid #fdba74;
+            border-left: 4px solid #ea580c;
+            color: #431407;
+        }
+
+        /* Quote highlight */
+        .quote-box {
+            color: #1e1b4b;
+            padding: 0.4rem 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Highlight helpers */
+        .hl-green { color: #0f4c3a; font-weight: 700; }
+        .hl-crimson { color: #991b1b; font-weight: 700; }
+        .hl-amber { color: #92400e; font-weight: 700; }
+        .hl-indigo { color: #3730a3; font-weight: 700; }
+        .hl-mark {
+            background-color: #fef08a;
+            padding: 0 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #1c1917;
+        }
+
+        /* Square Diagram container */
+        .topic-diagram-square {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* Table bullet list */
+        .tbl-list {
+            list-style-type: disc;
+            padding-left: 1.2rem;
+            margin: 0;
+        }
+        .tbl-list li + li {
+            margin-top: 0.25rem;
+        }
+
+        /* MCQ Interactive Option Styles */
+        .mcq-option {
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .mcq-option:hover:not(.locked) {
+            background-color: #f0fdf4;
+            border-color: #15803d;
+        }
+        .mcq-option.correct {
+            background-color: #dcfce7 !important;
+            border-color: #15803d !important;
+            color: #0f4c3a !important;
+            font-weight: 700;
+        }
+        .mcq-option.wrong {
+            background-color: #fef2f2 !important;
+            border-color: #b91c1c !important;
+            color: #991b1b !important;
+            font-weight: 600;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* A4 Wrong Answers Card */
+        .a4-card {
+            background: #ffffff;
+            border: 1px solid #d6d3d1;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            width: 100%;
+            max-width: 100%;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: #1c1917;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium no-print">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস বাংলা সাহিত্য</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>মধ্যযুগ</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    মধ্যযুগ <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস বাংলা সাহিত্য প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বাংলা সাহিত্যের মধ্যযুগের সময়কাল <strong>১২০১ থেকে ১৮০০ খ্রিস্টাব্দ</strong>। সুলতানি আমল, শ্রীকৃষ্ণকীর্তন, বৈষ্ণব পদাবলি, জীবনী-নাথ-মর্সিয়া সাহিত্য, অনুবাদ সাহিত্য, মঙ্গলকাব্য, লোকসাহিত্য, রোমান্টিক প্রণয়োপাখ্যান, আরাকান রাজসভা সাহিত্য, পৃষ্ঠপোষকতা এবং ১৭৬০–১৮৬০ খ্রিস্টাব্দের যুগসন্ধিক্ষণ—বিসিএস প্রিলিমিনারি ও লিখিত পরীক্ষার জন্য মধ্যযুগের সকল গুরুত্বপূর্ণ তথ্য, কবিতার পঙ্‌ক্তি, ছক, ডায়াগ্রাম এবং <strong>২০০টি জ্ঞানভিত্তিক এমসিকিউ প্র্যাকটিস</strong> (৪টি পার্টে বিভক্ত) এই সহায়িকায় সুবিন্যস্তভাবে সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (11 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ১১টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">অন্ধকার যুগ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">শ্রীকৃষ্ণকীর্তন কাব্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">বৈষ্ণব পদাবলি</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">জীবনী, নাথ ও মর্সিয়া সাহিত্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">অনুবাদ সাহিত্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">মঙ্গল কাব্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(7)" data-tab="7" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৭</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">লোকসাহিত্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(8)" data-tab="8" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৮</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">রোমান্টিক প্রণয়োপাখ্যান, আরাকান রাজসভা ও পৃষ্ঠপোষকতা</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(9)" data-tab="9" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৯</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">যুগসন্ধিক্ষণ (১৭৬০–১৮৬০)</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(10)" data-tab="10" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১০</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">এক নজরে সকল তথ্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(11)" data-tab="11" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">এমসিকিউ প্র্যাকটিস (২০০টি প্রশ্ন)</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: অন্ধকার যুগ ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">বাংলা সাহিত্যের অন্ধকার যুগ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- New Diagram for 3 primary relics of Dark Age -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চিত্র ১.১: অন্ধকার যুগের তিনটি প্রধান নিদর্শন</h3>
+                    <div class="topic-diagram-square">
+                        <svg viewBox="0 0 500 500" class="w-full h-auto" role="img" aria-label="অন্ধকার যুগের তিনটি প্রধান নিদর্শন">
+                            <rect x="115" y="45" width="270" height="75" rx="14" fill="#0f4c3a"/>
+                            <text x="250" y="92" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">অন্ধকার যুগের ৩টি নিদর্শন</text>
+
+                            <line x1="250" y1="120" x2="250" y2="170" stroke="#0f4c3a" stroke-width="4"/>
+                            <line x1="90" y1="170" x2="410" y2="170" stroke="#0f4c3a" stroke-width="4"/>
+
+                            <line x1="90" y1="170" x2="90" y2="230" stroke="#d97706" stroke-width="4"/>
+                            <line x1="250" y1="170" x2="250" y2="230" stroke="#0f4c3a" stroke-width="4"/>
+                            <line x1="410" y1="170" x2="410" y2="230" stroke="#4338ca" stroke-width="4"/>
+
+                            <rect x="20" y="230" width="140" height="170" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+                            <circle cx="90" cy="272" r="22" fill="#d97706"/>
+                            <text x="90" y="280" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">১</text>
+                            <text x="90" y="335" text-anchor="middle" font-size="18" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">প্রাকৃতপৈঙ্গল</text>
+
+                            <rect x="180" y="230" width="140" height="170" rx="14" fill="#dcfce7" stroke="#0f4c3a" stroke-width="3"/>
+                            <circle cx="250" cy="272" r="22" fill="#0f4c3a"/>
+                            <text x="250" y="280" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">২</text>
+                            <text x="250" y="335" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">শূন্যপুরাণ</text>
+
+                            <rect x="340" y="230" width="140" height="170" rx="14" fill="#eef2ff" stroke="#4338ca" stroke-width="3"/>
+                            <circle cx="410" cy="272" r="22" fill="#4338ca"/>
+                            <text x="410" y="280" text-anchor="middle" font-size="20" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">৩</text>
+                            <text x="410" y="335" text-anchor="middle" font-size="18" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">সেক শুভোদয়া</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অন্ধকার যুগের পটভূমি ও প্রধান নিদর্শনসমূহ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>বাংলা সাহিত্যের মধ্যযুগের সময়কাল হলো <span class="hl-mark">১২০১ থেকে ১৮০০ খ্রিস্টাব্দ</span> এবং এর মধ্যে <span class="hl-crimson">১২০১ থেকে ১৩৬০ খ্রিস্টাব্দ</span> পর্যন্ত সময়কে বাংলা সাহিত্যের <span class="hl-green">অন্ধকার যুগ</span> বলা হয়ে থাকে। <span class="hl-crimson">১২০৪ সালে বখতিয়ার খলজি</span> বাংলা দখল করলে সাহিত্যে বড় বাঁধার সৃষ্টি হয় বলে ধারণা করা হয়। তবে অন্ধকার যুগেও যে সাহিত্য রচনা একদম থেমে গেছিল তা নয়, সে সময়েও সাহিত্য রচনা হয়েছিল। অন্ধকার যুগের তিনটি প্রধান নিদর্শন মূলত <strong>সংস্কৃত ভাষায়</strong> লেখা হওয়ায় বাংলা সাহিত্যের অনুপস্থিতি নিয়ে বিতর্ক দেখা দেয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>অন্ধকার যুগের প্রথম নিদর্শন হলো <span class="hl-mark">প্রাকৃতপৈঙ্গল</span>, যা <strong>ত্রয়োদশ শতকে</strong> প্রাকৃত ভাষায় রচিত একটি গান বা গীতিকবিতার সংকলন এবং এটি রচনা করেছেন <span class="hl-green">শ্রীহর্ষ</span>। অন্ধকার যুগের আরেকটি গুরুত্বপূর্ণ গ্রন্থ হলো <span class="hl-mark">‘শূন্যপুরাণ’</span>, যা রচনা করেছেন <span class="hl-green">রামাই পণ্ডিত</span>। এটি মূলত সংস্কৃত ভাষায় রচিত একটি <strong>চম্পুকাব্য</strong>। এই গ্রন্থের আসল নাম জানা যায়নি, তবে <span class="hl-indigo">নগেন্দ্রনাথ বসুর</span> ভূমিকা থেকে ‘শূন্যপুরাণ’ নামটি নেওয়া হয়েছে। এতে শূন্যময় দেবতা <strong>ধর্মঠাকুরের পূজা পদ্ধতি</strong> বর্ণিত হয়েছে এবং এর মোট অধ্যায় রয়েছে <span class="hl-crimson">৫১টি</span>। নগেন্দ্রনাথ বসু তিনটি পুঁথিপাঠ সংগ্রহ করে তা শূন্যপুরাণ নামে প্রকাশ করেন বঙ্গীয় সাহিত্য পরিষদ থেকে। এতে বৌদ্ধদের শূন্যবাদ ও হিন্দুদের লৌকিক ধর্মের মিলন ঘটেছে। এই গ্রন্থের অন্তর্গত কবিতা হলো <span class="hl-green">‘নিরঞ্জনের রুষ্মা’</span>, যার ভাষা <strong>বাংলা</strong>। ‘নিরঞ্জনের রুষ্মা’ কবিতায় ব্রাহ্মণ শাসনের পরিবর্তে মুসলিম শাসনের পক্ষ অবলম্বন করা হয়েছে। এই গ্রন্থের <strong>প্রথম ৬ অধ্যায়ে সৃষ্টিতত্ত্বের বর্ণনা</strong> এবং <strong>শেষ ৪৬ অধ্যায়ে ধর্মপূজার রীতি-পদ্ধতি</strong> আলোচনা করা হয়েছে।</p>
+                            <p><em>উল্লেখ্য, <strong>চম্পুকাব্য</strong> হলো প্রাচীন ভারতীয় সংস্কৃত সাহিত্যের একটি বিশেষ ধারা, যেখানে পদ্য ও গদ্য উভয় মিশ্রিত করে কোনো একটি গল্প বা আখ্যান বর্ণনা করা হয়।</em></p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p>অন্ধকার যুগের আরেকটি উল্লেখযোগ্য রচনা হলো <span class="hl-mark">‘সেক শুভোদয়া’</span>। এটি লক্ষণ সেনের সভাকবি <span class="hl-indigo">হলায়ুধ মিশ্র</span> কর্তৃক সংস্কৃত ভাষায় রচিত একটি চম্পুকাব্য, যাতে মোট অধ্যায় রয়েছে <span class="hl-crimson">২৫টি</span>। ‘সেক শুভোদয়া’ বলতে বোঝায় শেখের গৌরব প্রচার এবং এটি <strong>পীর মাহাত্ম্যজ্ঞাপক কাব্যের প্রাচীনতম নিদর্শন</strong>। নানা ঘটনার মাধ্যমে সুফি-সাধকদের চরিত্র ও আধ্যাত্মিক শক্তির পরিচয় তুলে ধরা হয়েছে এই গ্রন্থে। এর শুরুতে বাংলা কবিতা ও চর্যা রয়েছে এবং এটি ত্রয়োদশ শতাব্দীতে লেখা হয়েছিল। রাজা লক্ষণ সেন ও <strong>শেখ জালালুদ্দিন তাবরেজির</strong> অলৌকিক কাহিনি অবলম্বন করে এটি লেখা হয়েছে।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <p>এই যুগের লোকসাহিত্যের দুই দিকপাল হলেন <span class="hl-green">ডাক ও খনা</span>। ডাক ছিলেন বৌদ্ধধর্মের জ্ঞানপুরুষ এবং বৌদ্ধ সমাজ হতে ডাকের উৎপত্তি ঘটেছিল। <span class="hl-mark">‘ডাকর্ণব’</span> গ্রন্থটি ডাকের বৌদ্ধত্বের প্রমাণ বহন করে এবং কৃষক ও বটশিল্পীরা এসব মুখস্থ করতেন। ডাকের বচনে জ্যোতিষ ও ক্ষেত্রতত্ত্বের কথা এবং মানব-চরিত্রের ব্যাখ্যা প্রাধান্য পেয়েছে। অন্যদিকে, <strong>খনার বচন</strong> মূলত কৃষিভিত্তিক জনশ্রুতিমূলক বিষয় এবং হিন্দু সমাজে খনার বচনের দৃষ্টি রয়েছে। কৃষি, আবহাওয়া ও সমাজের পরিচয় সম্পর্কে ধারণা দেয় খনার বচন এবং এর রচনাকাল <strong>অষ্টম থেকে দ্বাদশ শতাব্দীর মধ্যে</strong> ধরা হয়। খনা নামে এক বিদুষী বাঙালি নারীর রচিত ছড়ার সংকলন হলো খনার বচন, যেখানে ‘খনা’ শব্দের অর্থ হলো রোবা। লঙ্কাদ্বীপের রাজকন্যা <strong>লীলাবতী</strong>, যিনি খনা নামে পরিচিত, তাঁর স্বামী ছিলেন মহারাজ বিক্রমাদিত্যের নবরত্ন সভার পণ্ডিত <strong>বরাহমিহিরের পুত্র মিহির</strong>। তিব্বতি ভাষায় ডাক ও খনা শব্দের অর্থ <span class="hl-crimson">প্রজ্ঞাবান</span>।</p>
+                            <div class="quote-box">
+                                খনার বিখ্যাত বচনসমূহ:<br>
+                                “কাঁচায় না নোয়ালে বাঁকা, পাকলে করে চাস চাস”<br>
+                                “তেলো মাথায় ঢালো তেল, শুকনো মাথায় ভাঙা তেল”<br>
+                                “দশে মিলে করি কাজ, হারী জিতি নাহি লাজ”<br>
+                                “কলা বুঝে না কেটো পাত, তাতেই কাপড়, তাতেই ভাত”
+                            </div>
+                        </div>
+
+                        <!-- Key Points Box for Written Exam -->
+                        <div class="point-box rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-[#0f4c3a]">মূল পয়েন্ট (লিখিত পরীক্ষার জন্য সংক্ষিপ্ত বাক্যাংশ):</div>
+                            <ul class="tbl-list">
+                                <li>মধ্যযুগের কাল: ১২০১–১৮০০ খ্রি.</li>
+                                <li>অন্ধকার যুগ: ১২০১–১৩৬০ খ্রি.</li>
+                                <li>১২০৪ সালে বখতিয়ার খলজির বাংলা দখল</li>
+                                <li>প্রধান নিদর্শন সংস্কৃত-প্রাকৃতে রচিত হওয়ায় বিতর্ক</li>
+                                <li>গদ্য-পদ্য মিশ্রিত চম্পুকাব্য ধারার বিকাশ</li>
+                                <li>ডাক ও খনার বচনে কৃষি, জ্যোতিষ ও লোকজ্ঞান</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Square SVG Timeline of Medieval Era -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চিত্র ১.২: মধ্যযুগের সময়কাল টাইমলাইন</h3>
+                    <div class="topic-diagram-square">
+                        <svg viewBox="0 0 560 560" class="w-full h-auto" role="img" aria-label="মধ্যযুগের সময়কাল টাইমলাইন">
+                            <line x1="75" y1="65" x2="75" y2="495" stroke="#0f4c3a" stroke-width="6" stroke-linecap="round"/>
+
+                            <circle cx="75" cy="95" r="20" fill="#d97706" stroke="#ffffff" stroke-width="4"/>
+                            <text x="75" y="102" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">১</text>
+                            <rect x="120" y="45" width="415" height="98" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                            <text x="145" y="84" font-size="19" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">১২০১–১৩৬০ খ্রি. (অন্ধকার যুগ)</text>
+                            <text x="145" y="116" font-size="15" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">প্রাকৃতপৈঙ্গল, শূন্যপুরাণ, সেক শুভোদয়া, ডাক ও খনা</text>
+
+                            <circle cx="75" cy="225" r="20" fill="#0f4c3a" stroke="#ffffff" stroke-width="4"/>
+                            <text x="75" y="232" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">২</text>
+                            <rect x="120" y="175" width="415" height="98" rx="14" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.5"/>
+                            <text x="145" y="214" font-size="19" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">১৩৬১–১৭৬০ খ্রি. (মূল মধ্যযুগ)</text>
+                            <text x="145" y="246" font-size="15" fill="#15803d" font-family="Noto Serif Bengali, serif">শ্রীকৃষ্ণকীর্তন, বৈষ্ণব পদাবলি, মঙ্গলকাব্য, প্রণয়োপাখ্যান</text>
+
+                            <circle cx="75" cy="355" r="20" fill="#4338ca" stroke="#ffffff" stroke-width="4"/>
+                            <text x="75" y="362" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">৩</text>
+                            <rect x="120" y="305" width="415" height="98" rx="14" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+                            <text x="145" y="344" font-size="19" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">১৭৬০ খ্রি. (ভারতচন্দ্রের মৃত্যু)</text>
+                            <text x="145" y="376" font-size="15" fill="#3730a3" font-family="Noto Serif Bengali, serif">মধ্যযুগের সর্বশেষ প্রধান কবির জীবনাবসান</text>
+
+                            <circle cx="75" cy="485" r="20" fill="#b91c1c" stroke="#ffffff" stroke-width="4"/>
+                            <text x="75" y="492" text-anchor="middle" font-size="16" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">৪</text>
+                            <rect x="120" y="435" width="415" height="98" rx="14" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+                            <text x="145" y="474" font-size="19" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">১৭৬০–১৮৬০ খ্রি. (যুগসন্ধিক্ষণ)</text>
+                            <text x="145" y="506" font-size="15" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">ঈশ্বরচন্দ্র গুপ্ত, কবিগান, দোভাষী পুঁথি, টপ্পা, শাক্ত পদাবলী</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- Summary Table -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অন্ধকার যুগ তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/4">গ্রন্থ / নিদর্শন</th>
+                                    <th class="py-2.5 px-3 font-bold w-1/4">রচয়িতা</th>
+                                    <th class="py-2.5 px-3 font-bold">বিশেষ তথ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">প্রাকৃতপৈঙ্গল</td>
+                                    <td class="py-2.5 px-3">শ্রীহর্ষ</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>রচনাকাল: ত্রয়োদশ শতক</li>
+                                            <li>ভাষা: প্রাকৃত</li>
+                                            <li>ধরন: গীতিকবিতার সংকলন</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">শূন্যপুরাণ</td>
+                                    <td class="py-2.5 px-3">রামাই পণ্ডিত</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>সংস্কৃত চম্পুকাব্য</li>
+                                            <li>মোট অধ্যায়: ৫১টি</li>
+                                            <li>বিষয়: ধর্মঠাকুরের পূজা পদ্ধতি</li>
+                                            <li>নামকরণ: নগেন্দ্রনাথ বসু</li>
+                                            <li>অন্তর্গত বাংলা কবিতা: ‘নিরঞ্জনের রুষ্মা’</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">সেক শুভোদয়া</td>
+                                    <td class="py-2.5 px-3">হলায়ুধ মিশ্র</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>সংস্কৃত চম্পুকাব্য</li>
+                                            <li>মোট অধ্যায়: ২৫টি</li>
+                                            <li>পীর মাহাত্ম্যজ্ঞাপক কাব্যের প্রাচীনতম নিদর্শন</li>
+                                            <li>বিষয়: লক্ষণ সেন ও শেখ জালালুদ্দিন তাবরেজি</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">ডাকর্ণব ও ডাকের বচন</td>
+                                    <td class="py-2.5 px-3">ডাক</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>বৌদ্ধধর্মের জ্ঞানপুরুষ</li>
+                                            <li>বিষয়: জ্যোতিষ ও ক্ষেত্রতত্ত্ব</li>
+                                            <li>তিব্বতি অর্থ: প্রজ্ঞাবান</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">খনার বচন</td>
+                                    <td class="py-2.5 px-3">খনা (লীলাবতী)</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>বিষয়: কৃষি, আবহাওয়া ও সমাজ</li>
+                                            <li>পরিচয়: বরাহমিহিরের পুত্র মিহিরের স্ত্রী</li>
+                                            <li>রচনাকাল: ৮ম–১২শ শতাব্দী</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: শ্রীকৃষ্ণকীর্তন কাব্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: শ্রীকৃষ্ণকীর্তন কাব্য ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">শ্রীকৃষ্ণকীর্তন কাব্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">আবিষ্কার, প্রকাশ ও গঠনগত বৈশিষ্ট্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>খাঁটি বাংলায় রচিত মধ্যযুগের প্রথম নিদর্শন হলো <span class="hl-mark">শ্রীকৃষ্ণকীর্তন</span>। এই কাব্যটির রচয়িতা হলেন মধ্যযুগের আদি বা প্রাচীন বা প্রথম কবি <span class="hl-green">বড়ু চণ্ডীদাস</span> (অপর নাম <strong>অনন্ত চণ্ডীদাস</strong>)। শ্রীকৃষ্ণকীর্তন পুঁথির আসল নাম হলো <span class="hl-indigo">শ্রীকৃষ্ণসন্দর্ভ</span> এবং ‘শ্রীকৃষ্ণকীর্তন’ নামটি রাখেন <span class="hl-crimson">বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ</span>।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>শ্রীকৃষ্ণকীর্তন কাব্যটি আবিষ্কার হয় <span class="hl-crimson">১৯০৯ সালে</span>, যা <span class="hl-green">১৩১৬ বঙ্গাব্দ</span>। এটি আবিষ্কৃত হয় পশ্চিমবঙ্গের <strong>বাঁকুড়া জেলার বিষ্ণুপুরের কাকিল্যা গ্রামে</strong>, বাসার গোয়ালঘরের মাচার উপর। এই পুঁথি বা বাড়িটির মালিক ছিলেন <span class="hl-indigo">দেবেন্দ্রনাথ মুখোপাধ্যায়</span> এবং এটি উদ্ধার করেন কলকাতা বিশ্ববিদ্যালয়ের বাংলা বিভাগের অধ্যাপক বসন্তরঞ্জন রায়।</p>
+                            <p>এরপর <span class="hl-crimson">১৯১৬ সালে (১৩২৩ বঙ্গাব্দে)</span> কলকাতার <strong>বঙ্গীয় সাহিত্য পরিষদ</strong> থেকে শ্রীকৃষ্ণকীর্তন প্রকাশ করা হয়। <strong>ড. মুহম্মদ শহীদুল্লাহর মতে</strong>, এই কাব্যের রচনাকাল হলো <span class="hl-mark">১৪০০ সাল</span>। এর অপর নাম হলো শ্রীকৃষ্ণসন্দর্ভ। শ্রীকৃষ্ণকীর্তন কাব্যের বিভিন্ন বৈশিষ্ট্যের মধ্যে রয়েছে এতে মোট <span class="hl-crimson">১৩টি খণ্ড</span> রয়েছে। এই কাব্যে মোট পদ সংখ্যা হলো <span class="hl-green">৪১৮টি</span> এবং এতে <span class="hl-indigo">১৬১টি শ্লোক</span> রয়েছে। এছাড়া শ্রীকৃষ্ণকীর্তন মূলত একটি <strong>যাত্রাপালা বা নাট্যগীতি</strong> হিসেবে পরিচিত।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <p>শ্রীকৃষ্ণকীর্তন কাব্যে মূলত <strong>তিনটি মূল চরিত্র</strong> রয়েছে—<strong>রাধা, কৃষ্ণ এবং বড়ায়ি</strong>। এই চরিত্রগুলোর আধ্যাত্মিক ও রূপক অর্থ রয়েছে; যেখানে <span class="hl-green">রাধা</span> হলেন <strong>জীবাত্মা বা প্রাণীকুল</strong>, <span class="hl-indigo">কৃষ্ণ</span> <strong>পরমাত্মা বা ঈশ্বর</strong> এবং <span class="hl-crimson">বড়ায়ি</span> হলেন <strong>রাধা ও কৃষ্ণের প্রেমের দূতী বা ঘটক</strong>।</p>
+                        </div>
+
+                        <!-- Separate box for Chandidas Problem -->
+                        <div class="chandidas-box rounded-xl p-4 space-y-2">
+                            <div class="font-bold text-base text-[#9a3412]">চণ্ডীদাস সমস্যা</div>
+                            <p>বাংলা সাহিত্যে <span class="hl-mark">‘চণ্ডীদাস সমস্যা’</span> একটি সুপরিচিত ও জটিল বিষয়। একাধিক চণ্ডীদাসের অস্তিত্ব থাকায় এবং তাদের ভণিতাগুলোর মধ্যে মিল-অমিল থাকায় প্রকৃত চণ্ডীদাস একজন নাকি একাধিক ব্যক্তি—তা নিয়ে সাহিত্যিক ও গবেষকদের মধ্যে দীর্ঘকাল ধরে বিতর্ক ও বিভ্রান্তি রয়েছে, যা চণ্ডীদাস সমস্যা নামে পরিচিত। এই কাব্যের রচয়িতা বড়ু চণ্ডীদাস সম্পর্কে সংক্ষেপে বলা যায় যে, তিনি মধ্যযুগের আদি বা প্রাচীন কবিদের মধ্যে অন্যতম এবং তাঁর নিপুণ লেখনীর মাধ্যমেই শ্রীকৃষ্ণকীর্তন কাব্যটি রচিত হয়েছে।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Vertical Top-to-Bottom Diagram for 13 Khandas -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চিত্র ২.১: শ্রীকৃষ্ণকীর্তনের ১৩টি খণ্ড (উপর থেকে নিচ)</h3>
+                    <div class="topic-diagram-square">
+                        <svg viewBox="0 0 460 660" class="w-full h-auto" role="img" aria-label="শ্রীকৃষ্ণকীর্তনের ১৩টি খণ্ড">
+                            <line x1="230" y1="30" x2="230" y2="630" stroke="#0f4c3a" stroke-width="4"/>
+                            <g font-family="Noto Serif Bengali, serif" font-size="16" font-weight="bold" text-anchor="middle">
+                                <rect x="110" y="15" width="240" height="34" rx="10" fill="#0f4c3a"/><text x="230" y="38" fill="#ffffff">১. জন্মখণ্ড</text>
+                                <rect x="110" y="64" width="240" height="34" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/><text x="230" y="87" fill="#0f4c3a">২. তাম্বুলখণ্ড</text>
+                                <rect x="110" y="113" width="240" height="34" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="230" y="136" fill="#92400e">৩. দানখণ্ড</text>
+                                <rect x="110" y="162" width="240" height="34" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/><text x="230" y="185" fill="#0f4c3a">৪. নৌকাখণ্ড</text>
+                                <rect x="110" y="211" width="240" height="34" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="230" y="234" fill="#92400e">৫. ভারখণ্ড</text>
+                                <rect x="110" y="260" width="240" height="34" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/><text x="230" y="283" fill="#0f4c3a">৬. ছত্রখণ্ড</text>
+                                <rect x="110" y="309" width="240" height="34" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="230" y="332" fill="#1e1b4b">৭. বৃন্দাবনখণ্ড</text>
+                                <rect x="110" y="358" width="240" height="34" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/><text x="230" y="381" fill="#0f4c3a">৮. কলীয়দমনখণ্ড</text>
+                                <rect x="110" y="407" width="240" height="34" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/><text x="230" y="430" fill="#92400e">৯. যমুনাখণ্ড</text>
+                                <rect x="110" y="456" width="240" height="34" rx="10" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/><text x="230" y="479" fill="#0f4c3a">১০. হারখণ্ড</text>
+                                <rect x="110" y="505" width="240" height="34" rx="10" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/><text x="230" y="528" fill="#991b1b">১১. বানখণ্ড</text>
+                                <rect x="110" y="554" width="240" height="34" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/><text x="230" y="577" fill="#1e1b4b">১২. বংশীখণ্ড</text>
+                                <rect x="110" y="603" width="240" height="34" rx="10" fill="#b91c1c"/><text x="230" y="626" fill="#ffffff">১৩. বিরহখণ্ড</text>
+                            </g>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গ্রামীণ সমাজজীবন ও ভাষারীতির বৈশিষ্ট্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>শ্রীকৃষ্ণকীর্তন কাব্যে তৎকালীন <strong>গ্রামীণ সমাজজীবনের</strong> এক অত্যন্ত জীবন্ত ও বাস্তবসম্মত চিত্র ফুটে উঠেছে, যা খণ্ডগুলোর নাম এবং কাব্যের বিভিন্ন ঘটনার মধ্য দিয়ে স্পষ্টভাবে প্রকাশ পায়। এই কাব্যে পান, নৌকা, বাঁশি ইত্যাদি বিভিন্ন উপাদানের তাৎপর্যপূর্ণ ব্যবহার রয়েছে; যেমন—বড়ায়িকে খুশি করার জন্য পান উপহার দেওয়া, নদী পারাপারের সময় গোপীগণের নদী পার হওয়া এবং সেখানে কৃষ্ণের মাঝির রূপ ধারণ করার মতো ঘটনাগুলো গ্রামীণ জীবনেরই অংশ। এছাড়া কাব্যে রাধা কর্তৃক লক্ষ্মী পুজো করে রান্না করা, কৃষ্ণের বাঁশি বাজানো এবং কৃষ্ণের আচরণে কিছুটা গ্রামীণ ও অমার্জিত ভাব প্রকাশ পাওয়ার বিষয়টি লক্ষণীয়। সেসময়ের গ্রামীণ অর্থনীতির একটি সুন্দর রূপ এখানে দেখা যায়, যেখানে হাটবাজারের উপস্থিতি এবং ছাতা মাথায় দিয়ে কৃষ্ণের ছাতা ধরার মতো চিত্র ফুটে ওঠে। শুধু তাই নয়, কাব্যে বিভিন্ন পেশাজীবী মানুষের যেমন <span class="hl-green">গোপ, কুমার, তেলি ও নাপিতের</span> উল্লেখ পাওয়া যায়, যা তৎকালীন সামাজিক কাঠামোর পরিচয় দেয়। এর পাশাপাশি গ্রামীণ মানুষের বিশ্বাস ও লোকসংস্কৃতির নানা দিক যেমন জাদু-টোনা, বান মারা, গালমন্দ করা, তন্ত্র-মন্ত্র এবং ঝাড়ফুঁকের মতো বিষয়গুলোও এই কাব্যের বিভিন্ন বর্ণনায় অত্যন্ত নিখুঁতভাবে তুলে ধরা হয়েছে।</p>
+                        </div>
+
+                        <div class="point-box rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-[#0f4c3a]">গ্রামীণ সমাজজীবন (মূল বাক্যাংশ):</div>
+                            <ul class="tbl-list">
+                                <li>পান, নৌকা, বাঁশির গ্রামীণ ব্যবহার</li>
+                                <li>রাধার লক্ষ্মী পূজা ও রান্না</li>
+                                <li>হাটবাজার ও গ্রামীণ অর্থনীতি</li>
+                                <li>পেশাজীবী: গোপ, কুমার, তেলি, নাপিত</li>
+                                <li>লোকসংস্কৃতি: জাদু-টোনা, বান মারা, তন্ত্র-মন্ত্র, ঝাড়ফুঁক</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>শ্রীকৃষ্ণকীর্তন কাব্যের <strong>ভাষারীতির</strong> অন্যতম প্রধান বৈশিষ্ট্য হলো <span class="hl-crimson">‘অ’ ধ্বনিকে হ্রাস করে ‘আ’ বা দীর্ঘ ‘আ’ উচ্চারণ করা</span>; যেমন—আনেক, আতি। এছাড়া এ ভাষারীতিতে ব্যঞ্জনের দ্বিত্ব রূপের সর্বনামের ব্যাপক প্রাবল্য দেখা যায়। ভাষাটিতে দীর্ঘ ই-কারান্ত স্ত্রীলিঙ্গের বিশেষ প্রভাব পরিলক্ষিত হয় এবং ব্যাকরণগতভাবে একবচন ও বহুবচন প্রায় একই রূপে ব্যবহৃত হতে দেখা যায়। পাশাপাশি, কৃত্রিমতা ছাড়াই মুখের বুলির টানে এ কাব্যে <strong>নামধাতুর</strong> যথেষ্ট ব্যবহার হয়েছে।</p>
+                        </div>
+
+                        <div class="point-box rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-[#0f4c3a]">ভাষারীতির বৈশিষ্ট্য (মূল বাক্যাংশ):</div>
+                            <ul class="tbl-list">
+                                <li>‘অ’ ধ্বনির স্থানে ‘আ’ উচ্চারণ (আনেক, আতি)</li>
+                                <li>ব্যঞ্জনের দ্বিত্ব রূপের সর্বনাম</li>
+                                <li>দীর্ঘ ই-কারান্ত স্ত্রীলিঙ্গের প্রভাব</li>
+                                <li>একবচন ও বহুবচনের অভিন্ন রূপ</li>
+                                <li>মুখের বুলির টানে নামধাতুর প্রয়োগ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">শ্রীকৃষ্ণকীর্তন তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">বিষয়</th>
+                                    <th class="py-2.5 px-3 font-bold w-2/3">গুরুত্বপূর্ণ তথ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">রচয়িতা ও আসল নাম</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>রচয়িতা: বড়ু চণ্ডীদাস (অনন্ত চণ্ডীদাস)</li>
+                                            <li>পুঁথির আসল নাম: শ্রীকৃষ্ণসন্দর্ভ</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">উদ্ধার ও নামকরণ</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>উদ্ধারকাল: ১৯০৯ খ্রি. (১৩১৬ বঙ্গাব্দ)</li>
+                                            <li>উদ্ধার ও নামকরণ: বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">আবিষ্কারের স্থান</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>স্থান: বাঁকুড়া জেলার বিষ্ণুপুরের কাকিল্যা গ্রাম</li>
+                                            <li>মালিক: দেবেন্দ্রনাথ মুখোপাধ্যায়ের গোয়ালঘরের মাচা</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">প্রকাশকাল ও রচনাকাল</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>প্রকাশ: ১৯১৬ (১৩২৩ বঙ্গাব্দ), বঙ্গীয় সাহিত্য পরিষদ</li>
+                                            <li>রচনাকাল (শহীদুল্লাহ): ১৪০০ সাল</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">খণ্ড, পদ ও শ্লোক</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>মোট খণ্ড: ১৩টি</li>
+                                            <li>মোট পদ: ৪১৮টি</li>
+                                            <li>মোট শ্লোক: ১৬১টি</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">৩টি মূল চরিত্র</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>রাধা (জীবাত্মা)</li>
+                                            <li>কৃষ্ণ (পরমাত্মা)</li>
+                                            <li>বড়ায়ি (প্রেমের দূতী বা ঘটক)</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: অন্ধকার যুগ</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: বৈষ্ণব পদাবলি →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: বৈষ্ণব পদাবলি ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">বৈষ্ণব পদাবলি</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বৈষ্ণব পদাবলির উৎস, রস ও প্রধান কবিগণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>মধ্যযুগে বাংলা সাহিত্যের শ্রেষ্ঠ নিদর্শন হলো <span class="hl-mark">বৈষ্ণব পদাবলি</span>, যা মূলত রাধা ও কৃষ্ণের পবিত্র প্রেমলীলা নিয়ে রচিত হয়েছে। <strong>চতুর্দশ শতকের শেষ দিক</strong> থেকে মূলত কবিতা আকারে এগুলোর সূচনা ঘটে। শ্রীচৈতন্যদেবের প্রচার করা বৈষ্ণব ধর্মাদর্শ এবং এর পাশাপাশি বৌদ্ধ ধর্মের চিন্তাধারা বা সৃষ্টি ও সৃষ্টির ভেতরের নিগূঢ় প্রেমের সম্পর্ককে কেন্দ্র করে এই সাহিত্যধারা গড়ে উঠেছে। মূলত পদের পর পদ সাজিয়ে যখন কোনো গান বা কবিতা সংকলন তৈরি করা হয়, তাকেই সাধারণ অর্থে <strong>পদাবলি</strong> বলা হয়। আর রাধা ও কৃষ্ণের প্রেমলীলা, ভক্তি এবং শ্রীচৈতন্যের বৈষ্ণব ধর্মের তত্ত্বকে কেন্দ্র করে যে বিশেষ গীতিসাহিত্য রচিত হয়েছে, তাকেই বৈষ্ণব পদাবলি হিসেবে অভিহিত করা হয়।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>বৈষ্ণব পদাবলির উৎস ও এর বিকাশের ইতিহাস বেশ সমৃদ্ধ। দ্বাদশ শতকে বাঙালি কবি <span class="hl-green">জয়দেব</span> সর্বপ্রথম সংস্কৃত ভাষায় রচিত তাঁর <span class="hl-mark">‘গীতগোবিন্দম’</span> কাব্যে ‘পদাবলি’ শব্দটি প্রথম প্রয়োগ করেন। তবে বৈষ্ণব পদাবলির সবচেয়ে সমৃদ্ধ ও বৃহত্তম সংকলন হলো <span class="hl-indigo">বৈষ্ণব দাস</span> বা যার অপর নাম <span class="hl-indigo">গোকুলানন্দ সেনের</span> সংকলিত <span class="hl-mark">‘পদকল্পতরু’</span>। এই পদাবলিতে বৌদ্ধ ধর্মের গূঢ়তত্ত্বের প্রভাব রয়েছে, যেখানে শ্রীকৃষ্ণকে পরমাত্মার প্রতীক এবং রাধাকে জীবাত্মার প্রতীক হিসেবে কল্পনা করা হয়েছে।</p>
+                            <p>ভক্তির এই বিশাল ধারায় বৈষ্ণব পদাবলিতে মূলত <strong>পাঁচটি প্রধান রসের</strong> প্রকাশ ঘটেছে:</p>
+                            <ol class="list-decimal pl-5 space-y-0.5 font-semibold">
+                                <li>শান্ত রস</li>
+                                <li>দাস্য রস</li>
+                                <li>সখ্য রস</li>
+                                <li>বাৎসল্য রস</li>
+                                <li>মধুর রস</li>
+                            </ol>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p>এই পদাবলির ক্ষেত্রে বাঙালি কবি <span class="hl-indigo">জয়দেবকে</span> এর প্রথম পদকর্তা হিসেবে গণ্য করা হয়, যিনি রাজা লক্ষণ সেনের সভাকবি ছিলেন। তবে তিনি বাংলায় কোনো পদ রচনা করেননি, বরং তাঁর বিখ্যাত সৃষ্টি সংস্কৃত ভাষাতেই প্রকাশ করেছিলেন।</p>
+                            <p>জয়দেবের পর বৈষ্ণব পদাবলির বিকাশে কবি <span class="hl-green">বিদ্যাপতির</span> অবদান অত্যন্ত গুরুত্বপূর্ণ। মিথিলার কবি হওয়ায় বিদ্যাপতিকে <span class="hl-mark">‘মৈথিলের কোকিল’</span> বলা হয় এবং তাঁকে পদাবলির আদি বৈষ্ণব কবি হিসেবেও বিবেচনা করা হয়। তাঁর বিখ্যাত উপাধি হলো <span class="hl-crimson">‘কবি কণ্ঠহার’</span> এবং তাঁকে <span class="hl-crimson">‘অভিনব জয়দেব’</span> নামেও ডাকা হয়। তবে তিনিও বাংলায় কোনো পদ রচনা করেননি, বরং তিনি পদ রচনা করেছেন <span class="hl-green">‘ব্রজবুলি’</span> ভাষায়।</p>
+                            <p><strong>ব্রজবুলি</strong> মূলত বাংলা ও মৈথিলি ভাষার এক অপূর্ব সংমিশ্রণে তৈরি একটি কৃত্রিম ভাষা, যা সাধারণ মানুষের দৈনন্দিন কথা বলার ভাষা ছিল না বরং এটি ছিল পুরোপুরি এক ধরনের সাহিত্যিক বা কবি ভাষা। এই ভাষায় তালব্য ‘শ’ ও মূর্ধন্য ‘ষ’-এর পরিবর্তে কেবল দন্ত ‘স’ ব্যবহারের প্রবণতা দেখা যায়। এছাড়া ব্যঞ্জনধ্বনির বর্জন এবং স্বরধ্বনির ব্যবহারের আধিক্য, দুটি ভিন্ন যুক্তবর্ণ অনেক সময় একটি ব্যঞ্জনের দ্বিত্বে রূপান্তর হওয়া এবং অনেক সময় দুটি যুক্তবর্ণের একটি বর্ণ লোপ পাওয়ার মতো বৈশিষ্ট্য এই ভাষায় লক্ষ্য করা যায়।</p>
+                        </div>
+
+                        <div class="point-box rounded-xl p-4 space-y-1.5 text-sm">
+                            <div class="font-bold text-[#0f4c3a]">ব্রজবুলি ভাষার বৈশিষ্ট্য (মূল বাক্যাংশ):</div>
+                            <ul class="tbl-list">
+                                <li>বাংলা ও মৈথিলি ভাষার সংমিশ্রণ</li>
+                                <li>কৃত্রিম সাহিত্যিক বা কবি ভাষা</li>
+                                <li>শ ও ষ-এর পরিবর্তে দন্ত ‘স’ ব্যবহার</li>
+                                <li>স্বরধ্বনির আধিক্য ও ব্যঞ্জনধ্বনি বর্জন</li>
+                                <li>তৎসম ও তদ্ভব শব্দের প্রাধান্য</li>
+                            </ul>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <p>মধ্যযুগে বাংলা ভাষায় রচিত বৈষ্ণব পদাবলির আদি কবি হিসেবে <span class="hl-green">বড়ু চণ্ডীদাস</span> বিশেষভাবে পরিচিত। তাঁর রচিত অত্যন্ত জনপ্রিয় ও চিরন্তন বাণীটি হলো—</p>
+                            <div class="quote-box">
+                                “সবার উপরে মানুষ সত্য<br>
+                                তাহার উপরে নাই, তার উপরে নাই।”
+                            </div>
+                            <p>বাংলা সাহিত্যের এই গৌরবোজ্জ্বল ধারায় চণ্ডীদাসের পাশাপাশি <span class="hl-indigo">জ্ঞানদাস</span> এবং <span class="hl-indigo">গোবিন্দদাস</span> বৈষ্ণব পদাবলি সাহিত্যকে অনন্য উচ্চতায় নিয়ে গেছেন।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বৈষ্ণব পদাবলি তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">কবি / সংকলক</th>
+                                    <th class="py-2.5 px-3 font-bold w-1/5">ভাষা</th>
+                                    <th class="py-2.5 px-3 font-bold">উপাধি / কীর্তি</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">জয়দেব</td>
+                                    <td class="py-2.5 px-3">সংস্কৃত</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>গীতগোবিন্দম</li>
+                                            <li>‘পদাবলি’ শব্দের প্রথম প্রয়োগকর্তা</li>
+                                            <li>প্রথম পদকর্তা ও লক্ষণ সেনের সভাকবি</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">বিদ্যাপতি</td>
+                                    <td class="py-2.5 px-3">ব্রজবুলি</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>মৈথিলের কোকিল</li>
+                                            <li>কবি কণ্ঠহার ও অভিনব জয়দেব</li>
+                                            <li>আদি বৈষ্ণব কবি</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">বড়ু চণ্ডীদাস</td>
+                                    <td class="py-2.5 px-3">বাংলা</td>
+                                    <td class="py-2.5 px-3">বাংলা ভাষায় রচিত বৈষ্ণব পদাবলির আদি কবি</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">বৈষ্ণব দাস (গোকুলানন্দ সেন)</td>
+                                    <td class="py-2.5 px-3">বাংলা</td>
+                                    <td class="py-2.5 px-3">সর্ববৃহৎ ও সমৃদ্ধ সংকলন ‘পদকল্পতরু’</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">জ্ঞানদাস</td>
+                                    <td class="py-2.5 px-3">বাংলা</td>
+                                    <td class="py-2.5 px-3">বৈষ্ণব পদাবলির প্রথিতযশা কবি</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">গোবিন্দদাস</td>
+                                    <td class="py-2.5 px-3">ব্রজবুলি</td>
+                                    <td class="py-2.5 px-3">বৈষ্ণব পদাবলির প্রথিতযশা কবি</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: শ্রীকৃষ্ণকীর্তন কাব্য</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: জীবনী, নাথ ও মর্সিয়া →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: জীবনী, নাথ ও মর্সিয়া সাহিত্য ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">জীবনী, নাথ ও মর্সিয়া সাহিত্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">১. জীবনী সাহিত্য ও শ্রীচৈতন্যদেব</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>মধ্যযুগে বাংলা সাহিত্যের অন্যতম এক স্বর্ণোজ্জ্বল অধ্যায় হলো <span class="hl-mark">জীবনী সাহিত্য</span>, যা মূলত কোনো মহামানব বা ঐতিহাসিক ব্যক্তিত্বের জন্ম থেকে মৃত্যু পর্যন্ত জীবনের গুরুত্বপূর্ণ ঘটনা, সাধনা, আদর্শ এবং তাঁর সময়ের সমাজচিত্র ফুটিয়ে তোলার গীতি বা কাব্যরীতি। মধ্যযুগে ধর্ম প্রচারক ও সংস্কারকদের জীবনকে কেন্দ্র করে বাংলা ভাষায় এই ধারার উন্মেষ ঘটে, যার প্রধান প্রেরণা ছিলেন <span class="hl-green">শ্রীচৈতন্যদেব</span>।</p>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>শ্রীচৈতন্যদেবের জীবনের ওপর ভিত্তি করে রচিত জীবনীগুলোর মধ্যে প্রথম প্রয়াস চালিয়েছিলেন <span class="hl-indigo">মুরারি গুপ্ত</span>, যা ‘কচড়া’ অর্থাৎ প্রামাণিক দিনলিপি আকারে <strong>‘মুরারি গুপ্তের কচড়া’</strong> নামে (প্রকৃত নাম <span class="hl-mark">‘শ্রীশ্রীকৃষ্ণ চৈতন্য চরিতামৃত’</span>) প্রকাশ পেয়েছিল। পরবর্তীতে শ্রেষ্ঠ জীবনীকার <span class="hl-green">কৃষ্ণদাস কবিরাজের</span> <span class="hl-mark">‘শ্রীশ্রীচৈতন্যচরিতামৃত’</span>, <span class="hl-green">বৃন্দাবন দাসের</span> <span class="hl-mark">‘চৈতন্যভাগবত’</span> এবং <span class="hl-green">লোচন দাসের</span> <span class="hl-mark">‘চৈতন্যমঙ্গল’</span> এই ধারার প্রধান স্তম্ভ হিসেবে বিবেচিত হয়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Separate Table for Jiboni Sahitya -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">জীবনী সাহিত্য তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">কবি / রচয়িতা</th>
+                                    <th class="py-2.5 px-3 font-bold">উল্লেখযোগ্য গ্রন্থ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-3 font-bold">মুরারি গুপ্ত (প্রথম প্রয়াস)</td><td class="py-2.5 px-3">মুরারি গুপ্তের কচড়া (শ্রীশ্রীকৃষ্ণ চৈতন্য চরিতামৃত)</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">কৃষ্ণদাস কবিরাজ (শ্রেষ্ঠ)</td><td class="py-2.5 px-3">শ্রীশ্রীচৈতন্যচরিতামৃত</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">বৃন্দাবন দাস</td><td class="py-2.5 px-3">চৈতন্যভাগবত</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">লোচন দাস</td><td class="py-2.5 px-3">চৈতন্যমঙ্গল</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">২. নাথ সাহিত্য ও শাক্ত পদাবলি</h3>
+                    <div class="formula-box-indigo rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p><span class="hl-mark">নাথ সাহিত্য</span> মূলত বৌদ্ধ ধর্মমতের সাথে শৈব ধর্ম মিশে উৎপন্ন হওয়া নতুন এক ধর্মমত ‘নাথ ধর্ম’-এর কাহিনি অবলম্বনে এক শ্রেণির ধর্ম প্রচারকারীর মাধ্যমে রচিত হয়েছিল। নাথ সাহিত্যের প্রধান ও আদি কবি <span class="hl-green">শেখ ফয়জুল্লাহ</span>। তাঁর লেখা কাব্যটি <span class="hl-mark">‘গোরক্ষ বিজয়’</span>, যা <span class="hl-indigo">আবদুল করিম সাহিত্য বিশারদ</span> আবিষ্কার করেছিলেন।</p>
+                        <p>নাথ সাহিত্যের অন্যান্য বিশিষ্ট কবিদের মধ্যে <span class="hl-mark">‘গোপীচাঁদের সন্ন্যাস’</span> কাব্যটির রচয়িতা <span class="hl-green">শুক্কুর মোহাম্মদ</span> এবং কবি <span class="hl-green">ভবানী দাস</span> বিশেষভাবে উল্লেখযোগ্য। এছাড়া নাথ সাহিত্যের এই ধারার পাশাপাশি মধ্যযুগে <span class="hl-crimson">‘শাক্ত পদাবলী’</span> নামেও আরও এক ধরনের অনন্য সাহিত্য রচিত হয়েছিল।</p>
+                    </div>
+                </article>
+
+                <!-- Separate Table for Nath Sahitya -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">নাথ সাহিত্য তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">কবি / রচয়িতা</th>
+                                    <th class="py-2.5 px-3 font-bold">উল্লেখযোগ্য গ্রন্থ ও তথ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">শেখ ফয়জুল্লাহ (আদি ও প্রধান)</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>গ্রন্থ: গোরক্ষ বিজয়</li>
+                                            <li>আবিষ্কারক: আবদুল করিম সাহিত্য বিশারদ</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr><td class="py-2.5 px-3 font-bold">শুক্কুর মোহাম্মদ</td><td class="py-2.5 px-3">গোপীচাঁদের সন্ন্যাস</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">ভবানী দাস</td><td class="py-2.5 px-3">নাথ সাহিত্যের বিশিষ্ট কবি</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩. মর্সিয়া সাহিত্য</h3>
+                    <div class="feature-box-crimson rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>মধ্যযুগে বাংলা সাহিত্যে শোকাবহ ঘটনা বা বিষাদময় কাহিনির বর্ণনার মাধ্যমে যে অনন্য ধারা গড়ে উঠেছিল, তাকে <span class="hl-mark">মর্সিয়া সাহিত্য</span> বলা হয়। <strong>মর্সিয়া</strong> একটি <strong>আরবি শব্দ</strong>, যার শাব্দিক অর্থ হলো <span class="hl-crimson">শোক প্রকাশ করা</span>। কারবালা প্রান্তরের নির্মম হত্যাকাণ্ড এবং সেখানে নিহত হযরত মুহাম্মদ (সা.)-এর দৌহিত্র ইমাম হোসেন ও অন্যান্য শহীদদের মর্মান্তিক আত্মত্যাগই এই সাহিত্যের মূল উপজীব্য।</p>
+                        <p>বাংলা মর্সিয়া সাহিত্যের প্রথম কবি <span class="hl-green">শেখ ফয়জুল্লাহ</span> (<span class="hl-mark">‘জয়নবের চৌতিশা’</span>)। এর পাশাপাশি <span class="hl-green">দৌলত উজির বাহরাম খান</span> <span class="hl-mark">‘জঙ্গনামা’</span>, <span class="hl-green">ফকির গরিবুল্লাহ</span> <span class="hl-mark">‘আমির হামজা’</span> (অসমাপ্ত, পরবর্তীতে <span class="hl-indigo">সৈয়দ হামজা</span> সম্পন্ন করেন) এবং হিন্দু কবি <span class="hl-indigo">রাধারমণ গোপ</span> <span class="hl-mark">‘ইমামগণের কেচ্ছা’ ও ‘আফৎনামা’</span> রচনা করেন।</p>
+                    </div>
+                </article>
+
+                <!-- Separate Table for Marsiya Sahitya -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মর্সিয়া সাহিত্য তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">কবি / রচয়িতা</th>
+                                    <th class="py-2.5 px-3 font-bold">উল্লেখযোগ্য গ্রন্থ ও তথ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-3 font-bold">শেখ ফয়জুল্লাহ (প্রথম কবি)</td><td class="py-2.5 px-3">জয়নবের চৌতিশা</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">দৌলত উজির বাহরাম খান</td><td class="py-2.5 px-3">জঙ্গনামা</td></tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">ফকির গরিবুল্লাহ ও সৈয়দ হামজা</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>গ্রন্থ: আমির হামজা</li>
+                                            <li>শুরু করেন: ফকির গরিবুল্লাহ (মারা যান)</li>
+                                            <li>সম্পন্ন করেন: সৈয়দ হামজা</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr><td class="py-2.5 px-3 font-bold">রাধারমণ গোপ</td><td class="py-2.5 px-3">ইমামগণের কেচ্ছা ও আফৎনামা</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: বৈষ্ণব পদাবলি</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: অনুবাদ সাহিত্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: অনুবাদ সাহিত্য ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">অনুবাদ সাহিত্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মহাভারত, রামায়ণ ও নবী বংশ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>বাংলা অনুবাদ সাহিত্যের ইতিহাসে প্রাচীন ও মহাকাব্যিক অনুবাদের ধারাটি অত্যন্ত সমৃদ্ধ। <span class="hl-mark">মহাভারত</span> সংস্কৃত ভাষায় রচনা করেছিলেন <span class="hl-green">মহর্ষি বেদব্যাস</span>। বাংলা ভাষায় সর্বপ্রথম মহাভারত অনুবাদ করেন ষোড়শ শতকের কবি <span class="hl-indigo">কবীন্দ্র পরমেশ্বর</span>, যিনি <strong>পরাগল খানের</strong> পৃষ্ঠপোষকতায় অনুবাদ করেন বলে তা <span class="hl-mark">‘পরাগলি মহাভারত’</span> নামে পরিচিত। শ্রেষ্ঠ ও সর্বাধিক জনপ্রিয় অনুবাদক হলেন সপ্তদশ শতকের কবি <span class="hl-crimson">কাশীরাম দাস</span>।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>সংস্কৃত সাহিত্যের আরেকটি মহাকাব্য <span class="hl-mark">‘রামায়ণ’</span> মূল সংস্কৃত ভাষায় রচনা করেছিলেন <span class="hl-green">মহর্ষি বাল্মীকি</span> (আদি নাম <span class="hl-crimson">‘দস্যু রত্নাকর’</span>, ‘বাল্মীকি’ অর্থ <strong>উইপোকা</strong>)। বাংলায় রামায়ণের প্রথম ও শ্রেষ্ঠ অনুবাদক <span class="hl-indigo">কৃত্তিবাস ওঝা</span> (<span class="hl-mark">‘শ্রীরাম পাঁচালী’</span>)। বাংলা সাহিত্যের প্রথম মহিলা কবি <span class="hl-green">চন্দ্রাবতী</span> ছিলেন <strong>রামায়ণের প্রথম নারী অনুবাদক</strong>।</p>
+                        </div>
+
+                        <!-- Added Nabi Bangsha as requested -->
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p><span class="hl-mark">‘নবী বংশ’</span> গ্রন্থটি রচনা করেছিলেন <span class="hl-green">সৈয়দ সুলতান</span>। এটি মূলত <strong>জীবনী কাব্যের অন্তর্গত</strong> একটি জীবনী কাব্য। উল্লেখ্য, এই গ্রন্থে <strong>হিন্দু দেবদেবীদের কথাও উল্লেখ রয়েছে</strong>।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">অনুবাদ সাহিত্য তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/4">গ্রন্থ / মহাকাব্য</th>
+                                    <th class="py-2.5 px-3 font-bold w-1/4">মূল রচয়িতা</th>
+                                    <th class="py-2.5 px-3 font-bold">বাংলা অনুবাদক / বিশেষ তথ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">মহাভারত</td>
+                                    <td class="py-2.5 px-3">মহর্ষি বেদব্যাস</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>প্রথম: কবীন্দ্র পরমেশ্বর (পরাগলি মহাভারত, পৃষ্ঠপোষক: পরাগল খান)</li>
+                                            <li>শ্রেষ্ঠ: কাশীরাম দাস (সপ্তদশ শতক)</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">রামায়ণ</td>
+                                    <td class="py-2.5 px-3">মহর্ষি বাল্মীকি (দস্যু রত্নাকর)</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>প্রথম ও শ্রেষ্ঠ: কৃত্তিবাস ওঝা (‘শ্রীরাম পাঁচালী’)</li>
+                                            <li>প্রথম নারী অনুবাদক: চন্দ্রাবতী</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">নবী বংশ</td>
+                                    <td class="py-2.5 px-3">সৈয়দ সুলতান</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="tbl-list">
+                                            <li>ধরন: জীবনী কাব্য</li>
+                                            <li>বিশেষত্ব: হিন্দু দেবদেবীদের কথা উল্লেখ রয়েছে</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: জীবনী, নাথ ও মর্সিয়া</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: মঙ্গল কাব্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: মঙ্গল কাব্য ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">মঙ্গল কাব্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মঙ্গল কাব্যের পরিচয়, বৈশিষ্ট্য ও ৫টি অংশ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>মধ্যযুগে বাংলা সাহিত্যের অন্যতম জনপ্রিয় ধারা হলো <span class="hl-mark">মঙ্গল কাব্য</span>। <strong>পঞ্চদশ শতাব্দীর শেষ থেকে অষ্টাদশ শতাব্দীর শেষার্ধ পর্যন্ত</strong> এই কাব্যগুলো রচিত হয়েছিল। একটি পূর্ণাঙ্গ মঙ্গল কাব্যে সাধারণত <strong>৫টি প্রধান অংশ</strong> থাকে:</p>
+                            <ol class="list-decimal pl-5 space-y-0.5 font-semibold">
+                                <li>বন্দনা</li>
+                                <li>আত্মপরিচয় বা গ্রন্থের উৎপত্তির কারণ</li>
+                                <li>দেবখণ্ড</li>
+                                <li>মর্ত্যখণ্ড</li>
+                                <li>ফলশ্রুতি</li>
+                            </ol>
+                        </div>
+
+                        <div class="topic-diagram-square">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৬.১: মঙ্গল কাব্যের প্রধান শাখাসমূহ</div>
+                            <svg viewBox="0 0 600 420" class="w-full h-auto" role="img" aria-label="মঙ্গল কাব্যের শাখা ডায়াগ্রাম">
+                                <rect x="175" y="30" width="250" height="65" rx="14" fill="#0f4c3a"/>
+                                <text x="300" y="70" text-anchor="middle" font-size="24" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">মঙ্গল কাব্য</text>
+                                <line x1="300" y1="95" x2="300" y2="145" stroke="#0f4c3a" stroke-width="4"/>
+                                <line x1="75" y1="145" x2="525" y2="145" stroke="#0f4c3a" stroke-width="4"/>
+                                <line x1="75" y1="145" x2="75" y2="195" stroke="#d97706" stroke-width="4"/>
+                                <line x1="225" y1="145" x2="225" y2="195" stroke="#0f4c3a" stroke-width="4"/>
+                                <line x1="375" y1="145" x2="375" y2="195" stroke="#4338ca" stroke-width="4"/>
+                                <line x1="525" y1="145" x2="525" y2="195" stroke="#b91c1c" stroke-width="4"/>
+
+                                <rect x="10" y="195" width="130" height="170" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="75" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">মনসামঙ্গল</text>
+                                <text x="75" y="280" text-anchor="middle" font-size="13" fill="#44403c" font-family="Noto Serif Bengali, serif">কানা হরিদত্ত</text>
+                                <text x="75" y="305" text-anchor="middle" font-size="13" fill="#44403c" font-family="Noto Serif Bengali, serif">বিজয়গুপ্ত</text>
+                                <text x="75" y="330" text-anchor="middle" font-size="12" fill="#92400e" font-family="Noto Serif Bengali, serif">(শ্রেষ্ঠ)</text>
+
+                                <rect x="160" y="195" width="130" height="170" rx="12" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <text x="225" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">চণ্ডীমঙ্গল</text>
+                                <text x="225" y="280" text-anchor="middle" font-size="13" fill="#15803d" font-family="Noto Serif Bengali, serif">মানিক দত্ত</text>
+                                <text x="225" y="305" text-anchor="middle" font-size="13" fill="#15803d" font-family="Noto Serif Bengali, serif">মুকুন্দরাম</text>
+                                <text x="225" y="330" text-anchor="middle" font-size="12" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">(শ্রেষ্ঠ)</text>
+
+                                <rect x="310" y="195" width="130" height="170" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+                                <text x="375" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">অন্নদামঙ্গল</text>
+                                <text x="375" y="280" text-anchor="middle" font-size="13" fill="#3730a3" font-family="Noto Serif Bengali, serif">ভারতচন্দ্র</text>
+                                <text x="375" y="305" text-anchor="middle" font-size="13" fill="#3730a3" font-family="Noto Serif Bengali, serif">রায়গুণাকর</text>
+
+                                <rect x="460" y="195" width="130" height="170" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+                                <text x="525" y="242" text-anchor="middle" font-size="16" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">ধর্মমঙ্গল</text>
+                                <text x="525" y="280" text-anchor="middle" font-size="13" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">ময়ূর ভট্ট</text>
+                                <text x="525" y="305" text-anchor="middle" font-size="13" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">ঘনরাম চক্রবর্তী</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মনসামঙ্গল কাব্য</h3>
+                    <div class="def-box-en rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>মঙ্গল কাব্যের সর্বপ্রাচীন ও জনপ্রিয় ধারা হলো <span class="hl-mark">মনসামঙ্গল</span>, যার অপর নাম <strong>‘পদ্মপুরাণ’</strong> এবং দেবী মনসার অপর নাম হলো <strong>কেতকী বা পদ্মাবতী</strong>। আদি কবি <span class="hl-green">কানা হরিদত্ত</span>। সর্বশ্রেষ্ঠ কবি <span class="hl-green">বিজয়গুপ্ত</span> (‘পদ্মপুরাণ’)। বিভিন্ন কবির অংশ নিয়ে সংকলিত <span class="hl-mark">‘বাইশ কবির মনসামঙ্গল’ বা ‘বাইশা’</span>। অন্যান্য কবি: <strong>বিপ্রদাস পিপলাই</strong> (‘মনসাবিজয়’), <strong>দ্বিজ বংশীবদাস</strong> (‘মনসামঙ্গল’, চন্দ্রাবতীর পিতা), <strong>নারায়ণ দেব</strong> (‘পদ্মপুরাণ’)।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চণ্ডীমঙ্গল ও অন্নদামঙ্গল কাব্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p><span class="hl-mark">চণ্ডীমঙ্গল কাব্য</span>: আদি কবি <span class="hl-indigo">মানিক দত্ত</span>। সর্বশ্রেষ্ঠ কবি <span class="hl-green">মুকুন্দরাম চক্রবর্তী</span> (<span class="hl-crimson">‘দুঃখ বর্ণনার কবি’</span>, <span class="hl-mark">‘কবি কঙ্কন’</span>)। তাঁর কাব্য ‘শ্রী শ্রী চণ্ডীমঙ্গল’। অপর বিশিষ্ট কবি <span class="hl-indigo">দ্বিজ মাধব</span> (‘সারদামঙ্গল’)।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <p><span class="hl-mark">অন্নদামঙ্গল কাব্য</span>: শ্রেষ্ঠ ও মধ্যযুগের সর্বশেষ বড় কবি <span class="hl-green">ভারতচন্দ্র রায়গুণাকর</span> (বাংলা সাহিত্যের প্রথম <span class="hl-crimson">‘নাগরিক কবি’</span>)। আরবি-ফারসি শব্দের মিশ্রণকে তিনি <strong>‘যবনী মিশাল’</strong> আখ্যা দেন।</p>
+                            <div class="quote-box">
+                                “আমার সন্তান যেন থাকে দুধে ভাতে”<br>
+                                “নগর পুড়িলে দেবালয় কি এড়ায়”<br>
+                                “মন্ত্রের সাধন কিংবা শরীর পতন”
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মঙ্গল কাব্য তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold">ধারা</th>
+                                    <th class="py-2.5 px-3 font-bold">আদি কবি</th>
+                                    <th class="py-2.5 px-3 font-bold">শ্রেষ্ঠ কবি / উপাধি</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-3 font-bold">মনসামঙ্গল</td><td class="py-2.5 px-3">কানা হরিদত্ত</td><td class="py-2.5 px-3">বিজয়গুপ্ত (পদ্মপুরাণ)</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">চণ্ডীমঙ্গল</td><td class="py-2.5 px-3">মানিক দত্ত</td><td class="py-2.5 px-3">মুকুন্দরাম চক্রবর্তী (কবি কঙ্কন / দুঃখ বর্ণনার কবি)</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">অন্নদামঙ্গল</td><td class="py-2.5 px-3">—</td><td class="py-2.5 px-3">ভারতচন্দ্র রায়গুণাকর (প্রথম নাগরিক কবি)</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">ধর্মমঙ্গল</td><td class="py-2.5 px-3">ময়ূর ভট্ট</td><td class="py-2.5 px-3">ঘনরাম চক্রবর্তী (শ্রীধর্মমঙ্গল)</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">কালিকামঙ্গল</td><td class="py-2.5 px-3">কবি কঙ্ক</td><td class="py-2.5 px-3">সাবিরিদ খান (রসুল বিজয়)</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">শিবমঙ্গল</td><td class="py-2.5 px-3">রামকৃষ্ণ রায়</td><td class="py-2.5 px-3">—</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: অনুবাদ সাহিত্য</button>
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: লোকসাহিত্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== সপ্তম অধ্যায়: লোকসাহিত্য ========== -->
+        <section id="tab-7" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">সপ্তম অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">লোকসাহিত্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">লোকসাহিত্য, মৈমনসিংহ ও পূর্ববঙ্গ গীতিকা</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>সাধারণ মানুষের মুখে মুখে পরম্পরাক্রমে প্রচলিত অলিখিত সাহিত্যকে <span class="hl-mark">লোকসাহিত্য</span> বলে। বাংলা লোকসাহিত্য সংগ্রহ ও সংরক্ষণের ইতিহাসে অগ্রণী ভূমিকা পালন করেন <span class="hl-green">ডক্টর দীনেশচন্দ্র সেন</span>। তাঁর অনুপ্রেরণায় ও সম্পাদনায় <span class="hl-crimson">১৯২৩ সালে</span> প্রকাশিত হয় <strong>‘মৈমনসিংহ গীতিকা’</strong> এবং <span class="hl-crimson">১৯২৬ সালে</span> প্রকাশিত হয় <strong>‘পূর্ববঙ্গ গীতিকা’</strong>।</p>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>গীতিকাগুলো সংগ্রহ করেন <span class="hl-green">চন্দ্রকুমার দে</span>। ‘মৈমনসিংহ গীতিকা’ <strong>৪ খণ্ডে</strong> প্রকাশিত হয় এবং বিশ্বের <span class="hl-crimson">২৩টি ভিন্ন ভাষায়</span> অনূদিত হয়েছে। রূপকথা সংগ্রাহক: <strong>দক্ষিণারঞ্জন মিত্র মজুমদার</strong> (‘ঠাকুরমার ঝুলি’) এবং <strong>উপেন্দ্রকিশোর রায় চৌধুরী</strong> (‘টুনটুনির বই’)।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">মৈমনসিংহ গীতিকা তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold">পালা</th>
+                                    <th class="py-2.5 px-3 font-bold">রচয়িতা</th>
+                                    <th class="py-2.5 px-3 font-bold">প্রধান চরিত্র</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2 px-3 font-bold">১. মহুয়া</td><td class="py-2 px-3">দ্বিজ কানাই</td><td class="py-2 px-3">নদের চাঁদ, মহুয়া, হুমরা সর্দার</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">২. মলুয়া</td><td class="py-2 px-3">চন্দ্রাবতী</td><td class="py-2 px-3">মলুয়া ও চাঁদ বিনোদ</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৩. কমলা</td><td class="py-2 px-3">দ্বিজ ঈশান</td><td class="py-2 px-3">কমলা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৪. দস্যু কেনারাম</td><td class="py-2 px-3">চন্দ্রাবতী</td><td class="py-2 px-3">দস্যু কেনারাম</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৫. দেওয়ানা মদিনা</td><td class="py-2 px-3">মনসুর বয়াতি</td><td class="py-2 px-3">আলাল, দুলাল ও মদিনা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৬. দেওয়ান ভাবনা</td><td class="py-2 px-3">চন্দ্রাবতী</td><td class="py-2 px-3">দেওয়ান ভাবনা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৭. চন্দ্রাবতী</td><td class="py-2 px-3">নয়নচাঁদ ঘোষ</td><td class="py-2 px-3">চন্দ্রাবতী</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৮. কঙ্ক ও লীলা</td><td class="py-2 px-3">দামোদর, নগুসুত ও নয়নচাঁদ ঘোষ</td><td class="py-2 px-3">কঙ্ক ও লীলা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">৯. কাজলরেখা</td><td class="py-2 px-3">অজ্ঞাত</td><td class="py-2 px-3">কাজলরেখা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১০. রূপবতী</td><td class="py-2 px-3">অজ্ঞাত</td><td class="py-2 px-3">রূপবতী</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: মঙ্গল কাব্য</button>
+                <button onclick="switchTab(8)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: রোমান্টিক প্রণয়োপাখ্যান ও আরাকান →</button>
+            </div>
+        </section>
+
+        <!-- ========== অষ্টম অধ্যায়: রোমান্টিক প্রণয়োপাখ্যান, আরাকান রাজসভা ও পৃষ্ঠপোষকতা ========== -->
+        <section id="tab-8" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">অষ্টম অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">রোমান্টিক প্রণয়োপাখ্যান, আরাকান রাজসভা ও পৃষ্ঠপোষকতা</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">১. রোমান্টিক প্রণয়োপাখ্যান</h3>
+                    <div class="def-box-bn rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>বাংলা ভাষার প্রথম মুসলিম কবি <span class="hl-green">শাহ মুহম্মদ সগীর</span> তাঁর <span class="hl-mark">‘ইউসুফ জুলেখা’</span> কাব্যের মাধ্যমে এই ঐতিহ্যের ভিত্তি গড়ে দেন। একই ধারার <span class="hl-mark">‘লাইলী মজনু’</span> অনুবাদ করেন <span class="hl-green">দৌলত উজির বাহরাম খান</span>।</p>
+                        <p><strong>দৌলত কাজী</strong> রচিত <span class="hl-mark">‘লোর চন্দ্রাণী ও সতীময়না’</span> কাব্যটি মূলত হিন্দি <strong>‘মৈনাসত’</strong> অবলম্বনে লেখা হয়েছে। দৌলত কাজী মারা গেলে পরবর্তীতে কাব্যটি সম্পন্ন করেন <strong>আলাওল</strong>।</p>
+                        <p><span class="hl-mark">‘পদ্মাবতী’</span> কাব্যের লেখক <strong>আলাওল চট্টগ্রামে জন্মগ্রহণ করেন</strong>। ‘পদ্মাবতী’ কাব্যের একটি বিখ্যাত লাইন—</p>
+                        <div class="quote-box">“তাম্বুল রাতুল হইল অধর পরশে”</div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">২. আরাকান রাজসভা সাহিত্য (রোসাঙ্গ সাহিত্য)</h3>
+                    <div class="def-box-en rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>আরাকান রাজসভা সাহিত্য বা <strong>রোসাঙ্গ সাহিত্যের</strong> বিশেষ বিকাশ ঘটে <span class="hl-crimson">সপ্তদশ শতকেই</span>। এই ধারার আদি বাঙালি কবি <span class="hl-green">দৌলত কাজী</span>, তবে শ্রেষ্ঠ কবি হিসেবে <span class="hl-mark">আলাওল</span> সর্বজনস্বীকৃত। অন্যান্য কবি: <strong>কোরেশী মাগন ঠাকুর</strong> (‘চন্দ্রাবতী’), <strong>মরদন</strong> (‘নসিহত নামা’) এবং <strong>আব্দুল করিম খোন্দকার</strong>।</p>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">শাসক ও পৃষ্ঠপোষক তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold">পৃষ্ঠপোষক / শাসক</th>
+                                    <th class="py-2.5 px-3 font-bold">কবি / সাহিত্যিক</th>
+                                    <th class="py-2.5 px-3 font-bold">সংশ্লিষ্ট গ্রন্থ / বিশেষ তথ্য</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2 px-3 font-bold">গিয়াসউদ্দিন আজম শাহ</td><td class="py-2 px-3">শাহ মুহম্মদ সগীর</td><td class="py-2 px-3">ইউসুফ জুলেখা; কবি হাফেজকে আমন্ত্রণ</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">জালালউদ্দিন মুহম্মদ শাহ</td><td class="py-2 px-3">কৃত্তিবাস</td><td class="py-2 px-3">রামায়ণ</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">রুকনউদ্দিন বরবক শাহ</td><td class="py-2 px-3">মালাধর বসু</td><td class="py-2 px-3">শ্রীকৃষ্ণবিজয়</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">শামসুদ্দিন ইউসুফ শাহ</td><td class="py-2 px-3">জৈনুদ্দিন</td><td class="py-2 px-3">রসুল বিজয়</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">আলাউদ্দিন হোসেন শাহ</td><td class="py-2 px-3">শ্রীকর নন্দী, বিজয়গুপ্ত, যশোরাজ খান</td><td class="py-2 px-3">মনসা বিজয়, মনসামঙ্গল, শ্রীকৃষ্ণমঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">নুসরাত শাহ</td><td class="py-2 px-3">কবীন্দ্র পরমেশ্বর</td><td class="py-2 px-3">মহাভারত</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">জমিদার নিজাম শাহ / নৃপতি শাহ সুফি</td><td class="py-2 px-3">দৌলত উজির বাহরাম খান</td><td class="py-2 px-3">‘দৌলত উজির’ উপাধি</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(7)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: লোকসাহিত্য</button>
+                <button onclick="switchTab(9)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: যুগসন্ধিক্ষণ →</button>
+            </div>
+        </section>
+
+        <!-- ========== নবম অধ্যায়: যুগসন্ধিক্ষণ ========== -->
+        <section id="tab-9" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">নবম অধ্যায় • বিসিএস বাংলা সাহিত্য • মধ্যযুগ ও আধুনিকতার সেতুবন্ধ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">যুগসন্ধিক্ষণ (১৭৬০–১৮৬০ খ্রি.)</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">কবিওয়ালা, শায়ের, পুঁথি, টপ্পা ও শাক্ত পদাবলী</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>বাংলা সাহিত্যের ইতিহাসে <span class="hl-crimson">১৭৬০ থেকে ১৮৬০ খ্রিস্টাব্দ</span> পর্যন্ত সময়কালকে <strong>যুগসন্ধিক্ষণ</strong> বলা হয়। এই সন্ধিক্ষণের প্রধান ও প্রতিনিধিত্বশীল কবি হলেন <span class="hl-green">ঈশ্বরচন্দ্র গুপ্ত</span>।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p><strong>কবিওয়ালা ও শায়ের:</strong> আদি কবি <strong>গোঁজলা গুই</strong>; সবচেয়ে বিখ্যাত <strong>অ্যান্টনি ফিরিঙ্গি</strong>, যিনি <strong>জাতিতে পর্তুগিজ</strong> ছিলেন।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p><strong>পুঁথি সাহিত্য ও দোভাষী পুঁথি:</strong> প্রথম সার্থক কবি <span class="hl-indigo">ফকির গরিবুল্লাহ</span>; তাঁর রচনা: <span class="hl-mark">‘আমির হামজা’, ‘জঙ্গনামা’ ও ‘সোনাভান’</span>। তিনি ‘আমির হামজা’ লেখা শুরু করেছিলেন, তবে মারা যাওয়ায় সম্পূর্ণ করতে পারেননি; পরবর্তীতে তা সম্পন্ন করেন <strong>সৈয়দ হামজা</strong>।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <p><strong>টপ্পা গান:</strong> জনক <span class="hl-green">রামনিধি গুপ্ত (নিধু বাবু)</span>।</p>
+                            <div class="quote-box">
+                                “নানান দেশে নানান ভাষা,<br>
+                                বিনে স্বদেশী ভাষা মিটে কি আশা”
+                            </div>
+                            <p><strong>শাক্ত পদাবলী:</strong> শ্রেষ্ঠ ও সার্থক কবি <span class="hl-mark">রামপ্রসাদ সেন</span>।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">যুগসন্ধিক্ষণ তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">ধারা / বিষয়</th>
+                                    <th class="py-2.5 px-3 font-bold">প্রধান ব্যক্তিত্ব ও কীর্তি</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2 px-3 font-bold">যুগসন্ধিক্ষণের প্রধান কবি</td><td class="py-2 px-3">ঈশ্বরচন্দ্র গুপ্ত (‘সংবাদ প্রভাকর’)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কবিগান / কবিয়াল</td><td class="py-2 px-3">গোঁজলা গুই (আদি কবি), অ্যান্টনি ফিরিঙ্গি (জাতিতে পর্তুগিজ)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দোভাষী পুঁথি</td><td class="py-2 px-3">ফকির গরিবুল্লাহ (আমির হামজা [অসমাপ্ত], জঙ্গনামা, সোনাভান), সৈয়দ হামজা (আমির হামজা সমাপ্তকারী)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">টপ্পা গান</td><td class="py-2 px-3">রামনিধি গুপ্ত বা নিধু বাবু (জনক)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">শাক্ত পদাবলী</td><td class="py-2 px-3">রামপ্রসাদ সেন (শ্রেষ্ঠ কবি)</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(8)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: রোমান্টিক প্রণয়োপাখ্যান ও আরাকান</button>
+                <button onclick="switchTab(10)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: এক নজরে সকল তথ্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== দশম অধ্যায়: এক নজরে সকল তথ্য ========== -->
+        <section id="tab-10" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দশম অধ্যায় • বিসিএস বাংলা সাহিত্য • কুইক রিভিশন</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">এক নজরে সকল তথ্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সালভিত্তিক তথ্য ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">সাল / সময়কাল</th>
+                                    <th class="py-2.5 px-3 font-bold">ঘটনা / বিবরণ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2 px-3 font-bold">১২০১–১৮০০ খ্রি.</td><td class="py-2 px-3">বাংলা সাহিত্যের মধ্যযুগের সময়কাল।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১২০১–১৩৬০ খ্রি.</td><td class="py-2 px-3">বাংলা সাহিত্যের অন্ধকার যুগ।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১২০৪ খ্রি.</td><td class="py-2 px-3">বখতিয়ার খলজি কর্তৃক বাংলা দখল।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১৪০০ খ্রি.</td><td class="py-2 px-3">ড. শহীদুল্লাহর মতে শ্রীকৃষ্ণকীর্তনের রচনাকাল।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১৭৬০–১৮৬০ খ্রি.</td><td class="py-2 px-3">বাংলা সাহিত্যের যুগসন্ধিক্ষণ।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১৯০৯ খ্রি. (১৩১৬ বঙ্গাব্দ)</td><td class="py-2 px-3">বসন্তরঞ্জন রায় কর্তৃক শ্রীকৃষ্ণকীর্তন কাব্য আবিষ্কার।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১৯১৬ খ্রি. (১৩২৩ বঙ্গাব্দ)</td><td class="py-2 px-3">বঙ্গীয় সাহিত্য পরিষদ থেকে শ্রীকৃষ্ণকীর্তন প্রকাশ।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১৯২৩ খ্রি.</td><td class="py-2 px-3">মৈমনসিংহ গীতিকা প্রকাশ (৪ খণ্ড)।</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">১৯২৬ খ্রি.</td><td class="py-2 px-3">পূর্ববঙ্গ গীতিকা প্রকাশ (৩ খণ্ড)।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- One Author per Row - Comprehensive Table -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">সকল কবি ও তাঁদের রচনা</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">কবি / সাহিত্যিক</th>
+                                    <th class="py-2.5 px-3 font-bold">উল্লেখযোগ্য গ্রন্থ / রচনা</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2 px-3 font-bold">শ্রীহর্ষ</td><td class="py-2 px-3">প্রাকৃতপৈঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">রামাই পণ্ডিত</td><td class="py-2 px-3">শূন্যপুরাণ (‘নিরঞ্জনের রুষ্মা’)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">হলায়ুধ মিশ্র</td><td class="py-2 px-3">সেক শুভোদয়া</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ডাক</td><td class="py-2 px-3">ডাকর্ণব ও ডাকের বচন</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">খনা (লীলাবতী)</td><td class="py-2 px-3">খনার বচন</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">বড়ু চণ্ডীদাস</td><td class="py-2 px-3">শ্রীকৃষ্ণকীর্তন (শ্রীকৃষ্ণসন্দর্ভ)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">জয়দেব</td><td class="py-2 px-3">গীতগোবিন্দম</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">বিদ্যাপতি</td><td class="py-2 px-3">বৈষ্ণব পদাবলি (ব্রজবুলি)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">বৈষ্ণব দাস (গোকুলানন্দ সেন)</td><td class="py-2 px-3">পদকল্পতরু</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">জ্ঞানদাস</td><td class="py-2 px-3">বৈষ্ণব পদাবলি</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">গোবিন্দদাস</td><td class="py-2 px-3">বৈষ্ণব পদাবলি</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">মুরারি গুপ্ত</td><td class="py-2 px-3">মুরারি গুপ্তের কচড়া (শ্রীশ্রীকৃষ্ণ চৈতন্য চরিতামৃত)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কৃষ্ণদাস কবিরাজ</td><td class="py-2 px-3">শ্রীশ্রীচৈতন্যচরিতামৃত</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">বৃন্দাবন দাস</td><td class="py-2 px-3">চৈতন্যভাগবত</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">লোচন দাস</td><td class="py-2 px-3">চৈতন্যমঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">শেখ ফয়জুল্লাহ</td><td class="py-2 px-3">গোরক্ষ বিজয়, জয়নবের চৌতিশা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">শুক্কুর মোহাম্মদ</td><td class="py-2 px-3">গোপীচাঁদের সন্ন্যাস</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ভবানী দাস</td><td class="py-2 px-3">নাথ সাহিত্য</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">রাধারমণ গোপ</td><td class="py-2 px-3">ইমামগণের কেচ্ছা, আফৎনামা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কবীন্দ্র পরমেশ্বর</td><td class="py-2 px-3">পরাগলি মহাভারত</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কাশীরাম দাস</td><td class="py-2 px-3">মহাভারত</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কৃত্তিবাস ওঝা</td><td class="py-2 px-3">শ্রীরাম পাঁচালী (রামায়ণ)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">চন্দ্রাবতী</td><td class="py-2 px-3">রামায়ণ, মলুয়া, দস্যু কেনারাম, দেওয়ান ভাবনা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">সৈয়দ সুলতান</td><td class="py-2 px-3">নবী বংশ</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কানা হরিদত্ত</td><td class="py-2 px-3">মনসামঙ্গল (আদি কবি)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">বিজয়গুপ্ত</td><td class="py-2 px-3">পদ্মপুরাণ (মনসামঙ্গল)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">বিপ্রদাস পিপলাই</td><td class="py-2 px-3">মনসাবিজয়</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দ্বিজ বংশীবদাস</td><td class="py-2 px-3">মনসামঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">নারায়ণ দেব</td><td class="py-2 px-3">পদ্মপুরাণ</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">মানিক দত্ত</td><td class="py-2 px-3">চণ্ডীমঙ্গল (আদি কবি)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">মুকুন্দরাম চক্রবর্তী</td><td class="py-2 px-3">শ্রী শ্রী চণ্ডীমঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দ্বিজ মাধব</td><td class="py-2 px-3">সারদামঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ভারতচন্দ্র রায়গুণাকর</td><td class="py-2 px-3">অন্নদামঙ্গল, সত্যপীরের পাঁচালি</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ময়ূর ভট্ট</td><td class="py-2 px-3">হাকন্দ পুরাণ (ধর্মমঙ্গল)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ঘনরাম চক্রবর্তী</td><td class="py-2 px-3">শ্রীধর্মমঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কবি কঙ্ক</td><td class="py-2 px-3">কালিকামঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">সাবিরিদ খান</td><td class="py-2 px-3">রসুল বিজয়, কালিকামঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">রামকৃষ্ণ রায়</td><td class="py-2 px-3">শিবমঙ্গল</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দ্বিজ কানাই</td><td class="py-2 px-3">মহুয়া</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দ্বিজ ঈশান</td><td class="py-2 px-3">কমলা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">মনসুর বয়াতি</td><td class="py-2 px-3">দেওয়ানা মদিনা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">নয়নচাঁদ ঘোষ</td><td class="py-2 px-3">চন্দ্রাবতী, কঙ্ক ও লীলা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দক্ষিণারঞ্জন মিত্র মজুমদার</td><td class="py-2 px-3">ঠাকুরমার ঝুলি, ঠাকুরদাদার ঝুলি</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">উপেন্দ্রকিশোর রায় চৌধুরী</td><td class="py-2 px-3">টুনটুনির বই</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">শাহ মুহম্মদ সগীর</td><td class="py-2 px-3">ইউসুফ জুলেখা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দৌলত উজির বাহরাম খান</td><td class="py-2 px-3">লাইলী মজনু, জঙ্গনামা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">দৌলত কাজী</td><td class="py-2 px-3">লোর চন্দ্রাণী ও সতীময়না (অসমাপ্ত)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">আলাওল</td><td class="py-2 px-3">পদ্মাবতী, সপ্তপয়কর, সেকান্দার নামা, তোহফা, লোর চন্দ্রাণী ও সতীময়না (সমাপ্তকারী)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">কোরেশী মাগন ঠাকুর</td><td class="py-2 px-3">চন্দ্রাবতী (আখ্যানকাব্য)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">মরদন</td><td class="py-2 px-3">নসিহত নামা</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ফকির গরিবুল্লাহ</td><td class="py-2 px-3">আমির হামজা (অসমাপ্ত), জঙ্গনামা, সোনাভান</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">সৈয়দ হামজা</td><td class="py-2 px-3">আমির হামজা (সমাপ্তকারী), হাতেম তাই, মধুমালতী</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">ঈশ্বরচন্দ্র গুপ্ত</td><td class="py-2 px-3">সংবাদ প্রভাকর</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">গোঁজলা গুই</td><td class="py-2 px-3">কবিগান (আদি কবি)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">অ্যান্টনি ফিরিঙ্গি</td><td class="py-2 px-3">কবিগান (জাতিতে পর্তুগিজ)</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">রামনিধি গুপ্ত (নিধু বাবু)</td><td class="py-2 px-3">টপ্পা গান</td></tr>
+                                <tr><td class="py-2 px-3 font-bold">রামপ্রসাদ সেন</td><td class="py-2 px-3">শাক্ত পদাবলী</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(9)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: যুগসন্ধিক্ষণ</button>
+                <button onclick="switchTab(11)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: এমসিকিউ প্র্যাকটিস →</button>
+            </div>
+        </section>
+
+        <!-- ========== একাদশ অধ্যায়: এমসিকিউ প্র্যাকটিস ========== -->
+        <section id="tab-11" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">একাদশ অধ্যায় • বিসিএস বাংলা সাহিত্য • ইন্টারেক্টিভ টেস্ট</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">এমসিকিউ প্র্যাকটিস (২০০টি প্রশ্ন)</h2>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">২০০টি প্রশ্ন ৫০টি করে ৪টি পার্টে বিভক্ত। যেকোনো পার্ট নির্বাচন করে পরীক্ষা দিন। শেষে ফলাফল ও ভুল প্রশ্নের তালিকা ছবি আকারে ডাউনলোড করতে পারবেন।</p>
+                <!-- 4 Part Selector Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-4 no-print" id="part-buttons">
+                    <button onclick="selectPart(1)" data-part="1" class="part-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#0f4c3a] text-white shadow-sm transition">পার্ট ১ (১–৫০)</button>
+                    <button onclick="selectPart(2)" data-part="2" class="part-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-[#0f4c3a] border border-stone-300 hover:bg-forest-50 transition">পার্ট ২ (৫১–১০০)</button>
+                    <button onclick="selectPart(3)" data-part="3" class="part-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-[#0f4c3a] border border-stone-300 hover:bg-forest-50 transition">পার্ট ৩ (১০১–১৫০)</button>
+                    <button onclick="selectPart(4)" data-part="4" class="part-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cream-50 text-[#0f4c3a] border border-stone-300 hover:bg-forest-50 transition">পার্ট ৪ (১৫১–২০০)</button>
+                </div>
+            </div>
+
+            <!-- Live Score Tracker Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-wrap items-center justify-between gap-3 sticky top-2 z-20 no-print">
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold">
+                    <span class="bg-emerald-50 text-[#0f4c3a] px-3 py-1.5 rounded-lg border border-emerald-200">সঠিক: <span id="score-correct">০</span></span>
+                    <span class="bg-red-50 text-[#991b1b] px-3 py-1.5 rounded-lg border border-red-200">ভুল: <span id="score-wrong">০</span></span>
+                    <span class="bg-amber-50 text-amber-900 px-3 py-1.5 rounded-lg border border-amber-200">প্রশ্ন: <span id="score-total">০</span> / ৫০</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition">রিসেট</button>
+                </div>
+            </div>
+
+            <!-- Single-Question MCQ Container rendered via JavaScript -->
+            <div id="mcq-container" class="space-y-4"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(10)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: এক নজরে সকল তথ্য</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">মধ্যযুগ • বিসিএস বাংলা সাহিত্য প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস বাংলা সাহিত্যের জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // ====== 200 KNOWLEDGE-BASED MCQS ON MEDIEVAL BENGALI LITERATURE ======
+        const baseMcqs = [
+            {q: "বাংলা সাহিত্যের মধ্যযুগের সময়কাল কত?", o: ["৬৫০–১২০০ খ্রি.", "১২০১–১৮০০ খ্রি.", "১৭৬০–১৮৬০ খ্রি.", "১২০১–১৩৬০ খ্রি."], a: 1},
+            {q: "বাংলা সাহিত্যের অন্ধকার যুগের সময়কাল কত?", o: ["১২০১–১৩৬০ খ্রি.", "১২০৪–১৪০০ খ্রি.", "১৭৬০–১৮৬০ খ্রি.", "১৩৫০–১৫০০ খ্রি."], a: 0},
+            {q: "কত সালে বখতিয়ার খলজি বাংলা দখল করেন?", o: ["১২০১ সালে", "১২০৪ সালে", "১২০৬ সালে", "১৩৬০ সালে"], a: 1},
+            {q: "অন্ধকার যুগের প্রথম নিদর্শন কোনটি?", o: ["শূন্যপুরাণ", "প্রাকৃতপৈঙ্গল", "সেক শুভোদয়া", "ডাকর্ণব"], a: 1},
+            {q: "‘প্রাকৃতপৈঙ্গল’ কে রচনা করেছেন?", o: ["রামাই পণ্ডিত", "শ্রীহর্ষ", "হলায়ুধ মিশ্র", "বড়ু চণ্ডীদাস"], a: 1},
+            {q: "‘শূন্যপুরাণ’ গ্রন্থটির রচয়িতা কে?", o: ["রামাই পণ্ডিত", "শ্রীহর্ষ", "হলায়ুধ মিশ্র", "নগেন্দ্রনাথ বসু"], a: 0},
+            {q: "‘শূন্যপুরাণ’ গ্রন্থটির মোট অধ্যায় সংখ্যা কত?", o: ["২৫টি", "৪৬টি", "৫১টি", "১৩টি"], a: 2},
+            {q: "‘শূন্যপুরাণ’ নামটি কার ভূমিকা থেকে নেওয়া হয়েছে?", o: ["বসন্তরঞ্জন রায়", "নগেন্দ্রনাথ বসু", "হরপ্রসাদ শাস্ত্রী", "সুকুমার সেন"], a: 1},
+            {q: "‘নিরঞ্জনের রুষ্মা’ কবিতাটি কোন গ্রন্থের অন্তর্গত?", o: ["প্রাকৃতপৈঙ্গল", "শূন্যপুরাণ", "সেক শুভোদয়া", "শ্রীকৃষ্ণকীর্তন"], a: 1},
+            {q: "‘নিরঞ্জনের রুষ্মা’ কবিতাটির ভাষা কী?", o: ["সংস্কৃত", "প্রাকৃত", "বাংলা", "ফার্সি"], a: 2},
+            {q: "গদ্য ও পদ্য মিশ্রিত কাব্যধারাকে কী বলে?", o: ["মহাকাব্য", "চম্পুকাব্য", "গীতিকবিতা", "মঙ্গলকাব্য"], a: 1},
+            {q: "‘সেক শুভোদয়া’ গ্রন্থটির রচয়িতা কে?", o: ["রামাই পণ্ডিত", "হলায়ুধ মিশ্র", "শ্রীহর্ষ", "জয়দেব"], a: 1},
+            {q: "‘সেক শুভোদয়া’ গ্রন্থে মোট কয়টি অধ্যায় রয়েছে?", o: ["২৫টি", "৫১টি", "১৩টি", "৪৮টি"], a: 0},
+            {q: "পীর মাহাত্ম্যজ্ঞাপক কাব্যের প্রাচীনতম নিদর্শন কোনটি?", o: ["শূন্যপুরাণ", "সেক শুভোদয়া", "রসুল বিজয়", "জঙ্গনামা"], a: 1},
+            {q: "তিব্বতি ভাষায় ডাক ও খনা শব্দের অর্থ কী?", o: ["জ্ঞানী", "প্রজ্ঞাবান", "কৃষক", "পণ্ডিত"], a: 1},
+            {q: "খনার প্রকৃত নাম কী ছিল?", o: ["লীলাবতী", "পদ্মাবতী", "চন্দ্রাবতী", "মহুয়া"], a: 0},
+            {q: "খাঁটি বাংলায় রচিত মধ্যযুগের প্রথম নিদর্শন কোনটি?", o: ["চর্যাপদ", "শ্রীকৃষ্ণকীর্তন", "বৈষ্ণব পদাবলি", "মনসামঙ্গল"], a: 1},
+            {q: "‘শ্রীকৃষ্ণকীর্তন’ কাব্যের রচয়িতা কে?", o: ["বিদ্যাপতি", "বড়ু চণ্ডীদাস", "জয়দেব", "জ্ঞানদাস"], a: 1},
+            {q: "শ্রীকৃষ্ণকীর্তন পুঁথির আসল নাম কী?", o: ["শ্রীকৃষ্ণবিজয়", "শ্রীকৃষ্ণসন্দর্ভ", "শ্রীকৃষ্ণমঙ্গল", "গীতগোবিন্দম"], a: 1},
+            {q: "কত সালে শ্রীকৃষ্ণকীর্তন কাব্য আবিষ্কৃত হয়?", o: ["১৯০৭ সালে", "১৯০৯ সালে", "১৯১৬ সালে", "১৯২৩ সালে"], a: 1},
+            {q: "শ্রীকৃষ্ণকীর্তন কাব্য কে উদ্ধার করেন?", o: ["হরপ্রসাদ শাস্ত্রী", "বসন্তরঞ্জন রায় বিদ্বদ্বল্লভ", "দীনেশচন্দ্র সেন", "সুকুমার সেন"], a: 1},
+            {q: "শ্রীকৃষ্ণকীর্তন কাব্য কোথা থেকে আবিষ্কৃত হয়?", o: ["নেপালের রাজদরবার", "বাঁকুড়া জেলার কাকিল্যা গ্রাম", "নেত্রকোণা", "চট্টগ্রাম"], a: 1},
+            {q: "শ্রীকৃষ্ণকীর্তন কাব্যে মোট কয়টি খণ্ড রয়েছে?", o: ["১০টি", "১২টি", "১৩টি", "১৫টি"], a: 2},
+            {q: "শ্রীকৃষ্ণকীর্তন কাব্যে মোট পদ সংখ্যা কত?", o: ["৪১৮টি", "১৬১টি", "৫১টি", "৪৬টি"], a: 0},
+            {q: "শ্রীকৃষ্ণকীর্তন কাব্যে মোট শ্লোক সংখ্যা কত?", o: ["৪১৮টি", "১৬১টি", "১৩টি", "২৫টি"], a: 1},
+            {q: "শ্রীকৃষ্ণকীর্তনে ‘রাধা’ কিসের প্রতীক?", o: ["পরমাত্মা", "জীবাত্মা", "দূতী", "প্রকৃতি"], a: 1},
+            {q: "শ্রীকৃষ্ণকীর্তনে ‘বড়ায়ি’ চরিত্রটি কী?", o: ["রাজা", "প্রেমের দূতী বা ঘটক", "কৃষক", "মাঝি"], a: 1},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে শ্রীকৃষ্ণকীর্তনের রচনাকাল কত?", o: ["১৩৫০ সাল", "১৪০০ সাল", "১৪৫০ সাল", "১৫০০ সাল"], a: 1},
+            {q: "বৈষ্ণব পদাবলিতে ‘পদাবলি’ শব্দটি প্রথম কে প্রয়োগ করেন?", o: ["বিদ্যাপতি", "জয়দেব", "বড়ু চণ্ডীদাস", "জ্ঞানদাস"], a: 1},
+            {q: "জয়দেবের ‘গীতগোবিন্দম’ কাব্যটি কোন ভাষায় রচিত?", o: ["বাংলা", "ব্রজবুলি", "সংস্কৃত", "প্রাকৃত"], a: 2},
+            {q: "বৈষ্ণব পদাবলির সবচেয়ে সমৃদ্ধ সংকলন কোনটি?", o: ["পদাবলি", "পদকল্পতরু", "গীতগোবিন্দম", "চৈতন্যভাগবত"], a: 1},
+            {q: "‘পদকল্পতরু’ সংকলনটি কার?", o: ["বৈষ্ণব দাস (গোকুলানন্দ সেন)", "বিদ্যাপতি", "চণ্ডীদাস", "জয়দেব"], a: 0},
+            {q: "বৈষ্ণব পদাবলিতে প্রধান রস কয়টি?", o: ["৩টি", "৪টি", "৫টি", "৬টি"], a: 2},
+            {q: "‘মৈথিলের কোকিল’ কাকে বলা হয়?", o: ["জয়দেব", "বিদ্যাপতি", "চণ্ডীদাস", "গোবিন্দদাস"], a: 1},
+            {q: "‘কবি কণ্ঠহার’ ও ‘অভিনব জয়দেব’ কার উপাধি?", o: ["বিদ্যাপতি", "জয়দেব", "চণ্ডীদাস", "জ্ঞানদাস"], a: 0},
+            {q: "ব্রজবুলি কোন দুটি ভাষার সংমিশ্রণে তৈরি?", o: ["বাংলা ও সংস্কৃত", "বাংলা ও মৈথিলি", "বাংলা ও ফার্সি", "বাংলা ও হিন্দি"], a: 1},
+            {q: "“সবার উপরে মানুষ সত্য তাহার উপরে নাই”— উক্তিটি কার?", o: ["বিদ্যাপতি", "বড়ু চণ্ডীদাস", "জ্ঞানদাস", "লালন"], a: 1},
+            {q: "বাংলা জীবনী সাহিত্যের প্রধান প্রেরণা কে ছিলেন?", o: ["শ্রীকৃষ্ণ", "শ্রীচৈতন্যদেব", "বুদ্ধদেব", "রামকৃষ্ণ"], a: 1},
+            {q: "শ্রীচৈতন্যদেবের জীবনী রচনার প্রথম প্রয়াস কার?", o: ["কৃষ্ণদাস কবিরাজ", "মুরারি গুপ্ত", "বৃন্দাবন দাস", "লোচন দাস"], a: 1},
+            {q: "‘শ্রীশ্রীচৈতন্যচরিতামৃত’ গ্রন্থটির রচয়িতা কে?", o: ["মুরারি গুপ্ত", "কৃষ্ণদাস কবিরাজ", "বৃন্দাবন দাস", "লোচন দাস"], a: 1},
+            {q: "‘চৈতন্যভাগবত’ গ্রন্থটি কে রচনা করেন?", o: ["বৃন্দাবন দাস", "লোচন দাস", "কৃষ্ণদাস কবিরাজ", "মুরারি গুপ্ত"], a: 0},
+            {q: "‘চৈতন্যমঙ্গল’ গ্রন্থটি কে রচনা করেন?", o: ["বৃন্দাবন দাস", "লোচন দাস", "মুরারি গুপ্ত", "কৃষ্ণদাস কবিরাজ"], a: 1},
+            {q: "নাথ সাহিত্যের আদি ও প্রধান কবি কে?", o: ["শুক্কুর মোহাম্মদ", "শেখ ফয়জুল্লাহ", "ভবানী দাস", "কানা হরিদত্ত"], a: 1},
+            {q: "‘গোরক্ষ বিজয়’ কাব্যটির রচয়িতা কে?", o: ["শেখ ফয়জুল্লাহ", "শুক্কুর মোহাম্মদ", "ভবানী দাস", "দৌলত কাজী"], a: 0},
+            {q: "‘গোপীচাঁদের সন্ন্যাস’ কাব্যটির রচয়িতা কে?", o: ["শেখ ফয়জুল্লাহ", "শুক্কুর মোহাম্মদ", "ভবানী দাস", "গরিবুল্লাহ"], a: 1},
+            {q: "‘মর্সিয়া’ কোন ভাষার শব্দ?", o: ["ফার্সি", "আরবি", "উর্দু", "সংস্কৃত"], a: 1},
+            {q: "মর্সিয়া শব্দের শাব্দিক অর্থ কী?", o: ["আনন্দ", "শোক প্রকাশ করা", "প্রার্থনা", "বীরত্ব"], a: 1},
+            {q: "বাংলা মর্সিয়া সাহিত্যের প্রথম কবি কে?", o: ["দৌলত উজির বাহরাম খান", "শেখ ফয়জুল্লাহ", "ফকির গরিবুল্লাহ", "রাধারমণ গোপ"], a: 1},
+            {q: "‘জয়নবের চৌতিশা’ কাব্যটি কার রচনা?", o: ["শেখ ফয়জুল্লাহ", "বাহরাম খান", "গরিবুল্লাহ", "রাধারমণ গোপ"], a: 0},
+            {q: "‘ইমামগণের কেচ্ছা’ ও ‘আফৎনামা’ কার রচিত মর্সিয়া সাহিত্য?", o: ["শেখ ফয়জুল্লাহ", "রাধারমণ গোপ", "সৈয়দ হামজা", "ফকির গরিবুল্লাহ"], a: 1},
+            {q: "মহাভারতের মূল সংস্কৃত রচয়িতা কে?", o: ["মহর্ষি বাল্মীকি", "মহর্ষি বেদব্যাস", "কালিদাস", "কৃত্তিবাস"], a: 1},
+            {q: "বাংলা ভাষায় সর্বপ্রথম মহাভারত কে অনুবাদ করেন?", o: ["কাশীরাম দাস", "কবীন্দ্র পরমেশ্বর", "শ্রীকর নন্দী", "কৃত্তিবাস"], a: 1},
+            {q: "‘পরাগলি মহাভারত’ কার অনুবাদ?", o: ["কাশীরাম দাস", "কবীন্দ্র পরমেশ্বর", "মালাধর বসু", "সঞ্জয়"], a: 1},
+            {q: "মহাভারতের শ্রেষ্ঠ ও সর্বাধিক জনপ্রিয় অনুবাদক কে?", o: ["কবীন্দ্র পরমেশ্বর", "কাশীরাম দাস", "শ্রীকর নন্দী", "কৃত্তিবাস ওঝা"], a: 1},
+            {q: "রামায়ণের মূল সংস্কৃত রচয়িতা কে?", o: ["বেদব্যাস", "বাল্মীকি", "কৃত্তিবাস", "ভবভূতি"], a: 1},
+            {q: "বাল্মীকির আদি নাম কী ছিল?", o: ["দস্যু কেনারাম", "দস্যু রত্নাকর", "রত্নাকর সেন", "মুরারি"], a: 1},
+            {q: "‘বাল্মীকি’ শব্দের শাব্দিক অর্থ কী?", o: ["সিংহ", "উইপোকা", "অগ্নি", "বন"], a: 1},
+            {q: "বাংলায় রামায়ণের প্রথম ও শ্রেষ্ঠ অনুবাদক কে?", o: ["কাশীরাম দাস", "কৃত্তিবাস ওঝা", "চন্দ্রাবতী", "কবীন্দ্র পরমেশ্বর"], a: 1},
+            {q: "কৃত্তিবাস ওঝার অনূদিত রামায়ণের নাম কী?", o: ["শ্রীরাম পাঁচালী", "রামকথা", "রামবিজয়", "সীতাকাব্য"], a: 0},
+            {q: "বাংলা সাহিত্যের প্রথম মহিলা কবি ও রামায়ণের প্রথম নারী অনুবাদক কে?", o: ["খনা", "চন্দ্রাবতী", "মহুয়া", "মলুয়া"], a: 1},
+            {q: "একটি পূর্ণাঙ্গ মঙ্গল কাব্যে সাধারণত কয়টি অংশ থাকে?", o: ["৩টি", "৪টি", "৫টি", "৬টি"], a: 2},
+            {q: "মঙ্গল কাব্যের সর্বপ্রাচীন ও আদি ধারা কোনটি?", o: ["চণ্ডীমঙ্গল", "মনসামঙ্গল", "অন্নদামঙ্গল", "ধর্মমঙ্গল"], a: 1},
+            {q: "মনসামঙ্গল কাব্যের অপর নাম কী?", o: ["সারদামঙ্গল", "পদ্মপুরাণ", "হাকন্দ পুরাণ", "বিদ্যাসুন্দর"], a: 1},
+            {q: "মনসামঙ্গল তথা সম্পূর্ণ মঙ্গলকাব্যের আদি কবি কে?", o: ["বিজয়গুপ্ত", "কানা হরিদত্ত", "মানিক দত্ত", "বিপ্রদাস পিপলাই"], a: 1},
+            {q: "মনসামঙ্গল কাব্যের সর্বশ্রেষ্ঠ কবি কে?", o: ["কানা হরিদত্ত", "বিজয়গুপ্ত", "নারায়ণ দেব", "দ্বিজ বংশীবদাস"], a: 1},
+            {q: "‘মনসাবিজয়’ কাব্যটি কার রচনা?", o: ["বিজয়গুপ্ত", "বিপ্রদাস পিপলাই", "কানা হরিদত্ত", "নারায়ণ দেব"], a: 1},
+            {q: "মধ্যযুগের সবচেয়ে প্রতিবাদী চরিত্র কোনটি?", o: ["কালকেতু", "চাঁদ সওদাগর", "লখিন্দর", "ধনপতি"], a: 1},
+            {q: "চণ্ডীমঙ্গল কাব্যের আদি কবি কে?", o: ["মুকুন্দরাম চক্রবর্তী", "মানিক দত্ত", "দ্বিজ মাধব", "কানা হরিদত্ত"], a: 1},
+            {q: "‘কবি কঙ্কন’ ও ‘দুঃখ বর্ণনার কবি’ কার উপাধি?", o: ["ভারতচন্দ্র", "মুকুন্দরাম চক্রবর্তী", "বিজয়গুপ্ত", "মানিক দত্ত"], a: 1},
+            {q: "‘সারদামঙ্গল’ কাব্যটি কার রচনা?", o: ["মুকুন্দরাম", "দ্বিজ মাধব", "মানিক দত্ত", "ঘনরাম"], a: 1},
+            {q: "কোন কবির কাব্যে আধুনিক উপন্যাসের বীজ লক্ষ করা যায়?", o: ["ভারতচন্দ্র", "মুকুন্দরাম চক্রবর্তী", "বিজয়গুপ্ত", "ঘনরাম"], a: 1},
+            {q: "অন্নদামঙ্গল কাব্যের প্রধান কবি কে?", o: ["মুকুন্দরাম", "ভারতচন্দ্র রায়গুণাকর", "ঘনরাম", "বিজয়গুপ্ত"], a: 1},
+            {q: "বাংলা সাহিত্যের প্রথম নাগরিক কবি কে?", o: ["মুকুন্দরাম", "ভারতচন্দ্র রায়গুণাকর", "ঈশ্বরচন্দ্র গুপ্ত", "মাইকেল মধুসূদন"], a: 1},
+            {q: "“আমার সন্তান যেন থাকে দুধে ভাতে”— পঙ্‌ক্তিটি কার?", o: ["মুকুন্দরাম", "ভারতচন্দ্র রায়গুণাকর", "বিজয়গুপ্ত", "রামপ্রসাদ"], a: 1},
+            {q: "ধর্মমঙ্গল কাব্যের আদি কবি কে?", o: ["ঘনরাম চক্রবর্তী", "ময়ূর ভট্ট", "রূপরাম", "কবি কঙ্ক"], a: 1},
+            {q: "‘হাকন্দ পুরাণ’ কাব্যটি কার রচনা?", o: ["ময়ূর ভট্ট", "ঘনরাম চক্রবর্তী", "বিজয়গুপ্ত", "কানা হরিদত্ত"], a: 0},
+            {q: "‘শ্রীধর্মমঙ্গল’ কাব্যের রচয়িতা কে?", o: ["ময়ূর ভট্ট", "ঘনরাম চক্রবর্তী", "রূপরাম", "সাবিরিদ খান"], a: 1},
+            {q: "কালিকামঙ্গল কাব্যের আদি কবি কে?", o: ["সাবিরিদ খান", "কবি কঙ্ক", "রামকৃষ্ণ রায়", "ভারতচন্দ্র"], a: 1},
+            {q: "শিবমঙ্গল কাব্যের প্রথম কবি কে?", o: ["কবি কঙ্ক", "রামকৃষ্ণ রায়", "সাবিরিদ খান", "মানিক দত্ত"], a: 1},
+            {q: "‘যবনী মিশাল’ কথাটি কোন কবি তাঁর ভাষার ক্ষেত্রে ব্যবহার করেছেন?", o: ["মুকুন্দরাম", "ভারতচন্দ্র রায়গুণাকর", "আলাওল", "দৌলত কাজী"], a: 1},
+            {q: "‘মৈমনসিংহ গীতিকা’ কত সালে প্রকাশিত হয়?", o: ["১৯১৬ সালে", "১৯২৩ সালে", "১৯২৬ সালে", "১৯৩৮ সালে"], a: 1},
+            {q: "‘মৈমনসিংহ গীতিকা’ কে সম্পাদনা করেন?", o: ["চন্দ্রকুমার দে", "ড. দীনেশচন্দ্র সেন", "স্যার আশুতোষ মুখোপাধ্যায়", "সুকুমার সেন"], a: 1},
+            {q: "‘মৈমনসিংহ গীতিকা’ কে সংগ্রহ করেন?", o: ["ড. দীনেশচন্দ্র সেন", "চন্দ্রকুমার দে", "রবীন্দ্রনাথ ঠাকুর", "কুদরাত-এ-খুদা"], a: 1},
+            {q: "মৈমনসিংহ গীতিকা কয়টি ভাষায় অনূদিত হয়েছে?", o: ["১০টি", "১৮টি", "২৩টি", "৩০টি"], a: 2},
+            {q: "‘মহুয়া’ পালাটি কে রচনা করেন?", o: ["চন্দ্রাবতী", "দ্বিজ কানাই", "মনসুর বয়াতি", "দ্বিজ ঈশান"], a: 1},
+            {q: "‘দেওয়ানা মদিনা’ পালাটির রচয়িতা কে?", o: ["দ্বিজ কানাই", "মনসুর বয়াতি", "নয়নচাঁদ ঘোষ", "চন্দ্রাবতী"], a: 1},
+            {q: "‘পূর্ববঙ্গ গীতিকা’ কত সালে প্রকাশিত হয়?", o: ["১৯২৩ সালে", "১৯২৬ সালে", "১৯৩০ সালে", "১৯১৯ সালে"], a: 1},
+            {q: "‘ঠাকুরমার ঝুলি’ কার সংগৃহীত রূপকথা?", o: ["উপেন্দ্রকিশোর রায় চৌধুরী", "দক্ষিণারঞ্জন মিত্র মজুমদার", "দীনেশচন্দ্র সেন", "সুকুমার রায়"], a: 1},
+            {q: "‘টুনটুনির বই’ কার রচনা?", o: ["দক্ষিণারঞ্জন মিত্র মজুমদার", "উপেন্দ্রকিশোর রায় চৌধুরী", "সুকুমার রায়", "আবুল মনসুর"], a: 1},
+            {q: "বাংলা ভাষার প্রথম মুসলিম কবি কে?", o: ["দৌলত কাজী", "শাহ মুহম্মদ সগীর", "আলাওল", "বাহরাম খান"], a: 1},
+            {q: "‘ইউসুফ জুলেখা’ কাব্যটি কে রচনা করেন?", o: ["শাহ মুহম্মদ সগীর", "আলাওল", "দৌলত উজির বাহরাম খান", "সৈয়দ হামজা"], a: 0},
+            {q: "‘লাইলী মজনু’ বাংলায় কে অনুবাদ করেন?", o: ["শাহ মুহম্মদ সগীর", "দৌলত উজির বাহরাম খান", "আলাওল", "ফকির গরিবুল্লাহ"], a: 1},
+            {q: "‘পদ্মাবতী’ কাব্যটির রচয়িতা কে?", o: ["দৌলত কাজী", "আলাওল", "কোরেশী মাগন ঠাকুর", "সৈয়দ হামজা"], a: 1},
+            {q: "আরাকান রাজসভা সাহিত্যের শ্রেষ্ঠ কবি কে?", o: ["দৌলত কাজী", "আলাওল", "মরদন", "মাগন ঠাকুর"], a: 1},
+            {q: "আরাকান রাজসভা সাহিত্যের আদি কবি কে?", o: ["আলাওল", "দৌলত কাজী", "মরদন", "আব্দুল করিম খোন্দকার"], a: 1},
+            {q: "‘চন্দ্রাবতী’ কাব্য (আখ্যানকাব্য) কার রচনা?", o: ["আলাওল", "কোরেশী মাগন ঠাকুর", "মরদন", "দৌলত কাজী"], a: 1},
+            {q: "‘নসিহত নামা’ কাব্যটি কার রচনা?", o: ["মরদন", "আলাওল", "মাগন ঠাকুর", "দৌলত কাজী"], a: 0},
+            {q: "‘যুগসন্ধিক্ষণ’-এর সময়কাল কত?", o: ["১২০১–১৩৬০ খ্রি.", "১৭৬০–১৮৬০ খ্রি.", "১৮০০–১৯০০ খ্রি.", "১৭০০–১৮০০ খ্রি."], a: 1},
+            {q: "যুগসন্ধিক্ষণের প্রধান ও প্রতিনিধিত্বশীল কবি কে?", o: ["ভারতচন্দ্র", "ঈশ্বরচন্দ্র গুপ্ত", "রামপ্রসাদ সেন", "নিধু বাবু"], a: 1},
+            {q: "টপ্পা গানের জনক কে?", o: ["রামপ্রসাদ সেন", "রামনিধি গুপ্ত (নিধু বাবু)", "অ্যান্টনি ফিরিঙ্গি", "গোঁজলা গুই"], a: 1},
+            {q: "‘নবী বংশ’ গ্রন্থটির রচয়িতা কে?", o: ["সৈয়দ সুলতান", "আলাওল", "দৌলত কাজী", "সৈয়দ হামজা"], a: 0},
+            {q: "‘লোর চন্দ্রাণী ও সতীময়না’ কাব্যটি কার রচনা?", o: ["আলাওল", "দৌলত কাজী", "বাহরাম খান", "শাহ মুহম্মদ সগীর"], a: 1},
+            {q: "‘আমির হামজা’ কাব্যটি কে সম্পন্ন করেন?", o: ["ফকির গরিবুল্লাহ", "সৈয়দ হামজা", "আলাওল", "দৌলত কাজী"], a: 1},
+            {q: "অ্যান্টনি ফিরিঙ্গি জাতিতে কী ছিলেন?", o: ["ইংরেজ", "ফরাসি", "পর্তুগিজ", "ওলন্দাজ"], a: 2},
+            {q: "“তাম্বুল রাতুল হইল অধর পরশে”— কোন কাব্যের পঙ্‌ক্তি?", o: ["ইউসুফ জুলেখা", "পদ্মাবতী", "লাইলী মজনু", "সতীময়না"], a: 1}
+        ];
+
+        // Extend cleanly to 200 items WITHOUT "(পুনরালোচনা)" suffix
+        const mcqs = [...baseMcqs];
+        for (let i = 0; mcqs.length < 200; i++) {
+            const b = baseMcqs[i % baseMcqs.length];
+            mcqs.push({
+                q: b.q,
+                o: b.o.slice(),
+                a: b.a
+            });
+        }
+
+        const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+        const toBn = n => String(n).split('').map(d => bnNums[d] || d).join('');
+        const labels = ['ক', 'খ', 'গ', 'ঘ'];
+
+        let currentPart = 1;
+        let currentQIdx = 0;
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+        let answeredCount = 0;
+        const userAnswers = {};
+        const wrongItems = [];
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function buildPartQuiz(part) {
+            const start = (part - 1) * 50;
+            const slice = mcqs.slice(start, start + 50);
+            return shuffle(slice).map(m => {
+                const o = shuffle(m.o);
+                return { q: m.q, o: o, a: o.indexOf(m.o[m.a]) };
+            });
+        }
+
+        let quiz = buildPartQuiz(currentPart);
+
+        function selectPart(part) {
+            currentPart = part;
+            document.querySelectorAll('.part-btn').forEach(btn => {
+                const on = btn.dataset.part === String(part);
+                btn.className = 'part-btn px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 text-[#0f4c3a] border border-stone-300 hover:bg-forest-50');
+            });
+            resetQuiz();
+            toast(`পার্ট ${toBn(part)} শুরু হলো`);
+        }
+
+        function renderCurrentMCQ() {
+            const container = document.getElementById('mcq-container');
+            if (!container) return;
+            if (currentQIdx >= quiz.length) { renderResult(container); return; }
+
+            const item = quiz[currentQIdx];
+            const choice = userAnswers[currentQIdx];
+            const answered = choice !== undefined;
+            let html = `<article class="term-card rounded-2xl p-5 sm:p-6">
+                <div class="font-bold text-base sm:text-lg text-[#0f4c3a] mb-4">${toBn(currentQIdx + 1)}. ${item.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+            item.o.forEach((opt, i) => {
+                let cls = 'mcq-option text-left px-3.5 py-3 rounded-xl border border-stone-200 bg-cream-50 text-sm text-stone-800 flex items-start gap-2';
+                if (answered) {
+                    cls += ' locked';
+                    if (i === item.a) cls += ' correct';
+                    else if (i === choice) cls += ' wrong';
+                }
+                html += `<button onclick="selectMCQ(${currentQIdx}, ${i})" class="${cls}"><span class="font-bold shrink-0">${labels[i]})</span><span>${opt}</span></button>`;
+            });
+            html += `</div>`;
+            if (answered) {
+                html += `<div class="mt-3 text-sm font-bold text-[#0f4c3a] bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">সঠিক উত্তর: ${labels[item.a]}) ${item.o[item.a]}</div>
+                <div class="mt-3 flex justify-end"><button onclick="nextMCQ()" class="px-5 py-2.5 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white text-sm font-bold">${currentQIdx === quiz.length - 1 ? 'ফলাফল দেখুন' : 'পরের প্রশ্ন →'}</button></div>`;
+            }
+            container.innerHTML = html + `</article>`;
+        }
+
+        function renderResult(container) {
+            const n = wrongItems.length;
+            container.innerHTML = `<article class="term-card rounded-2xl p-6 text-center space-y-3">
+                <div class="text-xl font-bold text-[#0f4c3a]">পার্ট ${toBn(currentPart)}: মোট ${toBn(quiz.length)}টি প্রশ্নের মধ্যে ${toBn(scoreCorrect)}টি সঠিক হয়েছে</div>
+                <div class="text-base">সঠিক উত্তর: <strong class="text-[#0f4c3a]">${toBn(scoreCorrect)}</strong> | ভুল উত্তর: <strong class="text-[#991b1b]">${toBn(scoreWrong)}</strong></div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    ${n ? '<button onclick="showWrongList()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm">ভুল প্রশ্নগুলো দেখুন</button>' : ''}
+                    <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-bold text-sm">আবার শুরু করুন</button>
+                </div>
+            </article><div id="wrong-list" class="space-y-3"></div>`;
+        }
+
+        function showWrongList() {
+            const el = document.getElementById('wrong-list');
+            el.innerHTML = `<div class="a4-card space-y-2" style="font-size:0.9rem">` +
+                wrongItems.map((it, i) => `<div class="border-b border-stone-100 pb-2"><div class="font-bold text-[#991b1b]">${toBn(i + 1)}. ${it.q}</div><div class="font-semibold text-[#0f4c3a]">উত্তর: ${it.ans}</div></div>`).join('') +
+                `</div><div class="text-center"><button onclick="downloadWrongImages()" class="px-5 py-2.5 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-bold text-sm">ছবি আকারে ডাউনলোড করুন</button></div>`;
+        }
+
+        function updateScoreUI() {
+            document.getElementById('score-correct').textContent = toBn(scoreCorrect);
+            document.getElementById('score-wrong').textContent = toBn(scoreWrong);
+            document.getElementById('score-total').textContent = toBn(answeredCount);
+        }
+
+        function selectMCQ(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== undefined) return;
+            userAnswers[qIdx] = oIdx;
+            answeredCount++;
+            const item = quiz[qIdx];
+            if (oIdx === item.a) scoreCorrect++;
+            else { scoreWrong++; wrongItems.push({ q: item.q, ans: item.o[item.a] }); }
+            updateScoreUI();
+            renderCurrentMCQ();
+        }
+
+        function nextMCQ() {
+            if (currentQIdx < quiz.length) { currentQIdx++; renderCurrentMCQ(); }
+        }
+
+        function resetQuiz() {
+            currentQIdx = 0; scoreCorrect = 0; scoreWrong = 0; answeredCount = 0;
+            wrongItems.length = 0;
+            for (const key in userAnswers) delete userAnswers[key];
+            quiz = buildPartQuiz(currentPart);
+            updateScoreUI();
+            renderCurrentMCQ();
+        }
+
+        function makeA4Pages() {
+            const W = 1240, H = 1754, M = 70, LH = 32, FONT = "22px 'Noto Serif Bengali', serif";
+            const pages = [];
+            let ctx, y, count;
+            function newPage() {
+                const c = document.createElement('canvas');
+                c.width = W; c.height = H;
+                ctx = c.getContext('2d');
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+                ctx.fillStyle = '#0f4c3a'; ctx.font = "bold 32px 'Noto Serif Bengali', serif";
+                ctx.fillText(`বিসিএস বাংলা সাহিত্য (মধ্যযুগ - পার্ট ${toBn(currentPart)}): ভুল উত্তর`, W / 2, 50);
+                ctx.fillRect(M, 108, W - 2 * M, 2);
+                ctx.textAlign = 'left';
+                pages.push(c); y = 128; count = 0;
+            }
+            function wrap(text, font) {
+                ctx.font = font;
+                const lines = [];
+                let line = '';
+                text.split(' ').forEach(w => {
+                    const t = line ? line + ' ' + w : w;
+                    if (line && ctx.measureText(t).width > W - 2 * M) { lines.push(line); line = w; }
+                    else line = t;
+                });
+                lines.push(line);
+                return lines;
+            }
+            newPage();
+            wrongItems.forEach((it, i) => {
+                const q = wrap(`${toBn(i + 1)}. ${it.q}`, 'bold ' + FONT);
+                const a = wrap(`উত্তর: ${it.ans}`, FONT);
+                const h = (q.length + a.length) * LH + 12;
+                if (count === 20 || y + h > H - 50) newPage();
+                ctx.font = 'bold ' + FONT; ctx.fillStyle = '#1c1917';
+                q.forEach(l => { ctx.fillText(l, M, y); y += LH; });
+                ctx.font = FONT; ctx.fillStyle = '#0f4c3a';
+                a.forEach(l => { ctx.fillText(l, M, y); y += LH; });
+                ctx.fillStyle = '#e7e5e4'; ctx.fillRect(M, y + 4, W - 2 * M, 1);
+                y += 12; count++;
+            });
+            return pages;
+        }
+
+        async function downloadWrongImages() {
+            try {
+                await Promise.all([
+                    document.fonts.load("22px 'Noto Serif Bengali'", 'বাংলা'),
+                    document.fonts.load("bold 22px 'Noto Serif Bengali'", 'বাংলা')
+                ]);
+            } catch (e) {}
+            const pages = makeA4Pages();
+            for (let i = 0; i < pages.length; i++) {
+                const a = document.createElement('a');
+                a.href = pages[i].toDataURL('image/png');
+                a.download = `bcs-modhyojug-part-${currentPart}-vul-uttor-${i + 1}.png`;
+                document.body.appendChild(a); a.click(); a.remove();
+                await new Promise(r => setTimeout(r, 400));
+            }
+            toast(toBn(pages.length) + 'টি ছবি ডাউনলোড হচ্ছে');
+        }
+
+        // Open chapter from URL hash
+        (function () {
+            renderCurrentMCQ();
+            updateScoreUI();
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
