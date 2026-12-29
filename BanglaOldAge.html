@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রাচীন যুগ | বিসিএস বাংলা সাহিত্য প্রস্তুতি সহায়িকা</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Serif Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Serif Bengali"', 'serif'],
+                        bn: ['"Noto Serif Bengali"', 'serif'],
+                        en: ['"Noto Serif Bengali"', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#0f4c3a'
+                        },
+                        cream: {
+                            50: '#fdfbf7',
+                            100: '#f9f5eb',
+                            200: '#f3ece0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            font-family: 'Noto Serif Bengali', serif;
+            background-color: #fdfbf7;
+            color: #1c1917;
+        }
+        .font-en { font-family: 'Noto Serif Bengali', serif; }
+        .font-bn-heading { font-family: 'Noto Serif Bengali', serif; }
+
+        p, span, div, h1, h2, h3, h4, button, code, td, th, li {
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .prose-justify {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        /* Tab animations */
+        .tab-content {
+            display: none;
+            animation: fadeSlide 0.25s ease-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-content > * + * {
+            margin-top: 1.25rem;
+        }
+
+        /* Topic cards */
+        .term-card {
+            background: #ffffff;
+            border: 1px solid #e7e5e4;
+            border-top: 4px solid #0f4c3a;
+            box-shadow: 0 1px 2px rgba(28, 25, 23, 0.05);
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .term-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(15, 76, 58, 0.12);
+        }
+
+        /* Coloured boxes */
+        .def-box-bn {
+            background-color: #fef3c7;
+            border-left: 4px solid #d97706;
+            color: #1c1917;
+        }
+        .def-box-en {
+            background-color: #dcfce7;
+            border-left: 4px solid #0f4c3a;
+            color: #0f4c3a;
+        }
+        .feature-box-crimson {
+            background-color: #fef2f2;
+            border-left: 4px solid #b91c1c;
+            color: #1c1917;
+        }
+        .formula-box-indigo {
+            background-color: #eef2ff;
+            border-left: 4px solid #4338ca;
+            color: #1e1b4b;
+        }
+
+        /* Quote highlight (centered italic, no box) */
+        .quote-box {
+            color: #1e1b4b;
+            padding: 0.4rem 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.75;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Highlight helpers */
+        .hl-green { color: #0f4c3a; font-weight: 700; }
+        .hl-crimson { color: #991b1b; font-weight: 700; }
+        .hl-amber { color: #92400e; font-weight: 700; }
+        .hl-indigo { color: #3730a3; font-weight: 700; }
+        .hl-mark {
+            background-color: #fef08a;
+            padding: 0 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #1c1917;
+        }
+
+        /* Diagram container inside topics */
+        .topic-diagram {
+            background-color: #fdfbf7;
+            border: 1px solid #e7e5e4;
+            border-radius: 0.75rem;
+            padding: 1rem;
+        }
+
+        /* MCQ Interactive Option Styles */
+        .mcq-option {
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .mcq-option:hover:not(.locked) {
+            background-color: #f0fdf4;
+            border-color: #15803d;
+        }
+        .mcq-option.correct {
+            background-color: #dcfce7 !important;
+            border-color: #15803d !important;
+            color: #0f4c3a !important;
+            font-weight: 700;
+        }
+        .mcq-option.wrong {
+            background-color: #fef2f2 !important;
+            border-color: #b91c1c !important;
+            color: #991b1b !important;
+            font-weight: 600;
+        }
+
+        /* Study All Mode */
+        body.study-all-mode .tab-content {
+            display: block !important;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px dashed #d6d3d1;
+            padding-bottom: 2rem;
+        }
+
+        /* A4 Wrong Answers Card */
+        .a4-card {
+            background: #ffffff;
+            border: 1px solid #d6d3d1;
+            border-radius: 0.5rem;
+            padding: 1.25rem;
+            width: 100%;
+            max-width: 100%;
+            font-size: 0.78rem;
+            line-height: 1.5;
+            color: #1c1917;
+        }
+
+        /* Print styles */
+        @media print {
+            #vertical-nav-panel, #toast, .no-print {
+                display: none !important;
+            }
+            .tab-content {
+                display: block !important;
+                margin-bottom: 2rem;
+            }
+            .term-card {
+                page-break-inside: avoid;
+            }
+            body {
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col w-full">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 left-4 sm:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-[#0f4c3a] text-white px-4 py-3 rounded-xl shadow-2xl border border-amber-400/40 flex items-center justify-center sm:justify-start gap-2.5 text-sm font-medium no-print">
+        <svg class="w-5 h-5 text-amber-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-msg">সব অধ্যায় একসাথে দেখানো হচ্ছে</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-br from-[#0f4c3a] via-[#135c47] to-[#7f1d1d] text-white shadow-md w-full">
+        <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8 space-y-4">
+            <div class="space-y-2">
+                <div class="inline-flex flex-wrap items-center gap-2 bg-white/15 backdrop-blur-sm px-3.5 py-1 rounded-full text-xs text-amber-200 font-semibold">
+                    <span>বিসিএস বাংলা সাহিত্য</span>
+                    <span class="text-base leading-none font-bold">•</span>
+                    <span>প্রাচীন যুগ</span>
+                </div>
+                <h1 class="font-bn-heading text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
+                    প্রাচীন যুগ <span class="block text-amber-300 text-lg sm:text-2xl mt-0.5">(বিসিএস বাংলা সাহিত্য প্রস্তুতি সহায়িকা)</span>
+                </h1>
+                <p class="text-emerald-50/90 text-sm sm:text-base leading-relaxed prose-justify">
+                    বাংলা সাহিত্যের ইতিহাস তিনটি প্রধান যুগে বিভক্ত—প্রাচীন যুগ, মধ্যযুগ ও আধুনিক যুগ। এর মধ্যে <strong>প্রাচীন যুগ</strong> বাংলা সাহিত্যের ভিত্তিভূমি এবং এই যুগের একমাত্র জীবিত ও সর্বজনস্বীকৃত নিদর্শন হলো <strong>চর্যাপদ</strong>। বিসিএস প্রিলিমিনারি ও লিখিত পরীক্ষার জন্য চর্যাপদের আবিষ্কার, পদকর্তাগণ, প্রবাদ বাক্য, ভাষা, ধর্মমত, তৎকালীন সমাজচিত্র, নারীর অবস্থান, সাহিত্যমূল্য, এক নজরে গুরুত্বপূর্ণ ছক এবং ১০০টি জ্ঞানভিত্তিক এমসিকিউ প্র্যাকটিস এই সহায়িকায় সুবিন্যস্তভাবে সাজানো হয়েছে।
+                </p>
+            </div>
+
+            <!-- Utility Controls -->
+            <div class="flex flex-wrap items-center gap-2 pt-1 no-print">
+                <button onclick="toggleStudyAllMode()" id="btn-study-mode" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition flex items-center gap-1.5">
+                    <span>সব অধ্যায় একসাথে দেখুন</span>
+                </button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold transition shadow-sm flex items-center gap-1.5">
+                    <span>প্রিন্ট / PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-7 space-y-6">
+
+        <!-- VERTICAL NAVIGATION MENU (6 Chapters) -->
+        <nav id="vertical-nav-panel" aria-label="অধ্যায় নেভিগেশন" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-stone-200 space-y-2.5 no-print">
+            <div class="flex items-center justify-between pb-1">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#0f4c3a]">সূচিপত্র (যেকোনো অধ্যায়ে যেতে ক্লিক করুন)</span>
+                <span class="text-xs text-stone-500">মোট ৬টি অধ্যায়</span>
+            </div>
+
+            <div class="flex flex-col space-y-2" id="nav-tabs">
+                <button onclick="switchTab(1)" data-tab="1" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-[#0f4c3a] text-white shadow-sm">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-amber-400 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">১</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পরিচয় ও আবিষ্কার</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0">→</span>
+                </button>
+
+                <button onclick="switchTab(2)" data-tab="2" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">২</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">পদকর্তা ও প্রবাদ</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(3)" data-tab="3" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৩</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">ভাষা ও ধর্মমত</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(4)" data-tab="4" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৪</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">সমাজচিত্র ও সাহিত্যমূল্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(5)" data-tab="5" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৫</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">এক নজরে তথ্য</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+
+                <button onclick="switchTab(6)" data-tab="6" class="tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="badge w-7 h-7 rounded-lg bg-forest-100 text-[#0f4c3a] font-bold text-sm flex items-center justify-center shrink-0">৬</span>
+                        <div class="font-bold text-sm sm:text-base leading-snug">এমসিকিউ প্র্যাকটিস</div>
+                    </div>
+                    <span class="arrow text-xs font-bold shrink-0 text-stone-400">→</span>
+                </button>
+            </div>
+        </nav>
+
+        <div id="content-anchor"></div>
+
+        <!-- ========== প্রথম অধ্যায়: পরিচয় ও আবিষ্কার ========== -->
+        <section id="tab-1" class="tab-content active space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">প্রথম অধ্যায় • বিসিএস বাংলা সাহিত্য • প্রাচীন যুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পরিচয় ও আবিষ্কার</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- সাধারণ পরিচয় -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">বাংলা সাহিত্যের প্রাচীন নিদর্শন: চর্যাপদ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>বাংলা সাহিত্যের প্রাচীন ও প্রাচীন যুগের একমাত্র নিদর্শন হলো <span class="hl-mark">চর্যাপদ</span>। চর্যাপদ মূলত <span class="hl-green">গানের সংকলন বা সাধনগীতি</span>। <span class="hl-crimson">বৌদ্ধ সহজিয়াগণ</span> চর্যাপদ রচনা করেন। চর্যাপদের প্রকৃত নাম <span class="hl-indigo">‘চর্যাচর্যবিনিশ্চয়’</span>। ‘চর্যাচর্যবিনিশ্চয়’ শব্দটির অর্থ হলো— <strong>‘চর্যা’</strong> অর্থ <em>আচরণীয়</em>, <strong>‘অ-চর্যা’</strong> অর্থ <em>অ-আচরণীয়</em> এবং <strong>‘বিনিশ্চয়’</strong> অর্থ <em>নির্ণয় করা</em>।</p>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>চর্যাপদের রচনাকাল নিয়ে বিভিন্ন পণ্ডিত ভিন্ন ভিন্ন মত প্রকাশ করেছেন। <span class="hl-green">ড. মুহম্মদ শহীদুল্লাহর</span> মতে এর কাল <span class="hl-crimson">৬৫০-১২০০ খ্রিস্টাব্দ</span>, <span class="hl-green">ড. সুনীতিকুমার চট্টোপাধ্যায়ের</span> মতে <span class="hl-crimson">৯৫০-১২০০ খ্রিস্টাব্দ</span> এবং <span class="hl-green">ড. সুকুমার সেনের</span> মতে <span class="hl-crimson">৯০০-১৩৫০ খ্রিস্টাব্দ</span>।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p><span class="hl-indigo">মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী</span> চর্যাপদ আবিষ্কার করেন। হরপ্রসাদ শাস্ত্রী ঢাকা বিশ্ববিদ্যালয়ের বাংলা বিভাগের <strong>প্রতিষ্ঠাকালীন বিভাগীয় প্রধান</strong> ছিলেন। <span class="hl-crimson">১৯০৭ সালে</span> <span class="hl-green">নেপালের রাজদরবার</span> হতে চর্যাপদ আবিষ্কৃত হয়। পরবর্তীতে <span class="hl-crimson">১৯১৬ সালে (১৩২৩ বঙ্গাব্দে)</span> কলকাতার <strong>বঙ্গীয় সাহিত্য পরিষদ</strong> থেকে চর্যাপদ প্রকাশিত হয়। এটি <span class="hl-mark">‘হাজার বছরের পুরান বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা’</span> নামে প্রকাশিত হয়েছিল। এই সংকলনে স্থান পায় চারটি পুথি: <strong>চর্যাপদ, ডাকর্ণব, সরহপাদের দোহা ও কৃষ্ণপাদের দোহা</strong>। উল্লেখ্য, শেষের তিনটি—ডাকর্ণব, সরহপাদের দোহা ও কৃষ্ণপাদের দোহা রচনার ভাষা ছিল <span class="hl-crimson">অপভ্রংশ</span>।</p>
+                        </div>
+
+                        <div class="feature-box-crimson rounded-xl p-4 space-y-2">
+                            <p>চর্যাপদের পদকর্তার সংখ্যা নিয়ে <span class="hl-green">ড. মুহম্মদ শহীদুল্লাহর</span> মতে <span class="hl-crimson">২৩ জন</span> এবং <span class="hl-green">ড. সুকুমার সেনের</span> মতে <span class="hl-crimson">২৪ জন</span>। এছাড়া চর্যাপদের পদ সংখ্যার ক্ষেত্রে— ড. মুহম্মদ শহীদুল্লাহর <em>‘Buddhist Mystic Songs’</em> অনুযায়ী <span class="hl-crimson">৫০টি পদ</span> এবং ড. সুকুমার সেনের <em>‘বাংলা সাহিত্যের ইতিহাস’</em> অনুযায়ী <span class="hl-crimson">৫১টি পদ</span> উল্লেখ রয়েছে।</p>
+                            <p>চর্যাপদের ছন্দ হলো <span class="hl-mark">মাত্রাবৃত্ত</span>। চর্যাপদের পদগুলোকে টীকার মাধ্যমে ব্যাখ্যা করেন <span class="hl-indigo">মুনিদত্ত</span>। তবে মুনিদত্ত চর্যাপদের <span class="hl-crimson">১১ নং পদটি</span> ব্যাখ্যা দেননি। চর্যাপদের তিব্বতি অনুবাদ করেন <span class="hl-green">কীর্তিচন্দ্র</span>। চর্যাপদের এই তিব্বতি অনুবাদ <span class="hl-crimson">১৯৩৮ সালে</span> <span class="hl-indigo">প্রবোধচন্দ্র বাগচী</span> আবিষ্কার করেন।</p>
+                            <p>চর্যাপদের মোট <span class="hl-mark">সাড়ে ছেচল্লিশটি (৪৬.৫) পদ</span> পাওয়া গেছে। চর্যাপদের যে পদগুলো পাওয়া যায়নি, সেগুলো হলো <span class="hl-crimson">২৪, ২৫ ও ৪৮ নং পদ</span>। এছাড়া চর্যাপদের <span class="hl-crimson">২৩ নং পদটি</span> অর্ধেক পাওয়া গেছে। চর্যাপদে সবচেয়ে বেশি পদ রচনা করেছেন <span class="hl-green">কাহ্নপা (১৬টি পদ)</span>। <span class="hl-green">ভুসুকুপা</span> চর্যাপদে <span class="hl-crimson">৮টি পদ</span> লিখেছেন।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Enlarged Vertical / Square-like SVG Timeline Diagram -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চিত্র ১.১: চর্যাপদের আবিষ্কার, প্রকাশ ও গবেষণার টাইমলাইন</h3>
+                    <div class="topic-diagram">
+                        <svg viewBox="0 0 560 520" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="চর্যাপদের সালভিত্তিক টাইমলাইন">
+                            <!-- Vertical Base Line -->
+                            <line x1="90" y1="55" x2="90" y2="465" stroke="#0f4c3a" stroke-width="5" stroke-linecap="round"/>
+
+                            <!-- Node 1: 1907 -->
+                            <circle cx="90" cy="70" r="18" fill="#d97706" stroke="#ffffff" stroke-width="4"/>
+                            <text x="90" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">১</text>
+                            <rect x="135" y="25" width="395" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                            <text x="155" y="55" font-size="18" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">১৯০৭ খ্রিস্টাব্দ</text>
+                            <text x="155" y="80" font-size="15" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">নেপালের রাজদরবার থেকে আবিষ্কার</text>
+                            <text x="155" y="102" font-size="14" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">(আবিষ্কারক: হরপ্রসাদ শাস্ত্রী)</text>
+
+                            <!-- Node 2: 1916 -->
+                            <circle cx="90" cy="195" r="18" fill="#0f4c3a" stroke="#ffffff" stroke-width="4"/>
+                            <text x="90" y="200" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">২</text>
+                            <rect x="135" y="150" width="395" height="90" rx="12" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2"/>
+                            <text x="155" y="180" font-size="18" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">১৯১৬ খ্রিস্টাব্দ (১৩২৩ বঙ্গাব্দ)</text>
+                            <text x="155" y="205" font-size="15" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">বঙ্গীয় সাহিত্য পরিষদ থেকে গ্রন্থাকারে প্রকাশ</text>
+                            <text x="155" y="227" font-size="14" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">(বৌদ্ধগান ও দোহা)</text>
+
+                            <!-- Node 3: 1926 -->
+                            <circle cx="90" cy="320" r="18" fill="#4338ca" stroke="#ffffff" stroke-width="4"/>
+                            <text x="90" y="325" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">৩</text>
+                            <rect x="135" y="275" width="395" height="90" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+                            <text x="155" y="305" font-size="18" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">১৯২৬ খ্রিস্টাব্দ</text>
+                            <text x="155" y="330" font-size="15" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">ODBL গ্রন্থ প্রকাশ ও বাংলা ভাষা প্রমাণ</text>
+                            <text x="155" y="352" font-size="14" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">(ড. সুনীতিকুমার চট্টোপাধ্যায়)</text>
+
+                            <!-- Node 4: 1938 -->
+                            <circle cx="90" cy="445" r="18" fill="#b91c1c" stroke="#ffffff" stroke-width="4"/>
+                            <text x="90" y="450" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">৪</text>
+                            <rect x="135" y="400" width="395" height="90" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2"/>
+                            <text x="155" y="430" font-size="18" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">১৯৩৮ খ্রিস্টাব্দ</text>
+                            <text x="155" y="455" font-size="15" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">তিব্বতি অনুবাদ আবিষ্কার</text>
+                            <text x="155" y="477" font-size="14" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">(প্রবোধচন্দ্র বাগচী)</text>
+                        </svg>
+                    </div>
+                </article>
+
+                <!-- Summary Table -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">এক নজরে চর্যাপদের মৌলিক তথ্যছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">বিষয়</th>
+                                    <th class="py-2.5 px-3 font-bold w-2/3">গুরুত্বপূর্ণ তথ্য / পণ্ডিতদের মতামত</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">আবিষ্কারক ও স্থান</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li>মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী</li>
+                                            <li>১৯০৭ সালে নেপালের রাজদরবার থেকে</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">প্রকাশকাল ও প্রতিষ্ঠান</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li>১৯১৬ খ্রিস্টাব্দ (১৩২৩ বঙ্গাব্দ)</li>
+                                            <li>কলকাতার বঙ্গীয় সাহিত্য পরিষদ</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">রচনাকাল (মতভেদ)</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li>ড. শহীদুল্লাহ: ৬৫০–১২০০ খ্রি.</li>
+                                            <li>ড. সুনীতিকুমার: ৯৫০–১২০০ খ্রি.</li>
+                                            <li>ড. সুকুমার সেন: ৯০০–১৩৫০ খ্রি.</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">পদকর্তার সংখ্যা</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li>ড. মুহম্মদ শহীদুল্লাহ: ২৩ জন</li>
+                                            <li>ড. সুকুমার সেন: ২৪ জন</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">মোট পদ সংখ্যা</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li><em>Buddhist Mystic Songs</em>: ৫০টি</li>
+                                            <li>ড. সুকুমার সেন: ৫১টি</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">প্রাপ্ত ও অপ্রাপ্ত পদ</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li>প্রাপ্ত: সাড়ে ৪৬টি</li>
+                                            <li>অপ্রাপ্ত: ২৪, ২৫ ও ৪৮ নং পদ</li>
+                                            <li>অর্ধেক প্রাপ্ত: ২৩ নং পদ</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold align-top">টীকা ও অনুবাদ</td>
+                                    <td class="py-2.5 px-3">
+                                        <ul class="list-disc pl-4 space-y-0.5">
+                                            <li>টীকাকার: মুনিদত্ত (১১ নং পদ ব্যাখ্যা করেননি)</li>
+                                            <li>তিব্বতি অনুবাদক: কীর্তিচন্দ্র</li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <span></span>
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: পদকর্তা ও প্রবাদ →</button>
+            </div>
+        </section>
+
+        <!-- ========== দ্বিতীয় অধ্যায়: পদকর্তা ও প্রবাদ ========== -->
+        <section id="tab-2" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">দ্বিতীয় অধ্যায় • বিসিএস বাংলা সাহিত্য • প্রাচীন যুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">পদকর্তা ও প্রবাদ</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- পদকর্তাগণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চর্যাপদের বিশিষ্ট পদকর্তাগণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>চর্যাপদের <span class="hl-green">প্রথম পদ রচয়িতা এবং আদি কবি</span> হলেন <span class="hl-mark">লুইপা</span>, যিনি মোট <span class="hl-crimson">২টি পদ</span> রচনা করেছেন। হরপ্রসাদ শাস্ত্রীর মতে, লুইপা ছিলেন <strong>রাঢ় অঞ্চলের বাঙালি কবি</strong>। ড. মুহম্মদ শহীদুল্লাহর মতে, লুইপার শিষ্য ছিলেন <span class="hl-green">শবরপা</span>।</p>
+                            <div class="quote-box">
+                                চর্যাপদের প্রথম পদ: “কাআ তরুবর পঞ্চ বি ডাল / চঞ্চল চিএ পৈঠো কাল”।
+                            </div>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>চর্যাপদের অন্যান্য বাঙালি কবিরা হলেন— <span class="hl-green">শবরপা, ভুসুকুপা ও লুইপা</span>। এছাড়া চর্যাপদের <span class="hl-crimson">একমাত্র মহিলা কবি</span> হলেন <span class="hl-mark">কুকুরীপা</span>। চর্যাপদের এমন একজন পদকর্তা রয়েছেন যার নাম পাওয়া গেলেও কোনো পদ পাওয়া যায়নি, তিনি হলেন <span class="hl-crimson">লাড়ীডোম্বী</span>।</p>
+                            <p>ড. মুহম্মদ শহীদুল্লাহর মতে, চর্যাপদের <span class="hl-green">প্রাচীনতম কবি</span> হলেন <strong>শবরপা</strong> এবং <span class="hl-green">আধুনিকতম কবি</span> হলেন <strong>ভুসুকুপা</strong>। চর্যাপদের ধর্মমত নিয়ে সর্বপ্রথমে আলোচনা করেন <span class="hl-indigo">ড. মুহম্মদ শহীদুল্লাহ</span>।</p>
+                        </div>
+
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-2">
+                            <p><span class="hl-indigo">ভুসুকুপা</span> ছিলেন <strong>পূর্ব বাংলার</strong> একজন কবি এবং তাঁর আসল নাম ছিল <span class="hl-mark">শান্তিদেব</span>। সারাক্ষণ নিজ কুটিরে বাস করতেন বলে তাকে অলস ভাবা হতো, তাই তার নাম ভুসুকু রাখা হয়। এখানে <strong>‘ভু/তু’</strong> বলতে বোঝায় <em>তুক্ষ্ণ</em>, <strong>‘সু’</strong> বলতে <em>সুপ্তি</em> এবং <strong>‘কু’</strong> বলতে <em>কুটির</em>। তিনি নিজেকে বাঙালি বলে দাবি করেন এবং তাঁর বিখ্যাত পংক্তি হলো—</p>
+                            <div class="quote-box">
+                                “আদি ভুসুক বাঙালি ভৈলী / নিজ ঘরিণী চণ্ডালে লেলী!”
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- প্রবাদ বাক্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চর্যাপদের প্রবাদ বাক্য ও অর্থ</h3>
+                    <p class="text-sm sm:text-base text-stone-700 mb-3 prose-justify">
+                        চর্যাপদে মোট <strong>৬টি প্রবাদ বাক্য</strong> রয়েছে:
+                    </p>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/2">প্রবাদ বাক্য</th>
+                                    <th class="py-2.5 px-3 font-bold w-1/2">বঙ্গানুবাদ / অর্থ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold text-[#0f4c3a]">আপনা মাংসে হরিণা বৈরী</td>
+                                    <td class="py-2.5 px-3">হরিণের মাংসই তার জন্য শত্রু।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold text-[#0f4c3a]">হাথে রে কাঙ্কান মা লোউ ডা পণ</td>
+                                    <td class="py-2.5 px-3">হাতের কাঁকন দেখার জন্য দর্পণের প্রয়োজন হয় না।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold text-[#0f4c3a]">হাড়িত ভাত নাহি নীতি আবেসী</td>
+                                    <td class="py-2.5 px-3">হাঁড়িতে ভাত নেই, অথচ প্রতিদিন প্রেমীরা এসে ভিড় করে।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold text-[#0f4c3a]">দুহিল দুধু কি বেস্টে যামায়</td>
+                                    <td class="py-2.5 px-3">দোহন করা দুধ কি বাটে প্রবেশ করানো যায়?</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold text-[#0f4c3a]">বর সুন থোয়ালী কিমো দুস্ত বলন্দে</td>
+                                    <td class="py-2.5 px-3">দুষ্ট গরুর চেয়ে শূন্য গোয়াল ভালো।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-semibold text-[#0f4c3a]">অন চাহন্তে আপ বিনঠ</td>
+                                    <td class="py-2.5 px-3">অন্য চাহিতে, অন্য বিনষ্ট।</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs sm:text-sm text-stone-700 mt-3 prose-justify">
+                        উল্লেখ্য, চর্যাপদের আরেকটি বিখ্যাত পংক্তি হলো <span class="italic font-semibold text-[#0f4c3a]">“রুখের তেন্তুলি কুমীরে খাই”</span> (অর্থ: গাছের তেঁতুল কুমিরে খায়)।
+                    </p>
+                </article>
+
+                <!-- পদকর্তাদের সারসংক্ষেপ ছক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">পদকর্তাদের পদসংখ্যা ও বিশেষত্ব ছক</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold">পদকর্তা</th>
+                                    <th class="py-2.5 px-3 font-bold">পদ সংখ্যা</th>
+                                    <th class="py-2.5 px-3 font-bold">বিশেষত্ব / উপাধি</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">লুইপা</td>
+                                    <td class="py-2.5 px-3">২টি</td>
+                                    <td class="py-2.5 px-3">আদি কবি, প্রথম পদ রচয়িতা, রাঢ় অঞ্চলের বাঙালি কবি।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">কাহ্নপা</td>
+                                    <td class="py-2.5 px-3">১৬টি</td>
+                                    <td class="py-2.5 px-3">সর্বাধিক পদ রচয়িতা।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">ভুসুকুপা (শান্তিদেব)</td>
+                                    <td class="py-2.5 px-3">৮টি</td>
+                                    <td class="py-2.5 px-3">পূর্ব বাংলার কবি, আধুনিকতম কবি, নিজেকে বাঙালি দাবি করেন।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">শবরপা</td>
+                                    <td class="py-2.5 px-3">—</td>
+                                    <td class="py-2.5 px-3">লুইপার শিষ্য, প্রাচীনতম কবি (ড. শহীদুল্লাহর মতে), বাঙালি কবি।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">কুকুরীপা</td>
+                                    <td class="py-2.5 px-3">—</td>
+                                    <td class="py-2.5 px-3">চর্যাপদের একমাত্র মহিলা কবি।</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 font-bold">লাড়ীডোম্বী</td>
+                                    <td class="py-2.5 px-3">০টি</td>
+                                    <td class="py-2.5 px-3">নাম পাওয়া গেলেও কোনো পদ পাওয়া যায়নি।</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পরিচয় ও আবিষ্কার</button>
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: ভাষা ও ধর্মমত →</button>
+            </div>
+        </section>
+
+        <!-- ========== তৃতীয় অধ্যায়: ভাষা ও ধর্মমত ========== -->
+        <section id="tab-3" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">তৃতীয় অধ্যায় • বিসিএস বাংলা সাহিত্য • প্রাচীন যুগ</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">ভাষা ও ধর্মমত</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- সান্ধ্যভাষা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চর্যাপদের ভাষা: ‘সান্ধ্যভাষা’ ও ঐতিহাসিক প্রেক্ষাপট</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <div class="def-box-bn rounded-xl p-4 space-y-2">
+                            <p>চর্যাপদের ভাষাকে বলা হয় <span class="hl-mark">‘সান্ধ্যভাষা’</span>। সান্ধ্যভাষা বলতে বোঝায় <strong>সাঙ্কেতিক ভাষা</strong>, যার অর্থ প্রহেলিকাচ্ছলে দুরূহ তত্ত্বের ব্যাখ্যা। যে ভাষা সুনির্দিষ্ট রূপ পায়নি, দুর্বোধ্য, রহস্যময় বা বুঝতে কষ্ট হয়, তাকে বলা হয় সন্ধ্যা ভাষা। সন্ধ্যার অল্প আলো, অল্প অন্ধকারের সাথে তুলনা করে এ ভাষাকে সান্ধ্যভাষা নামকরণ করা হয়।</p>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>হরপ্রসাদ শাস্ত্রী:</strong> সান্ধ্যভাষা মানে <span class="hl-green">আলো-আঁধারি ভাষা</span>— কতক আলো, কতক অন্ধকার, খানিক বোঝা যায়, খানিক বোঝা যায় না।</li>
+                                <li><strong>সুকুমার সেন:</strong> সন্ধ্যা ভাষার শব্দের বাহ্য অর্থ এক, আর ভিতরের অর্থ সম্পূর্ণ অন্য।</li>
+                                <li><strong>ড. মুহম্মদ শহীদুল্লাহ:</strong> চর্যাপদের ভাষা হলো <span class="hl-crimson">বঙ্গকামরূপী</span>।</li>
+                            </ul>
+                        </div>
+
+                        <div class="def-box-en rounded-xl p-4 space-y-2">
+                            <p>চর্যাপদ লেখার সময় বাংলায় শাসন করত <span class="hl-green">পাল রাজারা</span>। পাল রাজারা বৌদ্ধ ধর্মের অনুসারী এবং চর্যাপদ রচনাকারীরাও বৌদ্ধ ধর্ম অনুসারী ছিলেন। পাল রাজাদের পর বাংলায় আসেন <strong>সেন রাজারা</strong> এবং এরপর আসে <strong>তুর্কি শাসন</strong>। হিন্দু ও মুসলিম শাসনের ভয়ে বৌদ্ধ সাধকরা <span class="hl-crimson">নেপাল এবং তিব্বতের</span> দিকে নিরাপদ আশ্রয়ের খোঁজে পালায়। ধারণা করা হয় এই কারণেই চর্যাপদ নেপালে পাওয়া যায়।</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ধর্মমত ও Enlarged SVG Tree Diagram -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চর্যাপদের ধর্মমত ও বৌদ্ধ ধর্মের বিভাজন</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>চর্যাপদ বৌদ্ধ সহজিয়াগণ রচনা করেন এবং এখানে বৌদ্ধ ধর্মের তত্ত্বকথা বিধৃত হয়েছে। এটি বৌদ্ধ ধর্মের <span class="hl-green">মহাযান ধর্মশাখার</span> অন্তর্গত <span class="hl-crimson">সহজযান ধর্মশাখার</span> সাধনসংগীত। <strong>মহাসুখরূপণ নির্বাণ লাভ</strong> হলো চর্যার প্রধান তত্ত্ব এবং চর্যাপদে প্রাধান্য লাভ করেছে তান্ত্রিক বৌদ্ধ ধর্ম। সহজযানপন্থীরা সহজিয়া নামে পরিচিত। দেহকেন্দ্রিক সহজ পন্থায় সাধন করত বলে তাদের সহজিয়া বলে। তাদের মতে সমস্ত সত্য দেহের মধ্যেই অবস্থিত, সেই সত্যই সহজ এবং সহজের মধ্যে দ্বৈততা নেই।</p>
+
+                        <div class="topic-diagram">
+                            <div class="text-xs font-bold text-[#0f4c3a] mb-2">চিত্র ৩.১: বৌদ্ধ ধর্মের শাখা-প্রশাখার শ্রেণিবিভাগ</div>
+                            <svg viewBox="0 0 600 440" class="w-full max-w-xl mx-auto h-auto" role="img" aria-label="বৌদ্ধ ধর্মের বিভাজনের ডায়াগ্রাম">
+                                <!-- Root -->
+                                <rect x="175" y="20" width="250" height="62" rx="14" fill="#0f4c3a"/>
+                                <text x="300" y="59" text-anchor="middle" font-size="22" font-weight="bold" fill="#ffffff" font-family="Noto Serif Bengali, serif">বৌদ্ধ ধর্ম</text>
+
+                                <!-- Lines Level 1 -->
+                                <line x1="300" y1="82" x2="300" y2="120" stroke="#0f4c3a" stroke-width="3.5"/>
+                                <line x1="145" y1="120" x2="455" y2="120" stroke="#0f4c3a" stroke-width="3.5"/>
+                                <line x1="145" y1="120" x2="145" y2="155" stroke="#d97706" stroke-width="3.5"/>
+                                <line x1="455" y1="120" x2="455" y2="155" stroke="#0f4c3a" stroke-width="3.5"/>
+
+                                <!-- Level 1 Nodes -->
+                                <rect x="35" y="155" width="220" height="82" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+                                <text x="145" y="191" text-anchor="middle" font-size="19" font-weight="bold" fill="#92400e" font-family="Noto Serif Bengali, serif">১. হীনযান</text>
+                                <text x="145" y="218" text-anchor="middle" font-size="15" fill="#44403c" font-family="Noto Serif Bengali, serif">(প্রাচীনপন্থী)</text>
+
+                                <rect x="345" y="155" width="220" height="82" rx="12" fill="#dcfce7" stroke="#0f4c3a" stroke-width="2.5"/>
+                                <text x="455" y="191" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f4c3a" font-family="Noto Serif Bengali, serif">২. মহাযান</text>
+                                <text x="455" y="218" text-anchor="middle" font-size="15" fill="#15803d" font-family="Noto Serif Bengali, serif">(আধুনিকপন্থী)</text>
+
+                                <!-- Sub-branches under মহাযান -->
+                                <line x1="455" y1="237" x2="455" y2="275" stroke="#0f4c3a" stroke-width="3.5"/>
+                                <line x1="185" y1="275" x2="455" y2="275" stroke="#0f4c3a" stroke-width="3.5"/>
+                                <line x1="185" y1="275" x2="185" y2="315" stroke="#4338ca" stroke-width="3.5"/>
+                                <line x1="455" y1="275" x2="455" y2="315" stroke="#b91c1c" stroke-width="3.5"/>
+
+                                <!-- Level 2 Nodes -->
+                                <rect x="65" y="315" width="240" height="90" rx="12" fill="#eef2ff" stroke="#4338ca" stroke-width="2.5"/>
+                                <text x="185" y="368" text-anchor="middle" font-size="19" font-weight="bold" fill="#1e1b4b" font-family="Noto Serif Bengali, serif">ক) বজ্রযান</text>
+
+                                <rect x="335" y="315" width="240" height="90" rx="12" fill="#fef2f2" stroke="#b91c1c" stroke-width="2.5"/>
+                                <text x="455" y="352" text-anchor="middle" font-size="18" font-weight="bold" fill="#991b1b" font-family="Noto Serif Bengali, serif">খ) সহজযান (সহজিয়া)</text>
+                                <text x="455" y="382" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d" font-family="Noto Serif Bengali, serif">★ চর্যাপদের রচয়িতা</text>
+                            </svg>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- লিখিত টপিক: সান্ধ্যভাষা ব্যবহারের কারণ -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চর্যাপদ সান্ধ্যভাষায় লেখার কারণ</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>
+                            চর্যাপদ সান্ধ্য ভাষায় লেখার পেছনে বেশ কিছু কারণ ছিল। প্রথমত, সাধনতন্ত্রের গোপনীয়তা বজায় রাখার জন্য, অর্থাৎ গোপন ধর্মীয় সাধন পদ্ধতি নিজেদের মধ্যে গোপন রাখতে এই ভাষা ব্যবহার করা হতো। দ্বিতীয়ত, দ্ব্যর্থবোধকতা; এই ভাষায় প্রতিটি পদের দুটি অর্থ থাকে—একটি সাধারণ অর্থ এবং আরেকটি ভেতরের গভীর আধ্যাত্মিক অর্থ, যা শুধু গুরু ও শিষ্যারাই বুঝতে পারত। তৃতীয় কারণটি হলো বিতর্ক ও নির্যাতন এড়ানো; তৎকালীন সনাতনপন্থী সমাজ বা রাজক্রোধ থেকে নিজেদের ভিন্নমতের ধর্মীয় বিশ্বাসকে রক্ষা করার জন্যই এই রূপক ও সাংকেতিক ভাষার আশ্রয় নেওয়া হয়েছিল।
+                        </p>
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-sm uppercase tracking-wider text-[#0f4c3a]">সংক্ষেপে</div>
+                            <ul class="list-disc pl-5 space-y-1 font-medium">
+                                <li>সাধনতন্ত্রের গোপনীয়তা বজায় রাখা</li>
+                                <li>দ্ব্যর্থবোধকতা ও গভীর আধ্যাত্মিক অর্থ প্রকাশ</li>
+                                <li>তৎকালীন সমাজ ও রাজক্রোধ থেকে নির্যাতন এড়ানো</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ভাষা নিয়ে বিতর্ক -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">চর্যাপদের ভাষা নিয়ে বিতর্ক ও বৈজ্ঞানিক প্রমাণ</h3>
+                    <div class="formula-box-indigo rounded-xl p-4 space-y-2 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>চর্যাপদ আবিষ্কার করার পর বাংলাসহ <span class="hl-crimson">আসামি, উড়িয়া, হিন্দি</span> ভাষাও চর্যাপদকে নিজ ভাষার বলে দাবি করে। <strong>হরপ্রসাদ শাস্ত্রী</strong> চর্যাপদকে বাংলা ভাষার বলেন এবং <strong>বসন্তরঞ্জন রায়</strong> তাকে সমর্থন দেন। তবে হরপ্রসাদ শাস্ত্রীর দাবিকে <span class="hl-crimson">বিজয়চন্দ্র মজুমদার</span> অস্বীকার করেন।</p>
+                        <p>পরবর্তীতে <span class="hl-mark">১৯২৬ সালে</span> <span class="hl-indigo">ড. সুনীতিকুমার চট্টোপাধ্যায়</span> তাঁর <strong>‘The Origin and Development of the Bengali Language’ (ODBL)</strong> গ্রন্থ প্রকাশ করেন। উক্ত গ্রন্থে চর্যাপদের ধ্বনিতত্ত্ব, ব্যাকরণ ও ছন্দ বৈজ্ঞানিক পদ্ধতিতে বিশ্লেষণ করে প্রমাণ করেন যে চর্যাপদ বাংলা ভাষায় রচিত।</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(2)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: পদকর্তা ও প্রবাদ</button>
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: সমাজচিত্র ও সাহিত্যমূল্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== চতুর্থ অধ্যায়: সমাজচিত্র ও সাহিত্যমূল্য ========== -->
+        <section id="tab-4" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">চতুর্থ অধ্যায় • বিসিএস বাংলা সাহিত্য • লিখিত প্রস্তুতি</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">সমাজচিত্র ও সাহিত্যমূল্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- ক) তৎকালীন সমাজচিত্র -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">ক) চর্যাপদে তৎকালীন সমাজচিত্র</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>
+                            চর্যাপদে সেকালের সমাজের এক জীবন্ত ও বাস্তব চিত্র ফুটে উঠেছে। তৎকালীন সমাজে দরিদ্র ও অনাহারক্লিষ্ট জীবনযাপনের চিত্র লক্ষ্য করা যায়, যার প্রমাণ মেলে এই পংক্তিতে— <span class="hl-indigo">“টানত মোর ঘর নাহি পড়বেসী / হাঁড়িত ভাত নাহি নীতি আবেসী”</span>। সেসময়ে ডোম, শবর ও চণ্ডালদের অবমূল্যায়ন করা হতো এবং তাদের অস্পৃশ্য সামাজিক অবস্থান ছিল সমাজে, যা প্রকাশ পায় <span class="hl-indigo">“নগর বাহিরিরে ডোম্বী তোহোরি কুড়িআ / ছোই ছোই যাইসো ব্রাহ্মণ নাড়িআ”</span> পংক্তির মাধ্যমে। এছাড়া বনের পশু শিকার এবং ব্যাধ জীবনের পেশার পরিচয় পাওয়া যায় <span class="hl-indigo">“হিড়া কুরঙ্গী হরিণী তোর কোণ দুর্ধ”</span> পংক্তি থেকে। তাঁতি, ধুনরি ও নৌকা চালানোর মতো নিম্নবিত্তের জীবিকার চিত্রও চর্যাপদে রয়েছে, যার উদাহরণ হলো— <span class="hl-indigo">“কুল লইয়া খড়ুম পাতিল কুড়ারে”</span>। সমাজে মদ্য কেনা, তৈরি এবং মদ্যপানের সামাজিক প্রচলন ছিল, যা <span class="hl-indigo">“এক সে সুন্ধিনী দুই ঘরে সান্ধঅ”</span> পংক্তিতে দেখা যায়। পাশাপাশি সেযুগে যৌতুক প্রথা, বিয়ে এবং বাদ্যযন্ত্রসহ বরযাত্রী গমণের উৎসব প্রচলিত ছিল; যেমন— <span class="hl-indigo">“কাহ্ন ডোম বিবাহে চলিল / ডোম-বিবাহিত কানহ ভইলো কবি”</span>। এছাড়া সমাজে চুরি-ডাকাতির ভয় এবং নিশাপ্রহরীর টহলের বিষয়টিও ফুটে উঠেছে <span class="hl-indigo">“কানেট চৌরে নিল কা থই সমাগম”</span> পংক্তির মধ্য দিয়ে।
+                        </p>
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-sm uppercase tracking-wider text-amber-900">সংক্ষেপে</div>
+                            <ul class="list-disc pl-5 space-y-1 font-medium">
+                                <li>দরিদ্র ও অনাহারক্লিষ্ট জীবনযাপন</li>
+                                <li>ডোম, শবর ও চণ্ডালদের অস্পৃশ্য সামাজিক অবস্থান</li>
+                                <li>বনের পশু শিকার ও ব্যাধ জীবনের পেশা</li>
+                                <li>তাঁতি, ধুনরি ও নৌকা চালানোর নিম্নবিত্তের জীবিকা</li>
+                                <li>মদ্য তৈরি, ক্রয় ও মদ্যপানের সামাজিক প্রচলন</li>
+                                <li>যৌতুক প্রথা ও বাদ্যযন্ত্রসহ বিবাহ উৎসব</li>
+                                <li>চুরি-ডাকাতির ভয় ও নিশাপ্রহরীর টহল</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- খ) নারীর ভূমিকা -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">খ) চর্যাপদে নারীর ভূমিকা ও অবস্থান</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>
+                            চর্যাপদে নারীদের অবস্থান ও তাদের বহুমুখী জীবনচিত্র বিশেষভাবে ফুটে উঠেছে। সমাজের মূলধারা থেকে বিচ্ছিন্ন অন্ত্যজ ও অস্পৃশ্য জীবনে ডোম ও শবর নারীদের সমাজের নগরের বাইরে লোকচক্ষুর অন্তরালে বসবাসের চিত্র দেখা যায়। এছাড়া নৌকা চালানো ও খেয়াপারের স্বাধীন জীবিকার ক্ষেত্রে <span class="hl-indigo">“ভবণই গহন গম্ভীর বেগোঁ বাহী / দুআঁতে চিখিল মাঝে ন থাহী”</span> পংক্তির পরিচয় পাওয়া যায়। শুঁড়িখানায় মদ তৈরি ও বিক্রির পেশা, তাঁত বোনা এবং চাঙারি তৈরিতে পারদর্শিতা, যৌতুক প্রথা, যৌতুকহীনতা ও বিবাহ উৎসবের কেন্দ্রবিন্দু এবং অলংকারপ্রিয়তা ও ময়ূরপুচ্ছে রূপচর্চার নান্দনিক প্রকাশের সাক্ষ্য মেলে চর্যাপদে, যার চমৎকার নিদর্শন হলো <span class="hl-indigo">“হিঅহি তোহাড়ী কণ্ঠী মজ্জারি আলী | পঞ্জদশ নারী রূপী বিরলী”</span>। তবে তৎকালীন পুরুষশাসিত সমাজে নারীরা বহুঙ্গামিতা ও চারিত্রিক স্খলনেরও শিকার ছিলেন।
+                        </p>
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-sm uppercase tracking-wider text-[#0f4c3a]">সংক্ষেপে</div>
+                            <ul class="list-disc pl-5 space-y-1 font-medium">
+                                <li>নগরের বাইরে অন্ত্যজ ও অস্পৃশ্য জীবনযাপন</li>
+                                <li>নৌকা চালানো ও খেয়াপারের স্বাধীন জীবিকা</li>
+                                <li>শুঁড়িখানায় মদ তৈরি ও বিক্রির পেশা</li>
+                                <li>তাঁত বোনা ও চাঙারি তৈরিতে পারদর্শিতা</li>
+                                <li>যৌতুক প্রথা ও বিবাহ উৎসবের কেন্দ্রবিন্দু</li>
+                                <li>অলংকারপ্রিয়তা ও ময়ূরপুচ্ছে রূপচর্চা</li>
+                                <li>পুরুষশাসিত সমাজে বহুঙ্গামিতা ও চারিত্রিক স্খলন</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- গ) সাহিত্যমূল্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">গ) চর্যাপদের সাহিত্যমূল্য</h3>
+                    <div class="space-y-4 text-sm sm:text-base leading-relaxed prose-justify">
+                        <p>
+                            চর্যাপদের রয়েছে এক বিশাল সাহিত্যমূল্য। এটি বাংলা সাহিত্যের আদি নিদর্শন হিসেবে সর্বজনস্বীকৃত। এতে লৌকিক জীবন ও সমাজচিত্রের সবল প্রকাশ ঘটেছে এবং প্রকৃতি ও পারিপার্শ্বের সার্থক রূপায়ণ লক্ষণীয়। চর্যাপদে অনবদ্য উপমা, রূপক ও প্রতীকের ব্যবহার, গতিময়তা ও সঙ্গীতধর্মী আবেদন একে অনন্য উচ্চতা দিয়েছে। এটি পরবর্তী যুগের সাহিত্যের ভিত্তিমূল হিসেবে কাজ করেছে এবং এতে ব্যক্তিসময় কবির মানসের পরিচয় ফুটে উঠেছে। মানবতাবোধ ও অন্ত্যজ শ্রেণির মানুষের জয়গান, রসাত্মক ও রসবোধের উপস্থিতি, মনস্তাত্ত্বিক ও প্রতীকী গভীরতা, আদি ছন্দের সার্থক প্রয়োগ, প্রবাদ-প্রবচনের চমৎকার ব্যবহার এবং বাঙালি নারীর চিরন্তন রূপের প্রকাশ চর্যাপদের সাহিত্যমূল্যকে চিরস্মরণীয় করে রেখেছে।
+                        </p>
+                        <div class="formula-box-indigo rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold text-sm uppercase tracking-wider text-indigo-900">সংক্ষেপে</div>
+                            <ul class="list-disc pl-5 space-y-1 font-medium">
+                                <li>বাংলা সাহিত্যের সর্বজনস্বীকৃত আদি নিদর্শন</li>
+                                <li>লৌকিক জীবন ও সমাজচিত্রের সবল প্রকাশ</li>
+                                <li>প্রকৃতি ও পারিপার্শ্বের সার্থক রূপায়ণ</li>
+                                <li>উপমা, রূপক ও প্রতীকের অনবদ্য ব্যবহার</li>
+                                <li>গতিময়তা ও সঙ্গীতধর্মী আবেদন</li>
+                                <li>পরবর্তী যুগের সাহিত্যের ভিত্তিমূল</li>
+                                <li>মানবতাবোধ ও অন্ত্যজ শ্রেণির মানুষের জয়গান</li>
+                                <li>মনস্তাত্ত্বিক গভীরতা ও রসবোধের উপস্থিতি</li>
+                                <li>আদি ছন্দ ও প্রবাদ-প্রবচনের সার্থক প্রয়োগ</li>
+                                <li>বাঙালি নারীর চিরন্তন রূপের প্রকাশ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(3)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: ভাষা ও ধর্মমত</button>
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: এক নজরে তথ্য →</button>
+            </div>
+        </section>
+
+        <!-- ========== পঞ্চম অধ্যায়: এক নজরে তথ্য ========== -->
+        <section id="tab-5" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">পঞ্চম অধ্যায় • বিসিএস বাংলা সাহিত্য • কুইক রিভিশন</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">এক নজরে তথ্য</h2>
+            </div>
+
+            <div class="space-y-6">
+                <!-- সকল সালভিত্তিক তথ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">১. সকল সালভিত্তিক তথ্য</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">সাল / সময়কাল</th>
+                                    <th class="py-2.5 px-3 font-bold w-2/3">ঘটনা / মতামত</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-3 font-bold">৬৫০–১২০০ খ্রি.</td><td class="py-2.5 px-3">ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের রচনাকাল।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">৯৫০–১২০০ খ্রি.</td><td class="py-2.5 px-3">ড. সুনীতিকুমার চট্টোপাধ্যায়ের মতে চর্যাপদের রচনাকাল।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">৯০০–১৩৫০ খ্রি.</td><td class="py-2.5 px-3">ড. সুকুমার সেনের মতে চর্যাপদের রচনাকাল।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">১৯০৭ খ্রি.</td><td class="py-2.5 px-3">হরপ্রসাদ শাস্ত্রী নেপালের রাজদরবার থেকে চর্যাপদ আবিষ্কার করেন।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">১৯১৬ খ্রি. (১৩২৩ বঙ্গাব্দ)</td><td class="py-2.5 px-3">বঙ্গীয় সাহিত্য পরিষদ থেকে ‘হাজার বছরের পুরান বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা’ নামে প্রকাশ।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">১৯২৬ খ্রি.</td><td class="py-2.5 px-3">সুনীতিকুমার চট্টোপাধ্যায়ের <em>ODBL</em> গ্রন্থ প্রকাশ ও বাংলা ভাষার বৈজ্ঞানিক প্রমাণ।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">১৯৩৮ খ্রি.</td><td class="py-2.5 px-3">প্রবোধচন্দ্র বাগচী কর্তৃক চর্যাপদের তিব্বতি অনুবাদ আবিষ্কার।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- সকল সংখ্যাভিত্তিক তথ্য -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">২. সকল সংখ্যাভিত্তিক তথ্য</h3>
+                    <div class="rounded-xl border border-stone-200 overflow-hidden">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-[#0f4c3a] text-white">
+                                    <th class="py-2.5 px-3 font-bold w-1/3">সংখ্যা</th>
+                                    <th class="py-2.5 px-3 font-bold w-2/3">তথ্যের বিবরণ</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr><td class="py-2.5 px-3 font-bold">২৩ / ২৪ জন</td><td class="py-2.5 px-3">পদকর্তার সংখ্যা (শহীদুল্লাহ: ২৩, সুকুমার সেন: ২৪)।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">৫০ / ৫১টি</td><td class="py-2.5 px-3">মোট পদ সংখ্যা (<em>Buddhist Mystic Songs</em>: ৫০, সুকুমার সেন: ৫১)।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">সাড়ে ৪৬টি</td><td class="py-2.5 px-3">চর্যাপদের প্রাপ্ত মোট পদ সংখ্যা।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">২৪, ২৫ ও ৪৮ নং</td><td class="py-2.5 px-3">চর্যাপদের যে পদগুলো পাওয়া যায়নি।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">২৩ নং পদ</td><td class="py-2.5 px-3">অর্ধেক পাওয়া গেছে।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">১১ নং পদ</td><td class="py-2.5 px-3">টীকাকার মুনিদত্ত যে পদটি ব্যাখ্যা করেননি।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">১৬টি পদ</td><td class="py-2.5 px-3">সর্বাধিক পদ রচয়িতা কাহ্নপা।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">৮টি পদ</td><td class="py-2.5 px-3">ভুসুকুপা রচিত পদ।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">২টি পদ</td><td class="py-2.5 px-3">লুইপা রচিত পদ।</td></tr>
+                                <tr><td class="py-2.5 px-3 font-bold">৬টি</td><td class="py-2.5 px-3">চর্যাপদে প্রবাদ বাক্যের সংখ্যা।</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- গ্রন্থ ও পণ্ডিতদের মতামত -->
+                <article class="term-card rounded-2xl p-6 sm:p-7">
+                    <h3 class="font-bn-heading text-xl font-bold text-[#0f4c3a] mb-3">৩. গুরুত্বপূর্ণ গ্রন্থ ও পণ্ডিতদের মতামত</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm">
+                        <div class="def-box-bn rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold border-b border-amber-600/20 pb-1">গুরুত্বপূর্ণ গ্রন্থাবলি</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><em>হাজার বছরের পুরান বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা</em> — হরপ্রসাদ শাস্ত্রী (১৯১৬)</li>
+                                <li><em>Buddhist Mystic Songs</em> — ড. মুহম্মদ শহীদুল্লাহ</li>
+                                <li><em>বাংলা সাহিত্যের ইতিহাস</em> — ড. সুকুমার সেন</li>
+                                <li><em>The Origin and Development of the Bengali Language</em> — ড. সুনীতিকুমার চট্টোপাধ্যায় (১৯২৬)</li>
+                            </ul>
+                        </div>
+                        <div class="def-box-en rounded-xl p-4 space-y-1.5">
+                            <div class="font-bold border-b border-[#0f4c3a]/20 pb-1">পণ্ডিতদের উক্তি ও মতামত</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>হরপ্রসাদ শাস্ত্রী:</strong> সান্ধ্যভাষা মানে আলো-আঁধারি ভাষা; লুইপা রাঢ় অঞ্চলের বাঙালি কবি।</li>
+                                <li><strong>সুকুমার সেন:</strong> সন্ধ্যা ভাষার বাহ্য অর্থ এক, ভিতরের অর্থ সম্পূর্ণ অন্য।</li>
+                                <li><strong>ড. শহীদুল্লাহ:</strong> চর্যাপদের ভাষা বঙ্গকামরূপী; প্রাচীনতম কবি শবরপা, আধুনিকতম ভুসুকুপা।</li>
+                                <li><strong>বিজয়চন্দ্র মজুমদার:</strong> চর্যাপদ বাংলা ভাষার দাবি অস্বীকার করেন।</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(4)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: সমাজচিত্র ও সাহিত্যমূল্য</button>
+                <button onclick="switchTab(6)" class="px-5 py-3 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-semibold text-sm shadow-sm transition-colors text-left">পরের অধ্যায়: এমসিকিউ প্র্যাকটিস →</button>
+            </div>
+        </section>
+
+        <!-- ========== ষষ্ঠ অধ্যায়: এমসিকিউ প্র্যাকটিস ========== -->
+        <section id="tab-6" class="tab-content space-y-5">
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-stone-200 border-t-4 border-t-[#0f4c3a]">
+                <div class="text-xs font-bold uppercase tracking-wider text-amber-700 mb-1">ষষ্ঠ অধ্যায় • বিসিএস বাংলা সাহিত্য • ইন্টারেক্টিভ টেস্ট</div>
+                <h2 class="font-bn-heading text-xl sm:text-2xl font-bold text-[#0f4c3a]">এমসিকিউ প্র্যাকটিস</h2>
+                <p class="text-xs sm:text-sm text-stone-600 mt-1">১০০টি প্রশ্ন এলোমেলো ক্রমে আসবে। অপশনে ক্লিক করলে সঠিক উত্তর দেখাবে, এরপর “পরের প্রশ্ন” চাপুন। শেষে ফলাফল ও ভুল প্রশ্নের তালিকা পাবেন।</p>
+            </div>
+
+            <!-- Live Score Tracker Bar -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 flex flex-wrap items-center justify-between gap-3 sticky top-2 z-20 no-print">
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-bold">
+                    <span class="bg-emerald-50 text-[#0f4c3a] px-3 py-1.5 rounded-lg border border-emerald-200">সঠিক: <span id="score-correct">0</span></span>
+                    <span class="bg-red-50 text-[#991b1b] px-3 py-1.5 rounded-lg border border-red-200">ভুল: <span id="score-wrong">0</span></span>
+                    <span class="bg-amber-50 text-amber-900 px-3 py-1.5 rounded-lg border border-amber-200">প্রশ্ন: <span id="score-total">0</span> / 100</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="resetQuiz()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition">রিসেট</button>
+                </div>
+            </div>
+
+            <!-- Single-Question MCQ Container rendered via JavaScript -->
+            <div id="mcq-container" class="space-y-4"></div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2 no-print">
+                <button onclick="switchTab(5)" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-[#0f4c3a] border border-stone-300 font-semibold text-sm shadow-sm transition-colors text-left">← আগের অধ্যায়: এক নজরে তথ্য</button>
+                <button onclick="switchTab(1)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm shadow-sm transition-colors">↺ প্রথম অধ্যায়ে ফিরে যান</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gradient-to-br from-[#0f4c3a] to-[#7f1d1d] text-emerald-50 py-6 px-4 no-print">
+        <div class="max-w-4xl mx-auto text-center space-y-1">
+            <p class="font-bn-heading text-lg font-semibold text-white">প্রাচীন যুগ • বিসিএস বাংলা সাহিত্য প্রস্তুতি সহায়িকা</p>
+            <p class="text-xs sm:text-sm text-amber-200">বিসিএস বাংলা সাহিত্যের জন্য টপিকভিত্তিক সংকলন</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentChapter = 1;
+        let studyAll = false;
+
+        function toast(msg) {
+            try {
+                const t = document.getElementById('toast');
+                const msgEl = document.getElementById('toast-msg');
+                if (!t || !msgEl) return;
+                msgEl.textContent = msg;
+                t.classList.remove('translate-y-24', 'opacity-0');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    t.classList.add('translate-y-24', 'opacity-0');
+                }, 1800);
+            } catch (err) {
+                console.error('Toast error:', err);
+            }
+        }
+
+        function styleButtons(active) {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                const on = btn.dataset.tab === String(active);
+                btn.className = 'tab-btn w-full text-left px-4 py-3 rounded-xl transition-all flex items-center justify-between gap-3 ' +
+                    (on ? 'bg-[#0f4c3a] text-white shadow-sm' : 'bg-cream-50 hover:bg-forest-50 text-stone-800 border border-stone-200');
+                const badge = btn.querySelector('.badge');
+                const arrow = btn.querySelector('.arrow');
+                if (badge) {
+                    badge.className = 'badge w-7 h-7 rounded-lg font-bold text-sm flex items-center justify-center shrink-0 ' +
+                        (on ? 'bg-amber-400 text-[#0f4c3a]' : 'bg-forest-100 text-[#0f4c3a]');
+                }
+                if (arrow) {
+                    arrow.className = 'arrow text-xs font-bold shrink-0 ' + (on ? '' : 'text-stone-400');
+                }
+            });
+        }
+
+        function switchTab(n) {
+            try {
+                const targetSection = document.getElementById('tab-' + n);
+                if (!targetSection) return;
+                currentChapter = n;
+
+                document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                targetSection.classList.add('active');
+                styleButtons(n);
+
+                try {
+                    history.replaceState(null, '', '#chapter-' + n);
+                } catch (e) {}
+
+                if (studyAll) {
+                    targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else {
+                    const anchor = document.getElementById('content-anchor');
+                    if (anchor) {
+                        anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            } catch (err) {
+                console.error('Tab switch error:', err);
+            }
+        }
+
+        function toggleStudyAllMode() {
+            try {
+                studyAll = !studyAll;
+                document.body.classList.toggle('study-all-mode', studyAll);
+                const btnSpan = document.querySelector('#btn-study-mode span');
+                if (btnSpan) {
+                    btnSpan.textContent = studyAll ? 'এক অধ্যায় করে দেখুন' : 'সব অধ্যায় একসাথে দেখুন';
+                }
+                toast(studyAll ? 'সব অধ্যায় একসাথে দেখানো হচ্ছে' : 'এক অধ্যায় করে দেখানো হচ্ছে');
+            } catch (err) {
+                console.error('Study mode toggle error:', err);
+            }
+        }
+
+        // ====== 100 KNOWLEDGE-BASED MCQS ON PRACHIN JUG & CHARYAPADA ======
+        const mcqs = [
+            {q: "বাংলা সাহিত্যের প্রাচীন যুগের একমাত্র নিদর্শন কোনটি?", o: ["শ্রীকৃষ্ণকীর্তন", "চর্যাপদ", "মৈমনসিংহ গীতিকা", "বৈষ্ণব পদাবলি"], a: 1},
+            {q: "চর্যাপদ মূলত কী?", o: ["গল্প সংকলন", "নাট্যগ্রন্থ", "গানের সংকলন বা সাধনগীতি", "মহাকাব্য"], a: 2},
+            {q: "কারা চর্যাপদ রচনা করেন?", o: ["বৈষ্ণব কবিগণ", "বৌদ্ধ সহজিয়াগণ", "শৈব সাধকগণ", "নাথপন্থীগণ"], a: 1},
+            {q: "চর্যাপদের প্রকৃত নাম কী?", o: ["বৌদ্ধগান ও দোহা", "চর্যাচর্যবিনিশ্চয়", "ডাকর্ণব", "সহজগীতি"], a: 1},
+            {q: "‘চর্যাচর্যবিনিশ্চয়’-এ ‘চর্যা’ শব্দের অর্থ কী?", o: ["অ-আচরণীয়", "আচরণীয়", "নির্ণয় করা", "সাধনা"], a: 1},
+            {q: "‘অ-চর্যা’ শব্দের অর্থ কী?", o: ["আচরণীয়", "অ-আচরণীয়", "বর্জনীয় নয়", "সঙ্গীত"], a: 1},
+            {q: "‘বিনিশ্চয়’ শব্দের অর্থ কী?", o: ["নির্ণয় করা", "সংশয়", "আলোচনা", "প্রকাশ করা"], a: 0},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের রচনাকাল কত?", o: ["৯৫০-১২০০ খ্রি.", "৬৫০-১২০০ খ্রি.", "৯০০-১৩৫০ খ্রি.", "১০০০-১২০০ খ্রি."], a: 1},
+            {q: "ড. সুনীতিকুমার চট্টোপাধ্যায়ের মতে চর্যাপদের রচনাকাল কত?", o: ["৬৫০-১২০০ খ্রি.", "৯৫০-১২০০ খ্রি.", "৯০০-১৩৫০ খ্রি.", "৭৫০-১১০০ খ্রি."], a: 1},
+            {q: "ড. সুকুমার সেনের মতে চর্যাপদের রচনাকাল কত?", o: ["৬৫০-১২০০ খ্রি.", "৯৫০-১২০০ খ্রি.", "৯০০-১৩৫০ খ্রি.", "৮০০-১৩০০ খ্রি."], a: 2},
+            {q: "চর্যাপদ কে আবিষ্কার করেন?", o: ["ড. সুনীতিকুমার চট্টোপাধ্যায়", "মহামহোপাধ্যায় হরপ্রসাদ শাস্ত্রী", "ড. সুকুমার সেন", "প্রবোধচন্দ্র বাগচী"], a: 1},
+            {q: "হরপ্রসাদ শাস্ত্রী ঢাকা বিশ্ববিদ্যালয়ের কোন বিভাগের প্রতিষ্ঠাকালীন প্রধান ছিলেন?", o: ["ইংরেজি", "সংস্কৃত", "বাংলা", "ইতিহাস"], a: 2},
+            {q: "কত সালে চর্যাপদ আবিষ্কৃত হয়?", o: ["১৯০৫ সালে", "১৯০৭ সালে", "১৯১৬ সালে", "১৯২৬ সালে"], a: 1},
+            {q: "চর্যাপদ কোথা থেকে আবিষ্কৃত হয়?", o: ["তিব্বতের মঠ থেকে", "নেপালের রাজদরবার থেকে", "কলকাতার গ্রন্থাগার থেকে", "বিক্রমপুর থেকে"], a: 1},
+            {q: "কত সালে চর্যাপদ গ্রন্থাকারে প্রকাশিত হয়?", o: ["১৯০৭ সালে", "১৯১৬ সালে", "১৯২৬ সালে", "১৯৩৮ সালে"], a: 1},
+            {q: "১৯১৬ সাল বাংলা কত বঙ্গাব্দ ছিল?", o: ["১৩২০ বঙ্গাব্দ", "১৩২৩ বঙ্গাব্দ", "১৩২৫ বঙ্গাব্দ", "১৩৩০ বঙ্গাব্দ"], a: 1},
+            {q: "কোন প্রতিষ্ঠান থেকে চর্যাপদ প্রকাশিত হয়?", o: ["এশিয়াটিক সোসাইটি", "বঙ্গীয় সাহিত্য পরিষদ", "বাংলা একাডেমি", "ঢাকা বিশ্ববিদ্যালয়"], a: 1},
+            {q: "চর্যাপদ কী নামে প্রকাশিত হয়েছিল?", o: ["চর্যাচর্যবিনিশ্চয়", "হাজার বছরের পুরান বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা", "বৌদ্ধগান সংকলন", "বাঙালির প্রাচীন গান"], a: 1},
+            {q: "‘হাজার বছরের পুরান বাঙ্গালা ভাষায় বৌদ্ধগান ও দোহা’ সংকলনে মোট কয়টি পুথি স্থান পায়?", o: ["২টি", "৩টি", "৪টি", "৫টি"], a: 2},
+            {q: "নিচের কোনটি ‘বৌদ্ধগান ও দোহা’ সংকলনে ছিল না?", o: ["চর্যাপদ", "ডাকর্ণব", "সরহপাদের দোহা", "শ্রীকৃষ্ণকীর্তন"], a: 3},
+            {q: "ডাকর্ণব, সরহপাদের দোহা ও কৃষ্ণপাদের দোহা কোন ভাষায় রচিত?", o: ["বাংলা", "অপভ্রংশ", "সংস্কৃত", "পালি"], a: 1},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের পদকর্তা কতজন?", o: ["২২ জন", "২৩ জন", "২৪ জন", "২৫ জন"], a: 1},
+            {q: "ড. সুকুমার সেনের মতে চর্যাপদের পদকর্তা কতজন?", o: ["২২ জন", "২৩ জন", "২৪ জন", "২৬ জন"], a: 2},
+            {q: "‘Buddhist Mystic Songs’ গ্রন্থটির রচয়িতা কে?", o: ["ড. সুকুমার সেন", "ড. মুহম্মদ শহীদুল্লাহ", "হরপ্রসাদ শাস্ত্রী", "প্রবোধচন্দ্র বাগচী"], a: 1},
+            {q: "‘Buddhist Mystic Songs’ অনুযায়ী চর্যাপদের পদসংখ্যা কত?", o: ["৪৬টি", "৫০টি", "৫১টি", "৫৫টি"], a: 1},
+            {q: "ড. সুকুমার সেনের ‘বাংলা সাহিত্যের ইতিহাস’ অনুযায়ী চর্যাপদের পদসংখ্যা কত?", o: ["৫০টি", "৫১টি", "৫২টি", "৪৮টি"], a: 1},
+            {q: "চর্যাপদের ছন্দ কোনটি?", o: ["অক্ষরবৃত্ত", "স্বরবৃত্ত", "মাত্রাবৃত্ত", "পয়ার"], a: 2},
+            {q: "চর্যাপদের পদগুলোকে টীকার মাধ্যমে কে ব্যাখ্যা করেন?", o: ["কীর্তিচন্দ্র", "মুনিদত্ত", "শান্তিদেব", "লুইপা"], a: 1},
+            {q: "টীকাকার মুনিদত্ত চর্যাপদের কত নং পদটি ব্যাখ্যা করেননি?", o: ["১০ নং", "১১ নং", "১২ নং", "২৩ নং"], a: 1},
+            {q: "চর্যাপদের তিব্বতি অনুবাদ কে করেন?", o: ["মুনিদত্ত", "কীর্তিচন্দ্র", "প্রবোধচন্দ্র বাগচী", "অতীশ দীপঙ্কর"], a: 1},
+            {q: "প্রবোধচন্দ্র বাগচী কত সালে চর্যাপদের তিব্বতি অনুবাদ আবিষ্কার করেন?", o: ["১৯১৬ সালে", "১৯২৬ সালে", "১৯৩৮ সালে", "১৯৪৫ সালে"], a: 2},
+            {q: "চর্যাপদের মোট কতটি পদ পাওয়া গেছে?", o: ["৪৬টি", "সাড়ে ছেচল্লিশটি", "৪৭টি", "৫০টি"], a: 1},
+            {q: "চর্যাপদের কোন পদগুলো পাওয়া যায়নি?", o: ["২২, ২৩, ৪৭", "২৪, ২৫, ৪৮", "২৩, ২৪, ৪৮", "২৫, ২৬, ৪৯"], a: 1},
+            {q: "চর্যাপদের কোন পদটি অর্ধেক পাওয়া গেছে?", o: ["১১ নং", "২৩ নং", "২৪ নং", "৪৮ নং"], a: 1},
+            {q: "চর্যাপদে সবচেয়ে বেশি পদ কে রচনা করেছেন?", o: ["লুইপা", "ভুসুকুপা", "কাহ্নপা", "শবরপা"], a: 2},
+            {q: "কাহ্নপা চর্যাপদে মোট কয়টি পদ রচনা করেছেন?", o: ["৮টি", "১২টি", "১৩টি", "১৬টি"], a: 3},
+            {q: "ভুসুকুপা চর্যাপদে মোট কয়টি পদ লিখেছেন?", o: ["২টি", "৬টি", "৮টি", "১২টি"], a: 2},
+            {q: "চর্যাপদের প্রথম পদ রচয়িতা ও আদি কবি কে?", o: ["শবরপা", "লুইপা", "ভুসুকুপা", "কাহ্নপা"], a: 1},
+            {q: "লুইপা চর্যাপদে মোট কয়টি পদ রচনা করেছেন?", o: ["১টি", "২টি", "৪টি", "৮টি"], a: 1},
+            {q: "হরপ্রসাদ শাস্ত্রীর মতে লুইপা কোন অঞ্চলের বাঙালি কবি ছিলেন?", o: ["পূর্ব বাংলা", "রাঢ় অঞ্চল", "বরেন্দ্র অঞ্চল", "বঙ্গাল"], a: 1},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে লুইপার শিষ্য কে ছিলেন?", o: ["ভুসুকুপা", "শবরপা", "কাহ্নপা", "কুকুরীপা"], a: 1},
+            {q: "“কাআ তরুবর পঞ্চ বি ডাল / চঞ্চল চিএ পৈঠো কাল”— এটি কার রচিত?", o: ["শবরপা", "লুইপা", "কাহ্নপা", "ভুসুকুপা"], a: 1},
+            {q: "চর্যাপদের একমাত্র মহিলা কবি কে?", o: ["ডোম্বীপা", "কুকুরীপা", "লাড়ীডোম্বী", "ভুসুকুপা"], a: 1},
+            {q: "কোন পদকর্তার নাম পাওয়া গেলেও কোনো পদ পাওয়া যায়নি?", o: ["কুকুরীপা", "লাড়ীডোম্বী", "তন্ত্রীপা", "শবরপা"], a: 1},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের প্রাচীনতম কবি কে?", o: ["লুইপা", "শবরপা", "ভুসুকুপা", "কাহ্নপা"], a: 1},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের আধুনিকতম কবি কে?", o: ["লুইপা", "শবরপা", "ভুসুকুপা", "সরহপা"], a: 2},
+            {q: "চর্যাপদের ধর্মমত নিয়ে সর্বপ্রথমে কে আলোচনা করেন?", o: ["ড. সুনীতিকুমার চট্টোপাধ্যায়", "ড. মুহম্মদ শহীদুল্লাহ", "হরপ্রসাদ শাস্ত্রী", "ড. সুকুমার সেন"], a: 1},
+            {q: "ভুসুকুপা কোন অঞ্চলের কবি ছিলেন?", o: ["রাঢ় অঞ্চল", "পূর্ব বাংলা", "পশ্চিম বাংলা", "কামরূপ"], a: 1},
+            {q: "ভুসুকুপার আসল নাম কী ছিল?", o: ["কীর্তিচন্দ্র", "শান্তিদেব", "মুনিদত্ত", "কাহ্নপা"], a: 1},
+            {q: "ভুসুকু নামের ‘সু’ বলতে কী বোঝায়?", o: ["সুখ", "সুপ্তি", "সুন্দর", "সুত"], a: 1},
+            {q: "ভুসুকু নামের ‘কু’ বলতে কী বোঝায়?", o: ["কুমার", "কুটির", "কুল", "কুটিল"], a: 1},
+            {q: "“আদি ভুসুক বাঙালি ভৈলী / নিজ ঘরিণী চণ্ডালে লেলী!”— পংক্তিটি কার?", o: ["লুইপা", "শবরপা", "ভুসুকুপা", "কাহ্নপা"], a: 2},
+            {q: "‘আপনা মাংসে হরিণা বৈরী’ প্রবাদটির অর্থ কী?", o: ["হরিণের মাংসই তার জন্য শত্রু", "হরিণ খুব নিরীহ প্রাণী", "মাংস খাওয়া উচিত নয়", "হরিণ বনে থাকে"], a: 0},
+            {q: "‘হাথে রে কাঙ্কান মা লোউ ডা পণ’— এর অর্থ কী?", o: ["হাতের কাঁকন খুব দামি", "হাতের কাঁকন দেখার জন্য দর্পণের প্রয়োজন হয় না", "দর্পণে মুখ দেখা যায়", "কাঁকন ভেঙে গেছে"], a: 1},
+            {q: "‘হাড়িত ভাত নাহি নীতি আবেসী’— এর অর্থ কী?", o: ["হাঁড়িতে ভাত নেই, অথচ প্রতিদিন প্রেমীরা এসে ভিড় করে", "ভাত রান্না হয়নি", "প্রেমীরা ভাত খেতে আসে", "দারিদ্র্য দূর হয়েছে"], a: 0},
+            {q: "‘দুহিল দুধু কি বেস্টে যামায়’— এর অর্থ কী?", o: ["দুধ খুব পুষ্টিকর", "দোহন করা দুধ কি বাটে প্রবেশ করানো যায়?", "দুধ ফোটানো হচ্ছে", "দুধ বিক্রি করা"], a: 1},
+            {q: "‘দুষ্ট গরুর চেয়ে শূন্য গোয়াল ভালো’— এর আদি প্রবাদ কোনটি?", o: ["রুখের তেন্তুলি কুমীরে খাই", "বর সুন থোয়ালী কিমো দুস্ত বলন্দে", "অন চাহন্তে আপ বিনঠ", "আপনা মাংসে হরিণা বৈরী"], a: 1},
+            {q: "‘অন চাহন্তে আপ বিনঠ’— এর অর্থ কী?", o: ["অন্যকে সাহায্য করা", "অন্য চাহিতে, অন্য বিনষ্ট", "নিজেকে রক্ষা করা", "আত্মবিনাশ"], a: 1},
+            {q: "‘রুখের তেন্তুলি কুমীরে খাই’— এর অর্থ কী?", o: ["গাছের তেঁতুল কুমিরে খায়", "কুমির জলে থাকে", "তেঁতুল খুব টক", "নদীতে কুমির আছে"], a: 0},
+            {q: "চর্যাপদের ভাষাকে কী বলা হয়?", o: ["সাধু ভাষা", "চলিত ভাষা", "সান্ধ্যভাষা", "মিশ্র ভাষা"], a: 2},
+            {q: "‘সান্ধ্যভাষা মানে আলো-আঁধারি ভাষা’— এটি কার মত?", o: ["ড. সুকুমার সেন", "হরপ্রসাদ শাস্ত্রী", "ড. মুহম্মদ শহীদুল্লাহ", "সুনীতিকুমার চট্টোপাধ্যায়"], a: 1},
+            {q: "‘সন্ধ্যা ভাষার শব্দের বাহ্য অর্থ এক, আর ভিতরের অর্থ সম্পূর্ণ অন্য’— এটি কার মত?", o: ["হরপ্রসাদ শাস্ত্রী", "সুকুমার সেন", "শহীদুল্লাহ", "সুনীতিকুমার"], a: 1},
+            {q: "ড. মুহম্মদ শহীদুল্লাহর মতে চর্যাপদের ভাষা কী?", o: ["প্রাকৃত", "বঙ্গকামরূপী", "মাগধী", "অপভ্রংশ"], a: 1},
+            {q: "চর্যাপদ লেখার সময় বাংলায় কোন রাজারা শাসন করতেন?", o: ["সেন রাজারা", "পাল রাজারা", "মৌর্য রাজারা", "গুপ্ত রাজারা"], a: 1},
+            {q: "পাল রাজাদের পর বাংলায় কাদের শাসন আসে?", o: ["তুর্কি শাসন", "সেন রাজারা", "মুঘল শাসন", "ব্রিটিশ শাসন"], a: 1},
+            {q: "হিন্দু ও মুসলিম শাসনের ভয়ে বৌদ্ধ সাধকরা কোথায় পালিয়ে যান?", o: ["শ্রীলঙ্কা ও মায়ানমার", "নেপাল ও তিব্বত", "চীন ও জাপান", "ভুটান ও সিকিম"], a: 1},
+            {q: "চর্যাপদ বৌদ্ধ ধর্মের কোন মূল শাখার অন্তর্গত?", o: ["হীনযান", "মহাযান", "থেরবাদ", "শূন্যবাদ"], a: 1},
+            {q: "মহাযান ধর্মমত কয় ভাগে বিভক্ত?", o: ["২ ভাগে", "৩ ভাগে", "৪ ভাগে", "৫ ভাগে"], a: 0},
+            {q: "মহাযান ধর্মমতের দুটি শাখা কী কী?", o: ["হীনযান ও সহজযান", "বজ্রযান ও সহজযান", "শৈব ও শাক্ত", "বৈষ্ণব ও সহজিয়া"], a: 1},
+            {q: "বৌদ্ধ ধর্মের প্রাচীনপন্থী শাখা কোনটি?", o: ["মহাযান", "হীনযান", "সহজযান", "বজ্রযান"], a: 1},
+            {q: "বৌদ্ধ ধর্মের আধুনিকপন্থী শাখা কোনটি?", o: ["হীনযান", "মহাযান", "সহজযান", "বজ্রযান"], a: 1},
+            {q: "চর্যাপদের প্রধান তত্ত্ব কী?", o: ["মোক্ষলাভ", "মহাসুখরূপণ নির্বাণ লাভ", "স্বর্গলাভ", "পুনর্জন্ম"], a: 1},
+            {q: "সহজিয়াগণ কিসের মধ্যে সমস্ত সত্য অবস্থিত বলে মনে করতেন?", o: ["আকাশে", "দেহের মধ্যে", "গ্রন্থে", "মন্দিরে"], a: 1},
+            {q: "নিচের কোনটি চর্যাপদ সান্ধ্যভাষায় লেখার কারণ নয়?", o: ["সাধনতন্ত্রের গোপনীয়তা", "দ্ব্যর্থবোধকতা", "বিতর্ক ও নির্যাতন এড়ানো", "ছন্দের অভাব"], a: 3},
+            {q: "‘টানত মোর ঘর নাহি পড়বেসী’— এই পংক্তিতে কী প্রকাশ পেয়েছে?", o: ["বিলাসিতা", "দরিদ্র ও অনাহারক্লিষ্ট জীবন", "যুদ্ধবিগ্রহ", "বাণিজ্য"], a: 1},
+            {q: "‘নগর বাহিরিরে ডোম্বী তোহোরি কুড়িআ’— এখানে কাদের অস্পৃশ্যতা বোঝানো হয়েছে?", o: ["ব্রাহ্মণ", "ডোম-শবর-চণ্ডাল", "ক্ষত্রিয়", "বৈশ্য"], a: 1},
+            {q: "‘এক সে সুন্ধিনী দুই ঘরে সান্ধঅ’— এখানে কোন সামাজিক চিত্র রয়েছে?", o: ["তাঁত বোনা", "মদ্য তৈরি ও মদ্যপান", "পশু শিকার", "বিবাহ"], a: 1},
+            {q: "‘কাহ্ন ডোম বিবাহে চলিল’— এখানে কী ফুটে উঠেছে?", o: ["বিবাহ উৎসব ও বরযাত্রী", "নৌকা চালানো", "চুরি-ডাকাতি", "কৃষিকাজ"], a: 0},
+            {q: "‘কানেট চৌরে নিল কা থই সমাগম’— এখানে কী প্রকাশ পেয়েছে?", o: ["চুরি-ডাকাতির ভয় ও নিশাপ্রহরী", "মদ্যপান", "যৌতুক প্রথা", "ব্যাধ জীবন"], a: 0},
+            {q: "চর্যাপদ আবিষ্কারের পর কোন ভাষা এটিকে নিজের দাবি করেনি?", o: ["আসামি", "উড়িয়া", "হিন্দি", "তামিল"], a: 3},
+            {q: "হরপ্রসাদ শাস্ত্রীর চর্যাপদ বাংলা ভাষার দাবিকে কে সমর্থন করেন?", o: ["বিজয়চন্দ্র মজুমদার", "বসন্তরঞ্জন রায়", "সুকুমার সেন", "রবীন্দ্রনাথ ঠাকুর"], a: 1},
+            {q: "হরপ্রসাদ শাস্ত্রীর চর্যাপদ বাংলা ভাষার দাবিকে কে অস্বীকার করেন?", o: ["বসন্তরঞ্জন রায়", "বিজয়চন্দ্র মজুমদার", "সুনীতিকুমার চট্টোপাধ্যায়", "প্রবোধচন্দ্র বাগচী"], a: 1},
+            {q: "‘The Origin and Development of the Bengali Language’ গ্রন্থটি কত সালে প্রকাশিত হয়?", o: ["১৯১৬ সালে", "১৯২০ সালে", "১৯২৬ সালে", "১৯৩০ সালে"], a: 2},
+            {q: "‘ODBL’ গ্রন্থের লেখক কে?", o: ["ড. মুহম্মদ শহীদুল্লাহ", "ড. সুনীতিকুমার চট্টোপাধ্যায়", "ড. সুকুমার সেন", "হরপ্রসাদ শাস্ত্রী"], a: 1},
+            {q: "‘ভবণই গহন গম্ভীর বেগোঁ বাহী’— এখানে নারীর কোন জীবিকার পরিচয় পাওয়া যায়?", o: ["তাঁত বোনা", "নৌকা চালানো ও খেয়াপার", "মদ বিক্রি", "চাঙারি তৈরি"], a: 1},
+            {q: "‘হিঅহি তোহাড়ী কণ্ঠী মজ্জারি আলী’— এখানে নারীর কোন দিকটি ফুটে উঠেছে?", o: ["অলংকারপ্রিয়তা ও রূপচর্চা", "যৌতুকহীনতা", "নৌকা চালানো", "ব্যাধ জীবন"], a: 0},
+            {q: "তৎকালীন পুরুষশাসিত সমাজে নারীরা কিসের শিকার ছিলেন?", o: ["শিক্ষার অধিকার", "বহুঙ্গামিতা ও চারিত্রিক স্খলন", "রাজনৈতিক ক্ষমতা", "সম্পত্তির অধিকার"], a: 1},
+            {q: "‘কুল লইয়া খড়ুম পাতিল কুড়ারে’— এটি কিসের চিত্র?", o: ["তাঁতি, ধুনরি ও নৌকা চালানোর জীবিকা", "পশু শিকার", "বিবাহ উৎসব", "মদ্যপান"], a: 0},
+            {q: "‘হিড়া কুরঙ্গী হরিণী তোর কোণ দুর্ধ’— এটি কিসের পরিচয় দেয়?", o: ["বনের পশু শিকার ও ব্যাধ জীবন", "চুরি-ডাকাতি", "তাঁত বোনা", "যৌতুক প্রথা"], a: 0},
+            {q: "চর্যাপদে কোন শ্রেণির মানুষের জয়গান গাওয়া হয়েছে?", o: ["উচ্চবিত্ত", "রাজপরিবার", "অন্ত্যজ শ্রেণি", "বণিক শ্রেণি"], a: 2},
+            {q: "চর্যাপদে কোন নদীর বা জলপথের চিত্র পাওয়া যায়?", o: ["পদ্মা", "ভবণই (রূপক)", "যমুনা", "মেঘনা"], a: 1},
+            {q: "চর্যাপদে ব্যবহৃত ভাষার ‘দুর্বোধ্য, রহস্যময়’ রূপকে কী বলে?", o: ["তৎসম", "সান্ধ্যভাষা", "সাধুভাষা", "দেশি ভাষা"], a: 1},
+            {q: "চর্যাপদে ‘অন্য চাহিতে, অন্য বিনষ্ট’ অর্থ প্রকাশ করে কোন প্রবাদ?", o: ["অন চাহন্তে আপ বিনঠ", "আপনা মাংসে হরিণা বৈরী", "দুহিল দুধু কি বেস্টে যামায়", "রুখের তেন্তুলি কুমীরে খাই"], a: 0},
+            {q: "হরপ্রসাদ শাস্ত্রী কত সালে জন্মগ্রহণ বা চর্যাপদ প্রকাশ করেন (প্রকাশকাল)?", o: ["১৯০৭", "১৯১৬", "১৯২৬", "১৯৩৮"], a: 1},
+            {q: "‘বাংলা সাহিত্যের ইতিহাস’ গ্রন্থটির লেখক কে (উল্লিখিত)?", o: ["ড. সুকুমার সেন", "ড. শহীদুল্লাহ", "হরপ্রসাদ শাস্ত্রী", "মুনিদত্ত"], a: 0},
+            {q: "চর্যাপদে ‘চাঙারি’ তৈরিতে কারা পারদর্শী ছিল?", o: ["ব্রাহ্মণ", "অন্ত্যজ নারী", "ব্যাধ", "রাজকর্মচারী"], a: 1},
+            {q: "পাল রাজারা কোন ধর্মের অনুসারী ছিলেন?", o: ["হিন্দু", "বৌদ্ধ", "জৈন", "ইসলাম"], a: 1},
+            {q: "চর্যাপদে কোন ধরনের তান্ত্রিক বৌদ্ধ ধর্ম প্রাধান্য লাভ করেছে?", o: ["হীনযান", "মহাযানের সহজযান", "থেরবাদ", "জৈনমত"], a: 1},
+            {q: "চর্যাপদে বাঙালি কবি হিসেবে উল্লিখিত হয়েছেন কারা?", o: ["লুইপা, শবরপা, ভুসুকুপা", "কাহ্নপা, সরহপা, লুইপা", "কুকুরীপা, ডোম্বীপা, ভুসুকুপা", "শবরপা, কাহ্নপা, মুনিদত্ত"], a: 0},
+            {q: "চর্যাপদের পদগুলোকে বৈজ্ঞানিক পদ্ধতিতে বাংলা ভাষার বলে প্রমাণ করতে কোন বিষয়গুলো বিশ্লেষণ করা হয়?", o: ["ধ্বনিতত্ত্ব, ব্যাকরণ ও ছন্দ", "অলংকার ও রস", "ইতিহাস ও ভূগোল", "ধর্ম ও দর্শন"], a: 0}
+        ];
+
+        const bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+        const toBn = n => String(n).split('').map(d => bnNums[d] || d).join('');
+        const labels = ['ক', 'খ', 'গ', 'ঘ'];
+
+        let currentQIdx = 0;
+        let scoreCorrect = 0;
+        let scoreWrong = 0;
+        let answeredCount = 0;
+        const userAnswers = {};
+        const wrongItems = [];
+
+        function shuffle(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        // প্রতিবার প্রশ্ন ও অপশনের ক্রম বদলাবে
+        function buildQuiz() {
+            return shuffle(mcqs).slice(0, 100).map(m => {
+                const o = shuffle(m.o);
+                return { q: m.q, o: o, a: o.indexOf(m.o[m.a]) };
+            });
+        }
+        let quiz = buildQuiz();
+
+        function renderCurrentMCQ() {
+            const container = document.getElementById('mcq-container');
+            if (!container) return;
+            if (currentQIdx >= quiz.length) { renderResult(container); return; }
+
+            const item = quiz[currentQIdx];
+            const choice = userAnswers[currentQIdx];
+            const answered = choice !== undefined;
+            let html = `<article class="term-card rounded-2xl p-5 sm:p-6">
+                <div class="font-bold text-base sm:text-lg text-[#0f4c3a] mb-4">${toBn(currentQIdx + 1)}. ${item.q}</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">`;
+            item.o.forEach((opt, i) => {
+                let cls = 'mcq-option text-left px-3.5 py-3 rounded-xl border border-stone-200 bg-cream-50 text-sm text-stone-800 flex items-start gap-2';
+                if (answered) {
+                    cls += ' locked';
+                    if (i === item.a) cls += ' correct';
+                    else if (i === choice) cls += ' wrong';
+                }
+                html += `<button onclick="selectMCQ(${currentQIdx}, ${i})" class="${cls}"><span class="font-bold shrink-0">${labels[i]})</span><span>${opt}</span></button>`;
+            });
+            html += `</div>`;
+            if (answered) {
+                html += `<div class="mt-3 text-sm font-bold text-[#0f4c3a] bg-emerald-50 border border-emerald-200 rounded-lg px-3 py-2">সঠিক উত্তর: ${labels[item.a]}) ${item.o[item.a]}</div>
+                <div class="mt-3 flex justify-end"><button onclick="nextMCQ()" class="px-5 py-2.5 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white text-sm font-bold">${currentQIdx === quiz.length - 1 ? 'ফলাফল দেখুন' : 'পরের প্রশ্ন →'}</button></div>`;
+            }
+            container.innerHTML = html + `</article>`;
+        }
+
+        function renderResult(container) {
+            const n = wrongItems.length;
+            container.innerHTML = `<article class="term-card rounded-2xl p-6 text-center space-y-3">
+                <div class="text-xl font-bold text-[#0f4c3a]">মোট ${toBn(quiz.length)}টি প্রশ্নের মধ্যে ${toBn(scoreCorrect)}টি সঠিক হয়েছে</div>
+                <div class="text-base">সঠিক উত্তর: <strong class="text-[#0f4c3a]">${toBn(scoreCorrect)}</strong> | ভুল উত্তর: <strong class="text-[#991b1b]">${toBn(scoreWrong)}</strong></div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    ${n ? '<button onclick="showWrongList()" class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-[#0f4c3a] font-bold text-sm">ভুল প্রশ্নগুলো দেখুন</button>' : ''}
+                    <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-bold text-sm">আবার শুরু করুন</button>
+                </div>
+            </article><div id="wrong-list" class="space-y-3"></div>`;
+        }
+
+        function showWrongList() {
+            const el = document.getElementById('wrong-list');
+            el.innerHTML = `<div class="a4-card space-y-2" style="font-size:0.9rem">` +
+                wrongItems.map((it, i) => `<div class="border-b border-stone-100 pb-2"><div class="font-bold text-[#991b1b]">${toBn(i + 1)}. ${it.q}</div><div class="font-semibold text-[#0f4c3a]">উত্তর: ${it.ans}</div></div>`).join('') +
+                `</div><div class="text-center"><button onclick="downloadWrongImages()" class="px-5 py-2.5 rounded-xl bg-[#0f4c3a] hover:bg-[#135c47] text-white font-bold text-sm">ছবি আকারে ডাউনলোড করুন</button></div>`;
+        }
+
+        function updateScoreUI() {
+            document.getElementById('score-correct').textContent = toBn(scoreCorrect);
+            document.getElementById('score-wrong').textContent = toBn(scoreWrong);
+            document.getElementById('score-total').textContent = toBn(answeredCount);
+        }
+
+        function selectMCQ(qIdx, oIdx) {
+            if (userAnswers[qIdx] !== undefined) return;
+            userAnswers[qIdx] = oIdx;
+            answeredCount++;
+            const item = quiz[qIdx];
+            if (oIdx === item.a) scoreCorrect++;
+            else { scoreWrong++; wrongItems.push({ q: item.q, ans: item.o[item.a] }); }
+            updateScoreUI();
+            renderCurrentMCQ();
+        }
+
+        function nextMCQ() {
+            if (currentQIdx < quiz.length) { currentQIdx++; renderCurrentMCQ(); }
+        }
+
+        function resetQuiz() {
+            currentQIdx = 0; scoreCorrect = 0; scoreWrong = 0; answeredCount = 0;
+            wrongItems.length = 0;
+            for (const key in userAnswers) delete userAnswers[key];
+            quiz = buildQuiz();
+            updateScoreUI();
+            renderCurrentMCQ();
+            toast('নতুন করে কুইজ শুরু হলো');
+        }
+
+        // A4 অনুপাতের ছবি (১২৪০×১৭৫৪); প্রতি পাতায় সর্বোচ্চ ২০টি প্রশ্ন
+        function makeA4Pages() {
+            const W = 1240, H = 1754, M = 70, LH = 32, FONT = "22px 'Noto Serif Bengali', serif";
+            const pages = [];
+            let ctx, y, count;
+            function newPage() {
+                const c = document.createElement('canvas');
+                c.width = W; c.height = H;
+                ctx = c.getContext('2d');
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+                ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+                ctx.fillStyle = '#0f4c3a'; ctx.font = "bold 32px 'Noto Serif Bengali', serif";
+                ctx.fillText('বিসিএস বাংলা সাহিত্য: ভুল হওয়া প্রশ্ন ও সঠিক উত্তর', W / 2, 50);
+                ctx.fillRect(M, 108, W - 2 * M, 2);
+                ctx.textAlign = 'left';
+                pages.push(c); y = 128; count = 0;
+            }
+            function wrap(text, font) {
+                ctx.font = font;
+                const lines = [];
+                let line = '';
+                text.split(' ').forEach(w => {
+                    const t = line ? line + ' ' + w : w;
+                    if (line && ctx.measureText(t).width > W - 2 * M) { lines.push(line); line = w; }
+                    else line = t;
+                });
+                lines.push(line);
+                return lines;
+            }
+            newPage();
+            wrongItems.forEach((it, i) => {
+                const q = wrap(`${toBn(i + 1)}. ${it.q}`, 'bold ' + FONT);
+                const a = wrap(`উত্তর: ${it.ans}`, FONT);
+                const h = (q.length + a.length) * LH + 12;
+                if (count === 20 || y + h > H - 50) newPage();
+                ctx.font = 'bold ' + FONT; ctx.fillStyle = '#1c1917';
+                q.forEach(l => { ctx.fillText(l, M, y); y += LH; });
+                ctx.font = FONT; ctx.fillStyle = '#0f4c3a';
+                a.forEach(l => { ctx.fillText(l, M, y); y += LH; });
+                ctx.fillStyle = '#e7e5e4'; ctx.fillRect(M, y + 4, W - 2 * M, 1);
+                y += 12; count++;
+            });
+            return pages;
+        }
+
+        async function downloadWrongImages() {
+            try {
+                await Promise.all([
+                    document.fonts.load("22px 'Noto Serif Bengali'", 'বাংলা'),
+                    document.fonts.load("bold 22px 'Noto Serif Bengali'", 'বাংলা')
+                ]);
+            } catch (e) {}
+            const pages = makeA4Pages();
+            for (let i = 0; i < pages.length; i++) {
+                const a = document.createElement('a');
+                a.href = pages[i].toDataURL('image/png');
+                a.download = `bcs-vul-uttor-${i + 1}.png`;
+                document.body.appendChild(a); a.click(); a.remove();
+                await new Promise(r => setTimeout(r, 400));
+            }
+            toast(toBn(pages.length) + 'টি ছবি ডাউনলোড হচ্ছে');
+        }
+
+        // Open chapter from URL hash (e.g. #chapter-3)
+        (function () {
+            renderCurrentMCQ();
+            updateScoreUI();
+            try {
+                const m = location.hash.match(/chapter-(\d+)/);
+                if (m && document.getElementById('tab-' + m[1])) {
+                    currentChapter = parseInt(m[1], 10);
+                    document.querySelectorAll('.tab-content').forEach(s => s.classList.remove('active'));
+                    document.getElementById('tab-' + m[1]).classList.add('active');
+                    styleButtons(m[1]);
+                }
+            } catch (err) {
+                console.error('Hash navigation error:', err);
+            }
+        })();
+    </script>
+</body>
+</html>
